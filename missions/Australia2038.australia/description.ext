@@ -1,0 +1,88 @@
+author = "War Architect / Claude";
+onLoadName = "Australia 2038: Fractured Nation V3";
+onLoadMission = "Австралия, ноябрь 2038. ОСПД и ОРА идут на Перт.";
+briefingName = "Australia 2038: Fractured Nation V3";
+overviewText = "Запад Австралии, 8 ноября 2038 года. ОСПД и ОРА наступают, НАТО держит Перт и два подступа до высадки основных сил. Вы — сержант сил специальных операций и девять ваших бойцов: разведка, вывоз людей, удары за линией фронта, снабжение, радиоперехват и полевые базы. Одиночная игра или кооператив до 8 игроков.";
+
+class Header
+{
+    gameType = "Coop";
+    minPlayers = 1;
+    maxPlayers = 9; // eight human slots and one Headless Client slot
+};
+
+disabledAI = 1;
+joinUnassigned = 1;
+enableDebugConsole = 1;
+cba_settings_hasSettingsFile = 1; // cba_settings.sqf keeps ACE explosion reflections off (they freeze the game under AAA airburst fire)
+respawn = "BASE";
+respawnDelay = 20;
+respawnOnStart = -1;
+respawnTemplates[] = {"MenuPosition"};
+showGPS = 1;
+showMap = 1;
+showCompass = 1;
+
+corpseManagerMode = 1;
+corpseLimit = 40;
+corpseRemovalMinTime = 300;
+corpseRemovalMaxTime = 900;
+wreckManagerMode = 1;
+wreckLimit = 15;
+wreckRemovalMinTime = 600;
+wreckRemovalMaxTime = 1200;
+
+class CfgRemoteExec
+{
+    class Functions { mode = 2; jip = 1; };
+    class Commands { mode = 0; jip = 0; };
+};
+
+class CfgDebriefing
+{
+    class A38_FED_VICTORY { title = "Победа федерального правительства"; subtitle = "Австралия едина"; description = "НАТО вернуло Сидней, Брисбен, Мельбурн, Дарвин и ликвидировало северо-западный плацдарм."; };
+    class A38_SEP_VICTORY { title = "Победа ОРА"; subtitle = "При поддержке ОСПД"; description = "НАТО потеряло последние районы на континенте."; };
+    class A38_PARTITION { title = "Разделённая страна"; subtitle = "Длительное перемирие"; description = "Линия прекращения огня держится двое суток и превращается в границу."; };
+    class A38_SETTLEMENT { title = "Политическое урегулирование"; subtitle = "Война окончена переговорами"; description = "Стороны договорились, пока война не вышла за пределы страны."; };
+    class A38_FRAGMENTATION { title = "Распад страны"; subtitle = "Несколько государственных образований"; description = "Союз ОРА и ОСПД распался. Каждая из трёх сил удерживает свою часть страны."; };
+    class A38_ESCALATION { title = "Международная эскалация"; subtitle = "Конфликт вышел за пределы Австралии"; description = "Эскалация достигла предела. Война в Австралии стала частью большой войны."; };
+};
+
+/* Multi-Agent Combat Simulator (mods @JevLuna_Commander, @JevLuna_Overlord): settings of the
+   connector (functions\macs). Without the mods this class is simply unused. */
+class CfgJevLuna
+{
+    forceMode = "OPENWORLD";
+    sides[] = {"WEST", "EAST", "GUER"};
+    detectTimeout = 600;
+    strategySeconds = 90;
+    tacticSeconds = 15;
+    maxPending = 10;
+    maxGroupsPerSide = 16;
+    announce = 0;
+    overlordMode = "DIRECTOR";
+    overlordSeconds = 480;
+    overlordMinGap = 180;
+    overlordFirstDelay = 120;
+    overlordTimeout = 400;
+    overlordAnnounce = 0;
+    rpEnabled = 1;
+    rpMissionActions = 1;
+    rpSemantic = 1;
+    rpSignalOpen = "A38_fnc_sofRadioOpen";
+    rpContext = "A38_fnc_rpContext";
+    rpResolve = "A38_fnc_sofRadioResolve";
+    rpTalkDistance = 7;
+    rpTimeoutSeconds = 45;
+    rpRadio = 1;
+    rpChat = 1;
+    radioFeed = 1;
+    rpRadioRange = 3000;
+    radioReportRange = 4000;
+    radioInterceptRange = 3000;
+};
+
+#include "config\parameters.hpp"
+#include "config\functions.hpp"
+#include "config\dialogs.hpp"
+#include "config\sofRadio.hpp"

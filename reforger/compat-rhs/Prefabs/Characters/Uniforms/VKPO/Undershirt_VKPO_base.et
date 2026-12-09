@@ -1,0 +1,149 @@
+GameEntity {
+ ID "606F32787C76DADF"
+ components {
+  Persistence "{AAF03822BEE96DBC}" {
+  }
+  MeshObject "{606F327860CD38A4}" {
+   Object "{6ACA7EFE8328037C}Assets/Characters/Uniforms/Jacket_VKPO/rhs_undershirt_vkpo_item.xob"
+   LODFactors {
+    1 1 1 1
+   }
+   PixelSizeScale 2
+  }
+  ParametricMaterialInstanceComponent "{606F327860CD3898}" {
+   UserParamTwo 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  RigidBody "{606F327860CD38EB}" {
+   SimState Collision
+   ModelGeometry 1
+  }
+  SCR_SoundDataComponent "{606F327860CD3822}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{606F327860CD38D2}" {
+     m_sSoundProject "{C1AC31AEF1665302}Sounds/Items/_SharedData/PickUp/Items_PickUp_Uniform.acp"
+     m_sSoundEventName "SOUND_PICK_UP"
+    }
+    SCR_AudioSourceConfiguration "{606F327860CD3829}" {
+     m_sSoundProject "{C1AC31AEF1665302}Sounds/Items/_SharedData/PickUp/Items_PickUp_Uniform.acp"
+     m_sSoundEventName "SOUND_EQUIP"
+     m_eFlags 0
+    }
+    SCR_AudioSourceConfiguration "{606F327860CD382C}" {
+     m_sSoundProject "{F62001ED6E9FA253}Sounds/Items/_SharedData/Drop/Items_Drop_Clothes.acp"
+     m_sSoundEventName "SOUND_DROP"
+    }
+   }
+  }
+  SCR_UniversalInventoryStorageComponent "{606F327860CD3B56}" {
+   components {
+    SCR_EquipmentStorageComponent "{606F327860CD387E}" {
+     Priority 1
+     StoragePurpose 0x40 0x1
+     InitialStorageSlots {
+      SCR_EquipmentStorageSlot FlashlightSlot {
+       PivotID "Spine5"
+       Offset -0.1 0 0.125
+       Enabled 0
+       Prefab "{3A421547BC29F679}Prefabs/Items/Equipment/Flashlights/Flashlight_MX991/Flashlight_MX991.et"
+       AllowedItemTypes {
+        "FLASHLIGHT"
+       }
+       AffectedByOcluders {
+        "ChestLeftTopFront"
+       }
+       AnimatedMeshRefference "{99DD45795E81EFAB}Assets/Characters/Uniforms/Jacket_M88/Jacket_M88_01.xob"
+      }
+     }
+    }
+   }
+   Attributes SCR_ItemAttributeCollection "{606F327860CD3B69}" {
+    ItemDisplayName UIInfo "{606F327860CD3BA7}" {
+     Name "#RHS-Uniform_VKPO_Undershirt_Name"
+     Description "#RHS-Uniform_VKPO_Undershirt_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{606F327860CD3BE4}" {
+     Weight 0.1
+     SizeSetupStrategy Manual
+     ItemDimensions 15 15 15
+     ItemVolume 1500
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{606F327860CD3B0B}" {
+      CameraDistanceToItem 4.5
+      CameraOffset 0 0 0
+      FOV 10
+      AspectRatio 1
+      IsDynamicObject 1
+      PreviewModel "{D7115E08C3D8BD08}Prefabs/Characters/Uniforms/VKPO/Undershirt_VKPO_wear.et"
+     }
+    }
+    m_Size SLOT_2x2
+    m_SlotType SLOT_LOADOUT_STORAGE
+   }
+   Priority 2
+   UseCapacityCoefficient 0
+   CapacityCoefficient 1
+   MaxCumulativeVolume 600
+   MaxItemSize 10 10 10
+   m_fMaxWeight 5
+  }
+  BaseLoadoutClothComponent "{606F327860CD3A2C}" {
+   AreaType LoadoutJacketArea "{606F327860CD3A88}" {
+   }
+   Slots {
+    LoadoutSlotInfo DummyBelt {
+     Enabled 0
+    }
+   }
+   WornModel "{917BCC924F2FB1E2}Assets/Characters/Uniforms/Jacket_VKPO/rhs_undershirt_vkpo.xob"
+   ItemModel "{6ACA7EFE8328037C}Assets/Characters/Uniforms/Jacket_VKPO/rhs_undershirt_vkpo_item.xob"
+   SoundInt 320
+   OverrideMeshesToHide {
+    "Torso" "ArmUpper_L" "ArmUpper_R" "Arm_L" "Arm_R"
+   }
+   DepthFront 0.015
+   DeflatedModel ""
+   AreaTypeWhenModelChange {
+    LoadoutArmoredVestSlotArea "{606F327860CD3AF5}" {
+    }
+   }
+  }
+  ActionsManagerComponent "{606F327860CD3D31}" {
+   ActionContexts {
+    UserActionContext "{606F327860CD3A6A}" {
+     ContextName "default"
+     Position PointInfo "{606F327860CD3A05}" {
+      Offset 0 0.05 0
+     }
+     Radius 0.5
+    }
+   }
+   additionalActions {
+    SCR_PickUpItemAction "{606F327860CD3DAE}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{606F327860CD3A74}" {
+      Name "#AR-Inventory_PickUp"
+     }
+    }
+    SCR_EquipClothAction "{606F327860CD3D39}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{606F327860CD3DBD}" {
+      Name "#AR-Inventory_Equip"
+     }
+    }
+   }
+  }
+  RplComponent "{606F327860CD3D0F}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{606F327860CD3D01}" {
+  }
+ }
+ coords 998.889 51 2295.208
+}

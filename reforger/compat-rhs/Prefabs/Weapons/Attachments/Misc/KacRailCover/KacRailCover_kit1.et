@@ -1,0 +1,110 @@
+GenericEntity {
+ ID "5CD1561EFC447D3C"
+ components {
+  Persistence "{AAF03822FB34EB85}" {
+  }
+  SignalsManagerComponent "{5CD1561D6D375E49}" {
+  }
+  SoundComponent "{5CD1561D64111A31}" {
+   Filenames {
+    "{0026043E3CD828D0}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic_Metallic.acp" "{7F55C292FBA55048}Sounds/Items/_SharedData/Drop/Items_Drop_Generic_Metallic.acp"
+   }
+   IncludeInactive 1
+  }
+  InventoryItemComponent "{5CD1561C8877AE57}" {
+   Attributes SCR_ItemAttributeCollection "{5CD1561C83F4A0C1}" {
+    ItemDisplayName UIInfo "{5CD1561CBB2F4D61}" {
+     Name "#RHS-Item_KacRailCover_Name (M27)"
+     Description "#RHS-Item_KacRailCover_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5CD1561CA54813E4}" {
+     Weight 0.1
+     SizeSetupStrategy Size
+     ItemDimensions 10 3 1
+    }
+    CustomAttributes {
+     WeaponAttachmentAttributes "{5CD1561CC676E205}" {
+      AttachmentType AttachmentM27RailCover "{5CD1561CC46A805B}" {
+      }
+     }
+     PreviewRenderAttributes "{5CD1561CFBDD6F4E}" {
+      CameraOrbitAngles 25 25 0
+      CameraDistanceToItem 0.3
+      FOV 30
+      PreviewWornModel 1
+     }
+    }
+    m_Size SLOT_1x1
+    m_SlotType SLOT_ANY
+   }
+  }
+  MeshObject "{5CD1561EA4B9FDA9}" {
+   Object "{CAA2467447A2F5E9}Assets/Weapons/Attachments/Misc/kac_railcover/kac_railcover_kit1.xob"
+   LODFactors {
+    5 0.3 0.2 0.11 0.001
+   }
+  }
+  RigidBody "{5CD1561CE115326F}" {
+   ModelGeometry 1
+  }
+  ActionsManagerComponent "{5CD1561C020C17F9}" {
+   ActionContexts {
+    UserActionContext "{5CD1561C3BC2E0DB}" {
+     ContextName "user"
+     Position PointInfo "{5CD1561C37B178F0}" {
+      Offset 0 0.0858 0.2427
+     }
+     Radius 0.1
+    }
+   }
+   additionalActions {
+    SCR_EquipWeaponAttachment "{5CD1561C24867315}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{5CD1561C4F0FE7E8}" {
+      Name "#AR-UserAction_AttachToWeapon"
+     }
+     VisibilityRange -1
+    }
+    SCR_PickUpItemAction "{5CD1561C20D1B6EF}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{5CD1561C7535589C}" {
+      Name "#AR-Inventory_PickUp"
+     }
+     VisibilityRange -1
+    }
+    SCR_AttachementAction "{5CD1561C580AB5A4}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{5CD1561C65FDFB70}" {
+      Name "#AR-UserAction_Detach"
+     }
+     VisibilityRange -1
+     Duration 2
+    }
+    SCR_AttachItemFromInventoryAction "{5CD1561C56309E65}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{5CD1561B8EDBD13E}" {
+      Name "#AR-UserAction_Attach"
+     }
+     VisibilityRange -1
+     Duration 2
+     "Inventory action" 1
+    }
+   }
+  }
+  RplComponent "{5CD1561C09F5E7D3}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{5D42DC273D58CCDB}" {
+  }
+ }
+ coords 2.993 3.779 -1.689
+}

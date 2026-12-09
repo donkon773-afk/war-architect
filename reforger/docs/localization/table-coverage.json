@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "scope": "Russian runtime StringTable overrides; reviewed model/brand names remain unchanged",
+  "tables": [
+    {
+      "file": "Language/wcs_clothing_localization.ru_ru.conf",
+      "guid": "A2A626AFC79E7C0A",
+      "addonId": "6152CB0BD0684837",
+      "rows": 370,
+      "changed": 15
+    },
+    {
+      "file": "Language/wcs_armament_localization.ru_ru.conf",
+      "guid": "2AC2A1031A7DA662",
+      "addonId": "629B2BA37EFFD577",
+      "rows": 444,
+      "changed": 8
+    },
+    {
+      "file": "Language/wcs_mi24v_localization.ru_ru.conf",
+      "guid": "8EBB7D2EFAE27C27",
+      "addonId": "628933A0D3A0D700",
+      "rows": 37,
+      "changed": 10
+    },
+    {
+      "file": "Language/wcs_core_localization.ru_ru.conf",
+      "guid": "335D6512292FCD96",
+      "addonId": "64610AFB74AA9842",
+      "rows": 23,
+      "changed": 1
+    },
+    {
+      "file": "Language/wcs_spacecore_localization.ru_ru.conf",
+      "guid": "3F305E385B626262",
+      "addonId": "5E389BB9F58B79A6",
+      "rows": 54,
+      "changed": 4
+    },
+    {
+      "file": "Language/wcs_jltv_localization.ru_ru.conf",
+      "guid": "3CFA6C2E45041C8D",
+      "addonId": "5C721177A220B42F",
+      "rows": 9,
+      "changed": 8
+    },
+    {
+      "file": "Language/wcs_stryker_localization.ru_ru.conf",
+      "guid": "15CFA86B0D476BF7",
+      "addonId": "5B02128D896F7DE8",
+      "rows": 16,
+      "changed": 4
+    },
+    {
+      "file": "Language/wcs_weapon_scripts_localization.ru_ru.conf",
+      "guid": "C2A346DECE796533",
+      "addonId": "68F006D910E7546F",
+      "rows": 32,
+      "changed": 2
+    },
+    {
+      "file": "Language/wcs_scopes_localization.ru_ru.conf",
+      "guid": "7E676A549794F6B6",
+      "addonId": "62A668F513428630",
+      "rows": 193,
+      "changed": 6
+    },
+    {
+      "file": "Language/wcs_attachments_localization.ru_ru.conf",
+      "guid": "8BD7DACFFCA4959E",
+      "addonId": "61C74A8B647617DA",
+      "rows": 349,
+      "changed": 13
+    },
+    {
+      "file": "Language/wcs_vehicles_localization.ru_ru.conf",
+      "guid": "6DB17B8E28FE403D",
+      "addonId": "615A80027C5C9170",
+      "rows": 5,
+      "changed": 1
+    },
+    {
+      "file": "Language/ah6m_localization.ru_ru.conf",
+      "guid": "143E77F1A5844A19",
+      "addonId": "6273146ADFE8241D",
+      "rows": 126,
+      "changed": 32
+    },
+    {
+      "file": "Language/wcs_kba105_localization.ru_ru.conf",
+      "guid": "4BDBE6B1A3F2FFF4",
+      "addonId": "684CE0507D2F8AD2",
+      "rows": 19,
+      "changed": 2
+    },
+    {
+      "file": "Language/wcs_ka52_localization.st.ru_ru.conf",
+      "guid": "ECDD31B3A68B664F",
+      "addonId": "64CB35D07BAEE60F",
+      "rows": 35,
+      "changed": 6
+    },
+    {
+      "file": "Language/wcs_mrzr_localization.ru_ru.conf",
+      "guid": "B97EF216D6D42224",
+      "addonId": "64900A5A31F5DCB5",
+      "rows": 4,
+      "changed": 2
+    },
+    {
+      "file": "Language/wcs_zu23_localization.ru_ru.conf",
+      "guid": "3B7F739F473D5A1A",
+      "addonId": "63294BA2D9F0339B",
+      "rows": 15,
+      "changed": 1
+    },
+    {
+      "file": "Language/wcs_ah64d_localization.ru_ru.conf",
+      "guid": "212F1696CB47CC47",
+      "addonId": "6303360DA719E832",
+      "rows": 55,
+      "changed": 13
+    },
+    {
+      "file": "Language/rhs_localization.ru_ru.conf",
+      "guid": "0405599D2A3DC929",
+      "addonId": "595F2BF2F44836FB",
+      "rows": 1573,
+      "changed": 267
+    },
+    {
+      "file": "Language/wcs_rhs_attachments_localization.ru_ru.conf",
+      "guid": "AAEFCD619D358D21",
+      "addonId": "6A717EEA63A35E67",
+      "rows": 238,
+      "changed": 153
+    },
+    {
+      "file": "Language/wcs_rhs_scopes_localization.ru_ru.conf",
+      "guid": "ABAF6F6BE970D508",
+      "addonId": "3B8081D9CAD979D2",
+      "rows": 99,
+      "changed": 12
+    },
+    {
+      "file": "Language/wcs_weapons_localization.ru_ru.conf",
+      "guid": "C17995753269A973",
+      "addonId": "65CF7AE8574E06D2",
+      "rows": 657,
+      "changed": 31
+    },
+    {
+      "file": "Language/wcs_rhs_weapons_localization.ru_ru.conf",
+      "guid": "487DB28F765D1D32",
+      "addonId": "65F929DF622BAD50",
+      "rows": 235,
+      "changed": 23
+    },
+    {
+      "file": "Language/wcs_rhs_vehicles_localization.ru_ru.conf",
+      "guid": "693FE99D682D4EA7",
+      "addonId": "6A50528453E5FF27",
+      "rows": 41,
+      "changed": 7
+    },
+    {
+      "file": "Language/wcs_motorbikes_localization.ru_ru.conf",
+      "guid": "97C9DB0EA76068BB",
+      "addonId": "6503091A7B264FC3",
+      "rows": 5,
+      "changed": 1
+    },
+    {
+      "file": "Language/wcs_rhs_clothing_localization.ru_ru.conf",
+      "guid": "80ED144A3B77A6EA",
+      "addonId": "6AAEEB19367529A1",
+      "rows": 3439,
+      "changed": 18
+    },
+    {
+      "file": "Language/wcs_arsenal_localization.ru_ru.conf",
+      "guid": "07099CA4C6A03477",
+      "addonId": "615CC2D870A39838",
+      "rows": 19,
+      "changed": 5
+    },
+    {
+      "file": "Language/ace_localization.ru_ru.conf",
+      "guid": "11374B5973244970",
+      "addonId": "65AD7D0D9941A380",
+      "rows": 17,
+      "changed": 9
+    },
+    {
+      "file": "Language/ace_trenches_localization.ru_ru.conf",
+      "guid": "89325CB3CC165B2B",
+      "addonId": "65AD7CE59E8DB349",
+      "rows": 7,
+      "changed": 7
+    },
+    {
+      "file": "Languages/ace_facepaint_localisation_01.ru_ru.conf",
+      "guid": "9EA8A82FB088F6E2",
+      "addonId": "68EAA4B96976D557",
+      "rows": 6,
+      "changed": 6
+    },
+    {
+      "file": "Language/ace_medical_core_localization.ru_ru.conf",
+      "guid": "F7E360674543BBFB",
+      "addonId": "6586079789278413",
+      "rows": 20,
+      "changed": 1
+    },
+    {
+      "file": "Language/ace_tacticalladder_localization.ru_ru.conf",
+      "guid": "6348B8AD4DE3CAAE",
+      "addonId": "65AD7CB89F219E38",
+      "rows": 5,
+      "changed": 3
+    },
+    {
+      "file": "Language/ace_tacticalperiscope_localization.ru_ru.conf",
+      "guid": "89686238B46A2D06",
+      "addonId": "65AD7CD09CAEC4E2",
+      "rows": 2,
+      "changed": 2
+    },
+    {
+      "file": "Language/ace_weather_localization.ru_ru.conf",
+      "guid": "6AFBFCB9CB1AECA0",
+      "addonId": "667B230F9505C8BA",
+      "rows": 4,
+      "changed": 2
+    }
+  ],
+  "translated": 668,
+  "reused": 7,
+  "properNames": 233,
+  "unresolved": []
+}

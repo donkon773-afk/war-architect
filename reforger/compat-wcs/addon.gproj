@@ -1,0 +1,24 @@
+GameProject {
+ ID "FracturedFrontierCompatWCS"
+ GUID "AAF0382038000004"
+ TITLE "Расколотый рубеж — совместимость и перевод WCS 0.1.0"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "615CC2D870A39838"
+  "629B2BA37EFFD577"
+  "63120AE07E6C0966"
+  "6A20948448913FD7"
+  "65AD7D0D9941A380"
+  "65AD7CE59E8DB349"
+  "68EAA4B96976D557"
+  "6586079789278413"
+  "65AD7CB89F219E38"
+  "65AD7CD09CAEC4E2"
+  "667B230F9505C8BA"
+  "6566A2D70498DA6B"
+ }
+ Configurations {
+  GameProjectConfig PC {}
+  GameProjectConfig HEADLESS {}
+ }
+}

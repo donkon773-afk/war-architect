@@ -1,0 +1,15 @@
+GameProject {
+ ID "FracturedFrontier2038Takistan"
+ GUID "AAF0382038000002"
+ TITLE "Расколотый рубеж — 2038: Такистан, версия 0.4.1"
+ Dependencies {
+  "AAF0382038000001"
+  "615EEBD9BDFEEE9B"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

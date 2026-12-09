@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-architect.invalid/a3ue/enemy-air-defense-policy-v1.schema.json",
+  "title": "A3UE OCC/INV draft enemy air-defense policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "enabled",
+    "runtimeApplied",
+    "source",
+    "sides"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "status": {"const": "draft-only"},
+    "enabled": {"const": false},
+    "runtimeApplied": {"const": false},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workshopId", "sourceVersion", "sourceCommit", "installedFingerprint"],
+      "properties": {
+        "workshopId": {"const": "3020755032"},
+        "sourceVersion": {"const": "12.0.3"},
+        "sourceCommit": {"const": "ac1d1a2"},
+        "installedFingerprint": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+          ],
+          "description": "SHA-256 of the installed Workshop content when measured; null means the installed build remains unverified."
+        }
+      }
+    },
+    "sides": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["occupants", "invaders"],
+      "properties": {
+        "occupants": {"$ref": "#/$defs/sidePolicy"},
+        "invaders": {"$ref": "#/$defs/sidePolicy"}
+      }
+    }
+  },
+  "$defs": {
+    "sidePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "posture",
+        "radarNetwork",
+        "trackAircraft",
+        "trackCruiseMissiles",
+        "trackBallisticMissiles",
+        "ballisticSupport"
+      ],
+      "properties": {
+        "posture": {"enum": ["disabled", "surveillance", "standard", "layered"]},
+        "radarNetwork": {"enum": ["local", "sector", "regional"]},
+        "trackAircraft": {"type": "boolean"},
+        "trackCruiseMissiles": {"type": "boolean"},
+        "trackBallisticMissiles": {"type": "boolean"},
+        "ballisticSupport": {"const": "unknown"}
+      }
+    }
+  }
+}

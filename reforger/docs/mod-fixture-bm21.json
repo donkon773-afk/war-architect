@@ -1,0 +1,7 @@
+{
+  "rootIds": ["6A3E76326382FB6A"],
+  "cases": [
+    {"id":"bm21_partial","prefab":"{7B7E2210A4C61D05}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_BM21.et","kind":"vehicle","rounds":11,"fuelFraction":0.37,"requireAmmo":true,"requireFuel":true},
+    {"id":"bm21_empty","prefab":"{7B7E2210A4C61D05}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_BM21.et","kind":"vehicle","rounds":0,"fuelFraction":0,"requireAmmo":true,"requireFuel":true}
+  ]
+}

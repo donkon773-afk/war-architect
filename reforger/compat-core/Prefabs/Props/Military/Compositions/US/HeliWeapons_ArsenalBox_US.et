@@ -1,0 +1,7 @@
+GameEntity : "{E2B01D303DD412D7}Prefabs/Props/Military/AmmoBoxes/AmmoBox_P150_Hydra_Container_US/AmmoBox_P150_Hydra_Container_Pallet_US.et" {
+ ID "56F2C6D6F7C6DAFA"
+ components {
+  SCR_ArsenalInventoryStorageManagerComponent "{AAF0382038700001}" {
+  }
+ }
+}

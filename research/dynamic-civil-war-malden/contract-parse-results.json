@@ -1,0 +1,22 @@
+[
+  {
+    "file": "missions\\Australia_CivilWar_2035.australia\\acw\\fn_accept.sqf",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "missions\\Australia_CivilWar_2035.australia\\acw\\fn_tick.sqf",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "missions\\Australia_CivilWar_2035.australia\\acw\\fn_finish.sqf",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "missions\\Australia_CivilWar_2035.australia\\acw\\fn_interact.sqf",
+    "exit": 0,
+    "output": ""
+  }
+]

@@ -1,0 +1,97 @@
+disableSerialization;
+private _assert={params["_name","_ok",["_details",""]];diag_log format["[ACW][QA] %1 %2 %3",["FAIL","PASS"]select _ok,_name,_details];};
+private _hqCount={count((actionIDs player)select{((player actionParams _x)param[2,""])isEqualTo "ACW_HQ"})};
+["UI_ONE_HQ_ACTION",call _hqCount==1]call _assert;
+for "_i" from 1 to 6 do{player call DCW_fnc_actionCamp;player call DCW_fnc_addSupportUi;[player]call ACW_fnc_playerActions;};
+["UI_REPEAT_NATIVE_ACTIONS",call _hqCount==1]call _assert;
+private _foreign=player addAction["Foreign addon regression fixture",{},"ACW_QA_FOREIGN"];
+private _reset=player spawn DCW_fnc_resetState;
+waitUntil{uiSleep 0.1;scriptDone _reset};uiSleep 1;
+["UI_FOREIGN_ACTION_PRESERVED",_foreign in actionIDs player]call _assert;
+["UI_RESET_HQ_PRESERVED",call _hqCount==1]call _assert;
+player removeAction _foreign;
+[]call ACW_fnc_inputInit;[]call ACW_fnc_inputInit;
+private _binding=["ACW_SouthernCross","fieldHQ"]call CBA_fnc_getKeybind;
+["UI_CBA_KEYBIND",missionNamespace getVariable["ACW_inputsInstalled",false] && {count _binding>0},_binding]call _assert;
+ACW_tab="base";[]call ACW_fnc_openUI;[]call ACW_fnc_refreshUI;uiSleep 0.3;
+["UI_BASE_TAB",!isNull findDisplay 8800 && {lbSize((findDisplay 8800)displayCtrl 8810)==count ACW_baseServices && {count ACW_baseServices>=10}}]call _assert;
+["BUILD"]call ACW_fnc_baseServices;uiSleep 0.5;
+["UI_BUILD_ONE_WINDOW",isNull findDisplay 8800 && {!isNull findDisplay 8844} && {isNull findDisplay 8845}]call _assert;
+((findDisplay 8844)displayCtrl 1601)ctrlActivate true;
+private _until=diag_tickTime+5;waitUntil{uiSleep 0.1;diag_tickTime>_until || {!isNull findDisplay 8800}};
+["UI_BUILD_RETURN",!isNull findDisplay 8800 && {isNull findDisplay 8844}]call _assert;
+["GARRISON"]call ACW_fnc_baseServices;uiSleep 0.5;
+["UI_GARRISON_ONE_WINDOW",isNull findDisplay 8800 && {!isNull findDisplay 8845} && {isNull findDisplay 8844}]call _assert;
+((findDisplay 8845)displayCtrl 1601)ctrlActivate true;
+_until=diag_tickTime+5;waitUntil{uiSleep 0.1;diag_tickTime>_until || {!isNull findDisplay 8800}};
+["UI_GARRISON_RETURN",!isNull findDisplay 8800 && {isNull findDisplay 8845}]call _assert;
+// Actual HQ button callbacks must also replace, rather than stack or lose, their window.
+ACW_tab="shop";[]call ACW_fnc_refreshUI;
+((findDisplay 8800)displayCtrl 8821)ctrlActivate true;
+_until=diag_tickTime+5;waitUntil{uiSleep 0.1;diag_tickTime>_until || {!isNull findDisplay 8800 && {missionNamespace getVariable["ACW_gearMenu",false]}}};
+["UI_ARSENAL_BUTTON",!isNull findDisplay 8800 && {ACW_gearMenu} && {count ACW_gearUnits>0}]call _assert;
+private _back=ACW_baseServices findIf{_x select 0=="BACK_BASE"};
+if(_back>=0)then{((findDisplay 8800)displayCtrl 8810)lbSetCurSel _back;((findDisplay 8800)displayCtrl 8820)ctrlActivate true;};
+_until=diag_tickTime+5;waitUntil{uiSleep 0.1;diag_tickTime>_until || {!isNull findDisplay 8800 && {!(missionNamespace getVariable["ACW_gearMenu",false])}}};
+["UI_ARSENAL_RETURN",_back>=0 && {!isNull findDisplay 8800} && {!ACW_gearMenu}]call _assert;
+ACW_tab="ops";[]call ACW_fnc_refreshUI;((findDisplay 8800)displayCtrl 8822)ctrlActivate true;
+_until=diag_tickTime+5;waitUntil{uiSleep 0.1;diag_tickTime>_until || {!isNull findDisplay 8800 && {ACW_tab=="base"}}};
+["UI_SUPPORT_BUTTON",!isNull findDisplay 8800 && {ACW_tab=="base"}]call _assert;
+((findDisplay 8800)displayCtrl 8821)ctrlActivate true;
+_until=diag_tickTime+5;waitUntil{uiSleep 0.1;diag_tickTime>_until || {!isNull findDisplay 8890}};
+["UI_SAVE_BUTTON",!isNull findDisplay 8890 && {isNull findDisplay 8800}]call _assert;
+closeDialog 0;
+["UI_ZEUS_ASSIGNED",!isNull getAssignedCuratorLogic player && {getAssignedCuratorLogic player==ACW_curator}]call _assert;
+[]call ACW_fnc_zeusOpen;
+_until=diag_tickTime+60;waitUntil{uiSleep 0.2;diag_tickTime>_until || {!isNull findDisplay 312}};
+["UI_ZEN_ACTIVE_CURATOR",alive player && {!isNull findDisplay 312}]call _assert;
+private _prop=createVehicle["Land_CampingChair_V2_F",ACW_basePos getPos[20,90],[],0,"NONE"];
+ACW_curator addCuratorEditableObjects[[_prop],true];
+_prop call BIS_fnc_showCuratorAttributes;uiSleep 0.5;
+private _before=count allDisplays;
+private _fallback=_prop spawn ACW_fnc_zeusAttributes;waitUntil{uiSleep 0.1;scriptDone _fallback};uiSleep 0.2;
+["UI_ZEN_ONE_ATTRIBUTES",!isNil "zen_attributes_fnc_open" && {isNull findDisplay 8950} && {dialog} && {count allDisplays==_before},[_before,count allDisplays]]call _assert;
+closeDialog 0;
+// ZEN's real UI/commit route. Selection command: community.bistudio.com/wiki/setCuratorSelected.
+private _vehicle=createVehicle["B_MRAP_01_F",ACW_basePos getPos[70,220],[],0,"NONE"];
+_vehicle enableSimulationGlobal false;
+private _group=createGroup[SIDE_FRIENDLY,true];private _unit=_group createUnit["B_Soldier_F",ACW_basePos getPos[75,220],[],0,"NONE"];
+_unit disableAI "ALL";
+ACW_curator addCuratorEditableObjects[[_vehicle,_prop,_unit],true];
+private _setSlider={
+ params["_display","_label","_value"];
+ private _rows=_display getVariable["zen_attributes_controls",[]];
+ private _row=_rows select{ctrlText((_x select 0)controlsGroupCtrl 401)==localize _label};
+ if(count _row!=1)exitWith{false};
+ private _control=(_row select 0 select 0)controlsGroupCtrl 405;
+ private _params=_control getVariable["zen_common_params",[]];
+ if(isNull _control || {count _params!=6})exitWith{false};
+ _control sliderSetPosition _value;
+ // Same value-change callback used by SliderPosChanged; confirmation uses the real OK button.
+ [_control,_params select 0,sliderPosition _control,_params select 5]call(_params select 4);
+ true
+};
+{
+ _x params["_entity","_label"];
+ // Registration/selection becomes visible to the curator on a later engine frame.
+ _until=diag_tickTime+5;
+ waitUntil{setCuratorSelected[_entity];uiSleep 0.1;diag_tickTime>_until || {_entity in(curatorSelected select 0)}};
+ ["UI_ZEN_"+_label+"_SELECTED",_entity in(curatorSelected select 0)]call _assert;
+ _entity call BIS_fnc_showCuratorAttributes;uiSleep 0.3;
+ private _display=uiNamespace getVariable["zen_common_display",displayNull];
+ private _correct=!isNull _display && {_display getVariable["zen_attributes_entity",objNull]==_entity};
+ ["UI_ZEN_"+_label+"_EDITOR",_correct && {isNull findDisplay 8950}]call _assert;
+ private _health=false;private _fuel=false;
+ if(_correct)then{
+  _health=[_display,"STR_3DEN_Object_Attribute_Health_displayName",0.75]call _setSlider;
+  if(_label=="VEHICLE")then{_fuel=[_display,"STR_3DEN_Object_Attribute_Fuel_displayName",0.6]call _setSlider;};
+  (_display displayCtrl 1)ctrlActivate true;uiSleep 0.5;
+ };
+ ["UI_ZEN_"+_label+"_DAMAGE",_health && {abs(damage _entity-0.25)<0.02},[damage _entity,_health,curatorSelected]]call _assert;
+ if(_label=="VEHICLE")then{["UI_ZEN_VEHICLE_FUEL",_fuel && {abs(fuel _entity-0.6)<0.02},fuel _entity]call _assert;};
+ closeDialog 0;
+}forEach[[_vehicle,"VEHICLE"],[_prop,"PROP"],[_unit,"UNIT"]];
+setCuratorSelected[];
+{deleteVehicle _x;}forEach[_vehicle,_prop,_unit];deleteGroup _group;
+if(!isNull findDisplay 312)then{(findDisplay 312)closeDisplay 2;};
+ACW_hostIntegrationQADone=true;

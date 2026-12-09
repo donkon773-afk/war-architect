@@ -1,0 +1,5 @@
+-skipIntro
+-noSplash
+-enableHT
+-hugePages
+-world=empty

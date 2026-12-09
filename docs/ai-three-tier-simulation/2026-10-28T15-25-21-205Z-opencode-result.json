@@ -1,0 +1,88 @@
+{
+  "createdAt": "2026-10-28T15:25:21.205Z",
+  "scope": "BECTI three-level simulation; no live mission dispatch",
+  "configuration": {
+    "strategic": "gpt-6-luna via OpenAI API",
+    "tactical": "deepseek-v4.1-flash-free via OpenCode",
+    "rapid": "glm-5.3-flash-free via OpenCode",
+    "fallback": true,
+    "localQwenInBectiTier": false,
+    "localModelUnloaded": true,
+    "backup": "backups/neroai3.config.20261028-172433.before-opencode-tiers.bak"
+  },
+  "results": {
+    "strategic": {
+      "status": "completed",
+      "elapsedMs": 13435,
+      "summary": "Consolidate Town2, then concentrate on nearby high-value Town1; rebuild toward InfantryAT for the enemy armor, and use a missile strike on the D30 while it remains a fresh fixed target.",
+      "directives": [
+        [
+          "PRIORITY_TOWN",
+          "Town1",
+          3,
+          "",
+          0,
+          600
+        ],
+        [
+          "ROLE_MIX",
+          "",
+          0,
+          "InfantryAT",
+          25,
+          600
+        ],
+        [
+          "MISSILE_STRIKE",
+          "2:12",
+          0,
+          "",
+          0,
+          300
+        ]
+      ]
+    },
+    "tactical": {
+      "status": "blocked_by_provider_quota",
+      "model": "deepseek-v4.1-flash-free",
+      "error": "Free usage limit reached; no BECTI response returned"
+    },
+    "rapid": {
+      "status": "blocked_by_provider_quota",
+      "model": "glm-5.3-flash-free",
+      "error": "Free usage limit reached; no BECTI response returned"
+    }
+  },
+  "gpu": {
+    "modelList": "LM Studio reports no models loaded",
+    "rtx3060UsedMiB": 950,
+    "rtx3060TotalMiB": 12288,
+    "beforeUnloadMiB": 7611
+  },
+  "verification": {
+    "openCodeCatalogHasDeepSeekFree": true,
+    "openCodeCatalogHasGLMFlashFree": true,
+    "bectiRouterOrder": {
+      "tactical": [
+        "deepseek-v4.1-flash-free",
+        "glm-5.3-flash-free",
+        "gpt-6-luna"
+      ],
+      "urgent": [
+        "glm-5.3-flash-free",
+        "deepseek-v4.1-flash-free"
+      ]
+    },
+    "neroBectiTests": {
+      "passed": 35,
+      "failed": 0
+    },
+    "threeLayerModelResponsesValidated": false,
+    "liveGameplayValidated": false
+  },
+  "notes": [
+    "Two OpenCode Free models returned the provider quota error; no substitution was made.",
+    "The BECTI config now selects DeepSeek Free for tactical and GLM Flash Free for urgent response.",
+    "Retry the model simulation when the OpenCode Free quota is available."
+  ]
+}

@@ -1,0 +1,14 @@
+private _base=getArray(missionConfigFile >> "CfgNeroOperation" >> "spawnWest");
+private _p=[_base getPos [1300,180],0,500,8,0,.35,0,[],[_base,_base]] call BIS_fnc_findSafePos;
+private _goal=_p getPos [250,180];
+private _g=createGroup west;private _u=_g createUnit ["B_Soldier_F",_p,[],0,"NONE"];
+private _v=createVehicle ["B_MRAP_01_F",_p,[],0,"NONE"];
+_v setDir 180;_v engineOn true;_u moveInDriver _v;
+private _barrier=createVehicle ["Land_CncBarrier_F",_p getPos [6,180],[],0,"NONE"];_barrier setDir 90;
+_g setVariable ["cti_order_seed",910821];_g setVariable ["WA_BECTI_destination",_goal];
+private _wp=_g addWaypoint [_goal,0];_g setCurrentWaypoint _wp;_g setSpeedMode "NORMAL";doStop _u;sleep 10;driver _v doMove _p;
+private _deadline=serverTime+100;
+waitUntil {sleep 1;_v distance2D _p>40 || {serverTime>_deadline} || {!alive _v}};
+["vehicle recovers from stopped obstructed approach",alive _v && {_v distance2D _p>40}] call WA_auditCheck;
+diag_log format ["[WA MECHANICS MOBILITY] distance=%1 remaining=%2 damage=%3",_v distance2D _p,_v distance2D _goal,damage _v];
+deleteVehicle _u;deleteVehicle _v;deleteVehicle _barrier;deleteGroup _g;

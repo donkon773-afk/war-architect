@@ -1,0 +1,1 @@
+diag_log [isServer,player,group player,time]; private _o = createVehicle ["B_Truck_01_transport_F",[0,0,0],[],0,"NONE"];diag_log [alive _o,isNull _o];

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "reference-only",
+  "enabled": false,
+  "source": "War Architect build-air-defense-addon.js candidate settings",
+  "values": {
+    "radarNominalRangeM": 16000,
+    "localLauncherRangeCapM": 4500,
+    "radarSensorMaxTrackableSpeedMps": 1800,
+    "patriotSensorMaxTrackableSpeedMps": 4000
+  },
+  "notes": [
+    "Values describe generated NeroAirDefense config, not measured engine detection ranges.",
+    "Antistasi Ultimate v12.0.3 already uses vehicleRadar and vehicleSam template entries and has radar/UAV static handling.",
+    "Do not replace AU radar, SAM, garrison, persistence or ownership logic without a dedicated runtime study."
+  ]
+}

@@ -1,0 +1,102 @@
+GenericEntity {
+ ID "5AE6A8F3D9F17719"
+ components {
+  Persistence "{AAF0382215E39011}" {
+  }
+  SignalsManagerComponent "{5AE6A8F3A5A4F53E}" {
+  }
+  SoundComponent "{5AE6A8F3A5A4F514}" {
+   Filenames {
+    "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp" "{CC0E5A1324E761C1}Sounds/Items/_SharedData/Drop/Items_Drop_Generic.acp"
+   }
+  }
+  InventoryItemComponent "{5AE6A8F3A5A4F2BA}" {
+   Attributes SCR_ItemAttributeCollection "{5AE6A8F3A5A4F2BD}" {
+    ItemDisplayName UIInfo "{5AE6A8F3A5A4F55C}" {
+     Name "#RHS-Item_ANPRC152_Antenna_Name"
+     Description "#RHS-Item_ANPRC152_Antenna_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5AE6A8F3A5A4F2AC}" {
+     Weight 0.22
+     SizeSetupStrategy Manual
+     ItemDimensions 3 3 15
+     ItemVolume 135
+     RestingUP Forward
+     RestingAdditiveRotationLS 0 0 0
+     PivotBoneName "Scene_Root"
+     RestingAdditiveOffsetLS 0 0 0
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{5AE6A8F3A5A4F2BC}" {
+      CameraOrbitAngles 0 0 0
+      CameraDistanceToItem 1
+      CameraOffset 0.34 -0.26 0
+      ItemRenderRotation 0 0 80
+      FOV 8
+      IsDynamicObject 0
+      PreviewModel "{8CADE6D2BB622615}Assets/Items/Equipment/Radios/Radio_ANPRC152/PRC_152_Antenna_Item.xob"
+     }
+    }
+    CommonItemType "NONE"
+    m_Size SLOT_2x1
+    m_SlotType SLOT_LBS_BUTTPACK
+   }
+  }
+  MeshObject "{5AE6A8F3A5A4F295}" {
+   Object "{127B0703D07469C5}Assets/Items/Equipment/Radios/Radio_ANPRC152/PRC_152_Antenna.xob"
+   Materials {
+    MaterialAssignClass "{5AE6A8F3A5A4F294}" {
+     SourceMaterial "{F287933F15C9CA14}Assets/Items/Equipment/Radios/PRC-152/data/AntennaItem.emat"
+    }
+   }
+  }
+  RHS_RadioAttachmentTypeComponent "{6A6D63EED12ADD2C}" {
+   m_iCompatibleRadios {
+    ANPRC152
+   }
+  }
+  RigidBody "{5AE6A8F3A5A4F29A}" {
+   Enabled 1
+   SimState None
+   ModelGeometry 1
+  }
+  ProcAnimComponent "{5AE6A8F3A5A4F2C2}" {
+   Parameters {
+    ProcAnimParams "{5AE6A8F3A5A4F2C5}" {
+     ResourceName "{1564D343067FDB20}Anims/proc/ANPRC152_Antenna.pap"
+     BoneNames {
+      "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15"
+     }
+     AlwaysSimulateOwner 0
+    }
+   }
+  }
+  ActionsManagerComponent "{5AE6A8F3A5A4F205}" {
+   ActionContexts {
+    UserActionContext "{5AE6A8F3A5A4F22A}" {
+     ContextName "default"
+     Position PointInfo "{5AE6A8F3A5A4F22D}" {
+      PivotID "Scene_Root"
+     }
+    }
+   }
+   additionalActions {
+    SCR_PickUpItemAction "{5AE6A8F3A5A4F204}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5AE6A8F3A5A4F207}" {
+      Name "#AR-Inventory_PickUp"
+     }
+    }
+   }
+  }
+  RplComponent "{5AE6A8F3A5A4F20E}" {
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{5D4365654BC3EC4A}" {
+  }
+ }
+ Flags 0x400003 0
+ coords 125.447 1.001 120.47
+}

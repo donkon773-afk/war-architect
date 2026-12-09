@@ -1,0 +1,102 @@
+{
+  "createdAt": "2026-10-28T15:14:45.590Z",
+  "mode": "simulation-only; no game commands dispatched",
+  "snapshot": {
+    "side": "WEST",
+    "time": 600,
+    "trigger": [
+      "TOWN_CAPTURED:Town2"
+    ],
+    "towns": 4,
+    "contacts": 4,
+    "roles": 8
+  },
+  "layers": [
+    {
+      "tier": "strategic",
+      "provider": "OpenAI API",
+      "model": "gpt-6-luna",
+      "elapsedMs": 1,
+      "summary": "Consolidate Town2 and make Town1 the next objective; leave unreachable Town3 alone. Keep Town2 and the home front protected, rebuild anti-tank strength for the enemy armor, and use a missile strike on",
+      "directives": [],
+      "raw": {
+        "version": 2,
+        "summary": "Consolidate Town2 and make Town1 the next objective; leave unreachable Town3 alone. Keep Town2 and the home front protected, rebuild anti-tank strength for the enemy armor, and use a missile strike on",
+        "directives": []
+      }
+    },
+    {
+      "tier": "tactical",
+      "provider": "LM Studio on local RTX 3060 host",
+      "model": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+      "elapsedMs": 6554,
+      "alerts": [
+        "TRIGGER NEW_THREAT:Tank, HEAVY_LOSSES",
+        "ENEMY_NEAR_TOWN contact=2:13 Man value=1 900 m from our nearest town, moving 6 m/s bearing 95",
+        "ENEMY_AIR contacts=2:14",
+        "NEW_CONTACTS count=2 (now 4)",
+        "SUPPORT_AVAILABLE FIRE_SUPPORT (2 pieces, 36 rounds); AIR_SUPPORT (1 ready air squads); MISSILE_STRIKE (1 launchers, 4 rounds, 0 strikes in 10 min)"
+      ],
+      "summary": "React to T-72BB advance near Rasman (Town2) and recent infantry losses by assigning Artillery Fire Support on the static D-30 and Tank group, Air Intercept/Support against Su-25, and role overlay to '",
+      "directives": [
+        [
+          "FIRE_SUPPORT",
+          "2:11",
+          0,
+          "",
+          0,
+          300
+        ],
+        [
+          "FIRE_SUPPORT",
+          "2:12",
+          0,
+          "",
+          0,
+          60
+        ],
+        [
+          "AIR_SUPPORT",
+          "2:14",
+          0,
+          "",
+          0,
+          300
+        ]
+      ],
+      "raw": {
+        "version": 2,
+        "summary": "React to T-72BB advance near Rasman (Town2) and recent infantry losses by assigning Artillery Fire Support on the static D-30 and Tank group, Air Intercept/Support against Su-25, and role overlay to '",
+        "directives": [
+          {
+            "type": "FIRE_SUPPORT",
+            "target": "2:11",
+            "weight": 2,
+            "role": "Artillery",
+            "share": 0,
+            "ttl": 300
+          },
+          {
+            "type": "FIRE_SUPPORT",
+            "target": "2:12",
+            "weight": 3,
+            "role": "Artillery",
+            "share": 0,
+            "ttl": 60
+          },
+          {
+            "type": "AIR_SUPPORT",
+            "target": "2:14",
+            "weight": 2,
+            "role": "AirIntercept",
+            "share": 0,
+            "ttl": 300
+          }
+        ]
+      }
+    }
+  ],
+  "error": {
+    "message": "Antigravity CLI failed: Error: --print took \"--output-format\" as its prompt, so the intended prompt was left as an argument and ignored.\nAttach the prompt to the flag (--print='your prompt') and move --output-format elsewhere on the command line.\n"
+  }
+}

@@ -1,0 +1,112 @@
+/* Run only in the runner's copied mission/profile, once per process:
+   ["save"] execVM ...; restart same mission/profile; ["load"] execVM ... . */
+params [["_phase","save",[""]]];
+ACW_hostPersistenceQADone=false;ACW_hostPersistenceQAResults=[];
+private _assert={params ["_ok","_label",["_detail",""]];ACW_hostPersistenceQAResults pushBack [_label,_ok,_detail];diag_log format["[ACW][HOSTPERSISTQA] %1 %2 %3",if(_ok)then{"PASS"}else{"FAIL"},_label,_detail];_ok};
+private _deadline=diag_tickTime+90;
+waitUntil {sleep 0.2;(missionNamespace getVariable ["ACW_persistenceReady",false]) || {diag_tickTime>_deadline}};
+if !([hasInterface && isServer && isMultiplayer && {missionNamespace getVariable ["ACW_persistenceReady",false]},"READY_HOST"] call _assert) exitWith {ACW_hostPersistenceQADone=true;diag_log format["[ACW][HOSTPERSISTQA] DONE phase=%1",_phase];};
+if (_phase=="save") then {
+ player allowDamage false;DCW_SCORE=20000;
+ {
+  private _id=_x;private _at=ACW_catalog findIf {(_x select 0)==_id};
+  private _ok=_at>=0 && {[player,_at] call ACW_fnc_buy};
+  [_ok,"BUY_"+toUpper _id] call _assert;sleep 1;
+ } forEach ["hunter","medic","team_rifle"];
+ {(_x select 2) setDamage 1;} forEach ACW_targets;sleep 2;[] call ACW_fnc_campaignTick;
+ [({!(_x select 3)} count ACW_targets)==0,"HVT_PHYSICAL"] call _assert;
+ private _node=ACW_mainNodes select 2;private _object=_node select 2;
+ player setPosATL ((getPosATL _object) vectorAdd [2,0,0]);
+ {if (side group _x==SIDE_ENEMY && {_x distance2D _object<180}) then {deleteVehicle _x;};} forEach allUnits;
+ private _repair=[_object,_node select 0] spawn ACW_fnc_campaignAction;
+ _deadline=diag_tickTime+30;
+ waitUntil {sleep 0.25;{if (side group _x==SIDE_ENEMY && {_x distance2D _object<180}) then {deleteVehicle _x;};} forEach allUnits;scriptDone _repair || {diag_tickTime>_deadline}};
+ [((ACW_mainNodes select 2) select 3),"NODE_PRODUCTION_REPAIR"] call _assert;
+ player setPosATL (ACW_basePos vectorAdd [8,0,0]);
+ private _owned=ACW_assets select {_x isKindOf "LandVehicle"};
+ { _x setFuel 0.37;_x setDamage 0.21;_x lock 2;_x enableSimulationGlobal false;_x addMagazineAmmoCargo ["30Rnd_65x39_caseless_mag",1,7];_x addItemCargoGlobal ["ToolKit",1];} forEach _owned;
+ {if (_x!=player) then {_x enableSimulationGlobal false;};} forEach units group player;
+ {
+  {_x enableSimulationGlobal false;} forEach units _x;
+  while {count waypoints _x>0} do {deleteWaypoint ((waypoints _x) select 0);};
+  private _w=_x addWaypoint [ACW_basePos vectorAdd [140,20,0],0];_w setWaypointType "HOLD";_x setVariable ["ACW_order","HC"];
+ } forEach ACW_groups;
+ private _prop=createVehicle ["Land_HBarrier_1_F",ACW_basePos vectorAdd [45,40,0],[],0,"CAN_COLLIDE"];
+ _prop setDir 123;_prop setPosATL (ACW_basePos vectorAdd [45,40,1.2]);_prop setDamage 0.12;_prop enableSimulationGlobal false;_prop allowDamage false;
+ _prop setVariable ["ACW_persistZeus",true];ACW_persistenceTouched pushBack _prop;
+ private _built=createVehicle ["Land_BagFence_Long_F",ACW_basePos vectorAdd [48,40,0],[],0,"CAN_COLLIDE"];
+ _built setVariable ["DCW_price",4];[_built] call DCW_fnc_addActionObject;
+ ACW_supplyTruck setPosATL (ACW_basePos vectorAdd [70,0,0]);ACW_supplyTruck setFuel 0.42;ACW_supplyTruck enableSimulationGlobal false;
+ ACW_supplyTruck addItemCargoGlobal ["ToolKit",2];
+ // Persist an active operation policy explicitly. It must not be resumed half-initialized.
+ private _contractAt=ACW_contracts findIf {(_x select 5)=="GROUND"};
+ if (_contractAt>=0) then {[player,_contractAt] call ACW_fnc_accept;};
+ [count ACW_active>0,"ACTIVE_CONTRACT_FIXTURE"] call _assert;
+ DCW_SCORE=5432;ACW_intel=7;
+ [] call ACW_fnc_hostSaveMenu;
+ private _dialog=findDisplay 8890;
+ [!isNull _dialog,"SAVE_UI_OPEN"] call _assert;
+ if (!isNull _dialog) then {(_dialog displayCtrl 8891) ctrlActivate true;};
+ _deadline=diag_tickTime+45;
+ waitUntil {sleep 0.2;ACW_persistenceSaveEpoch>0 || {ACW_persistenceLastError!=""} || {diag_tickTime>_deadline}};
+ [ACW_persistenceSaveEpoch==1,"SAVE_COMMITTED",ACW_persistenceLastError] call _assert;
+ private _saved=profileNamespace getVariable [ACW_persistenceKey,[]];
+ private _valid=[_saved] call ACW_fnc_persistValidate;
+ [_valid select 0,"SNAPSHOT_VALID",_valid select 1] call _assert;
+ [count _saved==16,"SCHEMA_COMPLETE"] call _assert;
+ [!ACW_loadAvailable && {ACW_persistenceAutosave},"EXPLICIT_SAVE_ARMS_AUTOSAVE"] call _assert;
+ [count ACW_active>0,"SAVE_LEAVES_CURRENT_CONTRACT"] call _assert;
+} else {
+ private _saved=profileNamespace getVariable [ACW_persistenceKey,[]];
+ [count _saved==16,"SAVED_PROFILE_READ"] call _assert;
+ if (count _saved==16) then {
+  private _scoreBefore=DCW_SCORE;private _assetsBefore=count ACW_assets;
+  private _invalid=+_saved;private _records=+(_invalid select 7);private _record=+(_records select 0);private _capture=+(_record select 3);_capture set [0,"ACW_MISSING_MOD_FIXTURE"];_record set [3,_capture];_records set [0,_record];_invalid set [7,_records];
+  private _check=[_invalid] call ACW_fnc_persistValidate;
+  [!(_check select 0) && {DCW_SCORE==_scoreBefore} && {count ACW_assets==_assetsBefore},"MISSING_MOD_REJECTED_BEFORE_MUTATION"] call _assert;
+  private _badFaction=+_saved;_badFaction set [14,[["SIDE_FRIENDLY","BAD"]]];
+  [!(([_badFaction] call ACW_fnc_persistValidate) select 0),"FACTION_MISMATCH_REJECTED"] call _assert;
+  [ACW_loadAvailable && {!ACW_persistenceAutosave},"FRESH_RUN_PRESERVES_SAVE"] call _assert;
+  [] call ACW_fnc_hostSaveMenu;
+  private _dialog=findDisplay 8890;
+  [!isNull _dialog && {ctrlEnabled(_dialog displayCtrl 8892)},"LOAD_UI_ENABLED"] call _assert;
+  if (!isNull _dialog) then {(_dialog displayCtrl 8892) ctrlActivate true;};
+  _deadline=diag_tickTime+60;
+  waitUntil {sleep 0.2;ACW_persistenceLoadEpoch>0 || {ACW_persistenceLastError!=""} || {diag_tickTime>_deadline}};
+  [ACW_persistenceLoadEpoch==1 && {!ACW_persistenceBusy},"LOAD_COMMITTED",ACW_persistenceLastError] call _assert;
+  private _economy=_saved select 4;
+  [DCW_SCORE==(_economy select 0) && {ACW_intel==(_economy select 1)},"BALANCE_INTEL_RESTORED"] call _assert;
+  [({!(_x select 3)} count ACW_targets)==0 && {!ACW_blockadeActive} && {!ACW_airDefenseActive} && {!ACW_counterattacksActive},"HVT_GATES_RESTORED"] call _assert;
+  [({alive _x} count ACW_AABatteries)==0,"AA_PHYSICAL_RESTORED"] call _assert;
+  [((ACW_mainNodes select 2) select 3),"NODE_PROGRESS_RESTORED"] call _assert;
+  [count ACW_active==0 && {ACW_corridorHold==0} && {ACW_finalWavesSpawned==0},"INCOMPLETE_OPERATIONS_RESET"] call _assert;
+  private _expectedGroups=(_saved select 8) select {_x select 2};
+  [count ACW_groups==count _expectedGroups && {count ACW_groups>0} && {(ACW_groups findIf {!(_x in hcAllGroups player)})<0},"HC_OWNERSHIP_RESTORED"] call _assert;
+  [((ACW_groups findIf {count waypoints _x>0 && {waypointType ((waypoints _x) select 0)=="HOLD"}})>=0),"HC_WAYPOINT_RESTORED"] call _assert;
+  private _candidateObjects=[player];_candidateObjects append ACW_assets;_candidateObjects append ACW_persistenceTouched;_candidateObjects append (units group player);
+  {{_candidateObjects pushBackUnique _x;} forEach units _x;} forEach ACW_groups;
+  {if (!isNil {_x getVariable "DCW_price"}) then {_candidateObjects pushBackUnique _x;};} forEach allMissionObjects "All";
+  private _missing=[];private _stateBad=[];private _inventoryBad=[];
+  {
+   _x params ["_id","_kind","_gid","_expected"];
+   private _matches=_candidateObjects select {typeOf _x==(_expected select 0) && {_x distance2D (_expected select 1)<6}};
+   if (count _matches==0) then {_missing pushBack [_id,_expected select 0];} else {
+    private _actual=[_matches select 0] call ACW_fnc_persistCaptureEntity;
+    if (abs((_actual select 3)-(_expected select 3))>0.02 || {(_actual select 5)!=(_expected select 5)} || {(_actual select 6)!=(_expected select 6)}) then {_stateBad pushBack _id;};
+    if !((_actual select 9) isEqualTo (_expected select 9) && {(_actual select 10) isEqualTo (_expected select 10)}) then {_inventoryBad pushBack _id;};
+   };
+  } forEach (_saved select 7);
+  [count _missing==0,"ALL_RETAINED_ENTITIES",str _missing] call _assert;
+  [count _stateBad==0,"ENTITY_ATTRIBUTES",str _stateBad] call _assert;
+  [count _inventoryBad==0,"LOADOUTS_AND_CARGO",str _inventoryBad] call _assert;
+  [count ACW_persistenceTouched>0 && {((ACW_persistenceTouched select 0) distance2D (ACW_basePos vectorAdd [45,40,1.2]))<1} && {abs(getDir(ACW_persistenceTouched select 0)-123)<1},"ZEUS_PROP_TRANSFORM"] call _assert;
+  [abs(fuel ACW_supplyTruck-0.42)<0.01 && {ACW_supplyTruck distance2D (ACW_basePos vectorAdd [70,0,0])<1},"MAIN_TRUCK_RESTORED"] call _assert;
+  private _built=(allMissionObjects "All") select {!isNil {_x getVariable "DCW_price"}};
+  [count _built>0 && {count actionIDs(_built select 0)>=5},"BUILDING_NATIVE_ACTIONS"] call _assert;
+  [!isNull getAssignedCuratorLogic player,"ZEUS_STILL_ASSIGNED"] call _assert;
+  private _epoch=ACW_persistenceLoadEpoch;[] call ACW_fnc_hostLoad;
+  [ACW_persistenceLoadEpoch==_epoch && {DCW_SCORE==(_economy select 0)},"LOAD_ONCE_GUARD"] call _assert;
+ };
+};
+ACW_hostPersistenceQADone=true;
+diag_log format["[ACW][HOSTPERSISTQA] DONE phase=%1",_phase];

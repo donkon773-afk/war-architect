@@ -1,0 +1,1181 @@
+{
+  "scope": "SQF-VM parse only; no SQF execution, no Arma launch. Description includes expanded; localization tokens quoted only for parser.",
+  "sqfCount": 195,
+  "passed": 193,
+  "files": [
+    {
+      "path": "DCW/client.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/camp.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/camp1.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/camp2.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/camp3.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/camp4.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/camp5.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/captured.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/commander1.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/commander2.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/compound/medical.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/compound/objects.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/compound/turrets.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/rest.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/composition/startup-composition.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/ace-config.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/config-default.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/config-dialog-functions.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/config-dialog.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-kunduz.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-lithium.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-malden.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-stratis.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-takistan.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/legacy/config-stratis.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/legacy/config-takistan.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/config/MissionSetup.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_actionCamp.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_addCivilianAction.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_addTorch.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_badGuyLoadout.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_camp.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_localChief.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_medic.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_mortarbombing.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_randomAnimation.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_shout.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_surrender.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/behavior/fn_updateRep.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_addActionObject.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_affordObject.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_affordRecruit.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_buildingDialog.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_getUnitCost.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_grabObject.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_placeObject.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_recruitDialog.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/building/fn_sellObject.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/cutscene/fn_camFollow.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/cutscene/fn_compoundSecuredCutScene.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Handler/fn_HandleAttacked.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Handler/fn_HandleDamaged.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Handler/fn_Handlekill.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_abortMedevac.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_calculateTimeToHeal.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_caller.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_carry.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_chopperpath.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_deleteMedevac.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_dropInHelo.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_handleDamage.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_handleKilled.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_heal.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_help.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_injured.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_medicalInit.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_removeActionHeal.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_removeFAKS.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_resetState.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_save.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnHealEquipement.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnHelo.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnHeloCrew.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnHeloReplacement.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnObject.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Objective/fn_Cache.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Objective/fn_CompoundSecured.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Objective/fn_CreateTask.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Objective/fn_Failed.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Objective/fn_FoundCommander.sqf",
+      "passed": false,
+      "exitCode": 4294967295,
+      "log": "[ERR] [L37|C39|C:\\Users\\Admin\\Architect War\\research\\dcw-original-audit-20261110\\source\\DCW\\functions\\Objective\\fn_FoundCommander.sqf]\tParse Error: syntax error, unexpected INVALID, expecting ] or \",\"\r\n"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_GetIntel.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Objective/fn_Hostage.sqf",
+      "passed": false,
+      "exitCode": 4294967295,
+      "log": "[ERR] [L94|C60|C:\\Users\\Admin\\Architect War\\research\\dcw-original-audit-20261110\\source\\DCW\\functions\\Objective\\fn_Hostage.sqf]\tParse Error: syntax error, unexpected INVALID, expecting ] or \",\"\r\n"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Objective/fn_Success.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_AircraftPatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_CarPatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_Chase.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_ChopperPatrol copy.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_ChopperPatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_CivilianCompoundPatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_enemyCompoundPatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_GoToMeeting.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_humanitarPatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_largepatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_officerPatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_patrolDistributeToHC.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_SimplePatrol.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_RespawnDialog.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnAircraft.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnAsEnemy.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnCars.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnChaser.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnChopper copy 2.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnChopper copy.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnChopper.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnCivil.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnCrate.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnEnemy.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnFriendly.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnFriendlyOutpost.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnHumanitar.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnHumanitaryOutpost.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnIED.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnMeetingPoint.Sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnObjects.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnOutpost.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnPosition.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnRandomCivilian.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnSnipers.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnTank.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_AddSupportUi.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_Afford.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_BuildingKit.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_CrateLift.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_DisplayScore.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_DisplaySupportUiDialog.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_GetCrateItems.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_SupportInit.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_TriggerSupport.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_UpdateScore.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_AddAction.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_AddMarker.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_AllPlayers.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_CachePut.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_Captured.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_Conversation.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_DeleteMarker.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_FactionClasses.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_FactionGetSupportUnits.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_FactionGetUnits.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_FactionList.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_FillClusters.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_FindBuildings.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_FindNearestMarker.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_FindSafePos.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_GetClusters.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_GetCompoundStateLabel.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_GetConfigVehicles.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_GetMarkerById.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_GetVisibility.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_hideSubtitle.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_IsInMarker.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_RefreshMarkerStats.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_RemoveAction.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_setCompoundState.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_setCompoundSupport.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_ShowIndicator.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_showSubtitle.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_SurrenderSystem.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_Talk.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_Teleport.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/functions/System/fn_Undercover.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/headlessClient.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/init.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/intro/intro.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/intro/legacy/intro-rhs-kunduz.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/intro/legacy/intro-rhs-stratis.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/intro/legacy/intro-rhs-takistan.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/intro/legacy/intro-stratis.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/loadout/loadout-commander.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/loadout/loadout-officer.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/loadout/loadout-sniper.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/loadout/loadout-spotter.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/server.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "DCW/variables.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    },
+    {
+      "path": "init.sqf",
+      "passed": true,
+      "exitCode": 0,
+      "log": ""
+    }
+  ],
+  "description": {
+    "exitCode": 0,
+    "log": "[WRN] [L2867|C0|C:\\Users\\Admin\\Architect War\\research\\dcw-original-audit-20261110\\description.expanded.cpp]\tMacro 'GUI_GRID_X' defined twice.\r\n[WRN] [L2868|C0|C:\\Users\\Admin\\Architect War\\research\\dcw-original-audit-20261110\\description.expanded.cpp]\tMacro 'GUI_GRID_Y' defined twice.\r\n[WRN] [L2869|C0|C:\\Users\\Admin\\Architect War\\research\\dcw-original-audit-20261110\\description.expanded.cpp]\tMacro 'GUI_GRID_W' defined twice.\r\n[WRN] [L2870|C0|C:\\Users\\Admin\\Architect War\\research\\dcw-original-audit-20261110\\description.expanded.cpp]\tMacro 'GUI_GRID_H' defined twice.\r\n[WRN] [L2871|C0|C:\\Users\\Admin\\Architect War\\research\\dcw-original-audit-20261110\\description.expanded.cpp]\tMacro 'GUI_GRID_WAbs' defined twice.\r\n[WRN] [L2872|C0|C:\\Users\\Admin\\Architect War\\research\\dcw-original-audit-20261110\\description.expanded.cpp]\tMacro 'GUI_GRID_HAbs' defined twice.\r\n"
+  }
+}

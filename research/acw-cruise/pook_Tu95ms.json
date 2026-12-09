@@ -1,0 +1,32 @@
+{
+  "parent": "",
+  "values": {},
+  "classes": {
+    "CfgPatches": {
+      "parent": "",
+      "values": {},
+      "classes": {
+        "pook_Tu95ms": {
+          "parent": "",
+          "values": {
+            "units": [],
+            "weapons": [],
+            "requiredVersion": 1,
+            "requiredAddons": [
+              "pook_Bomber"
+            ]
+          },
+          "classes": {}
+        }
+      }
+    },
+    "cfgMods": {
+      "parent": "",
+      "values": {
+        "author": "hcpookie",
+        "timepacked": "1650739803"
+      },
+      "classes": {}
+    }
+  }
+}

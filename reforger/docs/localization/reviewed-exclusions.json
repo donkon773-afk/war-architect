@@ -1,0 +1,3450 @@
+{
+  "schemaVersion": 1,
+  "scope": "Explicit source-context review. Hash binds each decision to the inspected occurrences; changed contexts return to needs-context-review.",
+  "rows": [
+    {
+      "source": "       m_aAttachments {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "18494d8aba48073e6e2e3a64d26528dd3f12f592dc08d5fe0bd97bd67c5034b7"
+    },
+    {
+      "source": "       m_sMagazine \"%1\"",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "9102be3beb9aeba7c283891d9f3b8d5e3be21573223b13cae4eb7079f612906a"
+    },
+    {
+      "source": "       m_sPrefab \"%1\"",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "e377c6b1f9ced8178c9deebfc44a1075e2bdff72c8067698b949037182591482"
+    },
+    {
+      "source": "      AROR_LoadoutClothing {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "b3655eed4685bea6fbba5bbbd7a002ff256794eb0aa690b1760747c952f4928d"
+    },
+    {
+      "source": "      AROR_LoadoutWeapon {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "f74716b76960f6dfd2cb01fd9b7a7cf3e9160d8a4323c460814db571d4bf96c2"
+    },
+    {
+      "source": "     m_aClothing {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "e8b478adc96465a3f426801f98b8aadb37d9607e4615670a63c3c4c045fba487"
+    },
+    {
+      "source": "     m_aWeapons {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "4e6fd051c3ecbf531aa6d025375d0afdbb76d7eacec24ee986a193f57d99d29e"
+    },
+    {
+      "source": "    AROR_UnitLoadout {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "7d73a4c5345d223e2db845ad3e80a37576ec379e13108be3b550550dcd87ff4a"
+    },
+    {
+      "source": "   m_aLoadouts",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "482e282ea1eb254e25a07bf156a8cd5a9d31071276cbff3af60392107feb0233"
+    },
+    {
+      "source": "   m_aLoadouts {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "beae782b5610d647c2ed9d0433981698feeb47ed4db6e04adcd8d8e8ed10b62c"
+    },
+    {
+      "source": "   m_eType ",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "cc52fb408e24b0a2210706ab44a1d8a583eed40718644d786786f7809e46742a"
+    },
+    {
+      "source": "   m_sPrefab \"%1\"",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "fa1e2e38ab46c3e27c412b348dfa343caf389c0665ac88f935c8ebcff959240d"
+    },
+    {
+      "source": "  //  CURSOR ",
+      "classification": "reviewed-layout-composition",
+      "reason": "Existing HICOMM // layout separator split followed by reviewed CURSOR %1 or GRID %1 template; not a code comment.",
+      "contextSha256": "9bdda6898e80578969cb9bc5ad6e20852aa3d19c49c61f690db61ff056db0cb6"
+    },
+    {
+      "source": "  //  GRID ",
+      "classification": "reviewed-layout-composition",
+      "reason": "Existing HICOMM // layout separator split followed by reviewed CURSOR %1 or GRID %1 template; not a code comment.",
+      "contextSha256": "63fc86170f1927df1b21b3736d093617b38df8b1f6a24fe5df7dd7f492bcc2d7"
+    },
+    {
+      "source": "  AROR_FactionPresetUnit",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "ab4867ac056c853965ccb31738fd6e78bfe8f5aee879da574be2ff2984602db1"
+    },
+    {
+      "source": "  AROR_FactionPresetUnit {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "8d1c04b48daa4effdfe1bd66bd2d05e75ccc2a1323d561d87412f038ae2dc02f"
+    },
+    {
+      "source": " m_aUnits {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "fd68a91374fcae4626ce474bf1ce8cd5d6262bf6ba32eedceb42ec1843687535"
+    },
+    {
+      "source": "%1 m_iCount %2",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "99c19fde7949cdd7697b008d2c67743e53cc0eb2ea32269e1c08e02e5af3c247"
+    },
+    {
+      "source": "%1 m_sPrefab \"%2\"",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "897a5461d72510b6d189e27da20fe4d85a9e6b12d1626474551f52d7a8fc88f4"
+    },
+    {
+      "source": "<prefix>Wheel",
+      "classification": "reviewed-internal",
+      "reason": "Source comment example or documentation; not executable UI.",
+      "contextSha256": "4938da976daebad67c1f4911b6f8967c6b90311d394d4b2130f64efd3a51cbd6"
+    },
+    {
+      "source": "$OpenResistance:Configs/FactionPresets/BaseGame/",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "eb9ffe2ea22bae2316e2771c750473cccd9962df0f9bdcb69e48ec8371da2602"
+    },
+    {
+      "source": "AA appears from level three",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "dcd7aa6f941f5d3fc634424071273c16abceeb530d9291cd8a1f543c97a9d75c"
+    },
+    {
+      "source": "AA fire team has an AA specialist",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "f8119a63a3c37fb0f4d4756d4c404cade0d1b39792429daef0cfdd8fc75ffc29"
+    },
+    {
+      "source": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 ",
+      "classification": "reviewed-internal",
+      "reason": "Validation alphabet for name/input identifiers.",
+      "contextSha256": "17ca553532ddb574180e72d9a65b72b7fbed3e51c8e637253a3754b842982663"
+    },
+    {
+      "source": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-",
+      "classification": "reviewed-internal",
+      "reason": "Validation alphabet for name/input identifiers.",
+      "contextSha256": "45b6668663759cdbd4a5e2f8402feac66489b0e22299e38ce2e7892225215b28"
+    },
+    {
+      "source": "Acknowledge",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "0d8b95b3884346cb673b81077ce8cf8d73921fe6c4ab9aca200dfad7be7bc8fa"
+    },
+    {
+      "source": "Additional profile variants do not bias level weights",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "305df6ca727379166e2556ebed8244832f0bebf28eb0237f17c3e1463ed4ab6b"
+    },
+    {
+      "source": "aggression",
+      "classification": "reviewed-internal",
+      "reason": "Source comment example or documentation; not executable UI.",
+      "contextSha256": "be0f7f3e965fef2a6272ec6d8a3059b9c67964ea3383c9f9d6e74388fc1ecdf0"
+    },
+    {
+      "source": "AIR",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "air package must lead the authored list",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "45be40e30dcd00dd36ec39054bd4f0c85a5ac4031fbda1063f7690e5222fba42"
+    },
+    {
+      "source": "Air pair fits remaining slots",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "aafdaa813527e3e7bf32dac0ab84133f105d75b62b4b4ab0d7a16caaaa885e4d"
+    },
+    {
+      "source": "Air pairs require two free slots",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "0555f1c75b5f7061cf2ed895087868c08826057fff6a11e2e73fcc0e9731065a"
+    },
+    {
+      "source": "Air quote includes both aircraft and personnel capacity",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c8ba87a64e920641b75a6d0beeee46eb7966308cab2a3ee02a8125d41f4e9082"
+    },
+    {
+      "source": "Airborne excluded from ground recipe",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ae08e9fef2c6128d4bfd82a6546b78820eece67d246b4025dc43e21e98e725a1"
+    },
+    {
+      "source": "alerts",
+      "classification": "reviewed-internal",
+      "reason": "Client preference serialization key, including literal key=value format.",
+      "contextSha256": "53b9271c58afefb152ba097cfb934abfec8f181e65342bace5b9b8e4b32ab7e0"
+    },
+    {
+      "source": "alerts=",
+      "classification": "reviewed-internal",
+      "reason": "Client preference serialization key, including literal key=value format.",
+      "contextSha256": "b3a4a8f5d58c3958c47e2c670c082608130146a9f00ebeeb7c7d2e7d2c574a9c"
+    },
+    {
+      "source": "Alternate found outside reserved pad",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "4f56b747123577dd423e34e0b2105a0257f28372025462fbad6505a6d2528949"
+    },
+    {
+      "source": "Alternate respects existing reservations",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "de3e6c46c98a5a4f5e98cfd01ec17112518e5a40fcdb7c7284c943573d5cd9c4"
+    },
+    {
+      "source": "Alternate road candidates remain in bounded rings",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "a7141410c81460da786b48330ed39ffb70f5b5d7d6c559d9bf57c055aad57549"
+    },
+    {
+      "source": "Another operation has independent assignments",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "d602cfb9acec3fce24825f0ae29697c0a3274961328059337b702445d5a1a10a"
+    },
+    {
+      "source": "ANVIL",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "ApplyPlacement",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "7b0827aa28adc643c2e84cb57ca3e2c1347d8a8b4dfa9f67afe16e4202e1addc"
+    },
+    {
+      "source": "AROR_LoadoutItem {",
+      "classification": "reviewed-internal",
+      "reason": "Generated Enfusion configuration syntax or exact importer parsing token/path; translating breaks loadout import.",
+      "contextSha256": "7798109426ad74e89e9035a98d016bc6ef8290be5a8e7bde1aee513fc77d9ee4"
+    },
+    {
+      "source": "AT fire team has a team leader and an LAT",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "e803372b1ef007d138b6755c86e9b0b22dd8ebf4e3e6886665286ad2d6da60ec"
+    },
+    {
+      "source": "Attack cooldown survives cancellation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "e73c6a0b4b2feb6020ad2af7c4d2bcaca92e5cfb5a0e2bd3ab7548f00aa27a59"
+    },
+    {
+      "source": "Attack deduplication",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "7645701f2078a89288f5923270ac2a69bac97a14f5863e698b0e3acbc77283d7"
+    },
+    {
+      "source": "Attack level weights independent",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "61e2bba97c8a8e433dfa7aef9e257017b140d84d3917637439f3fd123f11c0c2"
+    },
+    {
+      "source": "Attacks and QRFs share tactical search plans",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "a9c1bbcddfa100aca70efcb81359318c760d03bc840b998cec7e918c53bb434c"
+    },
+    {
+      "source": "authored list is never multiplied by Crackdown",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "b39e942b31deb0688567ebc516ce89a9bbc766b83f7ffc08153fda6a812ec91d"
+    },
+    {
+      "source": "Authored tier separate from package count",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "b5948b1510f36d62f6603674b2514158254eb4816c3ca89b9a56cfcde0177442"
+    },
+    {
+      "source": "Available reserve delays casualty withdrawal",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "0d4f43602c3bf59cddbbc8ac0b22064de21d4018cb7dedf3d601cb519b9a8aab"
+    },
+    {
+      "source": "Balancing preserves wave size and total response",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "6d5e7906077c226d8becc67c3f40bfe00b80ad60794492ae431115141c659f2f"
+    },
+    {
+      "source": "BELL",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Beyond visual range",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "dc4f42f34f4a0600348f993940de030edf04190fb9efc4513c82ab5c1ca4e874"
+    },
+    {
+      "source": "Bind level-five force at dispatch",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "06d79c22208e1e11e83cc78f23bc4417f77c16fe92348e1fdfd788e0224080f5"
+    },
+    {
+      "source": "Bounded history accepts distinct stop",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "029c558539d5c57f927c9de5aad42f1156cc6e257bb13572d506ca2c265af9a2"
+    },
+    {
+      "source": "Bounded lookahead",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "32a6701def49dcf96f76c656357ff5e5ef917c052434140ab9409284a541cea6"
+    },
+    {
+      "source": "brdm",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "1b1b0a3743679f1c15973877a7e8e377340483e9ea040c363185bf55e03f5fd7"
+    },
+    {
+      "source": "BRIGHT",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "BROKEN",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "btr",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "626ad479673bb31d07fb5418918b848a39c324f4b2bc594ee17cdae3512cc0ce"
+    },
+    {
+      "source": "BURNT",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Campaign faction preserved",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "2fdd412e1105578ae0d052dd269375f102a7fa3fa1d268219f1c8d611572593a"
+    },
+    {
+      "source": "Cancel first role attack",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "438e16251feca64efb2ae36aaacee22314e1872cb40edbeffbef6384226c93fa"
+    },
+    {
+      "source": "Cannot activate before spawn dispatch",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "91fae6b09bcb0628f5fc99a3751005e0c0494b0b9abb9f1d55062b7d75c4a82e"
+    },
+    {
+      "source": "Cannot bind force before dispatch",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "063d1d9032ce395e4443d02b9b13c340d370a7e6635c451d19135dc94941992c"
+    },
+    {
+      "source": "Cannot succeed before activation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "81bff289eee8bd440fa52c6b31ce6b8d5aa61814259e738a1dbc65262673488a"
+    },
+    {
+      "source": "CINDER",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "codenames",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "90d302f2a93b7b20bf2597f89d057522fa2fce9fb2bd03aa5033139108a2778d"
+    },
+    {
+      "source": "COLD",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "complete joint recipe resolves once",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "3b0feea96c6e71c8824ecadb191160188a044000d00e0705abcbad5e6f062a09"
+    },
+    {
+      "source": "Contact report reuses existing QRF",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "61677597a4f4539db0f66c91081464322ded1696657909a79747423469befdf3"
+    },
+    {
+      "source": "counts",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "19d9896b1e5539c1289bb6b5fcaa0ac571227ea0cf32b05cce2f85cee17d4be2"
+    },
+    {
+      "source": "countsPerEntry",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "cf029fc9a1ccf3a2342031ff92102a24cab6255d5630304ae5ffa56ecb1be367"
+    },
+    {
+      "source": "crewRecorded",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "59fcd1a49c43f849aeeea7af002eda177f705f435cc3984a78d4d4716409a4d9"
+    },
+    {
+      "source": "Cumulative snapshot movement retasks",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "6b5f7071df561887358add59721eb7de87abfd1aca65dfb76f304e3291e188b6"
+    },
+    {
+      "source": "Damage event ignored: non-positive damage=%1 type=%2",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "14906b1e0afe023462facd3b235cb0f7d4e3e05e9e79acc00d1f98827caaa0b6"
+    },
+    {
+      "source": "Damage event received during local report throttle",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "f8c83ffae018d06d8e61fb5b1b2c3d57266e22306f8c82ebbace3c4f79f77ca3"
+    },
+    {
+      "source": "Damage ignored: campaign/managers unavailable or defending role invalid",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "d45bef07e213a00da6156d36a74bd15fc09a3f3b53d3b3aca99d71d4d274cc5f"
+    },
+    {
+      "source": "Damage ignored: commander/location missing or victim outside assigned location",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "b3e5d6064c95e52176001aa064a170ffc70795fbf5ff288ba673b3313f46094f"
+    },
+    {
+      "source": "Damage ignored: defender faction='%1', expected='%2'",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "17fa545f68c3e2aff4f61074a8e2cff01886141fac492c166ad7dfdebc76a457"
+    },
+    {
+      "source": "Damage ignored: defender has no faction affiliation component",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "f8ff7f35088bed7af44d5c358da59e9f4c5177d315d12bdf3d56ba97954fd49a"
+    },
+    {
+      "source": "Damage ignored: defender=%1 attacker=%2; faction unavailable or diplomacy does not mark attacker hostile",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "3b243887cb06bf04796108a03c7c590b8291ea68a8e795e674b4993e31318d57"
+    },
+    {
+      "source": "Damage ignored: Game Master instigator",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "589159dafdaca88c1a66332ac7722473c284fde144a221117a8946344baab21c"
+    },
+    {
+      "source": "Damage ignored: healing/regeneration or no instigator",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "41ba7f0d3bcee3592925cd6c8fbe84264462ad6f446d65622ebd7b3860497c29"
+    },
+    {
+      "source": "Damage ignored: instigator entity has no faction affiliation; instigator type=%1 player ID=%2 entity=%3",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "24dc0b4e02b6acf93ed845153ec9c30fd570fae76d2f54d10a434545f859d6a2"
+    },
+    {
+      "source": "Damage ignored: instigator has no entity or is victim (instigator type=%1)",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "00fd2cb896d460416922d9e24d7d7edf4cc2f2779ab6c1aa4a2b2162cfe0f1f1"
+    },
+    {
+      "source": "Damage ignored: victim is no longer monitored",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "0e55795867ee41e2c4d280785257b61b99a77d58cbb57acf5bd37ff01105cab3"
+    },
+    {
+      "source": "Damage subscriptions=%1 (zero means no controlled member/damage manager was found)",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "d163f8fe5acec277160b06597ef650aeb0f38ca0b9961a153213b783da8d797a"
+    },
+    {
+      "source": "DEAD",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Declared US assets can join Occupiers",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "1ac1005bdd408dac5342f0e5e22b673d3b5daa7bca2b0b077e83ffcf76da0aba"
+    },
+    {
+      "source": "DEEP",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Defended",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "a1a65a5036c4ab996cfbad2f978e09f664fd1058ddbc473df0e35efbc212b7f7"
+    },
+    {
+      "source": "destinations",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "cda05d5cf67350521eab2204714a0ad3b60eaab2fbfb1dd0a9de643185b46120"
+    },
+    {
+      "source": "destinationsX",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "4d824eb7d15c48e93d09ede8010c66a1d0e5e9ddbae6156eec11a742207cc35b"
+    },
+    {
+      "source": "destinationsZ",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "be4b43aa069bb92dc8894824ff0f356e7dfb884e281604611bd57db2d5f97dc2"
+    },
+    {
+      "source": "disabled adapter cannot select a joint force",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "16e612acddfa4934d772ed0878220579138d6eed7072fa5a90ab709ed7dee91d"
+    },
+    {
+      "source": "Disabled profile",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "fea323dcedd1557b69e7b74661a10de4c37b79c12976c1e3dbe8c6c238b05232"
+    },
+    {
+      "source": "Disabled requests created no operations",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "af433d45fc97b39178b401dc59146460815f1374c367f03992af95b2e8418734"
+    },
+    {
+      "source": "Disabled required IFV rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c8ff059ab0d8eabfd70306cc2a24dba1cb9b6de737b83fac57df38f9a3f6b07c"
+    },
+    {
+      "source": "disabledPackIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "de54c735f9bd0fab78360c7bef6b8d2c8bc72fa6428a4c402253e15556b974b6"
+    },
+    {
+      "source": "Dispatch",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ee683cf14d19141c07f416e066a670cf415a40f61d954a5bd9e636b635c43339"
+    },
+    {
+      "source": "Dispatched lead wave cannot respawn",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "a2b1faa343a8e78ba7145f6bf0f7d014e11db73967a77de6053efa00cc699d18"
+    },
+    {
+      "source": "Diverging traffic",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "344e309442b4fd8c6fe776237be08f2a72433ad8a8e8beb5aa593b645b9a4086"
+    },
+    {
+      "source": "DOOR",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Duplicate stock entry rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ede5578b81ac73bb6e7f0eb60368ac4b29ba994b273429fe228e6bdba43b3e2b"
+    },
+    {
+      "source": "Each level receives exactly 20 tickets",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "d044c55633e11c8c7da00539e740199eb7cd655675637bbfa3f102beaf3f6aab"
+    },
+    {
+      "source": "Empty target rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "968721cde5c657531ca22bafcf88f39257ce4a8c65f947b5a14ed437570e707d"
+    },
+    {
+      "source": "enabledPackIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "dfb6f7f8bd30842c4387295237a933381b2df0352e79b768e21f89cb213d77de"
+    },
+    {
+      "source": "enemies",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "6dec41aa1e2226651ae19142c3999ab17bc6a6e7df793dc7d8ac644c63ed0103"
+    },
+    {
+      "source": "Entire quote and fee held before dispatch",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "053ad099acda73dc854120fcba4e28da09de6fba6a236da0f59d3e3f936f797d"
+    },
+    {
+      "source": "entryIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "6efa5f00fec7db066b33add337b9b4780f08722c145e497c1b85e6b2a20245c6"
+    },
+    {
+      "source": "equipment gate remains authoritative",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "3acf457f617dfc0bb4c06b7dbb40b97762ce7b877c74b619e7ba3571b1cf1d31"
+    },
+    {
+      "source": "Every garrison level fields an AT soldier",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "11e76fe23c593995b5f6f0148840ddd95b3b2d178f851a15a4a84c3a2776f5ca"
+    },
+    {
+      "source": "Exactly 73 unique candidates",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "2c45235f734694d22ac1fae80278ef63a49118bcc8e0e1c2eab2e020903576fb"
+    },
+    {
+      "source": "Exhausted planner does not rescan",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "0e9265f319dd06dbb5df0fdd15a6a6714ee787a93b53a69779175dab42d133ef"
+    },
+    {
+      "source": "Exhaustion ends search",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "6b649bdf18200130285633c37aa921caed4d43ad015657b9b1695b5fcb0e26ff"
+    },
+    {
+      "source": "Expired reserve never spawns",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "76ea2f479a882f92e8304b520570a2a03912ddf6e464c198e217ffdfa14b3e4b"
+    },
+    {
+      "source": "Expired snapshot returns search to town",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "99dc86f3347d05c68eec6728cce55a581ec524c0f47a57908cc921eddde66e66"
+    },
+    {
+      "source": "Expiry retask respects interval",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ba717142eab86e742ad518522b3b57d5c15bf47b7c0cfd75f6219ed838f5ab42"
+    },
+    {
+      "source": "Faction isolation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9bc8ab799ef18409c538419068b48fc90d41c116cbd0507b0e1640f35ef940eb"
+    },
+    {
+      "source": "Faction mismatch rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "506d842e4d9c03d817e5783ace24ef615cf29a29c30e5fa890674e9cd8169025"
+    },
+    {
+      "source": "factoryNewIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "4136836bfcb74d537c7eba36e7de19b02f9d3f4bf359ee31a789b61ecd6720f1"
+    },
+    {
+      "source": "FALLEN",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Fee removed from collateral once charged",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "7d5a646400a30d548bd3b9c97fb1233cfd1b659e2235f035ca583471c635132c"
+    },
+    {
+      "source": "FIA",
+      "classification": "reviewed-proper-name",
+      "reason": "Faction acronym retained as proper designation.",
+      "contextSha256": "e85667b5d225f4c28f26d2678b76a9cb64e9cb713560fb43c86a479c0bcbc14d"
+    },
+    {
+      "source": "First mechanized ticket",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "4a4decbb94c267297a96b646167c66a0985bf09db8e0f3edf887c4f57c9cfe15"
+    },
+    {
+      "source": "First road candidate preserves the preferred wedge",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9da2565ee05fd9a280bf5280f468d2dd0dde49d33392f4d45be026d8786e603e"
+    },
+    {
+      "source": "First weight boundary",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "242078a511552969d5dc7b7aa5d344b2907cdca31ad6d12b614ea0d4344bd0a4"
+    },
+    {
+      "source": "Five air packages split three/two",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "8a94b95d55581ee12e6da4f64ef1847f57ef1deb76efc1b1fe71083ef5e1e6d1"
+    },
+    {
+      "source": "Five separate pads collected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c8c667e3d45a54bbead00576bbe860ae3548fb6a164e90a3ed715f6406352dd2"
+    },
+    {
+      "source": "Fleet pad separation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "4f1fbc0fe5280a4fb6856aecad0415d0211b3a40b99b6347af92d0bf53aa6e6f"
+    },
+    {
+      "source": "Fleet search retains two-candidate budget",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "dd02d2640fa0c88aa946226399fa36e41407019f39a0f6a739bb99e6116dcb7c"
+    },
+    {
+      "source": "fleetIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "fb8ee242b180dff5f087d17ab07b7525b34fedfee0c73e74c17bde1e7114e8dc"
+    },
+    {
+      "source": "fleetPitch",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "0946b971d6bfc6e19649627537a9942420a827d969c628e08dfa482336528d0c"
+    },
+    {
+      "source": "fleetPositionX",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "7129170d8bb3c5bd8ad2db086d86d5237b298915b2e9732dd95a79fd63310519"
+    },
+    {
+      "source": "fleetPositionY",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "9c47aa2df52efc8ee5f3ba0d13f129f442e06fda27a5ba71f1e5049dffadca20"
+    },
+    {
+      "source": "fleetPositionZ",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "9609effcc6002a96afeb118a964feba40377bf6dddf792082a7d871a27bbb01c"
+    },
+    {
+      "source": "fleetRoll",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "a008a4eac21858213041462432c9e1a1ec28c2804a1507a10c05a2e891728bc6"
+    },
+    {
+      "source": "fleetYaw",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "3dffc0af4904ea98ef51dc25d48ea1bf1cb5fb8fdf197cbd9e5a164c79290dfc"
+    },
+    {
+      "source": "Force and level cannot reroll",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "edf9e7ddf1585d43c1045e6b23b1d5dacf9df348dcee393c17c14edd7c8e2520"
+    },
+    {
+      "source": "Formations expand in order",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "02bd878f20102742dbe1a725e2bbba04923da8912f31a54704bd56ab3a78ee66"
+    },
+    {
+      "source": "Fresh initialization resets tick/cache state",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "235609673c9f562414e86b86ae862bea78eff2a4eae26e440fbb53fde21fe4a1"
+    },
+    {
+      "source": "Fresh snapshot starts investigation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9c81fd8d7d45c8fc1adcefc6ba2d02aaa0e8cc33300d9b8bae7c66f1f887612c"
+    },
+    {
+      "source": "fuelAmounts",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "026f35bad3d0aa8bb5c1bc975685e2372189dff414280e11443c96dab2e5a20d"
+    },
+    {
+      "source": "fuelEntryIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "e02a4d750f64843a331b0b8123a28ce387edeb8afb1d4148fe789c0e6612ec38"
+    },
+    {
+      "source": "fuelFractions",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "4a1d0854e32ab893cf3575f00cabf3b3f230abe9dfa2790b47fe14540db27702"
+    },
+    {
+      "source": "fuelTankIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "f75236852c2295649a07173cb5ee8d9a78d1a284485cc3d7a5c83a9ec8dd6648"
+    },
+    {
+      "source": "full=",
+      "classification": "reviewed-internal",
+      "reason": "Client preference serialization key, including literal key=value format.",
+      "contextSha256": "ac72074e27281adee1ecea2914434a6acf9a111fc4b154708fcd2f2ba4b42029"
+    },
+    {
+      "source": "FURROW",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Garrison team is four led by a team leader",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "93271484b4e30301c2bc2a9dc9320ec54a3472d2ae19e744df676820fa084b3d"
+    },
+    {
+      "source": "granted",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "cf158df01020d5b27164720ab277e162e789baf2ac03718c06137324c289afa9"
+    },
+    {
+      "source": "GREY",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Group capacity",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "e80eb9788bcf4597a4d04486d857a136364c1d0f4cc8ef3c6d34467753c6f81d"
+    },
+    {
+      "source": "HAND",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "HARBOUR",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Head-on conflict",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "d5f75529932797df91ecc51ee3be0f7c2ed541c930b173412640a8326c794a21"
+    },
+    {
+      "source": "health",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "816328f2e0b77dbfe872b95e30cb36f714f70ab22856960475735785345a1bde"
+    },
+    {
+      "source": "healths",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "eda1be22b960413cc906bd5c997a2d2a130c3117bbb47f6f74af8836879e7989"
+    },
+    {
+      "source": "Highest affordable tier",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "912ab1c898caf78751575aae2ed20ca4101b2163a9258e3fb1b2e3af7d0be75a"
+    },
+    {
+      "source": "hitZoneEntryIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "9505a25fe11520179d2c1139a6d6da3ef9fa041e10dd94a6a1f2cbfc8f110598"
+    },
+    {
+      "source": "hitZoneHealths",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "2bc81475b617632a35668c3c6552fe85038183961f710303b438e03f409b09d7"
+    },
+    {
+      "source": "hitZoneNames",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "7896e16a18184ce0907fba28a4e875f2db799d26683f0abbc52f032c74835545"
+    },
+    {
+      "source": "HOLLOW",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Homogeneous profile cannot overwrite recipe",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "65464953a6597adcabe1c9d0c10861560d875a8de556d4af026d3af0504c6ac6"
+    },
+    {
+      "source": "Hostile damage verified, but scheduler rejected QRF: check cooldown, capacity and conflicting operation",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "94bd659b004764b885d94f5400318aa8de15865a50a024c3819b5c23665e6699"
+    },
+    {
+      "source": "Hostile damage verified; threat queued for strategic priority, funds and capacity evaluation",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "c017904aab91ec1f474245bbae569bdc5b686c6eab93c9478e2ccabc191fa2ea"
+    },
+    {
+      "source": "hud",
+      "classification": "reviewed-internal",
+      "reason": "Client preference serialization key, including literal key=value format.",
+      "contextSha256": "1aa17b15f3921c3cbf7275b40e17fca284b611f094b21280d206853799dc682b"
+    },
+    {
+      "source": "hud=",
+      "classification": "reviewed-internal",
+      "reason": "Client preference serialization key, including literal key=value format.",
+      "contextSha256": "096e9523de77d57a6f1f67d0d9618fdf4a636ed7da51c689695c8b5516034531"
+    },
+    {
+      "source": "ids",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "185058037d90d4bcf74617fd9660e8d791cf8891f1aee76dae8335129ee70c91"
+    },
+    {
+      "source": "ifv",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "88ebc75cc6f8f8d55e9722786b961a34af4cdd5b6da494864bd8a039447ddb4d"
+    },
+    {
+      "source": "Independent crackdown response level",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "4489c703db1a9bc269da349874a9d4491ae943518d06d433c2d60ccfd8cc6db0"
+    },
+    {
+      "source": "Infeasible higher levels receive no tickets",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "0fbc10543e73913572040428fe61ef0f1f0feb7804f7664745486289dbc8a1ac"
+    },
+    {
+      "source": "Initial ownership is a baseline",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c94d91316f54b011cec8579a9cb9b765802dddd4c4d0a4fef3f5a52172c4cfc6"
+    },
+    {
+      "source": "Invader attack gate",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "68da8d77e84f0679995f886770d726b7f75b9459479dc84dda1e7106d14d9b7e"
+    },
+    {
+      "source": "Invader damage-report gate",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "35c0e0d1529a25fa0505944b488addf2dd09be6d8e6c209aa1d7633d186b1a9d"
+    },
+    {
+      "source": "Invader QRF gate",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "2402e77ba63409c472f6869c0d96058e1de3a2728a8f3d100e0475b2a22cfc4d"
+    },
+    {
+      "source": "invaderAirDispatches",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "bbd81ff61a9411ca4e4ac11bb5c965a069eaa05d22a41f6ea3ff110bc801d30c"
+    },
+    {
+      "source": "invaderDebt",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "411ac539054b8710096e9bd2155f1271d46816568d66005ccd501263bede33e8"
+    },
+    {
+      "source": "invaderPressure",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "fdad4a3d104c324db409c2d30efcdde67b484a195c8dd3b02919fe5a1f7f3eb4"
+    },
+    {
+      "source": "invaderQRFDispatches",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "099f97186ea843906923e3d2cecbe2f166ca05d46739ebdcc3d20b0540580f21"
+    },
+    {
+      "source": "Invalid delay rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "80f9a47295652bc9cd8b30fabd21c57693c18626d99a53e046740d3013bb94a4"
+    },
+    {
+      "source": "Invalid early success",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "81bff289eee8bd440fa52c6b31ce6b8d5aa61814259e738a1dbc65262673488a"
+    },
+    {
+      "source": "Invalid response levels rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c8a93b25b5801112ffe5fb969df2b1047e6deb868702fdf90363f5f0dc58d164"
+    },
+    {
+      "source": "IRON",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "itemAmmoCounts",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "7fb30f4463244ae561b3706c6de67716decaae809fdb0cc7f32998bffd7bc9fd"
+    },
+    {
+      "source": "itemEntryIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "ebd2e4e6ca5a21e2fd4e64fae9e5e0ba89bbd6ee9832f4b448e902bfab708485"
+    },
+    {
+      "source": "itemHealths",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "1a25c5ebfde7c2931c15fdefb67c4f0008c68b77ac417316ccb1a475ec85c17c"
+    },
+    {
+      "source": "itemNodeIndices",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "10ef3322411332d113cd8f104b362c3a6f7f46405d6c2296cb27b91883c2c098"
+    },
+    {
+      "source": "itemParentIndices",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "1c2e15ea97685f057cc02befd87de837df14cde285b2ad09ac67f1f5051de246"
+    },
+    {
+      "source": "itemPlayerKeys",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "7a88b63a67ef1245cfb9ef051147ac7febcbd5fa59adaa791d2c7b9df6e9f8f0"
+    },
+    {
+      "source": "itemPrefabs",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "e51766c2ac324455a3bed8f7109b7cf00373d0d127fc6cf56edb236e57fbfd39"
+    },
+    {
+      "source": "itemQuantities",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "adc8092be181f1330f1ab0b7d202cf9dbd51c050e49f22b4f213c4524b0f257f"
+    },
+    {
+      "source": "itemSlotIndices",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "552d14d7e2dbb0bf6ae76af9f37d6d0176aea78f6d8c0a7f680d2b9fd9c81370"
+    },
+    {
+      "source": "keyboard:KC_F10",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "0f80a0693fc1dd72b83793404af37a11ccd6676839f7033bbde4f53e0d2d6bea"
+    },
+    {
+      "source": "keyboard:KC_F2",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "7ce62c4ffea0d135592e8ee736c38bde2c52b007ba101d3905de955a3496f906"
+    },
+    {
+      "source": "keyboard:KC_F8",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "fbbfd7bbbfeb46546ecd25e11ca585d50df528d78ae8d5a72470d5cd74be3071"
+    },
+    {
+      "source": "keyboard:KC_F9",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "897c066c93ac78d4b834421bc550f73553254a1cd40e6a699fe8f3861a504b7e"
+    },
+    {
+      "source": "keyboard:KC_LCONTROL",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "b9a9bd903b1cafe1ccd5e38ba5faf2d3260ac6d5901b541eff7cebaae213a9b2"
+    },
+    {
+      "source": "keyboard:KC_P",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "247f54a202eae54b5aa2e20694546bb2a440246593ca327a914ad86dd9ab7667"
+    },
+    {
+      "source": "keyboard:KC_RCONTROL",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "48f766f8718232d211142c3239cd04f915f8b70517831eef5e656feb2d881cdd"
+    },
+    {
+      "source": "keyboard:KC_T",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "4438dfba447311fc133e7e0e64210de92b89e7d78d8dfaaf80b91919a8cb0e6d"
+    },
+    {
+      "source": "keyboard:KC_Y",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "753e213bce356cc79d3d6e6d97ab495cfb136caadab9601c632ff4d00cd4c4d0"
+    },
+    {
+      "source": "keys",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "f638ee970f6dff1522ca9c6fa1a6d0a4e0173ca8f59d1dc18dfa82d6c46410c0"
+    },
+    {
+      "source": "kind",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "038fb2d14d06f5d416e5507219ffb65f43f6a06d3dc98c3c03fdd73434f80ac5"
+    },
+    {
+      "source": "LANTERN",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "LARDER",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "LAST",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Last eligible ticket",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "e95b7e437e5ee850df7809cd1329142608e462d8fc3c502f35bc03dac9fc1f1e"
+    },
+    {
+      "source": "Last motorized ticket",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ba9575b7c0ae56d72427eeb54c96b359f570ce8fa50716cd80105211f595da28"
+    },
+    {
+      "source": "Late acknowledgement rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "d21ae0273aadb62cee075453ee52d48dd38d92d1c4f00d0061ff314681523a1b"
+    },
+    {
+      "source": "Late arrival rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "b7b252a9ef7fb91eb56143705764e48df5521b4415434519533dd528b3cee91b"
+    },
+    {
+      "source": "Late callback",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "3830270eb35ce7d21592611ad0d4ae32ed4d613e11d83477a00fbc18a9d64864"
+    },
+    {
+      "source": "Latest pre-search report clamped to vicinity",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "708d67610afaf074eeb58b9f02d988017126c62c9108e67d7033586a3e7a65f6"
+    },
+    {
+      "source": "Lead wave contains mobility/protection/armour",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "29760ff270cd1c1c8721c18fce604d0cd7fcfae06cdbed9ef0f64e599ba4fc9d"
+    },
+    {
+      "source": "leaders",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "c1be77a284e1de8242fa56762d188805466f084cb3ead026a5846f082c4878f3"
+    },
+    {
+      "source": "left=",
+      "classification": "reviewed-internal",
+      "reason": "Client preference serialization key, including literal key=value format.",
+      "contextSha256": "04733723e3b8bbe83e96ee9bb1a75bf2ab302e50948b83a0f3af41a62b5a0893"
+    },
+    {
+      "source": "Level five reserves full package cost",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "e57130c309c0d020271e514e3c4f2aa54d4f6e2de868648e4a0e431f031b8e23"
+    },
+    {
+      "source": "light air reserves no phantom gunship",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "60194f90c8ba21e404a2e38898186dbb893736fcfd67841e2bc78a1cc0673adf"
+    },
+    {
+      "source": "light joint equipment gate starts at Readiness two",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ae92562a6001cb7071fb0e5137cb6d6275157056a2a32900334a20da132d199e"
+    },
+    {
+      "source": "limits",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "1770357f7d5034a7e06cc089e86c5b86649dbc7be8e1206edae826d845249525"
+    },
+    {
+      "source": "Live-package limit enforced",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "f381cce7b4ab4bc9e42b7c3b5385d928e8d4229b34dc143c8bef9d7223b27e31"
+    },
+    {
+      "source": "loadoutJsons",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "0ab3a1f96105404497e608a41385b439d3329876f24e6c229c99654b2c5b93fc"
+    },
+    {
+      "source": "Location ceiling",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "d2a33681e1e92237c13e7b698ea20ea4d5100e70f3b7971f682c38227d4da68c"
+    },
+    {
+      "source": "LONG",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "loosePrefabs",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "dbae9c0640c5944879b9263d8f2ebbf7791c8294929e78842dae4137ec1d3907"
+    },
+    {
+      "source": "looseRounds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "aaab1d111901c710cf7ed26c7a219d59aff47ca3b899e8e723bbde25eb05ad52"
+    },
+    {
+      "source": "Loss notification idempotent",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "fc5f71f4244ae85380cd332b338a7c1dc9fe8e3c704c49b7c0958ef663691d5e"
+    },
+    {
+      "source": "Loss releases finite reserve early",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "3b545f894f62abec62254826da7a825bfa9079865fd5216e47d7c2cce517d44b"
+    },
+    {
+      "source": "Loss retasking is rate limited",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "51154bebb29a9a8a92c18280a26e63240cdc47b82951887a2f42a812a0cde698"
+    },
+    {
+      "source": "Low readiness cannot unlock an APC",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "10e943ec4f02a82240e56839fac18e1edae6b108c0934220fbfb317ef833da8c"
+    },
+    {
+      "source": "Maximum crackdown remains level five",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9b4cf3d5c27e92f05bf5a74a4227b5f58481a7441cdcc067a5d9156c701edb27"
+    },
+    {
+      "source": "Member capacity",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "2038fd7592aee8a5b02109dc5118b43a26b2c780e0f7b6a229434edcc860fc8b"
+    },
+    {
+      "source": "MenuBack",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "fba420e4573b159e6c264632d6277ce9a896ccbc4532fb22e98e76ce7a6cee0b"
+    },
+    {
+      "source": "Minimum reserve reaction delay",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "a67b22a9f95d578f74d80f735fdde8dcaf1cb40144095d266b635469e3e2f37d"
+    },
+    {
+      "source": "Missing second element cannot reuse first",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "91b04348d8c922676cc56910a2bd52077e0efc073fb04170502951961a2c8288"
+    },
+    {
+      "source": "Mission duration remains bounded",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "573188bdbe7b849e767763d64ddfa7cfdbeab508143c218c443424317ebd13d7"
+    },
+    {
+      "source": "MouseRight",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "2969bca7d863672b01e2a2c342f61643cdea1c64b73d09076ff1242e5778fb65"
+    },
+    {
+      "source": "MouseWheel",
+      "classification": "reviewed-internal",
+      "reason": "Registered input-action/key binding identifier; not a label.",
+      "contextSha256": "4ba45dbd4eb0766a52fe9cdb120e1596b485f90f96a86b80893d94b9bda2758f"
+    },
+    {
+      "source": "multiple air pairs require a separate accepted implementation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "74bff9ef4ba294dd5840f12f4640626b07e144688c2260cad387587811664710"
+    },
+    {
+      "source": "Native faction requires explicit asset declaration",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c9030a50e488e029fff00762d05a8eb6ed7dcc6df515cb9f72920734b01638fe"
+    },
+    {
+      "source": "Nested resolution notifies once without recursive Invoke",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "8f37965e79a1dfe9bfe02abbb2433080ddb12715cb75253c6d19f58cb5952128"
+    },
+    {
+      "source": "New wave joins sector allocation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "810766fe56f7e89c34fa898804df3e9f005486cea2064495bc72b4e0f1c833ad"
+    },
+    {
+      "source": "nextId",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "fc6938a0e9d284c338ca39796452e57a65913e4b4400d03ed8ad37c6cc34da00"
+    },
+    {
+      "source": "NIGHT",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "No formations means a rifle squad",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "8cc245e4a150049c75f3f5a89bfa28ea5ea4bd58ad819096f67e7e7da845bcf6"
+    },
+    {
+      "source": "No invented contact",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c007fa7d00830a66291f166b67d091bb30ff9844862a351af3e083cf17d4f6e5"
+    },
+    {
+      "source": "No route rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "d94c936392aa687fd5184e031037a42d9615919b680d368c0bcbc1219ae4b7e2"
+    },
+    {
+      "source": "No unauthorized downgrade",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "b3b227d18a5f5247b0f446c02967a4764fc7564b39fe0e95549a6b3e2ab830df"
+    },
+    {
+      "source": "occupierAirDispatches",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "862dccb7a8e68f5b67743911effa9c19f98099c327728891efcf11d192a8bf4a"
+    },
+    {
+      "source": "occupierDebt",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "bcd3c9df6cd73b379f18cb354a7af93769e057c53cd627a3e3553ed002437645"
+    },
+    {
+      "source": "occupierPressure",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "387db773b73295e80e06fc6d064747b43d0d7f432040fd78f011539020ef69a1"
+    },
+    {
+      "source": "occupierQRFDispatches",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "a9f7bf21ad9edc6b969177f1b77264d531903c4dbcd41cb3dbbce06033ae3902"
+    },
+    {
+      "source": "OnBoardReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "2b199a30f962dd9057b392e46d8663627f5afa9a9dba0e51287747954aff7584"
+    },
+    {
+      "source": "OnControllingRoleReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "01fce641c67d2d1c1530faca5e09ee34ca6418841e100e72d088d4bec599d0a2"
+    },
+    {
+      "source": "OnFundsReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "f06f3262b5c880a10074718e70b423b8bbc32b200ee8652cec93bdf1ba8c796c"
+    },
+    {
+      "source": "OnGarageReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "7fef7711bed135d12da46efbfef16d7d5806391d79c348166dc3096e169557d1"
+    },
+    {
+      "source": "Only feasible level remains selectable",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "17f3133dc32a04eb236ddc05c9b86042b1cc15a20e578cecbdbad04ffc7f051e"
+    },
+    {
+      "source": "Only lead wave constructs before dispatch",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "6ef512fe719f015de89ea764a439e640dfae91032ea23df60ece2fd5a46c57a4"
+    },
+    {
+      "source": "Only one attack can be outstanding globally",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "6192f7359f091e288735a3af8909c8837b21e93589692cf72e402bc4efbf3c5d"
+    },
+    {
+      "source": "Only readied packages occupy search sectors",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "015ffd45bf15982cf9b24dbbcbeec128a4abd809809192b7e33593e32d12547c"
+    },
+    {
+      "source": "OnManpowerReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "0387f705bd1be77c019067e9c6aaf1cbfc90c0518cb77a648b1ac0440046485e"
+    },
+    {
+      "source": "OnOverridesReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "ea60943f1403869ed8bc4a2570e68c6f0b52bcfb320c3c0984ce15dc7a500033"
+    },
+    {
+      "source": "OnPresetsReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "d2170b45fd5bf6e40925ea3d20da374d0e273fa11040a0f27e35aee65b7da140"
+    },
+    {
+      "source": "OnRosterReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "fad76337fac6b58b3f7aa7afaa9010541c48bab18cd72fa35df6ed7aac4ddf26"
+    },
+    {
+      "source": "OnSnapshotReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "bb04246d5ae479cea39d2f83d3ee757c8aef3b49c2d02469bae686fb30d40fdf"
+    },
+    {
+      "source": "OnStorageReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "2b4f8c8fbc5fa14f51cdb5409283cf502ab8d38b34034357eb1c19ffd4c03c77"
+    },
+    {
+      "source": "OnSupportReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "edfc883c7fde3088708978b74a5d94a29cdc012df716eb346a2ef2152991aa26"
+    },
+    {
+      "source": "OnThreatBoardReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "1dc484de91a80a4ae58a7588d661a8b45ce29e137f00844a288b66e32045d132"
+    },
+    {
+      "source": "OnValuesReplicated",
+      "classification": "reviewed-internal",
+      "reason": "Replication callback method name.",
+      "contextSha256": "dca3dc3800da13281d37a45a040a2b72e7551002bda08524278834be146776ba"
+    },
+    {
+      "source": "OP ",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "2645e8cbf8a4397e3c0e24a6630a95329799c2e576a4e8df665ac561cf197d79"
+    },
+    {
+      "source": "OP %1 %2",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "059c792a438b2332c43333ccab88314f74a27f31bf19970d7af411dd33aa3194"
+    },
+    {
+      "source": "ORCHARD",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "OTHER",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "506d842e4d9c03d817e5783ace24ef615cf29a29c30e5fa890674e9cd8169025"
+    },
+    {
+      "source": "Other army can use the released attack slot",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c35ba5ab24e2833a944dcdbf00d509e34fa244ac0e3b371a1889a7c6c622ab10"
+    },
+    {
+      "source": "ours / good news",
+      "classification": "reviewed-internal",
+      "reason": "Source comment example or documentation; not executable UI.",
+      "contextSha256": "a0a416676653cd2f76ac920ce6959044301ba9f7fea55e3f621b2c37676ddc8f"
+    },
+    {
+      "source": "pack:group",
+      "classification": "reviewed-internal",
+      "reason": "Exact setup-app expanded content-pack group key; code comment explains its routing semantics.",
+      "contextSha256": "455fe5de2ec2c079098de464049af2d20663644f890d82504c103d26723a2f6b"
+    },
+    {
+      "source": "PALE",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Partial level-five member budget rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9818235c7bbec3807b61823be5ea322d13713f49eccd5a975352bb8eed48b4b6"
+    },
+    {
+      "source": "Partial level-five vehicle budget rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "4c026a69151073916a375c48543dd293e9dd6a774fb37f1ffa19b29eae574dd8"
+    },
+    {
+      "source": "Partial result retained for local queue fallback",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "e4149b9d60b9f64823256164e12a13b629a612412f27e0e6003c9a757ac0c29f"
+    },
+    {
+      "source": "PASS",
+      "classification": "reviewed-internal",
+      "reason": "Workbench-only diagnostic/probe result or test session label, not normal player UI.",
+      "contextSha256": "bee54b54be7ffb1d63dec31fbbd947e3cce3e92ad1f03db6cc86ffaa557e6cfc"
+    },
+    {
+      "source": "Pending state retained between ticks",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "16e86e87ddab7e7cb372638690f9b07863a53291bef535c2e644f03eaa541714"
+    },
+    {
+      "source": "Per-tick probe bound",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c96f1dfef1949c39f52b1cfeb79cafa587200d5e55fc9897654aa6e8675e6bc6"
+    },
+    {
+      "source": "playerBalances",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "526a17ba68ebca3dea1302a45cb91d7c38d0dac65f0a60422e697db170a75e5e"
+    },
+    {
+      "source": "playerKeys",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "f215f1ba69bd73a4cd98608681eb89e7fd712503efea85ae5dc8b3b1b650feb4"
+    },
+    {
+      "source": "positionsX",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "6ea9448323b498aa1dd3dca5bc4cb8660bfc7a403a334ec7cce0dd6964e96203"
+    },
+    {
+      "source": "positionsZ",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "8d309dbc5d1c51c7099bb2f621add341dc18a52f6b4bcf1fd4d57cbfb2d72af5"
+    },
+    {
+      "source": "prefabs",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "ccff127e7c001a8939bf3f71b66fc904b2157883556f670cd14045e9d27d226d"
+    },
+    {
+      "source": "presetIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "71c414c711578e797379a109097744bbc500d8d53cb2b58dd68eb3bcbdf6813d"
+    },
+    {
+      "source": "QRF cooldown survives cancellation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c6d5bedf3a378e0bedb254275e14ef6e943c42f3adcd6540da12a9ee4201bd1c"
+    },
+    {
+      "source": "quantities",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "0f348147cf2e33f2b8c4538a179d83d307db0736d8de63164354bdca8c5b0b70"
+    },
+    {
+      "source": "quarantined",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "ad97e4bebca4b4c6a234082fa7883f3c1b2143fea9a55f9368735e20584e279e"
+    },
+    {
+      "source": "Queue evidence and aging bounded",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "a3351736f65cfbb09252bda6dfca5d78786b04846c9f5d4055168b00b120ddf0"
+    },
+    {
+      "source": "QUIET",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "radii",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "e7202bafa48a0c23af9b4d619a41b8f523bb0fe66386dd3630103fbea52bcc2e"
+    },
+    {
+      "source": "Readiness threshold",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ed960e4e4fc904b5663f93a243b6c2748aea1ed393ce7df642f368ff94f02ec9"
+    },
+    {
+      "source": "Readiness unlocks equipment independently of response tier",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "f95571f26619f830494198cbd10e89dd69652f89608438e6b83d42b48789fa00"
+    },
+    {
+      "source": "Readiness-one standalone transport insertion",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "cb48826e047a6255423753c052885783a6a863991601b09eb3c67eb14d23c7ce"
+    },
+    {
+      "source": "Recipe binds once",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c1e98e000c5060fde7d5ed4edd032bc59de646408e38f8da2a42bb224ae73ea4"
+    },
+    {
+      "source": "Recipe cannot reroll",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "e10e646e7d42758bf6b26565d2a2a60a5824447a00764544f29ce091ac28364f"
+    },
+    {
+      "source": "RED",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Release global attack slot",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "438e16251feca64efb2ae36aaacee22314e1872cb40edbeffbef6384226c93fa"
+    },
+    {
+      "source": "Repeated caller in same tick does no work",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "3fe3f9fefd9baea6dcef448cfa98775c8347c28705a68f92de190341e43fc089"
+    },
+    {
+      "source": "Repeated combat report deduplication",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "f8380b360815f7ac386f51291b07efe21cd281969afd0a49724e84d477bce771"
+    },
+    {
+      "source": "Repeated ownership observations do not reset search",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "3a31f22a0646c2dfe4295c2287a77603ae0bd42372e2534e06759b8abe0ad4be"
+    },
+    {
+      "source": "Repeated profile means two complete elements",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "6fde54b2ffd93a4eef06d7dfe5550ae3b2c065991e63109ea669b5cf511a3d94"
+    },
+    {
+      "source": "Repeated profile stock shortage downgrades",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "417fda3ccab872ce3b7a858afc53a96ff4370a8e620e17502b9c4f06ec8a2884"
+    },
+    {
+      "source": "repick",
+      "classification": "reviewed-internal",
+      "reason": "Dialog button action identifier m_sTag/m_sId; corresponding m_sLabel already translated.",
+      "contextSha256": "35d007693c72fe566184884ca0d2cb3db2f397d1e46c14589973fd0e6ae5331d"
+    },
+    {
+      "source": "Reserve delay enforced",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "6357965a2689ae5d543f392c7cb06ec8f87cbfb90f0434973b405c181f0f07e2"
+    },
+    {
+      "source": "Reserve released after delay",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "4b9e119b441fdd0adbd54992c1aa9dfdba489291669e94f7a6f77426724c39a6"
+    },
+    {
+      "source": "Reserved QRF capacity while attacks are planned",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ec545ff7fd78b62fa48cd0393ad420aacb4609c217a64af2b095b3cc16cffe14"
+    },
+    {
+      "source": "Resistance cannot request enemy QRFs",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "dbde6233dade6493ceb5a15e80fac26c35b73c0816d7a67b345b65ae1a140825"
+    },
+    {
+      "source": "Resistance cannot schedule autonomous attacks",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "553682159d8abcabda11b8e238d08045e4820c288108712706600c3543f911b5"
+    },
+    {
+      "source": "resistanceName",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "373e658de1279c436a37b9ba202d20eee2c0e1297880ec999c26087ceaf454ac"
+    },
+    {
+      "source": "Resolve success",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "a1a65a5036c4ab996cfbad2f978e09f664fd1058ddbc473df0e35efbc212b7f7"
+    },
+    {
+      "source": "Rifle squad is eight, led by the squad leader",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "7cb45b94e01247be69dc91e48825ff47824c8ea254f025f04d731abe6b360701"
+    },
+    {
+      "source": "risks",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "c43abf190890d22af3d2558c802575a619d33fe2bd4e99a7f3531c55bfc59705"
+    },
+    {
+      "source": "Role isolation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "bf96cd1fcbae36a5e4ee2ddcdbbdd7265eca72b5f0257b57f777462e38d6d59a"
+    },
+    {
+      "source": "Role mismatch rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "f7444f0fd2eb9678821c5752fcae30fa4b53cddbafeb1139580d1073a387125f"
+    },
+    {
+      "source": "ROTOR",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Runtime limits without mutating provider snapshot",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "27e6e74807e3cfdec432a532cd98e09c523ce2b0a0406f310675df8f48281c3b"
+    },
+    {
+      "source": "Runtime snapshot retains all stock entries",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "902d37ea1972a0f5198bf353a607518b6a9645004408d5e9841550925043fad6"
+    },
+    {
+      "source": "Runtime stock copy is independent of provider",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "537ca136e01c606176ec2db8368386f12b37cccdc4120d1170c7ce0acf9d435f"
+    },
+    {
+      "source": "Searching cannot track a moving attacker",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ee99cb41adaf1e3f9d2bc231a34efd071d88131974918c5b66d080911a571b43"
+    },
+    {
+      "source": "Separate attack weights",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ab0171a40963df1d995530ccbf072b6de9e89987198c0512031e8af2403366e2"
+    },
+    {
+      "source": "settingIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "f2ce66d984180693647f674d41501ec1a94a2b9ee7ce069f2596774de62246dd"
+    },
+    {
+      "source": "settingValues",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "75da985f093197c1b5b664cf474ee7ecef08ed6b656c915a84e6fe7ea2fcda7e"
+    },
+    {
+      "source": "Severe losses without reserve withdraw",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "32a25e8121a783d252d4bf5cf9fb40411afffdd2877117653c5985a1066dce3d"
+    },
+    {
+      "source": "Shared stop spacing",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c03ea3ad2b839611a369ea5860b5f07407a0122247665baea999237e61e17b5f"
+    },
+    {
+      "source": "SILENT",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "slotIndices",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "3d584ea06025bcc8941549048a6f65c55360d936e2f0ab07e3abacbb4879286a"
+    },
+    {
+      "source": "Small snapshot drift preserves orders",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "b52ba6a82dbbe162a4c6d36675a4894c357fd115d02a16b95ca8ee4bb5ba523d"
+    },
+    {
+      "source": "Soldiers",
+      "classification": "reviewed-internal",
+      "reason": "Exact native navmesh name (Soldiers).",
+      "contextSha256": "293fd7a94a55dcebbe92a6726a7a6788651f72c3e66825c54263b0b8b8f21853"
+    },
+    {
+      "source": "SPARROW",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Stale availability rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "03872f5e184d348201880457fea72b8ff042e6bbde8dec262bd85bd09f876070"
+    },
+    {
+      "source": "Stale contact falls back to town patrol",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "97cce578043c218d11b468a19a8789c024dee85ecbc0633f40e7533195c3aec0"
+    },
+    {
+      "source": "Stationary traffic",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "b2aeb4dc2867c1c659940ae391c789516fbd043c3aac059f55c875fddcdc44ed"
+    },
+    {
+      "source": "STILL",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "Stop at first passing candidate",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "f30ca4d65d3b6af441bd33b502ceb3c351d9eac87896866f1989a2c63334c5ca"
+    },
+    {
+      "source": "Stop history cannot exceed its cap",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "8463c49ce3d43ff6a09f026f4ec4f94321bbcb6198f41116f517f03547105dfa"
+    },
+    {
+      "source": "Subscribed defender faction='%1' entity=%2",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "184e57a0f6a76dbcd820a06e044191126cbda16c9ba44f5b16138f80c365d972"
+    },
+    {
+      "source": "Subscribed defender has no faction affiliation component",
+      "classification": "reviewed-internal",
+      "reason": "DebugReport is guarded by m_bDebugReports and calls Print only; verified function body.",
+      "contextSha256": "31552764e6b566c08e52e7d5a57e8dc2eb9f7e2a7ff0bff292f2b50c47d5c631"
+    },
+    {
+      "source": "Successful result cached",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "77156ee8739b95e4951bec13e4e4fead0fb712bc6565e28bd87e9319c5769def"
+    },
+    {
+      "source": "Survivor ranks close lost sectors",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "edc67a6281ce7a51949afd531627935e71baf0b29d7dba16d33ba2efc84f21c8"
+    },
+    {
+      "source": "Survivors redistribute after losses",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "173d8d6600ca086f0357294e3217e3c90320347cf44931861bb3c50a629f54fd"
+    },
+    {
+      "source": "Terminal outcome cannot be overwritten",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "3830270eb35ce7d21592611ad0d4ae32ed4d613e11d83477a00fbc18a9d64864"
+    },
+    {
+      "source": "Test operation cancelled",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9d2faabc6129359f1246df09cc745bc91006bb8c35ebe499ff43fe5bed5b94c3"
+    },
+    {
+      "source": "Threat importance does not bypass crackdown",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c002347073ee0c57c1a975ee3e7c916cc8119b3988cf1012a0f0c5fa88dc7531"
+    },
+    {
+      "source": "Three packages get different sectors",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "c39e7aac2599d65952c1e5cd4df8b2d4142e50c81a0a10e43fe1d0916f3cd5bd"
+    },
+    {
+      "source": "Ticket must select a valid level",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "188b4b621c245ee7f7661d92906fb8fe97b2aabc0cff49ac1efe0e912bc08da0"
+    },
+    {
+      "source": "TIDE",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Tier one contains two elements",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "b5bc184f5f5b080ee0eaff0b69400935068d35e7767b942213ef4e3d0fde272c"
+    },
+    {
+      "source": "Tier/size wave split",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "dab2ed5e91b375251f94eeb2ce59610dd3c717a5d7577878a66d6dcbada3e122"
+    },
+    {
+      "source": "Town capture alone does not withdraw the QRF",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "39e43a549122dab8a7c1f5efccb9fc776469add07b8a694de27897cc51973f09"
+    },
+    {
+      "source": "Town capture updates the tactical objective",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9a1b7d6475db9047a7ccc53ab2a62eec185d836734878f30b4efe71e015e9f74"
+    },
+    {
+      "source": "transport, gunship and infantry reservations",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "11afc47ab98260b0172a8cc46280ee97c75d29d16282129d01370e4906593006"
+    },
+    {
+      "source": "Truck and IFV resolve",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "1f045ab181b76e48975ee5a7a97115ab8c6f65bf85703b5d0c134b13605b3cbd"
+    },
+    {
+      "source": "TRUTH",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Two probes in first tick",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "8146b879cc377f32434d98a7a832229e3eb8dde0c5fbc772018d75c46123a02e"
+    },
+    {
+      "source": "Unassigned spawn can join campaign faction",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "4386d61266fb4f46cea1a28aee3be60e0941ca4522b8af37874539e9a93d591c"
+    },
+    {
+      "source": "Unspawned allocation releases on close",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "84817266b853e72306be522f5e535d5a0680c81aa5467039148abfebea52fba8"
+    },
+    {
+      "source": "Unsupported airborne excluded even if enabled",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ac9dcafa5250989d2bf519791e482014cb43dc800da630e4a6c7abd6dddec262"
+    },
+    {
+      "source": "unsupported multiple-gunship profile is rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "d7f9d5a1e562268e0a1251406ce91a1b210d8ed016b39d5a353349bc9c8a12b3"
+    },
+    {
+      "source": "Upper ticket boundary",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "2a8ade4e186970a9efb27b0c69cb3907071509ec07519c640f94a0ceb6ff097d"
+    },
+    {
+      "source": "ural",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "bfa084c8e16ddd13b1faddc627eaf162c7b4e5c0bb1246269307a1493894b3a9"
+    },
+    {
+      "source": "US",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "cb17cd4f8f445be2d321cb7c953b633a3b7cd5a1eff6d5041e96ebae244989e7"
+    },
+    {
+      "source": "variant",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "49008361588a65a92109a3fd040a09f4727725b6c97c5d9b3b5dd0f75790c459"
+    },
+    {
+      "source": "VAULT",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Vehicle capacity",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "5549bbb0afa1fee15ae4ca5ab8eba450eb6323675f461c757f855d11fe1709a4"
+    },
+    {
+      "source": "version",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "1658abcf9f13c56cfe05e45d71d49f25f10a9108e263306ae62cacb21fdd617e"
+    },
+    {
+      "source": "Vertical separation",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9bb3b6563410fdbeeaa189be2440399ed13998c92e2ad26bba34ae97f980f933"
+    },
+    {
+      "source": "Visible-cone geometry",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "815042b3fac750b0accef00be53a5ad716c9c947fa29980d705af5d797feb447"
+    },
+    {
+      "source": "VOICE",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Vote4Chicken",
+      "classification": "reviewed-internal",
+      "reason": "Internal developer access-control identifier; never displayed or translated.",
+      "contextSha256": "661810b69297cb0a33f1fcc985987affc67f3f1c96e15f52af5a133eeba1630c"
+    },
+    {
+      "source": "war level",
+      "classification": "reviewed-internal",
+      "reason": "Source comment example or documentation; not executable UI.",
+      "contextSha256": "87928327c429b5a5fab5329b9df47783a083bc8fa0a78558d9a10a33840e063a"
+    },
+    {
+      "source": "weaponAmmoCounts",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "c6f5f0643c07855febc9195600c3aeadd8117eb1ae9a1c4a1aa32cb052355ca8"
+    },
+    {
+      "source": "weaponEntryIds",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "3893904839903cb9bbbc759eda7f8d422c6871aabf56f082fb855bebb8972bff"
+    },
+    {
+      "source": "weaponIndices",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "c869ed93a226677223a91a030744e43c13ba5b639d60b997fd4fa1df6eea814c"
+    },
+    {
+      "source": "weaponMagPrefabs",
+      "classification": "reviewed-internal",
+      "reason": "Native persistence field key used by matching ReadValue/WriteValue.",
+      "contextSha256": "e3dacd786af769c47607e3058f34d60fe82a66f2a8249086d9a2f115fb5b5180"
+    },
+    {
+      "source": "Whole recipe budget",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "6fa0a623a8e9ff5b064100ad227d96ad413ecc2f2aeedd485a17711aa9f6b81d"
+    },
+    {
+      "source": "WILD",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "6acf74934d2d945ec9a7d31c9784c6577681edde8687eda36eb8a4f1af538178"
+    },
+    {
+      "source": "WINTER",
+      "classification": "reviewed-generated-display",
+      "reason": "AWC_RussianCodename recognises only NewCodename OP+known adjective+noun or noun+integer; translates display with grammatical gender, keeps stored identity unchanged.",
+      "contextSha256": "7db3cc5a9b52c017875c3bd2ab5eb44d9b87eae9b64570094097b418997c1fb5"
+    },
+    {
+      "source": "Withdrawal prevents spawning",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "3bcbe47addda1407eeb98970a2bd4e1d37086e80e2a066c811cf942897a68b54"
+    },
+    {
+      "source": "Workbench nested notification regression",
+      "classification": "reviewed-internal",
+      "reason": "Workbench-only diagnostic/probe result or test session label, not normal player UI.",
+      "contextSha256": "a155bb89f0afd7930b45843ae3e7992a19701ee3d01b3627af536d1991c37540"
+    },
+    {
+      "source": "Workbench smoke test cleanup",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "9d2faabc6129359f1246df09cc745bc91006bb8c35ebe499ff43fe5bed5b94c3"
+    },
+    {
+      "source": "Workbench test",
+      "classification": "reviewed-internal",
+      "reason": "Workbench-only diagnostic/probe result or test session label, not normal player UI.",
+      "contextSha256": "01932f29780d0ed0d37ee37bc3bac52b927e42206da02d31f0f66eac927afa71"
+    },
+    {
+      "source": "Wrong native and campaign factions rejected",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "ec7c2c3e4535fa585f19233ff7505c89dbaada9e60f1be8aab62cc5db17e4f5a"
+    },
+    {
+      "source": "Zero QRF weight",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "e6a58844966a695e34a927f29ae365fc28b4ec0039d764b6bf7dfbebb74a112b"
+    },
+    {
+      "source": "Zero-weight QRF level excluded",
+      "classification": "reviewed-internal",
+      "reason": "Developer smoke-test assertion/fixture literal; not passed to player UI.",
+      "contextSha256": "7ceaff7ce285c7891031e29efa3da98cb17b99f4d82f4b750ee45b3880274255"
+    },
+    {
+      "source": "    MP ",
+      "classification": "reviewed-layout-composition",
+      "reason": "Full CR %1    MP %2 template; native funds case verifies assembly.",
+      "contextSha256": "25dae922606103c76ffd4f33cc6a345c3b89477325efb74fcea9756a43a61316"
+    },
+    {
+      "source": " · awaiting intelligence",
+      "classification": "reviewed-layout-composition",
+      "reason": "UI separator split then exact awaiting intelligence.",
+      "contextSha256": "7d5b633dbc0a81852a9f221b8783e65baad7b429e7b569add4ab38679d926750"
+    },
+    {
+      "source": " · from intercepted radio traffic",
+      "classification": "reviewed-layout-composition",
+      "reason": "UI separator split then exact from intercepted radio traffic.",
+      "contextSha256": "08646208f8ae006f242e21a2f36b87c5c9b247015019a15cee57659cacb31195"
+    },
+    {
+      "source": " · responses disabled",
+      "classification": "reviewed-layout-composition",
+      "reason": "UI separator split then exact responses disabled.",
+      "contextSha256": "d71f3f352131bec2efa14d7a20171eef689647efbc24a7e9e2fd542c81f71112"
+    },
+    {
+      "source": " · territorial advance active",
+      "classification": "reviewed-layout-composition",
+      "reason": "UI separator split then exact territorial advance active.",
+      "contextSha256": "bc79bdfe7584c67d747f9f238edaeb53eb7aa58334517c8dc84d894beeae9e61"
+    },
+    {
+      "source": " MP",
+      "classification": "reviewed-layout-composition",
+      "reason": "Full %1 MP template translates the formatted cost.",
+      "contextSha256": "2f76780ba6bd56eff34ab872200c7fd148caa36782a20e5eeedaf7f3e56bce03"
+    },
+    {
+      "source": "; native rejection=",
+      "classification": "reviewed-layout-composition",
+      "reason": "UI semicolon split then native rejection=%1 template.",
+      "contextSha256": "bb6ac7770ab9a7dfc1c23eff812de2cbcd52575889d9dffcc11fb22a82d8f2c0"
+    },
+    {
+      "source": "; readiness=",
+      "classification": "reviewed-layout-composition",
+      "reason": "UI semicolon split then readiness=%1 template.",
+      "contextSha256": "bb6ac7770ab9a7dfc1c23eff812de2cbcd52575889d9dffcc11fb22a82d8f2c0"
+    },
+    {
+      "source": ":down",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "083b3ba6e7352b659c975a6745ad80e502782b465ac61a8e67b32150390f4d1f"
+    },
+    {
+      "source": ":faction",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "c6854b98e0d56d28f9cd3a37430c7ccf9e541feea320e9ee293e2e8e349b82ab"
+    },
+    {
+      "source": ":personal",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "3e476bd69f4bd911c1f67c683c27d8b602c94ba3803fa569e75618880ba18da9"
+    },
+    {
+      "source": ":up",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "500e35f154764226f796eb43ad3f86d11fc79659b7d68dea795f16ba70fb6cec"
+    },
+    {
+      "source": "[%1 area=%2] ",
+      "classification": "reviewed-internal",
+      "reason": "Loadout configuration/outfit validation context, passed to Validate/ValidateItems or DescribeClothing diagnostic; resource names and schema remain exact.",
+      "contextSha256": "32d17b1d3156def0d255d336d66f78a365074ab09c70d0612858a622d59f6c1e"
+    },
+    {
+      "source": "%1, contents of '%2'",
+      "classification": "reviewed-internal",
+      "reason": "Loadout configuration/outfit validation context, passed to Validate/ValidateItems or DescribeClothing diagnostic; resource names and schema remain exact.",
+      "contextSha256": "c19a52a687f1cd8da540e4347cd3ad49b6bad1ee1e4f73fefc9ab4fb54201912"
+    },
+    {
+      "source": "abort:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "b5d3a65cba7da428d7bd2231eca6cf903b87a2716271b2e9f3c0449106a8e09a"
+    },
+    {
+      "source": "accept:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "eacf567bae0d3c263184413f2bc90610551bbf0cd7d8722a31e492575648ecf1"
+    },
+    {
+      "source": "add:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "562441f9fe921c2d452479179761d4c83dcfca26419ee3130d94cecdaf9d7412"
+    },
+    {
+      "source": "Alerts",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "277271faa0ba305ebca994bd82b2cce9c4e31ffddad6b04bd519486e866d2f68"
+    },
+    {
+      "source": "Arsenal",
+      "classification": "reviewed-internal",
+      "reason": "Generated persistent entity/operation/serialization identifier; not displayed descriptive text.",
+      "contextSha256": "12cbba26d1a31e994b5e137c8c92246b792aaca20a16ba2689094ad5f5532d69"
+    },
+    {
+      "source": "assist",
+      "classification": "reviewed-internal",
+      "reason": "Internal accounting/debug discriminator: leaderboard Print kind or territory-attack HoldAttacks deduplication key; human message is a separate translated argument.",
+      "contextSha256": "f1e8d087975445f95a253a153fe33e8e4332525dae1b53b6a021f5cc05ed9867"
+    },
+    {
+      "source": "attack:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "fb0c0460af8a0c5b838bfabca4c0e8c2ed78f43659348795edcdd8e632876390"
+    },
+    {
+      "source": "BankTileButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "4fcbb54b7209726de6895845e7e1d85e49fa5f761561ff8046deda7bfd188309"
+    },
+    {
+      "source": "BankTransferBackButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "9a6e391996fac3ca0d66997f2ce0e7d5758de89842aa84083112965a485bba3b"
+    },
+    {
+      "source": "BankTransferButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "3592dc9489507c5a290cad31c143bb182b021c1d02136eabcad006c50fac1684"
+    },
+    {
+      "source": "BankTransferConfirmButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "4c45077aee2b2e96e09fc28e5ac74aabb21e42e3badf245318dbac05273b29d4"
+    },
+    {
+      "source": "BankTransferOptionButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "17030d7a99e1a1e918e2ccf91c2f7357e75855778338e25668c2376cee450309"
+    },
+    {
+      "source": "BankTransferRecipientButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "e566f96621232ba2b9e538630eb26698cbb054c3c896bcec4f09921aefeddb40"
+    },
+    {
+      "source": "Bg",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "51df6676a4a703938a1ea52bf4e6d602f925f2215856efadc83fc932e56eb409"
+    },
+    {
+      "source": "BlackMarketTileButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "8eef64d0f1f58478740990d90eb140d0f8a1248ba882757b7258d9412827ac23"
+    },
+    {
+      "source": "BlackMarketTileGlyph",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "816e748dc4894432af2c156eb3ec5ccec6ae967734d44c1968b6a7ccfcc99134"
+    },
+    {
+      "source": "BlackMarketTileLabel",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "28291b8022d54cc7161cfa0069d0533958ab3628f25f315f1b604029e69bf260"
+    },
+    {
+      "source": "BMSearch",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "854bcc14db24ec965e0c8cf8d756b220da7a5855d39d9d99034c00accd8a44bd"
+    },
+    {
+      "source": "BMWheel",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "eda42dc80f8464672b20ec591b11f00482dc4bece7c065dbf072dbd990d05e4b"
+    },
+    {
+      "source": "BottomLeftH",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "fc7b2fa1114520befc2e23ef8a7e6f554ea7c57231f0b65043530f7464e3c7a8"
+    },
+    {
+      "source": "BottomLeftV",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "d809a685587d4d6d36b2f6d1253dbf4dc74c115d2e921bf050d521c2f1d97a84"
+    },
+    {
+      "source": "BottomRightH",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "b40bfd9cb74b7fd8842c711e4f1e4bbc073c826c8b75e69c83b28d7087527032"
+    },
+    {
+      "source": "BottomRightV",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "cba8374fcbd94a141d9b191d327acff2d740b2f70b3046c7bd82a9b93b757c7b"
+    },
+    {
+      "source": "Btn",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "57680c154a7cbd3decb55c86add85e145bfb97e3c1267a83fd2a5dadc096ce4b"
+    },
+    {
+      "source": "busy:",
+      "classification": "reviewed-internal",
+      "reason": "Internal accounting/debug discriminator: leaderboard Print kind or territory-attack HoldAttacks deduplication key; human message is a separate translated argument.",
+      "contextSha256": "152c4663cbf304ac34f19ec9a6f3f250bb6a63a2e7f621d341b423fe871a257b"
+    },
+    {
+      "source": "Button",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "fa43624f4a6b58e47942a0a36e993ebdc3d69bb1ede5cdb1e1cc56dfe52681a5"
+    },
+    {
+      "source": "buy:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "b988be5fb3073c2b549bbe4a9136abfe2a51b098cfbad9b4bec935f4f6da8f12"
+    },
+    {
+      "source": "buy:faction:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "76a27e580b681d2870520436f07ce3842b23de3668b97042db79dbd14a0cde38"
+    },
+    {
+      "source": "buy:personal:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "20367a32199fe8c7e9487bceb9a0fe953cda0c0215ce1cd81bf53de0763e98c4"
+    },
+    {
+      "source": "captureloadout",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "94a7d836b3a15d34dc62babadbca67f281d07476c43b2386d3b4daab39b3faa1"
+    },
+    {
+      "source": "cart:down",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "f41f6bea5f19b2ec6f3e3248a8c97d540e3ef01a6fba2645b12ef53761dbe41c"
+    },
+    {
+      "source": "cart:up",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "cbc9923d1ff04a39898eda0697683bcfc484df614db706342f597eb7277194cc"
+    },
+    {
+      "source": "cat",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "baded76ee4f7e919411b364d30642e1dc33c681606ebeacf1fd24ce94d79ddec"
+    },
+    {
+      "source": "cat:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "2cb203a622105a97a764c45d6c12e6d863faaffab91dd8e0964de6bd885a6f2f"
+    },
+    {
+      "source": "category:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "94b76ccf61b62081b42e1364f72228ffee237a96cb07e6e7b91dd50d08fca7d1"
+    },
+    {
+      "source": "centresel",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "1bc52ecdc476f5477da8086c43ef6aa46d62b7b908d7b14fc7fa2a5ae5ad47e9"
+    },
+    {
+      "source": "Content",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "95b169c40bf8bc4cbc26ee9b6dba0a28a1740e01c49d038eac836c1954c7cab7"
+    },
+    {
+      "source": "CR ",
+      "classification": "reviewed-layout-composition",
+      "reason": "Full CR %1    MP %2 template; native funds case verifies assembly.",
+      "contextSha256": "25dae922606103c76ffd4f33cc6a345c3b89477325efb74fcea9756a43a61316"
+    },
+    {
+      "source": "dec:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "3181b18d730cd4e914c7c41a05b294e53fc4921f32cafaffdcbfd5c45bdf2c85"
+    },
+    {
+      "source": "dismiss:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "0912f4c615cfe6e7e292843032354056bc551f5fba3cebe0a85c10192b761ea5"
+    },
+    {
+      "source": "dropdown",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "75feb22a90583ddcfc8da815cde1a4d7f50d79462f6bdb9308408e1cf004febf"
+    },
+    {
+      "source": "dropdown:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "df44631bcb885e0e0f3377dab6f93e9bfda949635029991fe56b426a7c6a842e"
+    },
+    {
+      "source": "dropdown:close",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "fb50e44ce1991537effbe62c48a349380d197bc4515ed3940d5150beb3ea13d0"
+    },
+    {
+      "source": "execute",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "217c57aa6ee64b3c381d137364435886e52f05a54aa2ba71fd4718659c68480a"
+    },
+    {
+      "source": "expand",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "2db5873f568df21626e0dc42b974465620b151efc00ecaba98dc0d32e8d651d3"
+    },
+    {
+      "source": "expand:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "44f8d73f98c628ccbc544815d78d5024ef57363b0b623176bbbe7583bbe25ab5"
+    },
+    {
+      "source": "expandgroup",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "cd14ed4ca3012698eae35174cc33319da88e6efe269d66aa9b9ed27a05b3a1b5"
+    },
+    {
+      "source": "expandgroup:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "1985e686a1645296d45ce8262eeb907a2445f2bdb3921f87eb039f0094992b6c"
+    },
+    {
+      "source": "expandpack",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "26685278525f33c239bcf9399d2aff69c5825f746d521031771ded7f166ae734"
+    },
+    {
+      "source": "expandpack:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "891ee234d2ee182a691622aa39a3dc89e551d3b258652190f2d98392ebc657be"
+    },
+    {
+      "source": "Faction preset '%1', %2 loadout %3",
+      "classification": "reviewed-internal",
+      "reason": "Loadout configuration/outfit validation context, passed to Validate/ValidateItems or DescribeClothing diagnostic; resource names and schema remain exact.",
+      "contextSha256": "f359560d261085bffe26de400f82ffd1d9d670c840e1e27e3ac62e89be02bf7e"
+    },
+    {
+      "source": "Faction preset '%1', player loadout",
+      "classification": "reviewed-internal",
+      "reason": "Loadout configuration/outfit validation context, passed to Validate/ValidateItems or DescribeClothing diagnostic; resource names and schema remain exact.",
+      "contextSha256": "d84ccde28b2649a92236b0b9f6b1a923e2b7d6db6420ca39c7cd736d563cef12"
+    },
+    {
+      "source": "fit",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "194255865cb3798d8053ed01212717e71c282e02a230d82b65766accef798aee"
+    },
+    {
+      "source": "Frame",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "f9432079f4e54c5dffb5b3935baa7f1c9c5f8454c0897b4300b34008af5c96b5"
+    },
+    {
+      "source": "gamemaster",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "b061d89c4df3c116bca1022982b09d9f744cac9d37a3e3367c6d8965c1e66cd3"
+    },
+    {
+      "source": "goto",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "374d33cc451436d0b255f4462ba633dcfb8f8e9f9259f80c92ae1bee6483b94c"
+    },
+    {
+      "source": "goto:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "21e1a7ed2a7e3e3f5895d6e7e15cb550bd4d8f0cf3344da0cc62b7e85b3a3377"
+    },
+    {
+      "source": "group:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "4567fd013aa9b5a471b182b9a0d702a23234afb86a7fe440807f4de5f7f0ec03"
+    },
+    {
+      "source": "help",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "d1a7f3572a7205fc2b75db5260b7885c20c09e445adedb97fc37a257ea28a2e3"
+    },
+    {
+      "source": "HiCommBtn",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "75ebcfe9b2c1bd71b5381650c57df0c41f5da0167d5870e60b91b10e893b2bf3"
+    },
+    {
+      "source": "HiCommTileButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "960be493a433cedfc688741c9ed8cbce613dccd7106899eaae21cfbb77d39f5e"
+    },
+    {
+      "source": "HintBorderBottom",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "64bfcc34c1df264b534173d02eea1d077fc9e26e5b4c5c227be3d7061f3c5d92"
+    },
+    {
+      "source": "HintBorderLeft",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "94ff0c3ac98cb54dc613bcfebb629b3a5bccd3d720f3f8fc9b63868e8b7ee207"
+    },
+    {
+      "source": "HintBorderRight",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "41e5c7df3d402e4a86202d3d1e28f90b9e3d9b00203fb7cd0f68c7e1f754a366"
+    },
+    {
+      "source": "HintBorderTop",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "fdb56de2cc3436466ec21c9de073c20d4d13bb82ad8f8593a416288dbe35bcfb"
+    },
+    {
+      "source": "hq",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "8de35844c3acaf76caf4279e8095c745d769ddc2e1a8f8c505c7627608367c67"
+    },
+    {
+      "source": "Hud",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "277271faa0ba305ebca994bd82b2cce9c4e31ffddad6b04bd519486e866d2f68"
+    },
+    {
+      "source": "Icon",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "98335d2ca6d190fa0894eb01ffa9bb98a1111e6390f5fbbe91b97433af605520"
+    },
+    {
+      "source": "inc:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "9bcf3de990ebfc0d67aef798ff1359a2f6357ea86cc6fd87f1922cb052bd30cc"
+    },
+    {
+      "source": "invaderAggression",
+      "classification": "reviewed-internal",
+      "reason": "Native save key including legacy migrations; exact ReadValue/WriteValue identity must remain unchanged.",
+      "contextSha256": "fa84901148b219882afb68ecdc371ede6e8fb4b55156ad433bf0a9431593bf78"
+    },
+    {
+      "source": "invaderCrackdown",
+      "classification": "reviewed-internal",
+      "reason": "Native save key including legacy migrations; exact ReadValue/WriteValue identity must remain unchanged.",
+      "contextSha256": "cafe7fe71cb2b2b61ca7aa2568f374f75790e278e98655441cf739a3356455c4"
+    },
+    {
+      "source": "invaders",
+      "classification": "reviewed-internal",
+      "reason": "Faction/save dictionary key, not human faction display name (rendered RoleName has its own translated labels).",
+      "contextSha256": "ca99b13c313e56d786a1e69e5fe036b69f7b23a695698a2446e57cde9dc08e81"
+    },
+    {
+      "source": "jltv,m-atv,matv,mrap,cougar,maxxpro,brdm",
+      "classification": "reviewed-internal",
+      "reason": "Prefab-path matching tokens used to classify vehicles for scoring; not labels.",
+      "contextSha256": "c7773d3cb523f82cf0bf9faec21e48eb21fbbc5f6d3f52c30cb6e385bd982cbf"
+    },
+    {
+      "source": "Label",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "bba5cb8acf9fa1234bb805bb67833b3a00715e9eb5c4e0e193a880af9113e298"
+    },
+    {
+      "source": "leader:%1:0",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "5cf5fe362b310cd26754c5b0c4a92471a12c2be9a4483cb243d178e7ccd3a549"
+    },
+    {
+      "source": "leader:%1:1",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "b1e6f1feb5e8cdef8ec5e510e7415f120ff26a10e4aaa888cd2ac2dbcc9a91df"
+    },
+    {
+      "source": "list:down",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "c932f0a4cef349f203331faa391a2a7fb1a4884965c9c9cefe032e6af8e5e5c3"
+    },
+    {
+      "source": "list:up",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "879e1404837559d91f714f62a8cf4008bb3136276267226a4fca6652259d45e9"
+    },
+    {
+      "source": "loadsave",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "c69f017e73164b7582efb862bb5f0fa9ba21a9895994e190ec0724f0905e675e"
+    },
+    {
+      "source": "login",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "c316e84c4bbd05912246ff1ca488e77bae05aa77eef06fd73c497698bc5fed35"
+    },
+    {
+      "source": "logout",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "100642b98cbce3ac26c38c5575fe8f614aa987143f05c406c85b3c3690f61e28"
+    },
+    {
+      "source": "mapmode",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "e6c86a2a344deb7e0af64b2daf3b3dd15975f0358e70f3988e0043d60662b164"
+    },
+    {
+      "source": "Mars",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "40ba9e6499b94c300a52254d2ffd7fb7b8600af412a2f50d6851a419527bca2b"
+    },
+    {
+      "source": "money:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "5813575fa90a405d03d3247f6edb0447071276b1c8892a9201e319ef4627c072"
+    },
+    {
+      "source": "money:self",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "1e102719fc23f784281f408cce44a801601e45706e4d30c1330520b103e79c68"
+    },
+    {
+      "source": "new",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "9ac3af063f1c194368e8e63891a303bb1ca694942cafc31f5a77d8e7df4bdbe3"
+    },
+    {
+      "source": "next",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "0d47db4ef8c7f44735d267fd422eb347462af3322b4e5b38367f6cf9ba4f3d59"
+    },
+    {
+      "source": "OBJ ",
+      "classification": "reviewed-layout-composition",
+      "reason": "Full OBJ %1 template translates the map objective label.",
+      "contextSha256": "7c7ab471dff8285c73256a1bbf2783bbd67fdbb9549f7110608c12cb4387b18c"
+    },
+    {
+      "source": "occupierAggression",
+      "classification": "reviewed-internal",
+      "reason": "Native save key including legacy migrations; exact ReadValue/WriteValue identity must remain unchanged.",
+      "contextSha256": "6350f3d63cbcd0ba35f07b83bbc796a9b906a88df71929ad34c18704ed02b672"
+    },
+    {
+      "source": "occupierCrackdown",
+      "classification": "reviewed-internal",
+      "reason": "Native save key including legacy migrations; exact ReadValue/WriteValue identity must remain unchanged.",
+      "contextSha256": "e3e23f3ba7fcdbe01787233764c25b863f56e307d37b2463f79bab6a016ef071"
+    },
+    {
+      "source": "occupiers",
+      "classification": "reviewed-internal",
+      "reason": "Faction/save dictionary key, not human faction display name (rendered RoleName has its own translated labels).",
+      "contextSha256": "50a81eae85dfadb39a4a24c4d5df8121755f36e94d3ba840068858a4a217319b"
+    },
+    {
+      "source": "oob",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "4b9322f25ac30a617d2c7e30dbe02689459122602b6c930d10fbf57709c00136"
+    },
+    {
+      "source": "operation_%1",
+      "classification": "reviewed-internal",
+      "reason": "Generated persistent entity/operation/serialization identifier; not displayed descriptive text.",
+      "contextSha256": "d1e9024baaf123e5a3003cb3362d626b776fdffaa0e8ea47bc9e6991c46bf9a7"
+    },
+    {
+      "source": "Ops",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "75ef42b07544e6193cb87479099652da82122de882a2718d35b2756a382ede83"
+    },
+    {
+      "source": "OpsTileButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "f21b79efcc4ba6ef4f09599b4e18c24e0d4b8f92b05c4875f63e144c5264eb37"
+    },
+    {
+      "source": "order:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "c0f8a0c7c961d040bdd4726665b3ce0a7222e9c059ac587364073386253f2715"
+    },
+    {
+      "source": "packscroll",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "da3d05b0498b260b07ecb5d0d0e56dcfe462a55297714b2379a38647a6eb68ed"
+    },
+    {
+      "source": "packscroll:-1",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "ae6d6ebe6eeae3296983d7407783cfdca89eef6f74da44b9f01cc19c7a324ca5"
+    },
+    {
+      "source": "packscroll:1",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "e88aa2166a33f1102451549d84da6d1a6e5841fa0a80c417f507237a2e50589e"
+    },
+    {
+      "source": "pay:faction",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "587c834138290e6079724c72c12c41a7b6c982e5739550ffe9a1d9ec72329efc"
+    },
+    {
+      "source": "pay:personal",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "7ac23086f7d0be935371c8588372f9370647a39d1cfca3ed26cc83a57e5b70dd"
+    },
+    {
+      "source": "pick:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "e5f96064cb60e434aa650d1ebe4b418fd77d57c767227eeb6c2cf237cde724fb"
+    },
+    {
+      "source": "pickpreset",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "a6c3b051684efbbc8d4282e90ef09a2ec7b4c51872872a0c553992cb79af2247"
+    },
+    {
+      "source": "pickpreset:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "d5d4b26ab0c40555d10f15bc3bfc0de5d0b94eda8c9ce13dc284a44f3f8fe1b8"
+    },
+    {
+      "source": "player_",
+      "classification": "reviewed-internal",
+      "reason": "Generated persistent entity/operation/serialization identifier; not displayed descriptive text.",
+      "contextSha256": "614e4d7070bf4e42a601d807fb2fe99ad9312acd55faf491bd9dd46e3038f0d7"
+    },
+    {
+      "source": "popup:close",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "99f23e19c3bcef2e68059b6764955174f7ffc460b96f0c97c82d7dc479a60fc0"
+    },
+    {
+      "source": "prev",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "526667301e9a280bf789e764810d3e7468c1710221bee102b42753c2bbd31071"
+    },
+    {
+      "source": "previous",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "2ea84649c07359f99c67af56fef96a2c07e4a86eb70ddbb309adea47e13505f8"
+    },
+    {
+      "source": "profile:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "deecee486f6181f3349b5c1e055c4e814b3f2d6789d5d3efb35852bf3ee57650"
+    },
+    {
+      "source": "qrf_debug_%1",
+      "classification": "reviewed-internal",
+      "reason": "Generated persistent entity/operation/serialization identifier; not displayed descriptive text.",
+      "contextSha256": "ca081083c6534acd87705adc773a9a8db2027e8d76c8560f17c8363d45f64173"
+    },
+    {
+      "source": "qrf_intel_%1",
+      "classification": "reviewed-internal",
+      "reason": "Generated persistent entity/operation/serialization identifier; not displayed descriptive text.",
+      "contextSha256": "f87aa2d5526273c7d5f1109b6e9f50c8853827fe65fbc849f0c3654b780f95cf"
+    },
+    {
+      "source": "QRFLabel",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "21df79f2e82e8f3bc1f7f5bebafdf6bbf37a4be1e7d0639fcabf3e52d98d5003"
+    },
+    {
+      "source": "QuickSlot0Button",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "6faea5728c04dc10bfefc3333b930d1d7dea0382f59bb347a2609ebdd18b327e"
+    },
+    {
+      "source": "QuickSlot3Button",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "0f6fce2f952a12271f31a476eacd8508b3e42e05b0c773709784946671bd3470"
+    },
+    {
+      "source": "raise:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "5c4dca07d4d4a0efe534217ea47ad91200eacdeed946d65fd81d583d9f467863"
+    },
+    {
+      "source": "RebIntelCrackdown",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "7511294b35d9247686d39ea691c91a5a3effc7d78259d59daae68ed941b3a368"
+    },
+    {
+      "source": "RebIntelOptionCompact",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "c34f2d263200328e25d4c73b968de427b6445c29a21a85443192fb2a3a8e43ce"
+    },
+    {
+      "source": "RebIntelOptionCompactButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "4ecaf2bc3e3badc279cf3af9f94b0c075b09c19269d680dc4c7751a84a590e71"
+    },
+    {
+      "source": "RebIntelOptionFull",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "c34f2d263200328e25d4c73b968de427b6445c29a21a85443192fb2a3a8e43ce"
+    },
+    {
+      "source": "RebIntelOptionFullButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "f24a7e7b4aa00a857ca916f9555b0d1dfb949a96c695445a666d93e25d5dcbf9"
+    },
+    {
+      "source": "RebIntelOptionLeft",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "386ebfa404398c2f6ac1eb2677a69ef4cf39a99f1fe50907e78caea323d3d5cf"
+    },
+    {
+      "source": "RebIntelOptionLeftButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "58ec6f3ff67729c0eda9ecb450cf475de92aa5acf727c7d1c7bf0c0d0b52a7b5"
+    },
+    {
+      "source": "RebIntelOptionRight",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "386ebfa404398c2f6ac1eb2677a69ef4cf39a99f1fe50907e78caea323d3d5cf"
+    },
+    {
+      "source": "RebIntelOptionRightButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "b17c37f917bc7a0cf47e5d6afeb29afa2e43a0bd5e5ccf6f9f2c7f4d368667c7"
+    },
+    {
+      "source": "RebIntelReadiness",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "7d777ba23ffe60bc898844373e569457786a0416d7b0b4a7641a83fbde736702"
+    },
+    {
+      "source": "RebIntelTabInvaders",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "e00c2cc887e6e1c3d2050e2c241179f01ee2fe67329f034f1cb7d9f671852cac"
+    },
+    {
+      "source": "RebIntelTabInvadersButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "073f9edec79cc1e413d15e2bb24371b401decc1a7584e4815a3fc86d6d84d32d"
+    },
+    {
+      "source": "RebIntelTabOccupiers",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "e00c2cc887e6e1c3d2050e2c241179f01ee2fe67329f034f1cb7d9f671852cac"
+    },
+    {
+      "source": "RebIntelTabOccupiersButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "c2e0ad95815569c0b14bf4af61b4449a0a36b3ed7e8556634597186511e5cdcb"
+    },
+    {
+      "source": "RebIntelTileButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "79a32f5b7f79bd1a29748c476c092c1263c6354325865b8b4d018b71d4577405"
+    },
+    {
+      "source": "RebIntelToggle",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "6bae0e173b06b3366cdabd6626063d240d872c20aac2e23ab3863bcfde61e384"
+    },
+    {
+      "source": "RebIntelToggleAlertsButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "42d21e135c10a1d55299597e47f413f9781d8bd143af7cfca6327327dc2e205d"
+    },
+    {
+      "source": "RebIntelToggleHudButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "3994dc5599e3fd562c293a31666e3ef2464a102af208d622d39fb736eb137a4a"
+    },
+    {
+      "source": "recipe:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "76b4e29ed6449e555e318afbc3b49ce920b23a7b25cd299a648617a8b410b123"
+    },
+    {
+      "source": "savepage",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "b11d2568e503ff879da08b556c2aabcf4e577731957bd4a4ca83f0e0577d8a64"
+    },
+    {
+      "source": "savepage:-1",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "61ef123a57978174a4e485874c76a281abeb2307b9055e9e865a04444f30b651"
+    },
+    {
+      "source": "savepage:1",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "361c07e28da3c738736131d38f92df2630fa488ef6f113fd49927dd825c509d4"
+    },
+    {
+      "source": "screen:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "2951440892249d03d168165fe941f849c77a9efeb29946513de2e11044fcb706"
+    },
+    {
+      "source": "search:clear",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "cd69f809437e57d00727b0cf5265197b62d486f08d960f8c2f37fa071b9c66f0"
+    },
+    {
+      "source": "section",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "894a72ac75da57866ddbb8ed01caa0fdaf7e573551242bb96ffca412ac68838c"
+    },
+    {
+      "source": "section:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "95601e5685bf86cf2fec2dcf0c1d1dd6be9e60ba7dd52b0e5e94fec37218897a"
+    },
+    {
+      "source": "sel",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "d2e9066f2db11f55bba97db3af3324084c5066c442407fc31c6e02819592739e"
+    },
+    {
+      "source": "sel:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "16e7c8fb1d3d38092e5f91895eebc40a5ac9b70005e6f74a5b261d5f37ddfbca"
+    },
+    {
+      "source": "selall",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "9a5cb69f0b17b0b0c638d153b9f1b05a76f2cab3de0b33f2bc0c5c3fa4627c4d"
+    },
+    {
+      "source": "selnone",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "265ca662562e1d4cf14b5b5ddc3a3794ed6c6850915117f16d86f2722c30a858"
+    },
+    {
+      "source": "setting:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "301c9c7daa4302ff6941a73182afee26688d8bf52914e69cc8f5fe941859f990"
+    },
+    {
+      "source": "settingpage",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "7a1ad02fc26259d877201b9b633b5c97a86846e6fd461deb62cf860ec92c76fc"
+    },
+    {
+      "source": "settingpage:-1",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "94f8040e62b3887aca5addbdc09bff9018c755eda1f07f0fd1ae0ec92e6cecdb"
+    },
+    {
+      "source": "settingpage:1",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "ba147e2e064e1bbfa88a5db28423df2fc989ff28a4eccf66531b7f03cb936cc4"
+    },
+    {
+      "source": "sites:",
+      "classification": "reviewed-internal",
+      "reason": "Internal accounting/debug discriminator: leaderboard Print kind or territory-attack HoldAttacks deduplication key; human message is a separate translated argument.",
+      "contextSha256": "f88ae980459cd034e477068dc8965eb544cb242cc741dd92accda97a0de9dd4f"
+    },
+    {
+      "source": "slot%1_",
+      "classification": "reviewed-internal",
+      "reason": "Generated persistent entity/operation/serialization identifier; not displayed descriptive text.",
+      "contextSha256": "1b8185ef40a30ce693d02b4617104405f48737315382a46a2f6bcbf2fdc92252"
+    },
+    {
+      "source": "squad:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "5e1a75eee786a0a58ecf4f422afef8af7c7fe273a9d00bb909bc0a606b919ad5"
+    },
+    {
+      "source": "Status",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "849857372606aca04e5f644e13f6274273c6cd7cd0babfc47276178855754f5b"
+    },
+    {
+      "source": "support:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "4be3ffdab4d1fa126d6ecf3599696eaf586f7b65ff8a91721266588a0152c84d"
+    },
+    {
+      "source": "support:%1:%2",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "bc97436df608366c6a3cc94d9b6da485efee2d6a882a960f0ebe13fa5445e1c1"
+    },
+    {
+      "source": "tab:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "ff7bd7542cf601b6707ea402274c5992cf72f0bf14b386c5e6d5d10c332c3bba"
+    },
+    {
+      "source": "teleport",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "4e70783cc6b108db6fc11c60b71f207ba83d3a45c42518b8774500cc229fbc6c"
+    },
+    {
+      "source": "TestTileButton",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "2bef17e969189fd2e48b232519751d44db7ce46d885dbb52e378de01773bba6d"
+    },
+    {
+      "source": "the ",
+      "classification": "reviewed-layout-composition",
+      "reason": "Full the %1 template removes the English article while preserving translated faction/name.",
+      "contextSha256": "23848eb1912242cfdef0d51c8df5c3b737470f333705f8dd84d5a385049ee153"
+    },
+    {
+      "source": "threats",
+      "classification": "reviewed-internal",
+      "reason": "Internal accounting/debug discriminator: leaderboard Print kind or territory-attack HoldAttacks deduplication key; human message is a separate translated argument.",
+      "contextSha256": "93d0e2e2b734eeae7daf3169f3734d30c972df1e17a46d398b23e7b5becfa39f"
+    },
+    {
+      "source": "TopLeftH",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "e2155099ef4cec8b6df99ef19409e6b19c2421eda90ef324bf9b8cedc73f0564"
+    },
+    {
+      "source": "TopLeftV",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "962aa224938668483e8e2581f602526ecb4fb03773c69de2cb7029eb7258ae39"
+    },
+    {
+      "source": "TopRightH",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "0e4c4241f4011bf3fc13eb19f1adac9420e88449987615f379405871c523dcc5"
+    },
+    {
+      "source": "TopRightV",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "13b03c498de84cb44f7d5c4577a23684644c890bb62e2c6b6e7f5615c56be995"
+    },
+    {
+      "source": "tracked",
+      "classification": "reviewed-internal",
+      "reason": "Prefab-path matching tokens used to classify vehicles for scoring; not labels.",
+      "contextSha256": "d6793182ee6f89c42f29da5076949887f44936d505497219ae0cfff245027d01"
+    },
+    {
+      "source": "type:",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "33cb04040c4c5a65db5dad88161316e03055b7b8691c689638a245150362ae60"
+    },
+    {
+      "source": "us",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "e05d0223a635a281efc2b0ff7222d3084ffb40d06c48d91677cde33031ab8936"
+    },
+    {
+      "source": "ussr",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "19513cacfb92d1211e2925a70323851cd463e7f7f2e67b5216f319020c35562f"
+    },
+    {
+      "source": "zoomin",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "eec78cb788cd7e219d672f497f2de4873fc675e6c52ab6d5b99795e973b0f99a"
+    },
+    {
+      "source": "zoomout",
+      "classification": "reviewed-internal",
+      "reason": "Reviewed exact UI routing/lookup token: widget prefix/name, button action payload, tab/selection key or argument discriminator. Separate label argument is translated; altering this token breaks the existing handler.",
+      "contextSha256": "d391d6944b8b014a640b201b66c3ec8f1dac2c6e68c81630ef9f455138329e84"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "candidate": "dist/a3ue-extender-candidate-2026-10-29-stage5-tactical-015601",
+  "checkedAt": "2026-10-28T23:56:03.980Z",
+  "verified": true,
+  "candidateBuild": {
+    "files": {
+      "wa_a3ue_ai.pbo": {
+        "sha256": "89B78419A17DD88753C8E7B49F7C82825A30002D27AC6D02BF8A67ED6DFB3EF1"
+      },
+      "wa_a3ue_air.pbo": {
+        "sha256": "483FF191C3B44955C1DBC71F86E43363E0A689B6AB433C341E737965FB65DE8F"
+      },
+      "wa_a3ue_fires.pbo": {
+        "sha256": "A9B8F6184C3D594AEF82AF6887D3CEE360A793209EC1AC9CC5AA6E3DD4F73350"
+      },
+      "wa_a3ue_integration.pbo": {
+        "sha256": "8EDF9EE25BA07D2E0A1202C348C08C4AE51C3D517D89A2998AEBE02BA82DE235"
+      }
+    }
+  },
+  "addons": [
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-stage5-tactical-015601/addons/wa_a3ue_ai.pbo",
+      "sizeBytes": 195132,
+      "sha256": "89B78419A17DD88753C8E7B49F7C82825A30002D27AC6D02BF8A67ED6DFB3EF1",
+      "internalSha1": "85BD5B0642AE69F6248622BD361DC2155D3EB87B",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\ai",
+      "actualPrefix": "x\\wa_a3ue\\addons\\ai",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_aiRuntimeInit.sqf",
+        "functions/fn_aiRuntimeInit.sqfc",
+        "functions/fn_aiValidateIntent.sqf",
+        "functions/fn_aiValidateIntent.sqfc",
+        "functions/fn_aiAcceptIntent.sqf",
+        "functions/fn_aiAcceptIntent.sqfc",
+        "functions/fn_aiDispatchCounterAttack.sqf",
+        "functions/fn_aiDispatchCounterAttack.sqfc",
+        "functions/fn_aiRequestTacticalContacts.sqf",
+        "functions/fn_aiRequestTacticalContacts.sqfc",
+        "functions/fn_aiCollectTacticalContacts.sqf",
+        "functions/fn_aiCollectTacticalContacts.sqfc",
+        "functions/fn_aiAcceptTacticalContacts.sqf",
+        "functions/fn_aiAcceptTacticalContacts.sqfc",
+        "functions/fn_aiBuildTacticalSnapshot.sqf",
+        "functions/fn_aiBuildTacticalSnapshot.sqfc",
+        "functions/fn_aiScheduleTacticalContacts.sqf",
+        "functions/fn_aiScheduleTacticalContacts.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_aiAcceptBridgeResponse.sqf",
+        "functions/fn_aiAcceptBridgeResponse.sqfc",
+        "functions/fn_aiAcceptIntent.sqf",
+        "functions/fn_aiAcceptIntent.sqfc",
+        "functions/fn_aiAcceptTacticalContacts.sqf",
+        "functions/fn_aiAcceptTacticalContacts.sqfc",
+        "functions/fn_aiBuildStrategicSnapshot.sqf",
+        "functions/fn_aiBuildStrategicSnapshot.sqfc",
+        "functions/fn_aiBuildTacticalSnapshot.sqf",
+        "functions/fn_aiBuildTacticalSnapshot.sqfc",
+        "functions/fn_aiCollectTacticalContacts.sqf",
+        "functions/fn_aiCollectTacticalContacts.sqfc",
+        "functions/fn_aiDispatchCounterAttack.sqf",
+        "functions/fn_aiDispatchCounterAttack.sqfc",
+        "functions/fn_aiPollBridgeResponses.sqf",
+        "functions/fn_aiPollBridgeResponses.sqfc",
+        "functions/fn_aiQueueBridgeRequest.sqf",
+        "functions/fn_aiQueueBridgeRequest.sqfc",
+        "functions/fn_aiRequestTacticalContacts.sqf",
+        "functions/fn_aiRequestTacticalContacts.sqfc",
+        "functions/fn_aiRuntimeInit.sqf",
+        "functions/fn_aiRuntimeInit.sqfc",
+        "functions/fn_aiScheduleTacticalContacts.sqf",
+        "functions/fn_aiScheduleTacticalContacts.sqfc",
+        "functions/fn_aiValidateIntent.sqf",
+        "functions/fn_aiValidateIntent.sqfc",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": []
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-stage5-tactical-015601/addons/wa_a3ue_air.pbo",
+      "sizeBytes": 84612,
+      "sha256": "483FF191C3B44955C1DBC71F86E43363E0A689B6AB433C341E737965FB65DE8F",
+      "internalSha1": "D875DD2E2DBB02BFF158340864A8D187FC90AA81",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\air",
+      "actualPrefix": "x\\wa_a3ue\\addons\\air",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_getMissileProfile.sqf",
+        "functions/fn_getMissileProfile.sqfc",
+        "functions/fn_onAIVehicleInit.sqf",
+        "functions/fn_onAIVehicleInit.sqfc",
+        "functions/fn_planEnemyLongRangeSortie.sqf",
+        "functions/fn_planEnemyLongRangeSortie.sqfc",
+        "functions/fn_registerAIVehicleInitAdapter.sqf",
+        "functions/fn_registerAIVehicleInitAdapter.sqfc",
+        "functions/fn_validateLinkedRadarDryRun.sqf",
+        "functions/fn_validateLinkedRadarDryRun.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_getMissileProfile.sqf",
+        "functions/fn_getMissileProfile.sqfc",
+        "functions/fn_onAIVehicleInit.sqf",
+        "functions/fn_onAIVehicleInit.sqfc",
+        "functions/fn_planEnemyLongRangeSortie.sqf",
+        "functions/fn_planEnemyLongRangeSortie.sqfc",
+        "functions/fn_registerAIVehicleInitAdapter.sqf",
+        "functions/fn_registerAIVehicleInitAdapter.sqfc",
+        "functions/fn_validateLinkedRadarDryRun.sqf",
+        "functions/fn_validateLinkedRadarDryRun.sqfc",
+        "profiles/aircraft.json",
+        "profiles/enemy-air-defense-policy.json",
+        "profiles/enemy-air-defense-policy.schema.json",
+        "profiles/missiles.json",
+        "profiles/radar-network.json",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": []
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-stage5-tactical-015601/addons/wa_a3ue_fires.pbo",
+      "sizeBytes": 75495,
+      "sha256": "A9B8F6184C3D594AEF82AF6887D3CEE360A793209EC1AC9CC5AA6E3DD4F73350",
+      "internalSha1": "0EB57D39AB0F766592CA570EAEC1AF87314DFE06",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\fires",
+      "actualPrefix": "x\\wa_a3ue\\addons\\fires",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_planFireTask.sqf",
+        "functions/fn_planFireTask.sqfc",
+        "functions/fn_validateFireTask.sqf",
+        "functions/fn_validateFireTask.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_planFireTask.sqf",
+        "functions/fn_planFireTask.sqfc",
+        "functions/fn_validateFireTask.sqf",
+        "functions/fn_validateFireTask.sqfc",
+        "README.md",
+        "schema/fire-task.schema.json",
+        "schema/source-capability-contract.v1.json"
+      ],
+      "verified": true,
+      "errors": []
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-stage5-tactical-015601/addons/wa_a3ue_integration.pbo",
+      "sizeBytes": 26386,
+      "sha256": "8EDF9EE25BA07D2E0A1202C348C08C4AE51C3D517D89A2998AEBE02BA82DE235",
+      "internalSha1": "867A7C724BC73CCB7614C007BF08FDAF1BED3C5A",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\integration",
+      "actualPrefix": "x\\wa_a3ue\\addons\\integration",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_planIntentFireDryRun.sqf",
+        "functions/fn_planIntentFireDryRun.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_planIntentFireDryRun.sqf",
+        "functions/fn_planIntentFireDryRun.sqfc",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": []
+    }
+  ]
+}

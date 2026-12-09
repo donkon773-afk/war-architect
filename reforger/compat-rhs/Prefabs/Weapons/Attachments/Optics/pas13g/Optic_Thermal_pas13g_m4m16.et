@@ -1,0 +1,14 @@
+GenericEntity : "{287E14F25D6322D9}Prefabs/Weapons/Attachments/Optics/pas13g/Optic_Thermal_pas13g_base.et" {
+ ID "6232A0643548AA95"
+ components {
+  Persistence "{AAF03822371864B8}" {
+  }
+  InventoryItemComponent "{6232A06435488067}" {
+   Attributes SCR_ItemAttributeCollection "{6232A0643548807A}" {
+    ItemDisplayName UIInfo "{6232A0643548807D}" {
+     Name "#RHS-Item_pas13g_Name (M4/M16)"
+    }
+   }
+  }
+ }
+}

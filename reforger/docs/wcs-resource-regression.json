@@ -1,0 +1,65 @@
+{
+  "sourceBaseline": "runtime/openresistance-runtime-20261115-a/logs/logs_2026-11-15_18-26-55/console.log",
+  "resources": [
+    {
+      "resource": "{B70756E9489B011A}Prefabs/Items/Equipment/WeatherMeter/WeatherMeter_Kestrel4500/WeatherMeter_Kestrel4500.et"
+    },
+    {
+      "resource": "{452112928EC197AD}Prefabs/Items/Equipment/Periscope/ACE_TacticalPeriscope.et"
+    },
+    {
+      "resource": "{62F304402A707F68}Prefabs/Items/Equipment/TacticalLadder/ACE_TacticalLadder.et"
+    },
+    {
+      "resource": "{B3F2B47340817ED6}Prefabs/Items/ACE_Facepaint_01_US.et"
+    },
+    {
+      "resource": "{5B2FD067D70C1E8F}Prefabs/Items/Medicine/EpinephrineInjection/ACE_Medical_EpinephrineInjection.et"
+    },
+    {
+      "resource": "{148DB4FBDD327E27}Prefabs/Items/Misc/Hesco/Part_Hesco_Forest.et"
+    },
+    {
+      "resource": "{25C084725870741B}Prefabs/Items/Misc/ACE_SandbagContainer_US.et"
+    },
+    {
+      "resource": "{5AA09CEC155EF41F}Prefabs/Weapons/Magazines/Magazine_M242/Box_25x137_M242_230rnd_HEIT.et"
+    },
+    {
+      "resource": "{03CD53D0D754F6BE}Prefabs/Weapons/Magazines/Magazine_M242/Box_25x137_M242_70rnd_APDST.et"
+    },
+    {
+      "resource": "{0987AB1696B79FCD}Prefabs/Vehicles/Core/Engines/Engine_S105_rally.conf"
+    },
+    {
+      "resource": "{FFEE3AE0A6EC42A4}Prefabs/Vehicles/Core/Transmissions/Transmission_S105Rally.conf"
+    },
+    {
+      "resource": "{E940E84F1043AA3F}Prefabs/Vehicles/Wheeled/S105/Configs/VehicleSimulationSuspensionFront_S105Rally.conf"
+    },
+    {
+      "resource": "{4425F71A7EAAF19C}Prefabs/Vehicles/Wheeled/S105/Configs/VehicleSimulationWheelFront_S105_rally.conf"
+    },
+    {
+      "resource": "{1A7AD8C902F59BA3}Prefabs/Vehicles/Wheeled/S105/Configs/VehicleSimulationSuspensionRear_S105Rally.conf"
+    },
+    {
+      "resource": "{24405A6325C2C321}Prefabs/Vehicles/Wheeled/S105/Configs/VehicleSimulationWheelRear_S105_rally.conf"
+    },
+    {
+      "resource": "{59E550EBE7DD6B61}Prefabs/Vehicles/Wheeled/S105/Configs/VehicleSimulationTire_S105Rear_rally.conf"
+    },
+    {
+      "resource": "{39BAA0E415CA230F}Prefabs/Vehicles/Core/Configs/Pacejka/Pacejka2002_Car_80s_RallyGravel.conf"
+    },
+    {
+      "resource": "{28FA34E692783ACB}Prefabs/Items/ACE_Facepaint_01_USSR.et"
+    },
+    {
+      "resource": "{21499477F71C63DE}Prefabs/Items/Misc/Hesco/Part_Hesco_Desert.et"
+    },
+    {
+      "resource": "{BD319DE81806E4A0}Prefabs/Items/Misc/ACE_SandbagContainer_USSR.et"
+    }
+  ]
+}

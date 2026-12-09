@@ -1,0 +1,954 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>War Architect — редактор сценария</title>
+<style>body{margin:0;background:#0e1723;color:#e5eef8;font:14px Segoe UI}header{padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select,input,textarea{font:inherit;color:inherit;background:#172537;border:1px solid #40556f;border-radius:6px;padding:8px}button{cursor:pointer}main{display:grid;grid-template-columns:minmax(400px,1fr) 380px;height:calc(100vh - 90px)}aside{overflow:auto;padding:14px;background:#131f2e}label{display:block;margin:12px 0 5px}input,textarea,aside select{box-sizing:border-box;width:100%}#viewport{position:relative;overflow:hidden;touch-action:none;background:#101c2c}svg{width:100%;height:100%;cursor:crosshair}#status{color:#8ddfc2}#quality{position:absolute;left:10px;bottom:10px;background:#0e1723d9;padding:8px;pointer-events:none}h3{margin:14px 0}p{color:#aabbce}#points button{display:block;margin:5px 0;width:100%;text-align:left}.danger{color:#ffc0aa}@media(max-width:800px){main{grid-template-columns:1fr;height:auto}#viewport{height:65vh}aside{max-height:none}}
+:root{color-scheme:dark;--border:#30465f;--muted:#a5b5c9}*{box-sizing:border-box}body{height:100vh;overflow:hidden}header{min-height:72px;background:#121f30;border-bottom:1px solid var(--border);padding:12px 18px}header select{min-width:180px;max-width:330px;flex:1}.back{color:#9ebeff;text-decoration:none;padding-right:8px}.primary{background:#82abff;color:#102038;border-color:#82abff}.editor-status{min-height:36px;padding:8px 18px;background:#0c1420;display:flex;gap:15px;justify-content:space-between;font-size:12px}#summary{color:var(--muted)}main{height:calc(100vh - 108px);grid-template-columns:minmax(0,1fr) 410px;min-height:0}aside{padding:0 18px 24px;border-left:1px solid var(--border)}.editor-tabs{position:sticky;top:0;z-index:3;background:#131f2e;padding:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:7px;border-bottom:1px solid var(--border)}.editor-tabs button{text-align:left;padding:9px;font-size:13px}.editor-tabs button[aria-selected=true]{background:#2a4669;border-color:#86b0ff;color:#fff}.tab-panel[hidden]{display:none}.tab-panel{padding-top:8px}.map-controls{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px}.map-controls button{background:#102137ed;box-shadow:0 2px 8px #0005;font-size:12px}.map-controls button.active{border-color:#a8c6ff;background:#2a4669}#quality{font-size:12px;max-width:80%;border:1px solid var(--border);border-radius:7px}.coordinates{display:grid;grid-template-columns:1fr 1fr;gap:10px}button:disabled{opacity:.45;cursor:default}input:focus,select:focus,textarea:focus{outline:2px solid #82abff;outline-offset:1px}.point-row{display:flex;gap:6px;margin:6px 0}.point-row button{margin:0!important}.point-row button:first-child{flex:1}.point-row .locate{width:auto!important}#points button.current{background:#2a4669;border-color:#a8c6ff}#selectionInfo{padding:10px;background:#1c2c40;border-radius:7px}.actions{display:flex;gap:7px;margin-bottom:10px}.tab-panel>h3:first-child{margin-top:0}#garrison{border-top:1px solid var(--border);margin-top:18px}#startList button{display:block;width:100%;margin:8px 0;text-align:left}@media(max-width:850px){body{height:auto;overflow:auto}main{height:auto;grid-template-columns:1fr}#viewport{height:65vh;min-height:400px}aside{border-left:0;border-top:1px solid var(--border)}.editor-status{flex-wrap:wrap}.editor-tabs{grid-template-columns:repeat(3,1fr)}header select{max-width:none}.map-controls{right:8px;left:8px}}
+
+.theme-control{display:flex;flex-direction:column;gap:4px;margin:0;font-size:12px;color:var(--muted)}.theme-control select{width:160px;font-size:13px;padding:7px 10px}.header-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+body{background:var(--bg);color:var(--text)}p,label,footer{color:var(--muted)}button,input,select,textarea{color:var(--text);border-color:var(--border);background:var(--input)}button:hover{background:var(--hover)}.card{background:var(--card);border-color:var(--border)}.primary,.editor-link,.app-tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.primary:hover,.editor-link:hover{background:var(--accent-hover)}.bar{background:var(--bar);border-color:var(--border)}.message,.preset-card,.preset-create,.param-group,#selectionInfo{background:var(--input);border-color:var(--border)}.launch-summary{background:linear-gradient(115deg,var(--hover),var(--card));border-color:var(--accent)}.eyebrow,.back{color:var(--accent)}.setup-nav button[aria-current=page],#points button.current,.editor-tabs button[aria-selected=true],.map-controls button.active{background:var(--hover);border-color:var(--accent);color:var(--text)}.armyAssets,.node,.editor-tabs,#garrison{border-color:var(--border)}.preset-card.chosen{border-color:var(--accent)}header,aside,.editor-tabs{background:var(--card);border-color:var(--border)}.editor-status{background:var(--input)}#quality{background:var(--bar);border-color:var(--border);color:var(--text)}.map-controls button{background:var(--bar);color:var(--text)}.save-status{background:var(--success-bg);color:var(--success-text)}.save-status.pending{background:var(--pending-bg);color:var(--pending-text)}.tag,.ok,#status{color:var(--success-text)}.tag{border-color:var(--border)}.bad,.danger{color:var(--error-text)}
+@media(max-width:650px){.header-tools{gap:8px}.header-tools .tag{display:none}.theme-control select{width:140px}}
+.save-banner{flex:1;margin:0 10px;padding:4px 10px;border-radius:6px;font-weight:600;font-size:13px}.save-banner.ok{background:#173d2a;color:#b9f5cf}.save-banner.bad{background:#4a1d1d;color:#ffd0c8}.save-banner.pending{background:#3a3418;color:#ffe9a6}.save-banner.info{background:#1b2f4a;color:#cfe0ff}.save-banner.warn{background:#3d2f12;color:#ffe2a8}
+.editing-box{padding:10px 12px;border:1px solid var(--accent);border-radius:8px;margin:10px 0;background:var(--input)}.editing-box strong{display:block;font-size:15px;margin-top:2px}.dirty-flag{color:#ffd27a;font-weight:600}
+.preset-row{border:1px solid var(--border);border-radius:8px;padding:10px;margin:8px 0;background:var(--input)}.preset-row.open{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.preset-row .meta{font-size:12px;color:var(--muted);margin-top:3px}
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;margin-left:6px;background:var(--hover);vertical-align:middle}.badge.game{background:#1f5d3a;color:#c9f7da}.badge.open{background:#2a4669;color:#dbe8ff}
+.row-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.row-actions button{padding:5px 9px;font-size:12px}.save-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+details.help{border:1px dashed var(--border);border-radius:8px;padding:8px 12px;margin:10px 0}details.help summary{cursor:pointer;font-weight:600}details.help ol{margin:8px 0 4px 18px;padding:0}details.help li{margin:4px 0;color:var(--muted)}
+body{display:grid;grid-template-rows:auto auto minmax(0,1fr)}main{height:auto;min-height:0}header{gap:8px}header>strong{font-size:18px}.editor-status{align-items:center;min-height:44px}.editor-status .theme-control{flex-direction:row;align-items:center}.map-controls{right:auto;max-width:calc(100% - 24px);padding:7px;background:var(--bar);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(8px)}.map-controls button{box-shadow:none}.map-legend{position:absolute;right:14px;bottom:14px;display:flex;gap:12px;flex-wrap:wrap;background:var(--bar);padding:9px 12px;border:1px solid var(--border);border-radius:9px;font-size:12px;pointer-events:none}.map-hint{position:absolute;top:108px;left:14px;max-width:calc(100% - 28px);padding:6px 10px;background:var(--bar);border-radius:6px;font-size:12px;pointer-events:none}.army-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--border);padding:9px 0;margin:0}.army-row input{width:auto}.army-row span{overflow-wrap:anywhere}.army-list{max-height:42vh;overflow:auto}.side-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}.side-blue{background:#68aaff}.side-red{background:#ff706c}.side-green{background:#6de09c}#mapCoordinates{position:absolute;left:14px;bottom:66px;background:var(--bar);padding:5px 8px;border-radius:5px;font-size:12px;pointer-events:none}#quality{bottom:14px;max-width:48%;font-size:11px}.point-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.editor-tabs button{min-height:38px}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:850px){body{display:block;height:auto;overflow:auto}main{display:grid;grid-template-columns:1fr}#viewport{height:60vh;min-height:380px}.map-legend{left:14px;right:auto;bottom:14px}#quality{bottom:56px;max-width:90%}#mapCoordinates{bottom:90px}.editor-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:500px){.editor-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-status .theme-control{display:none}header>select{min-width:120px}.map-hint{top:146px}}
+.editor-tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 0;gap:6px}.editor-tabs button{padding:7px 5px;font-size:12px;line-height:1.3;text-align:center}#panel-armies>p{margin:6px 0;font-size:12px}#panel-armies details.help{margin:6px 0;padding:6px 9px;font-size:12px}@media(max-width:500px){.editor-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<!-- military-ui:start -->
+<style>
+/* War Architect — «штабной чертёж». Общий слой оформления для всех документов
+   панели: центр запуска, редактор карты, сетапы и три конструктора операций.
+   Встраивается в HTML блоком military-ui (tools/sync-workspace-ui.js).
+   Эмблема: control-center/war-architect-emblem.svg (здесь — data URI). */
+
+/* ── 1. Токены ─────────────────────────────────────────────────────────── */
+/* Тема страницы («Цвет страницы») задаёт пять базовых цветов; всё остальное
+   выводится из них через color-mix. Скрипт тем ставит html[data-theme] и
+   inline-переменные; значения ниже перекрывают их с !important, чтобы каждая
+   тема имела выверенную палитру. «Синяя» — основной штабной чертёж. */
+:root{
+ --bg:#0a0f15!important;--card:#101922!important;--border:#223244!important;--accent:#46c8dc!important;--muted:#8d9db0!important;
+ --text:#e3e9ef!important;--on-accent:#03161b!important;color-scheme:dark!important;
+ --success-bg:#0f2a22!important;--success-text:#6fdcaa!important;--pending-bg:#2d2412!important;--pending-text:#f3c66b!important;--error-text:#ff8f86!important;
+ --wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%2346c8dc' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%2346c8dc' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%2346c8dc' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%2346c8dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E");
+}
+:root[data-theme=green]{--bg:#101913!important;--card:#19291e!important;--border:#36513c!important;--accent:#91d3a5!important;--muted:#a6bcac!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%2391d3a5' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%2391d3a5' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%2391d3a5' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%2391d3a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+:root[data-theme=purple]{--bg:#17121e!important;--card:#251c32!important;--border:#49355e!important;--accent:#c6a1f2!important;--muted:#b6a8c6!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%23c6a1f2' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%23c6a1f2' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%23c6a1f2' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%23c6a1f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+:root[data-theme=amber]{--bg:#1b1710!important;--card:#2b2418!important;--border:#53462e!important;--accent:#edc479!important;--muted:#c5b69b!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%23edc479' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%23edc479' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%23edc479' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%23edc479' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+:root[data-theme=red]{--bg:#1c1214!important;--card:#2d1c20!important;--border:#58353c!important;--accent:#efa2a9!important;--muted:#c5a8ae!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%23efa2a9' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%23efa2a9' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%23efa2a9' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%23efa2a9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+:root[data-theme=graphite]{--bg:#121416!important;--card:#202326!important;--border:#42474c!important;--accent:#b5c0cc!important;--muted:#abb4bc!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%23b5c0cc' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%23b5c0cc' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%23b5c0cc' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%23b5c0cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+/* Производные токены — общие для всех тем. */
+:root{
+ --input:color-mix(in srgb,var(--bg) 80%,#000)!important;--hover:color-mix(in srgb,var(--card) 86%,var(--accent))!important;
+ --accent-hover:color-mix(in srgb,var(--accent) 72%,#fff)!important;--bar:color-mix(in srgb,var(--bg) 94%,transparent)!important;
+ --line:var(--border)!important;--green:#45c27c!important;--blue:#6f9dff!important;--red:#f26a62!important;
+ --wa-ink:color-mix(in srgb,var(--bg) 60%,#000);--wa-panel-2:color-mix(in srgb,var(--card) 55%,var(--bg));
+ --wa-line-strong:color-mix(in srgb,var(--border) 70%,var(--accent));--wa-row:color-mix(in srgb,var(--border) 50%,var(--card));
+ --wa-text-2:color-mix(in srgb,var(--text) 80%,var(--muted));--wa-placeholder:color-mix(in srgb,var(--muted) 62%,var(--bg));
+ --wa-grid:color-mix(in srgb,var(--accent) 4%,transparent);--wa-grid-major:color-mix(in srgb,var(--accent) 8%,transparent);
+ --wa-accent-soft:color-mix(in srgb,var(--accent) 11%,transparent);--wa-accent-line:color-mix(in srgb,var(--accent) 35%,transparent);
+ --wa-hi:#ffffff;--wa-shadow:0 1px 0 #ffffff07 inset,0 10px 28px -12px #000c;
+ --wa-west:#6f9dff;--wa-east:#f26a62;--wa-indep:#45c27c;
+ --wa-ok:#45c27c;--wa-warn:#f3b94d;--wa-danger:#f05a52;
+ --wa-font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+ --wa-display:Bahnschrift,"DIN Alternate","Arial Narrow","Segoe UI",sans-serif;
+ --wa-mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;
+ --wa-r:3px;--wa-r-lg:4px;--wa-s1:4px;--wa-s2:8px;--wa-s3:12px;--wa-s4:16px;--wa-s5:24px;
+}
+/* Светлая тема: бумажный лист вместо ночного планшета. */
+:root[data-theme=light]{
+ --bg:#f2f4f6!important;--card:#ffffff!important;--border:#ced5dd!important;--accent:#35577c!important;--muted:#596979!important;
+ --text:#202a35!important;--on-accent:#ffffff!important;color-scheme:light!important;
+ --input:#f8fafb!important;--hover:#e6ecf2!important;--accent-hover:#456d96!important;--bar:#ffffffed!important;
+ --success-bg:#deefe4!important;--success-text:#216340!important;--pending-bg:#fff0ce!important;--pending-text:#765115!important;--error-text:#a33032!important;
+ --wa-ink:#e9edf1;--wa-panel-2:#f6f8fa;--wa-line-strong:#9fb0c2;--wa-row:#e4e9ee;--wa-text-2:#2f3b48;--wa-placeholder:#8a97a5;
+ --wa-grid:#35577c0a;--wa-grid-major:#35577c14;--wa-shadow:0 1px 2px #1b2a3a14,0 8px 22px -14px #1b2a3a40;
+ --wa-west:#2f62d0;--wa-east:#c23a33;--wa-indep:#23824f;--wa-ok:#23824f;--wa-warn:#a86b00;--wa-danger:#c23a33;
+ --wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%2335577c' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%2335577c' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%2335577c' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%2335577c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E");
+}
+
+/* ── 2. Основа: лист чертежа с координатной сеткой ─────────────────────── */
+html{background:var(--bg)}
+body{background-color:var(--bg)!important;background-image:radial-gradient(120% 60% at 50% -12%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 62%),linear-gradient(var(--wa-grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--wa-grid-major) 1px,transparent 1px),linear-gradient(var(--wa-grid) 1px,transparent 1px),linear-gradient(90deg,var(--wa-grid) 1px,transparent 1px)!important;background-size:100% 100%,96px 96px,96px 96px,24px 24px,24px 24px!important;background-attachment:fixed!important;color:var(--text);font-family:var(--wa-font);font-size:14px;letter-spacing:.1px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,legend,summary,button,.eyebrow{font-family:var(--wa-display)}
+h1,h2,h3,h4{color:var(--text);font-weight:600}h2{letter-spacing:.05em}h3{letter-spacing:.03em}
+p,label,footer,.small{color:var(--muted)}
+a{color:var(--accent)!important;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--accent-hover)!important}
+code,kbd,samp,pre,.mono{font-family:var(--wa-mono)}
+::selection{background:color-mix(in srgb,var(--accent) 33%,transparent);color:var(--text)}
+*{scrollbar-width:thin;scrollbar-color:var(--wa-line-strong) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--wa-line-strong);border:2px solid transparent;background-clip:padding-box;border-radius:6px}::-webkit-scrollbar-thumb:hover{background-color:var(--muted)}
+[hidden]{display:none!important}
+
+/* ── 3. Элементы управления ────────────────────────────────────────────── */
+button,input,select,textarea{background:var(--input)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r)!important;min-height:36px}
+button{background:linear-gradient(#ffffff09,#ffffff00) var(--wa-panel-2)!important;font-weight:500;letter-spacing:.03em;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s}
+button:hover:not(:disabled){background:var(--hover)!important;border-color:var(--wa-line-strong)!important}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{padding:8px 11px;box-shadow:inset 0 1px 3px #0007}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:var(--accent)!important;box-shadow:inset 0 1px 3px #0007,0 0 0 3px var(--wa-accent-soft)!important}
+input[type=number],input[type=time]{font-family:var(--wa-mono);font-size:13px}
+::placeholder{color:var(--wa-placeholder);opacity:1}
+option,optgroup{background:var(--card);color:var(--text)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);min-height:0!important;width:17px!important;height:17px!important;box-shadow:none;flex:none}
+input[type=range]{accent-color:var(--accent);box-shadow:none!important;border:0!important;background:transparent!important}
+label{line-height:1.55}.check{gap:10px}.check input{margin-right:3px}
+/* Основное действие — сигнальный бирюзовый «карандаш» штабиста. */
+button.primary,.primary,.editor-link{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important;font-weight:600;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent),0 8px 20px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+button.primary:hover:not(:disabled),.primary:hover,.editor-link:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important;color:var(--on-accent)!important}
+button.danger{color:var(--error-text)!important;border-color:#f05a5266!important}
+button.danger:hover:not(:disabled){background:#f05a521f!important;border-color:var(--wa-danger)!important}
+.editor-link{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:9px 16px;border:1px solid;border-radius:var(--wa-r)!important;text-decoration:none;font:600 14px var(--wa-display);letter-spacing:.03em}
+.template-link{display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border:1px solid var(--wa-line-strong)!important;border-radius:var(--wa-r)!important;background:var(--wa-panel-2)!important;color:var(--text)!important;text-decoration:none;font:500 13px var(--wa-display);letter-spacing:.03em}
+.template-link:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+details>summary{cursor:pointer;list-style:none;font-weight:600;letter-spacing:.03em}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";display:inline-block;width:0;height:0;margin:0 9px 1px 1px;border-left:6px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .12s;vertical-align:middle}
+details[open]>summary::before{transform:rotate(90deg)}
+fieldset{border:1px solid var(--border);border-radius:var(--wa-r-lg)}
+legend{font:600 11px var(--wa-mono);text-transform:uppercase;letter-spacing:.16em;color:var(--accent);padding:0 8px}
+
+/* ── 4. Шапка — штамп чертежа с эмблемой ───────────────────────────────── */
+header{background:var(--card)!important;background-image:none!important;border-bottom:1px solid var(--border)}
+header h1{font-family:var(--wa-display);font-weight:600;font-size:23px;letter-spacing:.09em;text-transform:uppercase;line-height:1.2}
+header h1 span{color:var(--accent)!important}header h1 span::before{content:"// ";color:var(--wa-line-strong)}
+.eyebrow{color:var(--accent)!important;font:600 11px var(--wa-mono);letter-spacing:.22em;text-transform:uppercase}
+.eyebrow::before{content:"";display:inline-block;width:18px;height:2px;margin:0 9px 3px 0;background:currentColor;vertical-align:middle}
+.back{color:var(--accent)!important;font:600 13px var(--wa-display);letter-spacing:.04em;text-decoration:none}
+/* Блок названия (центр запуска, сетапы): эмблема слева от заголовка. */
+body>main>header>div:first-child:not(.eyebrow),body>header>div:first-child:not(.eyebrow){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
+body>main>header>div:first-child:not(.eyebrow)::before,body>header>div:first-child:not(.eyebrow)::before{content:"";grid-row:1/span 3;width:52px;height:52px;background:var(--wa-emblem) center/contain no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 25%,transparent))}
+body>main>header>div:first-child:not(.eyebrow)>*,body>header>div:first-child:not(.eyebrow)>*{grid-column:2;margin-top:0}
+/* Конструкторы операций: эмблема в левом поле шапки. */
+body>header:has(>.eyebrow){position:relative;padding-left:100px!important}
+body>header:has(>.eyebrow)::before{content:"";position:absolute;left:26px;top:20px;width:56px;height:56px;background:var(--wa-emblem) center/contain no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 25%,transparent))}
+/* Редактор карты: малая эмблема перед названием. */
+header>.back+strong::before,header>strong:first-child::before{content:"";display:inline-block;width:22px;height:22px;margin:0 9px 0 4px;vertical-align:-5px;background:var(--wa-emblem) center/contain no-repeat}
+header>.back+strong,header>strong:first-child{font:600 15px var(--wa-display);letter-spacing:.08em;text-transform:uppercase}
+.header-tools .tag,.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--wa-line-strong)!important;border-radius:2px!important;background:var(--wa-ink);color:var(--accent)!important;font:600 11px var(--wa-mono);letter-spacing:.14em;white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.header-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.theme-control{display:flex;flex-direction:column;gap:3px;margin:0;color:var(--muted);font:600 10px var(--wa-mono);letter-spacing:.14em;text-transform:uppercase}
+.theme-control select{width:150px;min-height:32px;padding:5px 9px;font:500 13px var(--wa-font);letter-spacing:0;text-transform:none}
+.editor-status .theme-control{flex-direction:row;align-items:center;gap:8px}
+.workspace-shell>main>header{position:relative;padding:16px 20px;margin-bottom:14px;border:1px solid var(--border);border-top:2px solid var(--accent);border-radius:var(--wa-r-lg);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 45%),var(--card)!important;box-shadow:var(--wa-shadow)}
+.workspace-shell>main>header p{margin:4px 0 0;font:12px var(--wa-mono);letter-spacing:.06em;color:var(--muted)}
+.workspace-shell>main>header #openSetups{display:none}
+
+/* ── 5. Навигация: вкладки, разделы, шаги ──────────────────────────────── */
+.app-tabs{counter-reset:wa-tab;display:flex;gap:2px;padding:4px;margin-bottom:14px;background:var(--wa-ink)!important;border:1px solid var(--border);border-radius:var(--wa-r-lg);position:sticky;top:0;z-index:8}
+.app-tabs button{counter-increment:wa-tab;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 12px;background:transparent!important;border:1px solid transparent!important;border-radius:var(--wa-r)!important;color:var(--muted)!important;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.app-tabs button::before{content:counter(wa-tab,decimal-leading-zero);padding:1px 4px;border:1px solid var(--border);border-radius:2px;color:var(--wa-placeholder);font:500 10px var(--wa-mono);letter-spacing:0}
+.app-tabs button:hover:not(:disabled){color:var(--text)!important;background:var(--hover)!important}
+.app-tabs button[aria-selected=true]{background:linear-gradient(color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent) 3%,transparent))!important;border-color:var(--wa-accent-line)!important;color:var(--text)!important;box-shadow:inset 0 -2px var(--accent)!important}
+.app-tabs button[aria-selected=true]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px!important;padding:4px!important;background:var(--wa-ink)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r-lg)}
+.tabs button{background:transparent!important;border-color:transparent!important;color:var(--muted)!important;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.tabs button:hover:not(:disabled){color:var(--text)!important;background:var(--hover)!important}
+.tabs button[aria-selected=true]{background:linear-gradient(color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent) 3%,transparent))!important;border-color:var(--wa-accent-line)!important;color:var(--text)!important;box-shadow:inset 0 -2px var(--accent)}
+.setup-nav{counter-reset:wa-step;gap:2px;top:64px;padding:4px;background:var(--wa-ink);border:1px solid var(--border);border-radius:var(--wa-r-lg)}
+.setup-nav button{counter-increment:wa-step;display:grid!important;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;padding:10px!important;text-align:left;background:transparent!important;border:1px solid transparent!important;border-radius:var(--wa-r)!important}
+.setup-nav button::before{content:counter(wa-step,decimal-leading-zero);grid-row:1/span 2;padding:3px 0;border:1px solid var(--border);border-radius:2px;color:var(--muted);font:500 11px var(--wa-mono);text-align:center}
+.setup-nav button>*{grid-column:2}.setup-nav button strong{color:var(--text);font-weight:600;letter-spacing:.03em}.setup-nav button span{color:var(--muted)}
+.setup-nav button:hover:not(:disabled){background:var(--hover)!important}
+.setup-nav button[aria-current=page]{background:var(--hover)!important;border-color:var(--border)!important;box-shadow:inset 2px 0 var(--accent)}
+.setup-nav button[aria-current=page]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.editor-tabs button[aria-selected=true],.map-controls button.active,#points button.current,.workspace-operations button.active,.workspace-operations .node-list button[aria-pressed=true],.setup-card[aria-current=true]{background:linear-gradient(color-mix(in srgb,var(--accent) 14%,transparent),color-mix(in srgb,var(--accent) 4%,transparent))!important;border-color:var(--accent)!important;color:var(--text)!important}
+
+/* ── 6. Панели и карточки — листы с метками совмещения ─────────────────── */
+.card,.param-group,.preset-create,.preset-card,.mission-card,.editing-box,.saved article,.library,.editor,.workspace-setups .library,.workspace-setups .editor{background:linear-gradient(var(--accent),var(--accent)) left top/12px 1px no-repeat,linear-gradient(var(--accent),var(--accent)) left top/1px 12px no-repeat,linear-gradient(var(--wa-line-strong),var(--wa-line-strong)) right bottom/12px 1px no-repeat,linear-gradient(var(--wa-line-strong),var(--wa-line-strong)) right bottom/1px 12px no-repeat,linear-gradient(180deg,#ffffff05,#ffffff00 140px),var(--card)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r-lg)!important;box-shadow:var(--wa-shadow)}
+.card>h2:first-child,.card>h2:first-of-type,.editor h2,.library>h2{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.card>h2:first-child::before,.card>h2:first-of-type::before,.editor h2::before,.library>h2::before{content:"";flex:none;width:7px;height:7px;border:2px solid var(--accent);transform:rotate(45deg)}
+.param-group>summary{padding-bottom:10px;border-bottom:1px solid var(--border)}
+.param-group h3,.card h3{font-size:14px;letter-spacing:.06em}
+.node{border-color:var(--border)!important}
+.node>strong{font:600 13px var(--wa-display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.preset-card.chosen{border-color:var(--accent)!important;box-shadow:inset 0 2px var(--accent),var(--wa-shadow)}
+.preset-card h3{font-family:var(--wa-display);letter-spacing:.03em}
+.setup-card{background:var(--wa-panel-2)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r)!important}
+.setup-card strong{font-family:var(--wa-display);letter-spacing:.03em}
+/* Оперативная сводка запуска. */
+.launch-summary{position:relative;padding:16px 20px;background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent 55%),var(--card)!important;border:1px solid var(--border)!important;border-left:3px solid var(--accent)!important;border-radius:var(--wa-r-lg)!important;box-shadow:var(--wa-shadow)}
+.launch-summary h2{font-size:19px;letter-spacing:.04em}
+.summary-facts{max-width:50%;padding-left:16px;border-left:1px dashed var(--wa-line-strong);font:12px/1.6 var(--wa-mono);color:var(--muted)}
+.ai-switch{border:1px solid var(--border)!important;border-radius:var(--wa-r-lg)!important;background:var(--wa-ink)}
+.ai-switch .check{padding:9px 12px;border:1px solid var(--border);border-radius:var(--wa-r);background:var(--wa-panel-2);cursor:pointer}
+.ai-switch .check:has(input:checked){border-color:var(--accent);background:var(--wa-accent-soft);box-shadow:inset 3px 0 var(--accent)}
+iframe{color-scheme:dark}
+
+/* ── 7. Статусы, бейджи, сообщения ─────────────────────────────────────── */
+.save-status,.badge,.pill,.capability span,.ground-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid transparent;border-radius:2px!important;font:600 11px var(--wa-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.save-status{background:var(--success-bg)!important;color:var(--success-text)!important;border-color:#45c27c55}
+.save-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.save-status.pending{background:var(--pending-bg)!important;color:var(--pending-text)!important;border-color:#f3b94d55}
+.pill,.badge,.capability span,.ground-badge,.workspace-operations .pill,.workspace-operations .capability span,.workspace-operations .ground-badge{background:var(--wa-accent-soft)!important;border-color:var(--wa-accent-line)!important;color:var(--wa-text-2)!important}
+.ok,.verified,.tag.ok{color:var(--success-text)!important}
+.bad,.danger:not(button),.error{color:var(--error-text)!important}
+.unsaved{color:var(--pending-text)!important}
+.blue,.workspace-operations .blue{color:var(--wa-west)!important}.red,.workspace-operations .red{color:var(--wa-east)!important}
+.message,.workspace>#status,.counts,.workspace-setups #counts,.workspace-operations #status{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 60%),var(--wa-panel-2)!important;border:1px solid var(--border)!important;border-left:3px solid var(--accent)!important;border-radius:var(--wa-r)!important;color:var(--wa-text-2)}
+.message{padding:9px 14px;max-height:90px;overflow:auto;font-size:13px}
+.counts,#counts{font:12px/1.6 var(--wa-mono)}
+.editor-status{background:var(--wa-ink)!important;border-bottom:1px solid var(--border);font-family:var(--wa-mono)}
+.editor-status #status{color:var(--success-text)}
+.save-banner{border-left:3px solid var(--wa-warn);background:var(--pending-bg);color:var(--pending-text)}
+.status{font:12px/1.5 var(--wa-mono)}
+.preview,.workspace-operations .preview{background:var(--wa-panel-2)!important;border-left:3px solid var(--accent)!important;color:var(--text)}
+.summary,.workspace-operations .summary{color:var(--wa-text-2)!important;font-family:var(--wa-display);letter-spacing:.02em}
+.help-trigger{display:inline-flex;justify-content:center;align-items:center;flex:none;width:18px;min-height:18px!important;padding:0!important;margin-left:7px;border:1px solid var(--wa-line-strong)!important;border-radius:50%!important;background:transparent!important;color:var(--accent)!important;font:600 11px/16px var(--wa-mono);vertical-align:middle}
+.help-trigger:hover,.help-trigger:focus-visible{background:var(--wa-accent-soft)!important;border-color:var(--accent)!important}
+.context-help-inline{display:block;grid-column:1/-1;flex-basis:100%;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--wa-accent-soft);color:var(--wa-text-2);font-size:13px;font-weight:400;line-height:1.5;white-space:normal;overflow-wrap:anywhere;cursor:default}
+label:has(>.context-help-inline:not([hidden])){flex-wrap:wrap}
+label .help-trigger{float:none}.context-note{font-size:12px;color:var(--muted);padding:10px 0;line-height:1.5}
+
+/* ── 8. Таблицы, списки, журналы ───────────────────────────────────────── */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:8px 10px;text-align:left;background:var(--wa-ink);border-bottom:1px solid var(--wa-line-strong);color:var(--muted);font:600 11px var(--wa-mono);letter-spacing:.12em;text-transform:uppercase}
+td{padding:8px 10px;border-bottom:1px solid var(--wa-row)}tbody tr:hover td{background:var(--hover)}
+.armyAssets,.fleet,.asset-list,.library-list,.equipment-list,.workspace-operations .fleet,.workspace-operations .equipment-list,.workspace-setups .list{background:var(--wa-ink)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r)!important}
+.asset-row,.fleet label,.equipment-row,.workspace-operations .fleet label,.workspace-operations .equipment-row{border-bottom-color:var(--wa-row)!important}
+.asset-row:hover,.fleet label:hover,.equipment-row:hover,.workspace-setups .item:hover,.workspace-operations .fleet label:hover{background:var(--hover)!important}
+.asset-row small,.fleet small,.equipment-row small,.workspace-operations .equipment-row small{color:var(--muted)!important;font-family:var(--wa-mono);font-size:11px}
+.workspace-setups .item,.workspace-setups .editing-box,.workspace-setups .filterbar{background:var(--wa-panel-2)!important;border-color:var(--border)!important}
+pre,#bridgeJournal,#engineJournal{margin:8px 0 14px;padding:12px 14px;background:repeating-linear-gradient(180deg,transparent 0 18px,#ffffff03 18px 37px),var(--wa-ink)!important;border:1px solid var(--border);border-left:2px solid var(--accent);border-radius:var(--wa-r);color:var(--wa-text-2);font:12px/1.55 var(--wa-mono);tab-size:2}
+#engineJournal{border-left-color:var(--wa-warn)}
+
+/* ── 9. Нижняя командная строка ────────────────────────────────────────── */
+.workspace-shell>.bar,.workspace-setups .footer,.workspace-operations .savebar,.footer,.savebar,.bar{border-color:var(--border)!important}
+.workspace-shell>.bar,.workspace-setups .footer,.workspace-operations .savebar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 5%,transparent),transparent 40%),var(--bar)!important;border-top:1px solid var(--wa-accent-line)!important;box-shadow:0 -10px 30px -12px #000c!important;backdrop-filter:blur(8px)}
+.workspace-shell>.bar{display:grid!important;grid-template-columns:1fr auto auto;gap:8px 14px;padding:12px 26px 10px;z-index:12;position:static!important}
+.workspace-shell>.bar>#launchState{font-family:var(--wa-display);letter-spacing:.03em;color:var(--text)}
+.workspace-shell>.bar>#settingHelp{grid-column:1/-1;display:block;min-height:34px;max-height:54px;overflow:auto;color:var(--muted);border-top:1px dashed var(--border);padding-top:7px;font-size:12px;line-height:1.4}
+.workspace-operations .operations-help,.workspace-setups .setups-help{display:block;border-top:1px dashed var(--border);padding-top:6px;min-height:30px;font-size:12px;color:var(--muted)}
+.workspace-operations .operations-help{max-width:1444px;margin:8px auto 0}
+.workspace-setups .footer{flex-wrap:wrap}.workspace-setups .setups-help{flex-basis:100%}
+
+/* ── 10. Оболочка центра и встроенные окна (раскладка) ─────────────────── */
+body>main{max-width:1560px;padding:20px 26px 150px}
+.workspace-shell{height:100dvh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.workspace-shell>main{height:100%;min-height:0;overflow:auto;padding-bottom:24px!important;width:100%}
+.workspace-shell[data-workspace-tab=setups],.workspace-shell[data-workspace-tab=operations],.workspace-shell[data-workspace-tab=missions]{grid-template-rows:minmax(0,1fr)}
+body[data-workspace-tab=maps]>main,body[data-workspace-tab=setups]>main,body[data-workspace-tab=operations]>main{max-width:none;padding:16px 20px 130px}
+body[data-workspace-tab=maps] #message:empty{display:none}
+body[data-workspace-tab=setups]>.bar,body[data-workspace-tab=operations]>.bar,.workspace-shell[data-workspace-tab=missions]>.bar{display:none!important}
+#designerFrame,#setupsFrame,#operationsFrame{display:block;width:100%;height:calc(100dvh - 280px);min-height:560px;border:1px solid var(--border);border-radius:var(--wa-r-lg);background:var(--bg);box-shadow:var(--wa-shadow)}
+.workspace-shell #designerFrame{height:calc(100dvh - 340px);min-height:430px}
+.workspace-shell[data-workspace-tab=maps]>main{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);overflow:hidden;padding-top:10px!important;padding-bottom:10px!important}
+.workspace-shell[data-workspace-tab=maps]>main>header{min-height:44px;margin-bottom:8px;padding:8px 16px}
+.workspace-shell[data-workspace-tab=maps]>main>header p{display:none}
+.workspace-shell[data-workspace-tab=maps] .app-tabs{position:static;margin-bottom:6px}
+.workspace-shell[data-workspace-tab=maps] .app-tabs button{min-height:36px;padding-top:6px;padding-bottom:6px}
+.workspace-shell[data-workspace-tab=maps] #message{margin:4px 0 6px}
+.workspace-shell[data-workspace-tab=maps] #mapPresetsPanel{display:flex;flex-direction:column;min-height:0}
+.workspace-shell[data-workspace-tab=maps] #designerFrame{height:100%;min-height:0;flex:1}
+.workspace-shell[data-workspace-tab=maps] .designer-intro{font-size:12px;margin:0;padding:6px 0}
+.workspace-shell.map-focus>main>header,.workspace-shell.map-focus #message{display:none!important}
+.workspace-shell.map-focus[data-workspace-tab=maps]>main{grid-template-rows:auto minmax(0,1fr)}
+.map-focus-toggle{font-size:12px;padding:5px 10px;min-height:30px;flex:none}
+#mapPresetsPanel .designer-intro{padding:4px 0 8px;font-size:13px}
+.workspace-shell[data-workspace-tab=setups]>main,.workspace-shell[data-workspace-tab=operations]>main{display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;padding-bottom:12px!important}
+.workspace-shell #setupsPanel,.workspace-shell #operationsPanel{display:flex;flex-direction:column;min-height:0}
+.workspace-shell #setupsFrame,.workspace-shell #operationsFrame{flex:1;height:100%!important;min-height:0}
+.workspace-shell[data-workspace-tab=setups] #message,.workspace-shell[data-workspace-tab=operations] #message,.workspace-shell[data-workspace-tab=missions] #message{display:none!important}
+.workspace-shell[data-workspace-tab=operations]>main>header,.workspace-shell[data-workspace-tab=setups]>main>header{padding:8px 16px;margin-bottom:10px}
+.workspace-shell[data-workspace-tab=operations]>main>header h1,.workspace-shell[data-workspace-tab=setups]>main>header h1{font-size:19px}
+.workspace-shell[data-workspace-tab=operations]>main>header p,.workspace-shell[data-workspace-tab=setups]>main>header p{display:none}
+.workspace-shell[data-workspace-tab=maps]>main>header>div:first-child::before,.workspace-shell[data-workspace-tab=operations]>main>header>div:first-child::before,.workspace-shell[data-workspace-tab=setups]>main>header>div:first-child::before{width:34px;height:34px}
+.setup-nav{max-height:calc(100vh - 110px);overflow:auto}
+.scenario-host>section{display:block!important}.scenario-host .tab-panel{border:0!important;padding:0!important}
+.scenario-host:empty{display:none!important}.scenario-host h3{margin-top:0}.scenario-host label{max-width:720px;margin-top:5px}
+.scenario-host input:not([type=checkbox]),.scenario-host select,.scenario-host textarea{width:100%}
+.scenario-host{padding:20px!important}
+#designScenarioHost .tab-panel,#designResourcesHost .tab-panel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+#designResourcesHost h3{grid-column:1/-1;margin-bottom:0}
+.designed-scenario #mapArmyNotice,.designed-scenario #designerEntry,.designed-scenario [data-scenario-duplicate]{display:none!important}
+.ai-switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;padding:12px!important}
+@media(max-width:1200px){.ai-switch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ai-switch .check{margin:4px 0!important;font-size:13px;align-items:center}
+.ai-switch #vanillaLambsRow{grid-column:1/-1;font-size:12px}
+
+/* ── 11. Редактор карты ────────────────────────────────────────────────── */
+.workspace-editor{height:100dvh;overflow:hidden;display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr)!important}
+.workspace-editor>header{padding:7px 12px;gap:8px;margin:0;min-height:46px}
+.workspace-editor header>strong{font-size:15px;margin-right:auto}
+.workspace-editor #world,.workspace-editor #save,.workspace-editor #openSetups,.workspace-editor #useOpenPreset,.workspace-editor .theme-control{display:none!important}
+.workspace-editor .editor-status{padding:6px 12px;min-height:32px;font-size:12px;gap:10px}
+.workspace-editor .editor-status #summary{margin-left:auto;white-space:nowrap}
+.workspace-editor .save-banner{margin:0;padding:3px 8px;font-size:12px;max-width:60%;max-height:46px;overflow:auto}
+.workspace-editor>.map-controls{position:static!important;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:none;gap:4px;margin:0;padding:7px 10px;border-radius:0;backdrop-filter:none;border:solid var(--border);border-width:1px 0;align-items:center}
+.workspace-editor>.map-controls button{flex:none;white-space:nowrap;padding:7px 10px;font-size:12px;min-height:32px}
+.workspace-editor>main{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(280px,27vw,360px)!important;height:100%;min-height:0;padding:0;max-width:none}
+.workspace-editor aside{padding:10px 14px;min-height:0;border-left:1px solid var(--border)}
+.workspace-editor .editor-tabs{display:flex;gap:2px;position:sticky;top:-10px;z-index:3;padding:6px 0}
+.workspace-editor .editor-tabs button{flex:1;min-width:0;padding:6px 5px;font-size:12px;line-height:1.25;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+.workspace-editor .editor-tabs button[hidden]{display:none!important}
+.workspace-editor .map-hint{display:none}.workspace-editor #quality{display:none}
+.workspace-editor #map{cursor:grab}.workspace-editor #map:active{cursor:grabbing}
+.workspace-editor #helpBox{display:none}.workspace-editor #points{max-height:36vh;overflow:auto}
+.workspace-editor #panel-points>p:first-child{font-size:12px;line-height:1.5}
+.workspace-editor #garrison{border-top:1px solid var(--border);padding-top:6px}
+.workspace-editor.inspector-collapsed>main{grid-template-columns:1fr!important}.workspace-editor.inspector-collapsed aside{display:none}
+aside{background:var(--card)!important;border-color:var(--border)!important}
+.editor-tabs{background:var(--card)!important;border-color:var(--border)!important}
+.editor-tabs button{background:transparent!important;color:var(--muted)!important;font-size:12px;letter-spacing:.03em}
+.editor-tabs button:hover:not(:disabled){color:var(--text)!important;background:var(--hover)!important}
+.editor-tabs button[aria-selected=true]{box-shadow:inset 0 -2px var(--accent)}
+.map-controls{background:var(--wa-ink)!important}
+.map-controls button{background:color-mix(in srgb,var(--wa-ink) 92%,transparent)!important;font-size:12px}
+#viewport{background:var(--wa-ink)!important}
+#selectionInfo{background:var(--wa-panel-2)!important;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--wa-r)!important}
+#quality,#mapCoordinates,.map-legend{background:color-mix(in srgb,var(--wa-ink) 90%,transparent)!important;border:1px solid var(--border)!important;border-radius:2px!important;color:var(--text)!important;font:11px/1.5 var(--wa-mono)!important;backdrop-filter:blur(6px)}
+.workspace-editor #mapCoordinates{bottom:12px;left:12px;padding:3px 8px}
+.workspace-editor .map-legend{bottom:12px;right:12px;padding:5px 8px;gap:9px}
+
+/* ── 12. Сетапы сторон ─────────────────────────────────────────────────── */
+.workspace-setups>.top{padding:10px 18px}.workspace-setups>.top .back{display:none}
+.workspace-setups main{padding-bottom:100px}
+.workspace-setups .footer{box-shadow:none}
+
+/* ── 13. Конструкторы операций ─────────────────────────────────────────── */
+.workspace-operations{--line:var(--border);--blue:var(--wa-west);--red:var(--wa-east)}
+.workspace-operations>header{padding:16px 24px;border-bottom:1px solid var(--border);border-top:2px solid var(--accent);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 45%),var(--card)!important}
+.workspace-operations>header h1{margin:6px 0 4px}
+.workspace-operations>header p{font-size:13px;margin:4px 0 8px}
+.workspace-operations>header .actions{gap:8px;margin-top:6px}
+.workspace-operations .capability{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.workspace-operations>main{padding:18px 24px 80px;max-width:1560px}
+.workspace-operations .savebar{padding:12px 24px;margin:20px -24px -80px}
+.workspace-operations .tabs,.workspace-operations .bar{gap:8px}
+.workspace-operations .saved article{border-top:2px solid var(--wa-line-strong)!important}
+.workspace-operations #map,#map:is(canvas){background:var(--wa-ink)!important;border:1px solid var(--border);border-radius:var(--wa-r)!important}
+.operations-embedded>header{padding:10px 16px 10px 62px!important}
+.operations-embedded>header::before{left:14px!important;top:12px!important;width:36px!important;height:36px!important}
+.operations-embedded>header h1{font-size:19px;margin:4px 0 6px}
+.operations-embedded>header>p,.operations-embedded>header .capability{display:none}
+.operations-embedded>header .eyebrow{font-size:10px}.operations-embedded>header .bar{margin:0}
+.operations-embedded .template-link{font-size:12px;padding:5px 9px!important;min-height:28px}
+.operations-embedded>main{padding:12px 16px 30px!important}
+.operations-embedded .tabs{margin-bottom:14px;padding:4px}
+.operations-embedded .tabs button{font-size:12px;min-height:32px;padding:6px 10px}
+.operations-embedded .savebar{margin:16px -16px -30px!important;padding:8px 12px!important}
+.operations-embedded .savebar .actions{padding:0;gap:6px}
+.operations-embedded .savebar button{font-size:12px;min-height:32px}
+.operations-embedded #status{padding:8px 12px;margin-bottom:12px}
+.operations-embedded .bar{margin-bottom:12px}.operations-embedded .operations-help{min-height:24px}
+
+/* ── 13a. Смежный штаб MACS ───────────────────────────────────────── */
+.workspace-shell[data-workspace-tab=jevluna]{grid-template-rows:minmax(0,1fr)}
+.workspace-shell[data-workspace-tab=jevluna]>.bar,.workspace-shell[data-workspace-tab=jevluna] #message{display:none!important}
+.workspace-shell[data-workspace-tab=jevluna]>main{display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;max-width:none;padding:16px 20px 12px!important}
+.workspace-shell[data-workspace-tab=jevluna]>main>header{padding:8px 16px;margin-bottom:10px}
+.workspace-shell[data-workspace-tab=jevluna]>main>header h1{font-size:19px}
+.workspace-shell[data-workspace-tab=jevluna]>main>header p{display:none}
+.workspace-shell[data-workspace-tab=jevluna]>main>header>div:first-child::before{width:34px;height:34px}
+#jevlunaPanel{display:flex;flex-direction:column;gap:10px;min-height:0}
+.jevluna-bar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,var(--wa-accent-soft),transparent 55%),var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--wa-r-lg);box-shadow:var(--wa-shadow)}
+.jevluna-bar .actions{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.jevluna-title{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.jevluna-title .eyebrow{flex-basis:100%}
+.jevluna-title strong{font:600 17px var(--wa-display);letter-spacing:.1em;text-transform:uppercase}
+.jevluna-state{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid var(--border);border-radius:2px;background:var(--wa-ink);color:var(--muted);font:600 11px var(--wa-mono);letter-spacing:.1em;text-transform:uppercase}
+.jevluna-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.jevluna-state[data-state=online]{color:var(--success-text);border-color:color-mix(in srgb,var(--wa-ok) 45%,transparent);background:var(--success-bg)}
+.jevluna-state[data-state=online]::before{box-shadow:0 0 8px currentColor}
+.jevluna-state[data-state=pending]{color:var(--pending-text);border-color:color-mix(in srgb,var(--wa-warn) 45%,transparent);background:var(--pending-bg)}
+.jevluna-state[data-state=other]{color:var(--error-text);border-color:color-mix(in srgb,var(--wa-danger) 45%,transparent)}
+.jevluna-note{margin:0;padding:0 2px;font-size:12px;line-height:1.5}
+#jevlunaFrame{flex:1;width:100%;min-height:0;border:1px solid var(--border);border-radius:var(--wa-r-lg);background:var(--wa-ink);box-shadow:var(--wa-shadow);display:block}
+#jevlunaFrame[hidden]{display:none!important}
+#jevlunaPanel:has(#jevlunaFrame[hidden])::after{content:"Центр MACS не открыт";flex:1;min-height:220px;display:flex;align-items:center;justify-content:center;padding:120px 16px 0;text-align:center;border:1px dashed var(--wa-line-strong);border-radius:var(--wa-r-lg);background:var(--wa-emblem) center calc(50% - 30px)/72px no-repeat,repeating-linear-gradient(135deg,transparent 0 14px,var(--wa-accent-soft) 14px 15px),var(--wa-ink);color:var(--muted);font:600 12px var(--wa-mono);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+
+/* Переключатель «Командование: MACS» в редакторах операций. */
+.jevluna-toggle{display:flex!important;gap:10px;align-items:flex-start!important;margin:14px 0!important;padding:10px 12px;border:1px solid var(--border);border-left:3px solid var(--wa-line-strong);border-radius:var(--wa-r);background:var(--wa-panel-2);cursor:pointer;font-size:13px;line-height:1.5;color:var(--muted)}
+.jevluna-toggle input{margin-top:3px}
+.jevluna-toggle b{font-family:var(--wa-display);letter-spacing:.03em;color:var(--text)}
+.jevluna-toggle:has(input:checked){border-left-color:var(--accent);background:linear-gradient(90deg,var(--wa-accent-soft),transparent 70%),var(--wa-panel-2)}
+
+/* ── 14. Библиотека миссий и DevMode ───────────────────────────────────── */
+.mission-brief{position:relative;display:flex;justify-content:space-between;gap:20px;padding:20px 24px;margin:14px 0;background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%),var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--wa-r-lg);box-shadow:var(--wa-shadow)}
+.mission-brief h2{font-size:26px;margin:8px 0;letter-spacing:.04em}.mission-brief p{margin:0;max-width:700px}
+.brief-code{align-self:start;padding:8px 10px;border:1px solid var(--wa-line-strong);background:var(--wa-ink);color:var(--accent);font:11px var(--wa-mono);letter-spacing:.14em;white-space:nowrap}
+.mission-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.mission-modes button{display:flex;flex-direction:column;align-items:start;gap:8px;min-width:0;padding:13px 14px!important;text-align:left;border-top:2px solid var(--wa-line-strong)!important}
+.mission-modes button small{color:var(--accent);font:10px var(--wa-mono);letter-spacing:.16em}
+.mission-modes strong{font-size:16px;font-weight:600;letter-spacing:.03em}
+.mission-modes span{font-size:12px;line-height:1.5;color:var(--muted);font-family:var(--wa-font);letter-spacing:0}
+.mission-modes button[aria-pressed=true]{background:linear-gradient(color-mix(in srgb,var(--accent) 14%,transparent),color-mix(in srgb,var(--accent) 4%,transparent))!important;border-color:var(--accent)!important}
+.mission-library{padding:24px}.mission-library-head{display:flex;justify-content:space-between;align-items:center;gap:16px}.mission-library-head h2{margin:8px 0 12px}
+.mission-search{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;max-width:900px}
+.mission-search label{display:block}.mission-search input,.mission-search select{display:block;width:100%;margin-top:6px}.mission-search .help-trigger{display:inline-flex;margin-top:0}
+.mission-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.mission-card{display:flex;flex-direction:column;align-items:start;gap:8px;min-width:0;padding:18px 20px;border-top:2px solid var(--wa-line-strong)!important}
+.mission-card:hover{border-color:var(--wa-line-strong)!important;border-top-color:var(--accent)!important}
+.mission-card small{color:var(--accent);font:10px var(--wa-mono);letter-spacing:.14em}
+.mission-card h3{font-size:18px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}
+.mission-card p{font-size:12px;line-height:1.5;margin:0}.mission-card .mission-world{color:var(--wa-text-2);font-family:var(--wa-mono)}
+.mission-card button{margin-top:auto;padding-top:9px}.mission-card button:first-of-type{margin-top:15px}
+#missionCount,#missionLibraryStatus{font-size:12px;color:var(--muted);line-height:1.5;font-family:var(--wa-mono)}#missionLibraryStatus{margin:20px 0 0}
+.devmode-panel{max-width:1100px;margin:18px auto}.devmode-features{display:grid;gap:12px;margin:18px 0}
+.devmode-feature{display:flex;align-items:start;gap:14px;padding:16px 18px;border:1px solid var(--border);border-left:3px solid var(--wa-warn);background:var(--wa-panel-2);border-radius:var(--wa-r-lg);cursor:pointer}
+.devmode-feature:has(input:checked){background:linear-gradient(90deg,#f3b94d14,transparent 60%),var(--wa-panel-2)}
+.devmode-feature input{margin:4px 0;width:20px;height:20px;flex:none}.devmode-feature>span{display:grid;gap:8px}.devmode-feature strong{color:var(--text);font-family:var(--wa-display);letter-spacing:.03em}
+.devmode-feature small{color:var(--wa-warn);font:11px var(--wa-mono);text-transform:uppercase;letter-spacing:.12em}
+.devmode-feature:has(input:disabled){opacity:.65}.devmode-note{border-top:1px solid var(--border);padding-top:16px}#devModeStatus{min-height:28px;color:var(--accent);font-family:var(--wa-mono)}
+
+/* ── 15. Адаптивность ──────────────────────────────────────────────────── */
+@media(max-width:1100px){.app-tabs{overflow-x:auto}.app-tabs button{flex:none}.mission-modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){body>main{padding:16px 16px 160px}.setup-workspace{grid-template-columns:170px minmax(0,1fr)}.summary-facts{max-width:100%;padding-left:0;border-left:0}#designScenarioHost .tab-panel,#designResourcesHost .tab-panel{grid-template-columns:1fr}.workspace-editor>main{grid-template-columns:minmax(0,1fr) 290px!important}}
+@media(max-width:700px){
+ .setup-workspace{grid-template-columns:1fr}.setup-nav{position:static;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.setup-nav button{padding:8px!important;grid-template-columns:26px minmax(0,1fr)}
+ .workspace-shell>.bar{padding:10px 12px;grid-template-columns:1fr 1fr}.workspace-shell>.bar>#launchState{grid-column:1/-1}
+ header .header-tools .tag{display:none}.workspace-shell>main>header{flex-wrap:wrap}
+ .workspace-shell>main>header{padding:12px 14px}
+ header h1{font-size:19px;letter-spacing:.06em}
+ body>main>header>div:first-child:not(.eyebrow)::before,body>header>div:first-child:not(.eyebrow)::before{width:40px;height:40px}
+ body>header:has(>.eyebrow){padding-left:70px!important}body>header:has(>.eyebrow)::before{left:14px;top:16px;width:42px;height:42px}
+ .ai-switch{grid-template-columns:1fr}
+ .workspace-shell #designerFrame{height:calc(100dvh - 330px);min-height:620px}
+ .workspace-shell[data-workspace-tab=maps]>main{overflow:auto}.workspace-shell[data-workspace-tab=maps] #designerFrame{min-height:620px}
+ .workspace-shell[data-workspace-tab=jevluna]>main{overflow:auto;padding:12px 12px 12px!important}#jevlunaFrame{flex:none;height:720px}
+ .workspace-editor>main{grid-template-columns:1fr!important;grid-template-rows:minmax(240px,55%) 1fr}.workspace-editor aside{border-left:0;border-top:1px solid var(--border)}.workspace-editor .map-legend{max-width:60%}
+ .mission-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mission-search{grid-template-columns:1fr}.mission-library{padding:16px}.mission-brief{padding:18px}.mission-brief h2{font-size:22px}.brief-code{display:none}.mission-library-head{flex-wrap:wrap}.mission-list{grid-template-columns:1fr}
+ .workspace-operations>header{padding:14px 16px}.workspace-operations>main{padding:14px 14px 80px}.workspace-operations .savebar{margin:20px -14px -80px;padding:10px 14px}
+ .card>h2:first-child,.card>h2:first-of-type{font-size:14px}
+}
+@media(max-width:480px){
+ .app-tabs button{padding:6px 10px;font-size:12px;letter-spacing:.04em}.app-tabs button::before{display:none}
+ .setup-nav{grid-template-columns:1fr}
+ .mission-modes{grid-template-columns:1fr}
+ .workspace-shell>.bar{grid-template-columns:1fr 1fr;gap:6px 8px;padding:8px 10px}.workspace-shell>.bar button{width:100%;min-height:34px;padding:6px 8px;font-size:12px}
+ .workspace-shell>.bar>#launchState{font-size:12px}.workspace-shell>.bar>#settingHelp{min-height:0;max-height:36px;padding-top:4px;font-size:11px}
+ .workspace-operations .row{grid-template-columns:1fr}
+ .tabs{flex-wrap:nowrap;overflow-x:auto}.tabs button{flex:none;white-space:nowrap}
+ .card,.scenario-host{padding:14px!important}
+ .launch-summary{padding:14px}
+ body>header:has(>.eyebrow){padding-left:16px!important;padding-top:58px!important}body>header:has(>.eyebrow)::before{top:12px;width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){button,details>summary::before{transition:none}button:active:not(:disabled){transform:none}}
+
+</style>
+<!-- military-ui:end -->
+<!-- motion-ui:start -->
+<style>
+/* motion-ui (02.11.2026): modern motion layer over military.css for every page of the centre.
+ * Embedded as the <!-- motion-ui --> block right after <!-- military-ui -->; colours come from the theme
+ * tokens, so all seven colour themes keep working. Respects prefers-reduced-motion. */
+:root{--wa-ease:cubic-bezier(.2,.8,.2,1);--wa-glow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 8px 28px color-mix(in srgb,var(--accent) 22%,transparent)}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(1200px 600px at 10% -10%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),radial-gradient(900px 500px at 110% 10%,color-mix(in srgb,var(--wa-west,#6f9dff) 7%,transparent),transparent 60%)}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-track{background:transparent}
+button,select,input,textarea,a{transition:background-color .18s,border-color .18s,box-shadow .2s,color .18s,transform .12s var(--wa-ease)}
+button:not(:disabled):hover{box-shadow:var(--wa-glow)}
+button:not(:disabled):active{transform:translateY(1px) scale(.98)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--accent),0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+[role=tab]{position:relative;transition:color .2s,background-color .2s}
+[role=tab]::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .28s var(--wa-ease)}
+[role=tab][aria-selected=true]::after,[role=tab]:hover::after{transform:scaleX(1)}
+.bar{backdrop-filter:blur(12px) saturate(1.25)}
+label.check,.row,.asset-row,.mods-row{transition:background-color .15s,transform .15s var(--wa-ease)}
+label.check:hover,.asset-row:hover{background:var(--hover)}
+details>summary{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+ [role=tabpanel]:not([hidden]){animation:waRise .36s var(--wa-ease) both}
+ .card:not(:has(iframe)){transition:transform .22s var(--wa-ease),box-shadow .22s,border-color .22s}
+ .card:not(:has(iframe)):hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+ details[open]>summary~*{animation:waFade .28s ease both}
+ button.primary,#launch{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;animation:waShine 5s linear infinite}
+ header [class*=emblem],header h1::before{animation:waBreath 4s ease-in-out infinite}
+ .mission-library .card,.preset-card{animation:waRise .4s var(--wa-ease) both}
+ .mission-library .card:nth-child(2n){animation-delay:.04s}.mission-library .card:nth-child(3n){animation-delay:.08s}
+}
+@keyframes waRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes waFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes waShine{from{background-position:130% 0}to{background-position:-130% 0}}
+@keyframes waBreath{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}}
+.wa-fold{margin-top:16px;border:1px solid var(--border);border-radius:var(--wa-r-lg,14px);background:var(--card);padding:10px 14px}
+.wa-fold>summary{font-weight:600;font-family:var(--wa-display);font-size:16px;padding:4px 0}
+</style>
+<!-- motion-ui:end -->
+<header><a class="back" href="/">← Центр запуска</a><strong>Редактор карты</strong><select id="world" aria-label="Карта"></select><button id="openSetups" type="button">Сетапы сторон ↗</button><button id="save" class="primary" title="Ctrl+S — сохранить то, что сейчас открыто, с проверкой записи">Сохранить карту</button><button id="useOpenPreset" type="button" hidden>Использовать этот пресет в игре</button><button id="reset" class="danger">Сбросить настройки карты</button><button id="undoReset" hidden>Отменить сброс</button></header><div class="editor-status"><span id="status" role="status">Загрузка карты…</span><span id="saveBanner" class="save-banner" role="alert" hidden></span><span id="summary"></span><label class="theme-control" for="themeSelect">Цвет страницы<select id="themeSelect"><option value="blue">Синяя</option><option value="green">Зелёная</option><option value="purple">Фиолетовая</option><option value="amber">Янтарная</option><option value="red">Красная</option><option value="graphite">Графитовая</option><option value="light">Светлая</option></select></label></div>
+<main><section id="viewport"><svg id="map" xmlns="http://www.w3.org/2000/svg"><g id="drawing"></g></svg><div class="map-controls"><button id="zoomIn" aria-label="Приблизить">＋</button><button id="zoomOut" aria-label="Отдалить">−</button><button id="fit">Вся карта</button><button id="panTool">Перемещать / выбирать</button><button id="sectorTool">＋ Сектор</button><button id="baseTool">＋ База</button><button id="spawnTool">＋ Спавн</button><button id="undoEdit" title="Ctrl+Z — отменить правку" disabled>↶ Отменить</button><button id="redoEdit" title="Ctrl+Shift+Z — повторить правку" disabled>↷ Повторить</button><button id="vectorToggle" title="Дороги, дома и стены из файла карты">Улицы и здания</button></div><div class="map-hint" id="mapHint">Перемещайте карту и выберите точку</div><div id="mapCoordinates"></div><div class="map-legend" aria-label="Стороны конфликта"><span><i class="side-dot side-blue"></i>Синие</span><span><i class="side-dot side-red"></i>Красные</span><span id="greenLegend"><i class="side-dot side-green"></i>Зелёные · гарнизоны</span></div><div id="quality"></div></section><aside>
+<nav class="editor-tabs" role="tablist" aria-label="Разделы редактора"><button type="button" role="tab" aria-controls="panel-presets" data-tab="presets">★ Пресеты карт</button><button type="button" role="tab" aria-controls="panel-scenario" data-tab="scenario">Сценарий</button><button type="button" role="tab" aria-controls="panel-armies" data-tab="armies">Армии · 3 стороны</button><button type="button" role="tab" aria-controls="panel-points" data-tab="points">Точки и гарнизоны</button><button type="button" role="tab" aria-controls="panel-start" data-tab="start">Стартовая техника</button><button type="button" role="tab" aria-controls="panel-resources" data-tab="resources">Ресурсы и лимиты</button><button type="button" role="tab" aria-controls="panel-llm" data-tab="llm">LLM гарнизонов</button><button type="button" role="tab" aria-controls="panel-background" data-tab="background">Фон карты</button></nav><section class="tab-panel" role="tabpanel" id="panel-presets" data-panel="presets">
+<details class="help" id="helpBox" open><summary>Как сохранить карту — 3 шага</summary><ol>
+<li><b>Выберите</b> пресет из списка ниже (кнопка «Открыть») или начните с рабочей карты.</li>
+<li><b>Измените</b> карту: базы, секторы и гарнизоны — во вкладке «Точки и гарнизоны», остальное — в соседних вкладках.</li>
+<li><b>Сохраните</b> кнопкой «Сохранить…» вверху (или Ctrl+S). Зелёная строка «Сохранено и проверено» значит, что файл записан и перечитан с диска. Чтобы играть на пресете — «Использовать в игре».</li></ol></details>
+<div class="editing-box"><span>Сейчас открыто:</span><strong id="editingName">Рабочая карта</strong><span id="editingNote" class="meta"></span> <span id="dirtyFlag" class="dirty-flag" hidden>● есть несохранённые изменения</span></div>
+<div class="save-actions"><button id="editWorking" type="button" title="Открыть карту, которая сейчас используется в игре">Открыть рабочую карту (используется в игре)</button></div>
+<label>Сохранить как новый пресет<input id="mapPresetName" maxlength="80" placeholder="Название, например «Сидней — штурм с моря»"></label><button id="saveMapPreset" type="button">＋ Сохранить как новый пресет</button>
+<h3>Сохранённые пресеты <span id="presetCount" class="meta"></span></h3>
+<label>Поиск<input id="presetFilter" placeholder="Название, карта или сценарий"></label>
+<label><input type="checkbox" id="presetOnlyWorld" style="width:auto" checked> Только для выбранной карты</label>
+<div id="presetRows"></div>
+</section><section class="tab-panel" role="tabpanel" id="panel-scenario" data-panel="scenario" hidden><label>Название сценария<input id="title" maxlength="100"></label>
+<label>Режим<select id="mode"><option value="native">Warlords: синие против красных</option><option value="three">NeroAI: три стороны конфликта</option></select></label>
+<label>Зелёная сторона<select id="greenRole"><option value="defender">Обороняет города</option><option value="invader">Третья сторона захвата</option></select></label>
+<label>Роль игрока<select id="playerRole"><option value="commander">Игрок командует своей стороной</option><option value="observer">Только боты · игрок наблюдатель и Зевс</option></select></label><label>Начальная сторона игрока<select id="playerSide"><option value="WEST">Синие</option><option value="EAST">Красные</option><option value="GUER">Зелёные</option></select></label>
+<label><input type="checkbox" id="lethalZones" style="width:auto"> Смертельная зона вне выбранной цели</label>
+</section><section class="tab-panel" role="tabpanel" id="panel-armies" data-panel="armies" hidden><h3>Армии сценария</h3><p>Фракции и техника сохраняются вместе с картой.</p><details class="help"><summary>Роль зелёной стороны</summary><p>В режиме трёх сторон зелёные получают свою базу и каталог покупки; в Warlords они защищают секторы.</p></details><label>Синие — фракция<select id="armyWestFaction"></select></label><label>Красные — фракция<select id="armyEastFaction"></select></label><label>Зелёные — фракция<select id="armyGreenFaction"></select></label><label>Каталог техники стороны<select id="armySide"><option value="west">Синие</option><option value="east">Красные</option><option value="green">Зелёные</option></select></label><label>Готовый сетап выбранной стороны<select id="armySetupPick"></select></label><div class="actions"><button id="armySetupApply">Применить сетап</button><button id="armySetupRefresh">Обновить</button></div><div class="actions"><button id="armyClearAssets">Снять выбор техники</button><button id="armyClearInfantry">Снять выбор пехоты</button><button id="armyClearAll">Очистить сторону</button></div><label>Сохранить сторону как сетап<input id="armySetupName" maxlength="80" placeholder="Название сетапа"></label><button id="armySetupSave">Сохранить как сетап</button><p id="armyInfantrySummary"></p><div class="point-filters"><label>Категория<select id="armyKind"><option value="">Все категории</option><optgroup label="Бронетехника"><option value="MBT">Танки</option><option value="LIGHT_TANK">Лёгкие танки</option><option value="TD">Колёсные танки и ИТ</option><option value="IFV">БМП</option><option value="APC">БТР</option></optgroup><optgroup label="Колёсная"><option value="MRAP">Бронеавтомобили (MRAP)</option><option value="CAR">Автомобили</option><option value="TRUCK">Грузовики и снабжение</option></optgroup><optgroup label="Огневая поддержка"><option value="ARTY">Артиллерия и РСЗО</option><option value="AA">ПВО</option><option value="STATIC">Стационарное оружие</option></optgroup><optgroup label="Авиация и флот"><option value="HELI_ATTACK">Ударные вертолёты</option><option value="HELI_TRANSPORT">Транспортные вертолёты</option><option value="PLANE_FIGHTER">Истребители</option><option value="PLANE_CAS">Штурмовики</option><option value="PLANE_BOMBER">Бомбардировщики</option><option value="PLANE_TRANSPORT">Транспортные самолёты</option><option value="PLANE">Самолёты (прочие)</option><option value="UAV">Беспилотники</option><option value="BOAT">Катера и корабли</option></optgroup></select></label><label>Показывать<select id="armyShow"><option value="all">Вся техника</option><option value="selected">Выбранная</option></select></label></div><label>Найти технику<input id="armySearch" type="search" placeholder="Название, класс или мод"></label><p id="armyStatus"></p><div id="armyRows" class="army-list"></div><div class="actions"><button id="armyPrev">Назад</button><span id="armyPage"></span><button id="armyNext">Далее</button></div><p>Список и цены пехоты берутся из настроек запуска при открытии карты и сохраняются в её армии.</p></section><section class="tab-panel" role="tabpanel" id="panel-points" data-panel="points"><p>Перетащите точку, чтобы переместить её. Пробел + мышь — сдвиг карты. Shift — добавить несколько точек подряд. Esc — выбор.</p>
+<label>Добавить на карту<select id="tool"><option value="select">Выбрать точку</option><option value="bases">Главную базу</option><option value="sectors">Цель захвата</option><option value="spawns">Дополнительный спавн</option></select></label>
+<label>Сторона точки<select id="side"><option value="WEST">Синие</option><option value="EAST">Красные</option><option value="GUER">Зелёные</option></select></label>
+<label>Название точки<input id="name" maxlength="80"></label><label>Радиус, м<input id="radius" type="number" min="30" max="1500" value="200"></label>
+<div id="garrison"><h3>Гарнизон выбранного сектора</h3><label>Пехота (экипажи отдельно)<input id="infantry" type="number" min="0" max="60" value="12"></label><label>Количество машин<input id="vehicles" type="number" min="0" max="8" value="0"></label><label>Поиск наземной техники<input id="vehicleSearch"></label><select id="vehicleClasses" multiple size="6" aria-label="Техника гарнизона"></select></div>
+<p id="selectionInfo">Выберите точку на карте или в списке.</p><div class="coordinates"><label>X, м<input id="pointX" type="number" min="0" step="1"></label><label>Y, м<input id="pointY" type="number" min="0" step="1"></label></div><div class="actions"><button id="focusPoint">Показать точку</button></div><button id="apply">Применить к точке</button> <button id="remove">Удалить точку</button><label>Поиск точки<input id="pointSearch" placeholder="Название базы или города"></label><div class="point-filters"><select id="pointSideFilter" aria-label="Фильтр стороны точек"><option value="">Все стороны</option><option value="WEST">Синие</option><option value="EAST">Красные</option><option value="GUER">Зелёные</option></select><select id="pointTypeFilter" aria-label="Фильтр типа точек"><option value="">Все точки</option><option value="bases">Базы</option><option value="sectors">Секторы</option><option value="spawns">Спавны</option></select></div><div id="points"></div>
+</section><section class="tab-panel" role="tabpanel" id="panel-start" data-panel="start" hidden><h3>Стартовая техника</h3><label>Сторона<select id="startSide"><option value="WEST">Синие</option><option value="EAST">Красные</option><option value="GUER">Зелёные</option></select></label><input id="startSearch" placeholder="Поиск техники"><select id="startClass" aria-label="Стартовая техника"></select><label>Количество<input id="startCount" type="number" min="1" max="5" value="1"></label><button id="addStart">Добавить</button><div id="startList"></div>
+</section><section class="tab-panel" role="tabpanel" id="panel-resources" data-panel="resources" hidden><h3>Ресурсы сценария</h3><label>Лимит NPC (новые гарнизоны, старт и режим трёх сторон)<input id="maxNPCs" type="number" min="1" step="1" value="160"></label><label>Общий лимит техники<input id="maxVehicles" type="number" min="1" step="1" value="32"></label><label>Стартовые CP<input id="startCP" type="number" min="0" max="50000" value="6000"></label><label>Доход сектора CP/мин<input id="income" type="number" min="0" max="1000" value="100"></label><label>Фракция зелёной стороны<select id="greenFaction"></select></label></section><section class="tab-panel" role="tabpanel" id="panel-llm" data-panel="llm" hidden><h3>LLM для атакуемых гарнизонов</h3><label><input id="gEnabled" type="checkbox" style="width:auto"> Включить управление</label><label>Маршрут<select id="gRoute"><option value="shared">Общая LLM</option><option value="separate">Отдельная LLM гарнизонов</option></select></label><label>Узел<select id="gNode"></select></label><label>Модель<input id="gModel" maxlength="200"></label><label>Одновременно управляемых групп<input id="gLimit" type="number" min="1" max="8" value="4"></label><label>Инструкция гарнизонам<textarea id="gInstructions" maxlength="2000" rows="5"></textarea></label>
+</section><section class="tab-panel" role="tabpanel" id="panel-background" data-panel="background" hidden><h3>Карта из установленных файлов</h3><p>Спутниковые фрагменты собираются один раз. В обзоре показывается вся карта; при увеличении подгружаются подробные фрагменты. Подготовленные карты открываются сразу после выбора. Разрешение зависит от исходных текстур каждого мода.</p><label><input type="checkbox" id="vectorLayer" style="width:auto" checked> Улицы и здания из файла карты (резкие при любом увеличении)</label><label>Источник фона<select id="backgroundSource"><option value="satellite">Спутниковая карта из файлов</option><option value="imported">Импортированная карта / экспорт из игры</option></select></label><button id="buildBackground">Собрать фон из файлов выбранной карты</button><h3>Топографическая карта из Arma</h3><p>Один раз загрузите нужную карту с обновлённым NeroAI и выполните в отладочной консоли на сервере:<br><code>[] spawn NeroAI_fnc_exportMap;</code><br>После сообщения об окончании экспортирования импортируйте рельеф, дороги и здания. Экспорт работает порциями; не запускайте его во время боя. Векторные дороги и здания сохраняют чёткость при увеличении.</p><button id="importSurvey">Импортировать экспорт из игры</button><h3>Изображение карты</h3><p>Загрузите изображение полной карты PNG/JPEG. Оно должно покрывать весь квадрат местности, без рамок. Масштаб координат задаёт установленная карта. Пока изображения нет, показываются только известные населённые пункты — это схема, а не подробная топографическая карта.</p><input id="image" type="file" accept="image/png,image/jpeg"><button id="upload">Использовать изображение</button>
+</section></aside></main>
+<script src="/side-setup-client.js"></script><script>
+/* Appearance is local to this browser; gameplay presets remain untouched. */
+const NERO_THEMES={"blue":["#0d121b","#151e2b","#2a384d","#83aaff","#9badc5"],"green":["#101913","#19291e","#36513c","#91d3a5","#a6bcac"],"purple":["#17121e","#251c32","#49355e","#c6a1f2","#b6a8c6"],"amber":["#1b1710","#2b2418","#53462e","#edc479","#c5b69b"],"red":["#1c1214","#2d1c20","#58353c","#efa2a9","#c5a8ae"],"graphite":["#121416","#202326","#42474c","#b5c0cc","#abb4bc"],"light":["#f2f4f6","#ffffff","#ced5dd","#35577c","#596979"]};
+function setColorTheme(name,persist=true){if(!Object.hasOwn(NERO_THEMES,name))name='blue';const root=document.documentElement;if(!root?.style)return;const [bg,card,border,accent,muted]=NERO_THEMES[name],light=name==='light';const vars={bg,card,border,accent,muted,text:light?'#202a35':'#edf1f5',input:light?'#f7f9fb':bg,hover:light?'#e0e7ee':card,'accent-hover':light?'#456d96':accent,'on-accent':light?'#ffffff':'#101820',bar:light?'#ffffffed':bg+'ed','success-bg':light?'#deefe4':'#24483e','success-text':light?'#216340':'#98e5c5','pending-bg':light?'#fff0ce':'#513e24','pending-text':light?'#765115':'#ffe0a8','error-text':light?'#a33032':'#ffb4aa'};for(const [k,v] of Object.entries(vars))root.style.setProperty('--'+k,v);root.style.colorScheme=light?'light':'dark';root.dataset.theme=name;const select=document.getElementById('themeSelect');if(select)select.value=name;if(persist){try{localStorage.setItem('neroai-color-theme',name);}catch{}}}
+(function(){let saved='blue';try{saved=localStorage.getItem('neroai-color-theme')||'blue';}catch{}setColorTheme(saved,false);const select=document.getElementById('themeSelect');if(select)select.addEventListener('change',()=>setColorTheme(select.value));if(typeof window!=='undefined')window.addEventListener('storage',e=>{if(e.key==='neroai-color-theme')setColorTheme(e.newValue||'blue',false);});})();
+
+const SESSION='__SESSION_TOKEN__',by=id=>document.getElementById(id)||(window.parent!==window?window.parent.document.getElementById('editor-'+id):null);let API_SESSION=SESSION;let worlds,catalog,state,design,selected=null,view,down;let dirty=false,resetBackup=null;
+const colors={WEST:'#68aaff',EAST:'#ff706c',GUER:'#6de09c'};
+async function renewSession(){let response;try{response=await fetch('/',{cache:'no-store'});}catch{throw Error('Панель NeroAI недоступна. Запустите ярлык NeroAI Control Center и повторите действие.');}if(!response.ok)throw Error('Не удалось восстановить сессию панели.');const text=await response.text(),match=/const SESSION=["']([a-f0-9]{48})["']/.exec(text);if(!match)throw Error('Не удалось восстановить сессию панели.');API_SESSION=match[1];}
+async function api(url,data,retried=false){let r;try{r=await fetch(url,{method:data?'POST':'GET',headers:{'x-nero-session':API_SESSION,'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});}catch{throw Error('Нет связи с локальной панелью NeroAI. Запустите ярлык NeroAI Control Center. Если карта ещё не сохранена, оставьте это окно открытым до восстановления связи.');}const j=await r.json();if(r.status===403&&!retried&&String(j.error).includes('Сессия панели устарела')){await renewSession();return api(url,data,true);}if(!r.ok)throw Error(j.error);return j;}
+function options(el,rows){el.replaceChildren(...rows.map(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;}));}
+function currentWorld(){return worlds.find(w=>w.id===design.world);}
+function assetOptions(){const num={WEST:1,EAST:0,GUER:2}[by('side').value],q=by('vehicleSearch').value.toLowerCase();const chosen=selected?.vehicleClasses||[];options(by('vehicleClasses'),catalog.assets.filter(a=>a.side===num&&['CAR','APC','TANK','STATIC'].includes(a.kind)&&(chosen.includes(a.class)||[a.label,a.mod].join(' ').toLowerCase().includes(q))).sort((a,b)=>Number(chosen.includes(b.class))-Number(chosen.includes(a.class))).slice(0,150).map(a=>[a.class,(a.display||a.label)+(a.categoryLabel?' · '+a.categoryLabel:'')+' · '+a.mod.replace(/^@/,'')]));for(const o of by('vehicleClasses').options)o.selected=chosen.includes(o.value);const n={WEST:1,EAST:0,GUER:2}[by('startSide').value],sq=by('startSearch').value.toLowerCase();options(by('startClass'),catalog.assets.filter(a=>a.side===n&&a.kind!=='INFANTRY'&&[a.label,a.mod].join(' ').toLowerCase().includes(sq)).slice(0,150).map(a=>[a.class,(a.display||a.label)+(a.categoryLabel?' · '+a.categoryLabel:'')+' · '+a.mod.replace(/^@/,'')]));}
+function paint(){const w=currentWorld(),svg=by('map'),g=by('drawing');svg.setAttribute('viewBox',view.join(' '));g.replaceChildren();function el(type,attrs,text){const e=document.createElementNS(svg.namespaceURI,type);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;g.append(e);return e;}
+ const s=w.size;el('rect',{x:0,y:0,width:s,height:s,fill:'#173047'});const background=by('backgroundSource').value==='satellite'?w.background:null;
+ if(background){el('image',{href:'/map-background/'+encodeURIComponent(w.id)+'.jpg',x:0,y:0,width:s,height:s,preserveAspectRatio:'none'});
+  const dx=background.strideX,dy=background.strideY,x0=Math.max(0,Math.floor(view[0]/dx)),x1=Math.min(background.columns-1,Math.floor((view[0]+view[2])/dx)),y0=Math.max(0,Math.floor(view[1]/dy)),y1=Math.min(background.rows-1,Math.floor((view[1]+view[3])/dy));
+  if(view[2]<s*.5&&(x1-x0+1)*(y1-y0+1)<=100)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(!(background.missingTiles||[]).includes(x+'_'+y))el('image',{href:'/map-tile/'+encodeURIComponent(w.id)+'/'+x+'/'+y+'.jpg',x:x*dx,y:y*dy,width:Math.min(dx,s-x*dx),height:Math.min(dy,s-y*dy),preserveAspectRatio:'none'});
+ }else{const image=el('image',{href:'/map-image/'+encodeURIComponent(w.id),x:0,y:0,width:s,height:s,preserveAspectRatio:'none'});image.onerror=()=>image.remove();}
+ if(background?.vector)loadVector();drawVector(el,s);
+ const step=s/10;for(let i=0;i<=10;i++){el('path',{d:`M ${i*step} 0 V ${s} M 0 ${i*step} H ${s}`,stroke:'#6b8daa',opacity:.35,'stroke-width':view[2]/900});}
+ for(const l of w.locations.slice(0,300)){el('text',{x:l.position[0],y:s-l.position[1],fill:'#b8c9d9','font-size':view[2]/85},l.name);}
+ for(const type of ['bases','sectors','spawns'])for(const p of design[type]){const x=p.position[0],y=s-p.position[1];if(selected?.id===p.id)el('circle',{cx:x,cy:y,r:Math.max(p.radius,view[2]/100),fill:'none',stroke:'#fff','stroke-width':view[2]/250});el('circle',{cx:x,cy:y,r:p.radius,stroke:colors[p.side],fill:colors[p.side],'fill-opacity':.12,'stroke-width':view[2]/350});el('text',{x,y:y-view[2]/180,fill:colors[p.side],'font-size':view[2]/65},(type==='bases'?'★ ':type==='spawns'?'↗ ':'● ')+p.name);}
+ by('quality').textContent='Координаты: метры Arma · '+w.label+' · '+(background?(background.overviewWidth>=8192?'Обзор 8K · ':'')+(vector&&by('vectorLayer').checked?(view[2]<=VECTOR_SPAN?'улицы и здания из файла карты · ':'приблизьте для улиц и зданий · '):'')+'Спутниковый фон из файлов · подробные фрагменты '+Number(background.detailPixelSize.toFixed(2))+' м/пиксель' + ((background.missingTiles||[]).length?' · участки без исходных изображений показаны однотонным фоном':''):w.hasImage?'Импортированная карта':'Схема населённых пунктов; фон карты ещё не загружен');
+}
+/* 8.10: crisp street-level layer from the terrain file (tools/map-assets/build-vector-map.js).
+ * Drawn as one SVG path per layer for the visible 256 m cells once the view is
+ * narrower than VECTOR_SPAN; stays sharp at any zoom (the satellite source is 1–2 m/px). */
+const VECTOR_SPAN=8000,VECTOR_CELL=2560,VECTOR_STYLE=[['track','#b0966a',null],['road','#dedbd2',null],['main','#ecca78',null],['wall','#d7d7d2',null],['building','#804e40','#3c221c'],['house','#4a4c56','#1c1d22']];
+let vector=null,vectorGrid=null,vectorWorld='';
+async function loadVector(){const w=currentWorld();if(!w||vectorWorld===w.id)return;vectorWorld=w.id;vector=null;vectorGrid=null;try{const r=await fetch('/map-vector/'+encodeURIComponent(w.id)+'.json',{cache:'no-cache'});if(!r.ok||vectorWorld!==w.id)return;const v=await r.json();if(vectorWorld!==w.id||v.world!==w.id)return;vector=v;vectorGrid=new Map();/* shapefile road polylines [n,widthDm,kind,x,y…]: indexed in every cell their bbox touches */
+ const rl=v.layers.roadline||[];for(let i=0;i<rl.length;){const n=rl[i];let ax=Infinity,ay=Infinity,bx=-Infinity,by_=-Infinity;for(let k=0;k<n;k++){const x=rl[i+3+2*k],y=rl[i+4+2*k];ax=Math.min(ax,x);bx=Math.max(bx,x);ay=Math.min(ay,y);by_=Math.max(by_,y);}for(let gx=Math.floor(ax/VECTOR_CELL);gx<=Math.floor(bx/VECTOR_CELL);gx++)for(let gy=Math.floor(ay/VECTOR_CELL);gy<=Math.floor(by_/VECTOR_CELL);gy++){const k=gx+'_'+gy;let c=vectorGrid.get(k);if(!c){c={};vectorGrid.set(k,c);}(c.roadline||(c.roadline=[])).push(i);}i+=3+2*n;}
+ for(const [name,flat] of Object.entries(v.layers)){if(name==='roadline')continue;const step={rail:6,power:4,poi:3}[name]||8;for(let i=0;i<flat.length;i+=step){const k=Math.floor(flat[i]/VECTOR_CELL)+'_'+Math.floor(flat[i+1]/VECTOR_CELL);let c=vectorGrid.get(k);if(!c){c={};vectorGrid.set(k,c);}(c[name]||(c[name]=[])).push(i);}}paint();}catch{}}
+function drawVector(el,s){if(!vector||!vectorGrid||!by('vectorLayer').checked||view[2]>VECTOR_SPAN)return;const cell=VECTOR_CELL/10,xa=Math.floor(view[0]/cell)-1,xb=Math.floor((view[0]+view[2])/cell)+1,ya=Math.floor((s-view[1]-view[3])/cell)-1,yb=Math.floor((s-view[1])/cell)+1,d={};
+ const X=v=>(v/10).toFixed(1),Y=v=>(s-v/10).toFixed(1),seenRoad=new Set(),roadGroups={};
+ for(let gx=xa;gx<=xb;gx++)for(let gy=ya;gy<=yb;gy++){const c=vectorGrid.get(gx+'_'+gy);if(!c)continue;for(const [name,idx] of Object.entries(c)){if(name==='poi')continue;if(name==='roadline'){const f=vector.layers.roadline;for(const i of idx){if(seenRoad.has(i))continue;seenRoad.add(i);const n=f[i],key=f[i+2]+'_'+f[i+1];let p='M'+X(f[i+3])+' '+Y(f[i+4]);for(let k=1;k<n;k++)p+='L'+X(f[i+3+2*k])+' '+Y(f[i+4+2*k]);(roadGroups[key]||(roadGroups[key]=[])).push(p);}continue;}const f=vector.layers[name],parts=d[name]||(d[name]=[]);for(const i of idx){if(name==='rail')parts.push('M'+X(f[i])+' '+Y(f[i+1])+'L'+X(f[i+2])+' '+Y(f[i+3])+'L'+X(f[i+4])+' '+Y(f[i+5]));else if(name==='power')parts.push('M'+X(f[i])+' '+Y(f[i+1])+'L'+X(f[i+2])+' '+Y(f[i+3]));else parts.push('M'+X(f[i])+' '+Y(f[i+1])+'L'+X(f[i+2])+' '+Y(f[i+3])+'L'+X(f[i+6])+' '+Y(f[i+7])+'L'+X(f[i+4])+' '+Y(f[i+5])+'Z');}}}
+ /* real road width in metres = SVG units; tracks under roads under main roads */
+ for(const kind of [2,1,0])for(const [key,parts] of Object.entries(roadGroups))if(key.startsWith(kind+'_'))el('path',{d:parts.join(''),fill:'none',stroke:['#ecca78','#dedbd2','#b0966a'][kind],'stroke-width':Math.max(Number(key.split('_')[1])/10,view[2]/900),'stroke-linecap':'round','stroke-linejoin':'round'});
+ for(const [name,fill,stroke] of VECTOR_STYLE)if(d[name])el('path',{d:d[name].join(''),fill,stroke:stroke||'none','stroke-width':view[2]/2500,'fill-opacity':name==='wall'?.85:.95});
+ if(d.rail)el('path',{d:d.rail.join(''),fill:'none',stroke:'#3c2828','stroke-width':view[2]/700});if(d.power)el('path',{d:d.power.join(''),fill:'none',stroke:'#e6d23c','stroke-width':view[2]/1400});}
+function list(){by('points').replaceChildren();const query=by('pointSearch').value.trim().toLowerCase();for(const type of ['bases','sectors','spawns']){if(by('pointTypeFilter').value&&by('pointTypeFilter').value!==type)continue;const rows=design[type].filter(p=>(!by('pointSideFilter').value||p.side===by('pointSideFilter').value)&&(!query||p.name.toLowerCase().includes(query)));if(!rows.length)continue;const title=document.createElement('h3');title.textContent=({bases:'Главные базы',sectors:'Секторы захвата',spawns:'Дополнительные спавны'})[type]+' · '+rows.length;by('points').append(title);for(const p of rows){const row=document.createElement('div');row.className='point-row';const b=document.createElement('button');b.textContent=p.name+' · '+({WEST:'Синие',EAST:'Красные',GUER:'Зелёные'})[p.side];b.style.color=colors[p.side];b.classList.toggle('current',selected?.id===p.id);b.onclick=()=>choose(p,type);const focus=document.createElement('button');focus.className='locate';focus.textContent='◎';focus.title='Найти на карте';focus.onclick=()=>{choose(p,type);focusSelected();};row.append(b,focus);by('points').append(row);}}
+by('startList').replaceChildren();design.startAssets.forEach((a,i)=>{const b=document.createElement('button');b.textContent=({WEST:'Синие',EAST:'Красные',GUER:'Зелёные'})[a.side]+' · '+(catalog.assets.find(x=>x.class===a.class)?.label||a.class)+' × '+a.count+' — удалить';b.onclick=()=>{design.startAssets.splice(i,1);markDirty();list();};by('startList').append(b);});by('summary').textContent=design.bases.length+' баз · '+design.sectors.length+' секторов · '+design.spawns.length+' спавнов';}
+function choose(p,type){if(selected&&selected!==p){try{applyPoint();}catch(e){by('status').textContent=e.message;return;}}selected=p;selected.type=type;showTab('points');by('pointX').value=p.position[0];by('pointY').value=p.position[1];by('selectionInfo').textContent=({bases:'Главная база',sectors:'Сектор захвата',spawns:'Дополнительный спавн'})[type]+': '+p.name;by('name').value=p.name;by('side').value=p.side;by('radius').value=p.radius;by('infantry').value=p.infantry??12;by('vehicles').value=p.vehicles??0;by('garrison').hidden=type!=='sectors';by('apply').disabled=false;by('remove').disabled=false;by('focusPoint').disabled=false;assetOptions();list();paint();}
+async function load(id){const value=await api('/api/design?world='+encodeURIComponent(id));renderDesign(value);editing={kind:'design'};updateEditing();}
+function renderDesign(value){design=value;initArmies();historyPast=[];historyFuture=[];historyCurrent=null;selected=null;by('apply').disabled=true;by('remove').disabled=true;by('focusPoint').disabled=true;by('selectionInfo').textContent='Выберите точку на карте или в списке.';by('pointX').value='';by('pointY').value='';by('garrison').hidden=true;const w=currentWorld();view=[0,0,w.size,w.size];by('world').value=design.world;by('greenLegend').textContent=design.mode==='three'?'● Зелёные · третья армия':'● Зелёные · гарнизоны';for(const id of ['title','mode','greenRole','playerSide','playerRole'])by(id).value=design[id]??(id==="playerRole"?"commander":design[id]);for(const option of by('playerSide').options)option.disabled=design.mode!=='three'&&option.value==='GUER';by('lethalZones').checked=design.lethalZones;for(const id of ['maxNPCs','maxVehicles','startCP','income'])by(id).value=design[id]??({maxNPCs:160,maxVehicles:32,startCP:6000,income:100}[id]);by('greenFaction').value=design.greenFaction||'rhsgref_faction_cdf_ng';const g=design.garrisonLLM;by('gEnabled').checked=g.enabled;by('gRoute').value=g.route;by('gNode').value=g.node||state.nodes[0]?.id;by('gModel').value=g.model||state.selected.primaryModel;by('gLimit').value=g.limit;by('gInstructions').value=g.instructions;dirty=false;if(by('dirtyFlag'))by('dirtyFlag').hidden=true;sideNames();assetOptions();list();paint();by('status').textContent='Карта загружена.';historyCurrent=structuredClone(collectDesign());historyBase=structuredClone(historyCurrent);historyButtons();}
+function xy(e){const p=by('map').createSVGPoint();p.x=e.clientX;p.y=e.clientY;const w=p.matrixTransform(by('map').getScreenCTM().inverse());return [w.x,currentWorld().size-w.y];}
+by('map').onwheel=e=>{e.preventDefault();const factor=e.deltaY>0?1.2:.83;const pos=xy(e),y=currentWorld().size-pos[1];view=[pos[0]-(pos[0]-view[0])*factor,y-(y-view[1])*factor,Math.max(100,view[2]*factor),Math.max(100,view[3]*factor)];paint();};
+by('map').onpointerdown=e=>{down={x:e.clientX,y:e.clientY,view:[...view],scale:by('map').getScreenCTM().a};by('map').setPointerCapture(e.pointerId);};by('map').onpointermove=e=>{if(!design)return;const pos=xy(e).map(Math.round);by('mapCoordinates').textContent='X '+pos[0]+' · Y '+pos[1]+' м';if(!down)return;const r=by('map').getBoundingClientRect();view[0]=down.view[0]-(e.clientX-down.x)/down.scale;view[1]=down.view[1]-(e.clientY-down.y)/down.scale;paint();};
+by('map').onpointerup=e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y)>5;down=null;if(moved)return;const pos=xy(e).map(Math.round),s=currentWorld().size;if(pos.some(n=>n<0||n>s))return;const type=by('tool').value;if(type==='select'){let nearest;for(const t of ['bases','sectors','spawns'])for(const p of design[t])if(Math.hypot(p.position[0]-pos[0],p.position[1]-pos[1])<view[2]/30)nearest=[p,t];if(nearest)choose(...nearest);return;}const side=by('side').value;if(type==='bases'){design.bases=design.bases.filter(p=>p.side!==side);}const p={id:crypto.randomUUID(),name:by('name').value||'Новая точка',side,position:pos,radius:+by('radius').value,infantry:+by('infantry').value,vehicles:+by('vehicles').value,vehicleClasses:[...by('vehicleClasses').selectedOptions].map(o=>o.value)};design[type].push(p);choose(p,type);markDirty();list();paint();};
+function applyPoint(){if(!selected)return;const position=[Number(by('pointX').value),Number(by('pointY').value)];if(position.some(n=>!Number.isFinite(n)||n<0||n>currentWorld().size))throw Error('Координаты точки выходят за пределы карты.');Object.assign(selected,{name:by('name').value,side:by('side').value,position,radius:+by('radius').value,infantry:+by('infantry').value,vehicles:+by('vehicles').value,vehicleClasses:[...by('vehicleClasses').selectedOptions].map(o=>o.value)});}
+by('apply').onclick=()=>{try{applyPoint();markDirty();list();paint();}catch(e){by('status').textContent=e.message;}};by('remove').onclick=()=>{if(selected){design[selected.type]=design[selected.type].filter(p=>p!==selected);selected=null;by('apply').disabled=true;by('remove').disabled=true;by('focusPoint').disabled=true;by('selectionInfo').textContent='Точка удалена. Выберите следующую.';markDirty();list();paint();}};
+by('addStart').onclick=()=>{if(by('startClass').value){design.startAssets.push({side:by('startSide').value,class:by('startClass').value,count:+by('startCount').value});markDirty();list();}};
+function collectDesign(){if(selected)applyPoint();if(design.army)design.army.greenFaction=by('greenFaction').value;for(const id of ['maxNPCs','maxVehicles','startCP','income'])design[id]=+by(id).value;design.greenFaction=by('greenFaction').value;for(const id of ['title','mode','greenRole','playerSide','playerRole'])design[id]=by(id).value;design.lethalZones=by('lethalZones').checked;design.garrisonLLM={enabled:by('gEnabled').checked,route:by('gRoute').value,node:by('gNode').value,model:by('gModel').value,limit:+by('gLimit').value,instructions:by('gInstructions').value};return design;}
+by('saveMapPreset').onclick=()=>saveAsNewPreset().catch(e=>banner('bad','✗ Не сохранено: '+e.message));
+by('save').onclick=()=>saveCurrent().catch(e=>banner('bad','✗ Не сохранено: '+e.message));
+function markDirty(){recordHistory();dirty=true;by('status').textContent='Есть несохранённые изменения — «Сохранить…» или Ctrl+S.';by('dirtyFlag').hidden=false;if(String(by('saveBanner').className||'').includes('ok'))by('saveBanner').hidden=true;notifyParent({type:'dirty',dirty:true});}
+function showTab(name){for(const el of document.querySelectorAll('[data-panel]'))el.hidden=el.dataset.panel!==name;for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-selected',String(el.dataset.tab===name));}
+for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>showTab(el.dataset.tab);showTab('presets');
+function focusSelected(){if(!selected)return;const span=Math.min(currentWorld().size,Math.max(1500,selected.radius*6));view=[selected.position[0]-span/2,currentWorld().size-selected.position[1]-span/2,span,span];paint();}by('focusPoint').onclick=focusSelected;by('pointSearch').oninput=list;
+by('reset').onclick=async()=>{if(!confirm('Сбросить настройки выбранной карты? Базы вернутся в исходные позиции; сектора, спавны, стартовая техника и параметры будут сброшены. Изменения сохранятся только после кнопки «Сохранить сценарий».'))return;try{const defaults=await api('/api/design-defaults?world='+encodeURIComponent(design.world));resetBackup=structuredClone(collectDesign());renderDesign(defaults);by('mode').onchange();markDirty();by('undoReset').hidden=false;by('status').textContent='Настройки сброшены в черновике. Добавьте хотя бы один сектор перед сохранением. Можно отменить сброс.';}catch(e){by('status').textContent=e.message;}};
+by('undoReset').onclick=()=>{if(!resetBackup)return;renderDesign(resetBackup);resetBackup=null;by('undoReset').hidden=true;markDirty();};
+for(const [id,tool] of [['panTool','select'],['sectorTool','sectors'],['baseTool','bases'],['spawnTool','spawns']])by(id).onclick=()=>{by('tool').value=tool;by('tool').onchange();showTab('points');};by('tool').onchange=()=>{by('mapHint').textContent=by('tool').value==='select'?'Колесо — масштаб · перетаскивание — сдвиг · щелчок — выбор':'Щёлкните по карте, чтобы добавить '+({bases:'базу',sectors:'сектор',spawns:'спавн'})[by('tool').value];for(const [id,tool] of [['panTool','select'],['sectorTool','sectors'],['baseTool','bases'],['spawnTool','spawns']])by(id).classList.toggle('active',by('tool').value===tool);by('status').textContent=by('tool').value==='select'?'Перетаскивайте карту; щёлкните по точке для выбора.':'Щёлкните по карте, чтобы поставить точку. Сторона выбирается справа.';};by('tool').onchange();
+function zoom(factor){const size=Math.min(currentWorld().size*2,Math.max(100,view[2]*factor)),cx=view[0]+view[2]/2,cy=view[1]+view[3]/2;view=[cx-size/2,cy-size/2,size,size];paint();}by('zoomIn').onclick=()=>zoom(.75);by('zoomOut').onclick=()=>zoom(1.33);
+document.querySelector('aside').addEventListener('change',e=>{if(!['themeSelect','vehicleSearch','startSearch','backgroundSource','tool','pointSearch','presetFilter','presetOnlyWorld','mapPresetName','vectorLayer','armySearch','armySide','armyKind','armyShow','pointSideFilter','pointTypeFilter','armySetupPick','armySetupName'].includes(e.target.id))markDirty();});window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+by('map').onpointercancel=()=>down=null;by('mode').onchange=()=>{const three=by('mode').value==='three';if(three&&!design.bases.some(p=>p.side==='GUER')){const n=currentWorld().size;design.bases.push({id:crypto.randomUUID(),name:'База зелёных',side:'GUER',position:[Math.round(n/2),Math.round(n/2)],radius:200});}if(!three){design.bases=design.bases.filter(p=>p.side!=='GUER');if(by('playerSide').value==='GUER')by('playerSide').value='WEST';}for(const o of by('playerSide').options)o.disabled=!three&&o.value==='GUER';design.mode=by('mode').value;by('greenLegend').textContent=three?'● Зелёные · третья армия':'● Зелёные · гарнизоны';if(selected&&!design[selected.type].includes(selected)){selected=null;by('apply').disabled=true;by('remove').disabled=true;by('focusPoint').disabled=true;}markDirty();list();paint();};
+by('fit').onclick=()=>{const s=currentWorld().size;view=[0,0,s,s];paint();};by('world').onchange=async()=>{if(dirty&&!confirm('Переключить карту без сохранения изменений?')){by('world').value=design.world;return;}try{await load(by('world').value);resetBackup=null;by('undoReset').hidden=true;renderPresetRows();}catch(e){by('status').textContent=e.message;}};for(const id of ['side','vehicleSearch','startSide','startSearch'])by(id).addEventListener(id.includes('Search')?'input':'change',assetOptions);
+by('backgroundSource').onchange=paint;by('vectorLayer').onchange=paint;by('vectorToggle').onclick=()=>{by('vectorLayer').checked=!by('vectorLayer').checked;by('vectorToggle').classList.toggle('active',by('vectorLayer').checked);paint();};by('vectorToggle').classList.toggle('active',true);
+by('buildBackground').onclick=async()=>{try{const r=await api('/api/build-background',{world:design.world});by('status').textContent=r.message;by('buildBackground').disabled=true;const timer=setInterval(async()=>{try{const j=await api('/api/background-job');by('status').textContent=j.message;if(j.status!=='running'){clearInterval(timer);by('buildBackground').disabled=false;if(j.status==='done'){const fresh=await api('/api/worlds');worlds=fresh;by('backgroundSource').value='satellite';paint();}}}catch(e){clearInterval(timer);by('buildBackground').disabled=false;by('status').textContent=e.message;}},2000);}catch(e){by('status').textContent=e.message;}};
+by('importSurvey').onclick=async()=>{try{const r=await api('/api/import-survey',{world:design.world});currentWorld().hasImage=true;by('backgroundSource').value='imported';paint();by('status').textContent='Импортировано: зданий '+r.houses+', дорог '+r.roads+(r.truncated?' · достигнут предел, геометрия неполная':'');}catch(e){by('status').textContent=e.message;}};
+by('upload').onclick=async()=>{try{const f=by('image').files[0];if(!f||f.size>20*1024*1024)throw Error('Выберите PNG/JPEG до 20 МБ.');const data=await new Promise((r,j)=>{const a=new FileReader();a.onload=()=>r(a.result);a.onerror=j;a.readAsDataURL(f);});await api('/api/map-image',{world:design.world,data});currentWorld().hasImage=true;by('backgroundSource').value='imported';paint();}catch(e){by('status').textContent=e.message;}};
+/* 8.10: presets inside the editor + verified saves. "Saved" is shown only after
+ * the server wrote the file (fsync + read-back) AND this page re-read it and
+ * found exactly what is on screen. A stale window gets a clear refusal. */
+let editing={kind:'design'},presetRows=[];
+const embedded=(()=>{try{return window.top!==window.self||new URLSearchParams(location.search).get('embedded')==='1';}catch{return true;}})();
+function canon(d){const c=structuredClone(d||{});delete c.savedAt;for(const l of ['bases','sectors','spawns'])for(const p of c[l]||[])delete p.type;const st=v=>Array.isArray(v)?v.map(st):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,st(v[k])])):v;return JSON.stringify(st(c));}
+function banner(kind,text){const b=by('saveBanner');b.className='save-banner '+kind;b.textContent=text;b.hidden=false;by('status').textContent=kind==='bad'?'Ошибка — подробности справа.':kind==='ok'?'Готово.':by('status').textContent;}
+function notifyParent(msg){try{if(embedded&&window.parent&&window.parent!==window)window.parent.postMessage({source:'nero-designer',...msg},location.origin);}catch{}}
+/* 8.10: readable sides — colour plus the faction actually fighting for it. */
+function sideNames(){const fl=f=>f?(catalog?.factionLabels?.[f]||f):'',a=design?.army||state?.selected?.army||{},t={WEST:['Синие',fl(a.westFaction)],EAST:['Красные',fl(a.eastFaction)],GUER:['Зелёные',fl(design?.greenFaction||by('greenFaction').value)]};for(const id of ['side','startSide','playerSide'])for(const o of by(id).options||[])if(t[o.value])o.textContent=t[o.value][0]+(t[o.value][1]?' — '+t[o.value][1]:'');}
+function worldLabel(id){return (worlds||[]).find(w=>w.id===id)?.label||id;}
+function updateEditing(){const p=editing.kind==='preset';by('editingName').textContent=p?'Пресет «'+editing.name+'»':'Рабочая карта · '+worldLabel(design?.world);by('editingNote').textContent=p?(editing.inGame?' · сейчас используется в игре — сохранение обновит и игру':' · библиотека; для игры нажмите «Использовать в игре»'):' · эту карту получит игра при запуске';by('save').textContent=p?'Сохранить пресет':'Сохранить карту';by('dirtyFlag').hidden=!dirty;by('useOpenPreset').hidden=!p;by('useOpenPreset').disabled=!!editing.inGame&&!dirty;}
+async function verifySaved(expected){const fresh=editing.kind==='preset'?(await api('/api/map-preset?id='+encodeURIComponent(editing.id))).design:await api('/api/design?world='+encodeURIComponent(expected.world));if(canon(fresh)!==canon(expected))throw Error('проверка после записи не совпала с редактором. Нажмите «Сохранить» ещё раз.');return fresh;}
+function savedOk(what){historyBase=structuredClone(collectDesign());historyCurrent=structuredClone(historyBase);dirty=false;by('dirtyFlag').hidden=true;banner('ok','✓ Сохранено и проверено в '+new Date().toLocaleTimeString()+' — '+what);notifyParent({type:'saved',dirty:false});updateEditing();}
+async function saveCurrent(){const d=collectDesign();banner('pending','Сохранение…');
+ if(editing.kind==='preset'){const r=await api('/api/map-preset-update',{id:editing.id,design:d,revision:editing.revision});editing.revision=r.revision;editing.inGame=!!r.inGame;await verifySaved(d);if(r.appliedToGame&&design.world===d.world){const g=await api('/api/design?world='+encodeURIComponent(d.world));design.savedAt=g.savedAt;}savedOk('пресет «'+editing.name+'»'+(r.appliedToGame?' и карта в игре':''));}
+ else{const saved=await api('/api/design',{design:d,expectedSavedAt:d.savedAt||''});design.savedAt=saved?.savedAt;await verifySaved(d);savedOk('рабочая карта «'+worldLabel(d.world)+'» (используется в игре)');notifyParent({type:'in-game',world:d.world,name:d.title});}
+ await refreshPresets();}
+async function saveAsNewPreset(){const name=by('mapPresetName').value.trim();if(!name){by('mapPresetName').focus();throw Error('введите название нового пресета.');}const d=collectDesign();banner('pending','Сохранение…');const r=await api('/api/map-presets',{name,design:d});editing={kind:'preset',id:r.id,name:r.name,revision:r.revision,inGame:!!r.inGame};await verifySaved(d);by('mapPresetName').value='';savedOk('новый пресет «'+r.name+'»');await refreshPresets();}
+async function refreshPresets(){try{const r=await api('/api/map-presets');presetRows=r.presets||[];const mine=presetRows.find(p=>p.id===editing.id);if(mine){editing.inGame=mine.inGame;editing.revision=mine.revision;}renderPresetRows();updateEditing();}catch(e){by('presetRows').textContent='Список пресетов недоступен: '+e.message;}}
+function renderPresetRows(){const q=by('presetFilter').value.trim().toLowerCase(),only=by('presetOnlyWorld').checked;const rows=presetRows.filter(p=>(!only||p.world===design?.world)&&(!q||(p.name+' '+p.title+' '+worldLabel(p.world)).toLowerCase().includes(q)));
+ by('presetCount').textContent='· показано '+rows.length+' из '+presetRows.length;
+ if(!rows.length){const e=document.createElement('p');e.textContent=presetRows.length?'Ничего не найдено. Снимите флажок «Только для выбранной карты» или измените поиск.':'Пресетов пока нет. Расставьте точки и нажмите «Сохранить как новый пресет».';by('presetRows').replaceChildren(e);return;}
+ by('presetRows').replaceChildren(...rows.map(p=>{const row=document.createElement('div');row.className='preset-row'+(editing.id===p.id?' open':'');const t=document.createElement('strong');t.textContent=p.name;row.append(t);
+  for(const [cond,cls,text] of [[p.inGame,'game','в игре'],[editing.id===p.id,'open','открыт']])if(cond){const b=document.createElement('span');b.className='badge '+cls;b.textContent=text;row.append(b);}
+  const m=document.createElement('div');m.className='meta';m.textContent=worldLabel(p.world)+' · баз '+p.bases+' · секторов '+p.sectors+' · спавнов '+p.spawns+' · '+(p.mode==='three'?'три стороны':'синие против красных')+' · изменён '+new Date(p.updatedAt).toLocaleString();row.append(m);
+  const a=document.createElement('div');a.className='row-actions';
+  for(const [label,fn,title] of [['Открыть',()=>openPresetById(p.id),'Загрузить в редактор для правки'],['Использовать в игре',()=>useInGame(p),'Сделать картой, которую получит игра'],['Переименовать',()=>renamePreset(p),''],['Удалить',()=>deletePreset(p),'Файл переносится в корзину data/map-presets/deleted']]){const b=document.createElement('button');b.type='button';b.textContent=label;if(title)b.title=title;if(label==='Удалить')b.className='danger';if(label==='Использовать в игре'&&p.inGame)b.disabled=true;b.onclick=()=>fn().catch(e=>banner('bad','✗ '+e.message));a.append(b);}
+  row.append(a);return row;}));}
+async function openPresetById(id,initial=false){if(!initial&&dirty&&!confirm('Есть несохранённые изменения. Открыть пресет без их сохранения?'))return;const p=await api('/api/map-preset?id='+encodeURIComponent(id));renderDesign(p.design);const s=presetRows.find(x=>x.id===id);editing={kind:'preset',id:p.id,name:p.name,revision:p.revision||1,inGame:!!s?.inGame};updateEditing();renderPresetRows();banner('info','Открыт пресет «'+p.name+'». Правки сохраняются в него кнопкой «Сохранить пресет».');notifyParent({type:'opened',world:p.design.world});}
+by('useOpenPreset').onclick=()=>{const p=presetRows.find(p=>p.id===editing.id);if(p)useInGame(p).catch(e=>banner('bad','✗ '+e.message));};
+async function useInGame(p){if(editing.id===p.id&&dirty){if(!confirm('Сначала сохранить изменения пресета «'+p.name+'»?'))return;await saveCurrent();}if(!confirm('Использовать «'+p.name+'» в игре? Текущая рабочая карта «'+worldLabel(p.world)+'» сохранится в резервную копию.'))return;banner('pending','Применение…');await api('/api/map-preset-apply',{id:p.id});const g=await api('/api/design?world='+encodeURIComponent(p.world));if(canon(g)!==canon((await api('/api/map-preset?id='+encodeURIComponent(p.id))).design))throw Error('проверка после применения не совпала.');if(editing.kind==='design'&&design.world===p.world&&!dirty)renderDesign(g);banner('ok','✓ «'+p.name+'» теперь используется в игре (проверено '+new Date().toLocaleTimeString()+').');notifyParent({type:'saved'});notifyParent({type:'in-game',world:p.world,name:p.name});await refreshPresets();}
+async function renamePreset(p){const name=prompt('Новое название пресета',p.name);if(!name||name.trim()===p.name)return;const r=await api('/api/map-preset-update',{id:p.id,name:name.trim(),revision:p.revision});if(editing.id===p.id){editing.name=r.name;editing.revision=r.revision;}banner('ok','✓ Переименовано: «'+r.name+'».');await refreshPresets();}
+async function deletePreset(p){if(!confirm('Удалить пресет «'+p.name+'»? Файл перенесётся в корзину data/map-presets/deleted, его можно вернуть.'))return;await api('/api/map-preset-delete',{id:p.id,revision:p.revision});if(editing.id===p.id){editing={kind:'design'};markDirty();}banner('ok','✓ Пресет «'+p.name+'» удалён (в корзине).');await refreshPresets();}
+by('editWorking').onclick=async()=>{if(dirty&&!confirm('Открыть рабочую карту без сохранения изменений?'))return;try{await load(design.world);renderPresetRows();banner('info','Открыта рабочая карта — её получит игра.');}catch(e){banner('bad','✗ '+e.message);}};
+by('presetFilter').oninput=renderPresetRows;by('greenFaction').addEventListener('change',()=>{design.greenFaction=by('greenFaction').value;if(design.army)design.army.greenFaction=design.greenFaction;by('armyGreenFaction').value=design.greenFaction;sideNames();});by('presetOnlyWorld').onchange=renderPresetRows;
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='s'){e.preventDefault();by('save').onclick();}});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.source!=='nero-panel')return;if(e.data.type==='open-preset')openPresetById(e.data.id).catch(x=>banner('bad','✗ '+x.message));if(e.data.type==='open-world'&&e.data.world&&e.data.world!==design?.world){by('world').value=e.data.world;by('world').onchange();}});
+if(embedded){const back=document.querySelector('.back');back?.remove?.();const theme=document.querySelector('.theme-control');theme?.remove?.();}
+try{const box=by('helpBox');if(localStorage.getItem('neroai-designer-help')==='closed')box.open=false;box.addEventListener('toggle',()=>{try{localStorage.setItem('neroai-designer-help',box.open?'open':'closed');}catch{}});}catch{}
+// Armies belong to the saved map; old maps inherit the current launch armies once.
+let armyPage=0,historyPast=[],historyFuture=[],historyCurrent=null,historyBase=null;
+const armySides={west:1,east:0,green:2},armyField=p=>'army'+p[0].toUpperCase()+p.slice(1)+'Faction';
+function initArmies(){
+  const fallback=state.armyDefaults||{};
+  design.army=structuredClone(design.army||{...fallback,...state.selected.army,greenFaction:design.greenFaction||state.selected.army?.greenFaction||fallback.greenFaction});
+  for(const [p,n] of Object.entries(armySides)){
+    design.army[p+'Assets']??=[];design.army[p+'Infantry']??=null;design.army[p+'InfantryCosts']??={};
+    const rows=[...new Set(catalog.assets.filter(a=>a.side===n&&a.kind==='INFANTRY').map(a=>a.faction))];
+    options(by(armyField(p)),rows.map(f=>[f,catalog.factionLabels?.[f]||f]).sort((a,b)=>a[1].localeCompare(b[1],'ru')));
+    by(armyField(p)).value=design.army[p+'Faction']||rows[0]||'';
+  }
+  design.greenFaction=design.army.greenFaction;armyPage=0;renderArmy();
+}
+function renderArmy(){
+  if(!design?.army)return;
+  const p=by('armySide').value||'west',n=armySides[p],chosen=new Set(design.army[p+'Assets']||[]),q=by('armySearch').value.trim().toLowerCase();
+  const rows=catalog.assets.filter(a=>a.side===n&&a.kind!=='INFANTRY'&&(!by('armyKind').value||a.kind===by('armyKind').value||a.category===by('armyKind').value)&&(by('armyShow').value!=='selected'||chosen.has(a.class))&&(!q||[a.display||a.label,a.class,a.mod,a.categoryLabel||""].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.label.localeCompare(b.label,'ru'));
+  const pages=Math.max(1,Math.ceil(rows.length/40));armyPage=Math.max(0,Math.min(armyPage,pages-1));by('armyRows').replaceChildren();
+  for(const a of rows.slice(armyPage*40,(armyPage+1)*40)){
+    const label=document.createElement('label'),check=document.createElement('input'),span=document.createElement('span');label.className='army-row';check.type='checkbox';check.checked=chosen.has(a.class);
+    span.textContent=a.label+' · '+a.price+' CP · '+a.mod.replace(/^@/,'');span.title=a.class;check.setAttribute('aria-label','Купить '+a.label);
+    check.onchange=()=>{check.checked?chosen.add(a.class):chosen.delete(a.class);design.army[p+'Assets']=[...chosen];markDirty();renderArmy();};label.append(check,span);by('armyRows').append(label);
+  }
+  if(!rows.length){const empty=document.createElement('p');empty.textContent='По этим фильтрам техника не найдена.';by('armyRows').append(empty);}
+  renderSideSetupChoices();by('armyInfantrySummary').textContent='Пехота стороны: '+(design.army[p+'Infantry']===null?'автоматический состав':(design.army[p+'Infantry']||[]).length+' типов');by('armyStatus').textContent='Выбрано '+chosen.size+' типов · найдено '+rows.length;by('armyPage').textContent=(armyPage+1)+' / '+pages;by('armyPrev').disabled=armyPage===0;by('armyNext').disabled=armyPage+1>=pages;
+}
+for(const p of Object.keys(armySides))by(armyField(p)).onchange=()=>{design.army[p+'Faction']=by(armyField(p)).value;if(p==='green'){design.greenFaction=design.army.greenFaction;by('greenFaction').value=design.greenFaction;}sideNames();markDirty();};
+for(const id of ['armySide','armyKind','armyShow','armySearch'])by(id)[id==='armySearch'?'oninput':'onchange']=()=>{armyPage=0;renderArmy();};
+by('armyPrev').onclick=()=>{armyPage--;renderArmy();};by('armyNext').onclick=()=>{armyPage++;renderArmy();};
+for(const id of ['pointSideFilter','pointTypeFilter'])by(id).onchange=list;
+function historyButtons(){by('undoEdit').disabled=!historyPast.length;by('redoEdit').disabled=!historyFuture.length;}
+function recordHistory(){if(!design||!historyCurrent)return;const next=structuredClone(collectDesign());if(canon(next)!==canon(historyCurrent)){historyPast.push(historyCurrent);if(historyPast.length>50)historyPast.shift();historyCurrent=next;historyFuture=[];}historyButtons();}
+function restoreHistory(redo=false){
+  const from=redo?historyFuture:historyPast,to=redo?historyPast:historyFuture;if(!from.length)return;
+  to.push(structuredClone(collectDesign()));const value=from.pop(),past=historyPast,future=historyFuture,base=historyBase,savedAt=design.savedAt;
+  renderDesign(value);design.savedAt=savedAt;historyPast=past;historyFuture=future;historyCurrent=structuredClone(collectDesign());historyBase=base;dirty=canon(historyCurrent)!==canon(historyBase);by('dirtyFlag').hidden=!dirty;historyButtons();
+  by('status').textContent=(redo?'Правка повторена.':'Правка отменена.')+(dirty?' Сохраните карту.':' Изменений для сохранения нет.');notifyParent({type:'dirty',dirty});
+}
+by('undoEdit').onclick=()=>restoreHistory();by('redoEdit').onclick=()=>restoreHistory(true);
+window.addEventListener('keydown',e=>{const input=['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!input){e.preventDefault();restoreHistory(e.shiftKey);}else if(!input&&!e.ctrlKey&&!e.metaKey){if(e.key==='+')zoom(.75);if(e.key==='-')zoom(1.33);if(!e.shiftKey&&e.key.toLowerCase()==='f')by('fit').onclick();}});
+
+
+let sideSetupRecords=[];
+function renderSideSetupChoices(){const p=by('armySide').value||'west',previous=by('armySetupPick').value,rows=sideSetupRecords.filter(r=>r.side===p);options(by('armySetupPick'),[['',rows.length?'Выберите сетап':'Сетапов этой стороны пока нет'],...rows.map(r=>[r.id,r.name+' · '+r.assets+' машин'])]);if(rows.some(r=>r.id===previous))by('armySetupPick').value=previous;by('armySetupApply').disabled=!rows.length;}
+async function refreshSideSetups(){sideSetupRecords=(await api('/api/side-setups')).setups;renderSideSetupChoices();}
+function putArmySetup(value){design.army=value;design.greenFaction=value.greenFaction;by('greenFaction').value=value.greenFaction;for(const p of Object.keys(armySides))by(armyField(p)).value=value[p+'Faction'];sideNames();markDirty();renderArmy();}
+for(const [id,part] of [['armyClearAssets','assets'],['armyClearInfantry','infantry'],['armyClearAll','all']])by(id).onclick=()=>{const p=by('armySide').value||'west';putArmySetup(NeroSideSetups.apply(design.army,NeroSideSetups.clear(NeroSideSetups.draft(design.army,p),part)));by('status').textContent='Состав стороны очищен. Отменить можно кнопкой ↶.';};
+by('armySetupRefresh').onclick=()=>refreshSideSetups().catch(e=>banner('bad',e.message));by('armySetupApply').onclick=async()=>{try{if(!by('armySetupPick').value)throw Error('Выберите сетап.');const r=await api('/api/side-setup?id='+encodeURIComponent(by('armySetupPick').value));putArmySetup(NeroSideSetups.apply(design.army,r.setup,by('armySide').value||'west'));by('status').textContent='Сетап «'+r.name+'» применён. Сохраните карту.';}catch(e){banner('bad',e.message);}};
+by('armySetupSave').onclick=async()=>{try{const r=await api('/api/side-setups',{name:by('armySetupName').value,setup:NeroSideSetups.draft(design.army,by('armySide').value||'west')});await refreshSideSetups();by('armySetupPick').value=r.id;banner('ok','Сетап «'+r.name+'» сохранён в библиотеке.');try{localStorage.setItem('nero-side-setups-updated',String(Date.now()));}catch{}}catch(e){banner('bad',e.message);}};
+by('openSetups').onclick=()=>window.open('/setups?side='+encodeURIComponent(by('armySide').value||'west'),'nero-side-setups','width=1250,height=850');window.addEventListener('focus',()=>refreshSideSetups().catch(()=>{}));window.addEventListener('storage',e=>{if(e.key==='nero-side-setups-updated')refreshSideSetups().catch(()=>{});});window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data?.source==='nero-side-setups')refreshSideSetups().catch(()=>{});});
+
+Promise.all([api('/api/worlds'),api('/api/catalog'),api('/api/state')]).then(async([w,c,s])=>{worlds=w;catalog=c;state=s;options(by('world'),worlds.map(w=>[w.id,w.label+' · '+w.mod.replace(/^@/,'')+(w.background?' · фон готов':'')]));options(by('greenFaction'),[...new Set(catalog.assets.filter(a=>a.side===2&&a.kind==='INFANTRY').map(a=>a.faction))].map(f=>[f,catalog.factionLabels?.[f]||f]).sort((a,b)=>a[1].localeCompare(b[1],'ru')));options(by('gNode'),s.nodes.map(n=>[n.id,n.label]));const id=new URLSearchParams(location.search).get('world')||s.selected.map;by('world').value=id;const presetId=new URLSearchParams(location.search).get('preset');if(presetId)await openPresetById(presetId,true);else await load(id);await refreshPresets();await refreshSideSetups();}).catch(e=>by('status').textContent=e.message);
+</script><!-- context-help:start -->
+<script>
+/* Click opens an inline explanation; hover/focus also update the status strip. */
+const NeroHelp=(()=>{
+  let output=null,sequence=0;
+  function show(text){if(output)output(text||'Наведите на знак ? или выберите настройку — подсказка появится здесь.');}
+  function bind(doc,texts={},sink){
+    if(sink)output=sink;
+    else if(doc.getElementById('settingHelp'))output=text=>doc.getElementById('settingHelp').textContent=text;
+    function annotate(){
+      for(const label of doc.querySelectorAll('label')){
+        if(label.dataset.helpBound)continue;
+        const field=label.htmlFor?doc.getElementById(label.htmlFor):label.querySelector('input,select,textarea');
+        if(!field?.id || field.type==='search')continue;
+        label.dataset.helpBound='1';
+        const id=field.dataset.editorId||field.id;
+        const caption=label.cloneNode(true);for(const el of caption.querySelectorAll('input,select,textarea,button,.context-help-inline'))el.remove();
+        const title=caption.textContent.trim().replace(/\s+/g,' ')||field.getAttribute('aria-label')||id;
+        const help=texts[id]||field.dataset.help||field.getAttribute('title')||('«'+title+'». Изменения применятся после сохранения сценария.');
+        field.dataset.help=help;field.removeAttribute('title');
+        const button=doc.createElement('button');button.type='button';button.className='help-trigger';button.textContent='?';
+        button.setAttribute('aria-label','Подсказка: '+title);button.dataset.help=help;
+        const panel=doc.createElement('span');panel.className='context-help-inline';panel.id='context-help-'+(++sequence);panel.hidden=true;panel.setAttribute('role','note');
+        button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');
+        button.onclick=e=>{e.preventDefault();e.stopPropagation();const open=panel.hidden;
+          for(const other of doc.querySelectorAll('.context-help-inline'))other.hidden=true;
+          for(const other of doc.querySelectorAll('.help-trigger[aria-expanded="true"]'))other.setAttribute('aria-expanded','false');
+          panel.textContent=button.dataset.help;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));show(button.dataset.help);
+          if(open)panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+        };
+        panel.onclick=e=>{e.preventDefault();e.stopPropagation();};
+        if(field.parentElement===label&&!['checkbox','radio'].includes(field.type))label.insertBefore(button,field);else label.append(button);
+        label.append(panel);
+      }
+      for(const el of doc.querySelectorAll('button[title],input[title],select[title]')){el.dataset.help=el.getAttribute('title');el.removeAttribute('title');}
+      for(const [id,text] of Object.entries(texts)){
+        const el=doc.getElementById(id)||doc.getElementById('editor-'+id);if(!el)continue;el.dataset.help=text;
+        const label=el.closest('label')||doc.querySelector('label[for="'+el.id+'"]');const trigger=label?.querySelector('.help-trigger');if(trigger)trigger.dataset.help=text;
+      }
+    }
+    annotate();
+    if(!doc.documentElement.dataset.helpListening){
+      doc.documentElement.dataset.helpListening='1';
+      doc.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const panel of doc.querySelectorAll('.context-help-inline'))panel.hidden=true;for(const trigger of doc.querySelectorAll('.help-trigger[aria-expanded="true"]'))trigger.setAttribute('aria-expanded','false');});
+      for(const name of ['focusin','pointerover'])doc.addEventListener(name,e=>{const el=e.target.closest?.('[data-help]');if(el)show(el.dataset.help);});
+      let queued=false;
+      new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;annotate();});}).observe(doc.body,{childList:true,subtree:true});
+    }
+    show();
+  }
+  return {bind,show};
+})();
+
+</script>
+<!-- context-help:end -->
+<!-- workspace-module:start -->
+<script>
+/* Same-origin editor integration: the shell mounts each settings element once. */
+(() => {
+  const integrated=new URLSearchParams(location.search).get('workspace')==='1'&&embedded;
+  if(!embedded){location.replace('/?tab=maps&world='+encodeURIComponent(new URLSearchParams(location.search).get('world')||''));return;}
+  if(!integrated)return;
+  document.body.classList.add('workspace-editor');
+  const element=id=>document.getElementById(id)||window.parent.document.getElementById('editor-'+id);
+  async function changeWorld(id,{discard=false}={}){
+    if(design?.world===id&&!discard)return true;
+    if(dirty&&!discard&&!confirm('В карте есть несохранённые изменения. Переключить карту без их сохранения?'))return false;
+    await load(id);await refreshPresets();return true;
+  }
+  async function saveForPlay(army){
+    if(canon(design.army)!==canon(army))putArmySetup(structuredClone(army));
+    if(by('mapPresetName').value.trim())await saveAsNewPreset();
+    if(dirty)await saveCurrent();
+    else if(editing.kind==='design'&&!design.savedAt)await saveCurrent();
+    if(editing.kind==='preset'){
+      let applied=await api('/api/design?world='+encodeURIComponent(design.world));
+      if(canon(applied)!==canon(collectDesign())){await api('/api/map-preset-apply',{id:editing.id});applied=await api('/api/design?world='+encodeURIComponent(design.world));}
+      if(canon(applied)!==canon(collectDesign()))throw Error('Карта не совпала с сохранённым пресетом. Запуск остановлен.');
+      design.savedAt=applied.savedAt;editing.inGame=true;
+      await refreshPresets();
+    }
+    return structuredClone(collectDesign());
+  }
+  window.NeroEditor={element,snapshot:()=>structuredClone(collectDesign()),changed:()=>{if(design)markDirty();},saveDraft:saveCurrent,
+    setArmy:army=>{if(canon(design.army)!==canon(army))putArmySetup(structuredClone(army));},
+    changeWorld,saveForPlay,openPreset:async id=>{await openPresetById(id);return editing.id===id;}};
+  const originalRestore=restoreHistory;
+  restoreHistory=function(redo){originalRestore(redo);notifyParent({type:'opened',world:design.world});};
+  by('openSetups').onclick=()=>notifyParent({type:'navigate',tab:'setups'});
+  by('save').onclick=()=>notifyParent({type:'save-all'});
+  by('useOpenPreset').onclick=()=>notifyParent({type:'save-all'});
+  useInGame=async p=>notifyParent({type:'use-preset',id:p.id});
+  by('world').hidden=true;by('save').hidden=true;by('useOpenPreset').hidden=true;by('openSetups').hidden=true;
+  const settings=document.createElement('button');settings.type='button';settings.textContent='Параметры сценария';settings.onclick=()=>notifyParent({type:'navigate',tab:'launch',page:'overview'});document.querySelector('header').append(settings);
+  for(const tab of ['scenario','resources','start','llm','armies'])document.querySelector('[data-tab="'+tab+'"]').hidden=true;
+  showTab('points');
+  const toolbar=document.querySelector('.map-controls');document.body.insertBefore(toolbar,document.querySelector('main'));
+  const fit=document.createElement('button');fit.type='button';fit.id='fitPoints';fit.textContent='К точкам';fit.dataset.help='Показать все базы и сектора крупным планом. Shift+F.';
+  function fitPoints(){
+    const points=design.bases.concat(design.sectors,design.spawns);if(!points.length)return by('fit').click();
+    const xs=points.map(p=>p.position[0]),ys=points.map(p=>currentWorld().size-p.position[1]);
+    const span=Math.min(currentWorld().size*1.2,Math.max(400,Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*1.3));
+    view=[(Math.min(...xs)+Math.max(...xs)-span)/2,(Math.min(...ys)+Math.max(...ys)-span)/2,span,span];paint();
+  }
+  fit.onclick=fitPoints;toolbar.insertBefore(fit,by('panTool'));
+  const inspector=document.createElement('button');inspector.type='button';inspector.textContent='Панель точек';inspector.setAttribute('aria-expanded','true');inspector.onclick=()=>{const hidden=document.body.classList.toggle('inspector-collapsed');inspector.setAttribute('aria-expanded',String(!hidden));};toolbar.append(inspector);
+  function nearest(pos){
+    let result=null,best=Infinity;const scale=by('map').getScreenCTM()?.a||1;
+    for(const type of ['bases','sectors','spawns'])for(const p of design[type]){
+      const distance=Math.hypot(p.position[0]-pos[0],p.position[1]-pos[1]);
+      if(distance<=Math.max(p.radius,18/scale)&&distance<best){best=distance;result={point:p,type};}
+    }
+    return result;
+  }
+  let space=false,frame=0;
+  const repaint=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});};
+  by('map').onwheel=e=>{
+    if(!design)return;e.preventDefault();
+    const span=Math.min(currentWorld().size*2,Math.max(80,view[2]*(e.deltaY>0?1.15:1/1.15))),factor=span/view[2];
+    const pos=xy(e),y=currentWorld().size-pos[1];
+    view=[pos[0]-(pos[0]-view[0])*factor,y-(y-view[1])*factor,span,span];repaint();
+  };
+  by('map').onpointerdown=e=>{
+    if(!design||![0,1].includes(e.button))return;
+    const hit=!space&&e.button===0&&by('tool').value==='select'?nearest(xy(e)):null;
+    if(hit)choose(hit.point,hit.type);
+    down={x:e.clientX,y:e.clientY,view:[...view],scale:by('map').getScreenCTM().a,
+      point:hit?.point,origin:hit?[...hit.point.position]:null,pan:space||e.button===1};
+    by('map').setPointerCapture(e.pointerId);e.preventDefault();
+  };
+  by('map').onpointermove=e=>{
+    if(!design)return;
+    const pos=xy(e).map(Math.round);by('mapCoordinates').textContent='X '+pos[0]+' · Y '+pos[1]+' м';
+    if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)<=5)return;
+    down.moved=true;
+    if(down.point){
+      down.point.position=[down.origin[0]+(e.clientX-down.x)/down.scale,down.origin[1]-(e.clientY-down.y)/down.scale].map(v=>Math.round(Math.min(currentWorld().size,Math.max(0,v))));
+      by('pointX').value=down.point.position[0];by('pointY').value=down.point.position[1];
+    }else{view[0]=down.view[0]-(e.clientX-down.x)/down.scale;view[1]=down.view[1]-(e.clientY-down.y)/down.scale;}
+    repaint();
+  };
+  by('map').onpointerup=e=>{
+    if(!down)return;const action=down;down=null;
+    if(action.point){if(action.moved){markDirty();list();paint();}return;}
+    if(action.moved||action.pan)return;
+    const pos=xy(e).map(Math.round),size=currentWorld().size,type=by('tool').value;
+    if(pos.some(v=>v<0||v>size))return;
+    if(type==='select'){const hit=nearest(pos);if(hit)choose(hit.point,hit.type);return;}
+    const side=by('side').value;
+    if(type==='bases')design.bases=design.bases.filter(p=>p.side!==side);
+    const point={id:crypto.randomUUID(),name:by('name').value||({bases:'База',sectors:'Сектор',spawns:'Спавн'})[type],side,position:pos,radius:+by('radius').value,infantry:+by('infantry').value,vehicles:+by('vehicles').value,vehicleClasses:[...by('vehicleClasses').selectedOptions].map(o=>o.value)};
+    design[type].push(point);choose(point,type);markDirty();list();paint();
+    if(!e.shiftKey){by('tool').value='select';by('tool').onchange();}
+  };
+  function cancelDrag(){if(down?.point){down.point.position=down.origin;by('pointX').value=down.origin[0];by('pointY').value=down.origin[1];paint();}down=null;}
+  by('map').onpointercancel=cancelDrag;
+  window.addEventListener('blur',()=>{space=false;cancelDrag();});
+  window.addEventListener('keyup',e=>{if(e.code==='Space')space=false;});
+  window.addEventListener('keydown',e=>{
+    if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+    if(e.code==='Space'){space=true;e.preventDefault();}
+    if(e.key==='Escape'){cancelDrag();by('tool').value='select';by('tool').onchange();}
+    if(e.key==='Delete'&&selected){e.preventDefault();by('remove').click();}
+    if(e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();fitPoints();}
+  });
+  NeroHelp.bind(document,{},text=>notifyParent({type:'help',text}));
+  const ready=setInterval(()=>{if(!design)return;clearInterval(ready);notifyParent({type:'workspace-ready',world:design.world});},100);
+})();
+
+</script>
+<!-- workspace-module:end -->
+<!-- theme-sync:start -->
+<script>
+/* Page colour ("Цвет страницы") shared by every window of the centre. Pages
+ * with their own picker keep setColorTheme; the others follow localStorage, and
+ * Operations frames on another port receive the choice from their parent. */
+(() => {
+  const key='neroai-color-theme', names=['blue','green','purple','amber','red','graphite','light'], root=document.documentElement;
+  const own=typeof setColorTheme==='function';
+  function broadcast(){for(const frame of document.querySelectorAll('iframe')){try{frame.contentWindow?.postMessage({type:'nero-color-theme',name:root.dataset.theme||'blue'},'*');}catch{}}}
+  function apply(name,persist){
+    if(!names.includes(name))name='blue';
+    if(own)setColorTheme(name,persist);
+    else{root.dataset.theme=name;root.style.colorScheme=name==='light'?'light':'dark';if(persist){try{localStorage.setItem(key,name);}catch{}}}
+    broadcast();
+  }
+  if(own){document.getElementById('themeSelect')?.addEventListener('change',broadcast);addEventListener('storage',e=>{if(e.key===key)broadcast();});}
+  else{let saved=null;try{saved=localStorage.getItem(key);}catch{}apply(saved||'blue',false);addEventListener('storage',e=>{if(e.key===key)apply(e.newValue||'blue',false);});}
+  addEventListener('message',e=>{
+    if(parent===window||e.source!==parent||e.data?.type!=='nero-color-theme'||!/^http:\/\/127\.0\.0\.1:\d+$/.test(e.origin))return;
+    if(names.includes(e.data.name)&&e.data.name!==root.dataset.theme)apply(e.data.name,true);
+  });
+  document.addEventListener('load',e=>{if(e.target?.tagName==='IFRAME')broadcast();},true);
+})();
+
+</script>
+<!-- theme-sync:end -->
+</html>
+
+<!-- vehicle-art:start -->
+<script>
+/* Interactive vehicle art for every picker of the centre (02.11.2026).
+ * NeroVehicleArt.icon(asset) returns an inline SVG silhouette of the vehicle class (tank, IFV, APC, MRAP,
+ * truck, AA, artillery, attack / transport helicopter, fighter, CAS, transport plane, UAV, boat, static,
+ * infantry). Rows animate on hover (tracks roll, rotors spin, jets lift); hovering a row shows a card
+ * with the large drawing, class, faction, mod and seats. Works on any page: decorate(row, asset) or
+ * the data-veh-cat / data-veh-class attributes picked up by observe(). */
+(() => {
+  if (window.NeroVehicleArt) return;
+  const LABEL = {MBT:'Танк',LIGHT_TANK:'Лёгкий танк',TD:'Колёсный танк / ИТ',IFV:'БМП',APC:'БТР',MRAP:'MRAP',CAR:'Автомобиль',TRUCK:'Грузовик',ARTY:'Артиллерия',AA:'ПВО',HELI_ATTACK:'Ударный вертолёт',HELI_TRANSPORT:'Транспортный вертолёт',PLANE_FIGHTER:'Истребитель',PLANE_CAS:'Штурмовик',PLANE_BOMBER:'Бомбардировщик',PLANE_TRANSPORT:'Транспортный самолёт',PLANE:'Самолёт',UAV:'Беспилотник',BOAT:'Катер',STATIC:'Стационарное оружие',INFANTRY:'Пехота',TANK:'Танк',HELICOPTER:'Вертолёт',SHIP:'Катер'};
+  const tracks = '<g class="va-tracks"><rect x="8" y="30" width="52" height="8" rx="4"/><circle cx="13" cy="34" r="2.6"/><circle cx="22" cy="34" r="2.6"/><circle cx="31" cy="34" r="2.6"/><circle cx="40" cy="34" r="2.6"/><circle cx="49" cy="34" r="2.6"/><circle cx="56" cy="34" r="2.6"/></g>';
+  const wheels = n => '<g class="va-wheels">' + Array.from({length:n}, (_, i) => `<circle cx="${12 + i * (44 / Math.max(1, n - 1))}" cy="35" r="4.2"/>`).join('') + '</g>';
+  const ART = {
+    MBT: tracks + '<path d="M10 30 L14 22 H54 L58 30 Z"/><g class="va-turret"><path d="M24 22 L27 15 H43 L46 22 Z"/><rect x="43" y="16.5" width="22" height="2.6" rx="1.2"/></g>',
+    LIGHT_TANK: tracks + '<path d="M12 30 L16 23 H52 L56 30 Z"/><g class="va-turret"><rect x="28" y="17" width="12" height="6" rx="2"/><rect x="39" y="18.5" width="14" height="2" rx="1"/></g>',
+    TD: wheels(4) + '<path d="M6 31 L10 22 H56 L60 31 Z"/><g class="va-turret"><path d="M22 22 L25 15 H40 L43 22 Z"/><rect x="40" y="16.5" width="24" height="2.4" rx="1.2"/></g>',
+    IFV: tracks + '<path d="M8 30 L12 18 H50 L58 30 Z"/><g class="va-turret"><rect x="22" y="12" width="14" height="6" rx="2"/><rect x="35" y="13.8" width="15" height="1.8" rx=".9"/></g><rect x="44" y="21" width="5" height="4" rx="1" class="va-hatch"/>',
+    APC: wheels(4) + '<path d="M6 31 L9 17 H50 L60 24 V31 Z"/><g class="va-turret"><rect x="20" y="12" width="9" height="5" rx="1.5"/><rect x="28" y="13.5" width="9" height="1.6"/></g>',
+    MRAP: wheels(2) + '<path d="M6 31 V19 L12 13 H38 L44 19 H58 V31 Z"/><rect x="15" y="16" width="9" height="6" rx="1" class="va-glass"/><rect x="26" y="16" width="9" height="6" rx="1" class="va-glass"/><g class="va-turret"><rect x="22" y="8" width="7" height="5" rx="1"/></g>',
+    CAR: wheels(2) + '<path d="M6 31 V22 L14 21 L20 14 H40 L46 21 H58 V31 Z"/><path d="M22 16 H38 L42 21 H18 Z" class="va-glass"/>',
+    TRUCK: wheels(3) + '<path d="M6 31 V12 H18 L22 18 H24 V31 Z"/><rect x="25" y="10" width="34" height="21" rx="1.5"/><rect x="8" y="14" width="8" height="6" rx="1" class="va-glass"/>',
+    ARTY: tracks + '<path d="M10 30 L13 20 H52 L56 30 Z"/><g class="va-gun"><rect x="18" y="12" width="20" height="9" rx="2"/><rect x="34" y="7" width="28" height="2.6" rx="1.2" transform="rotate(-18 34 8)"/></g>',
+    AA: tracks + '<path d="M10 30 L13 21 H54 L57 30 Z"/><g class="va-radar"><rect x="22" y="13" width="16" height="8" rx="2"/><rect x="26" y="4" width="2" height="9"/><ellipse cx="27" cy="4" rx="7" ry="2"/></g><g class="va-gun"><rect x="37" y="11" width="18" height="1.6" transform="rotate(-30 37 12)"/><rect x="37" y="14" width="18" height="1.6" transform="rotate(-30 37 15)"/></g>',
+    HELI_ATTACK: '<g class="va-rotor"><rect x="4" y="8" width="56" height="1.6" rx=".8"/></g><rect x="30" y="9" width="2" height="5"/><path d="M12 22 Q14 14 30 14 H40 Q50 15 50 21 L64 19 L64 22 L48 26 H20 Q12 26 12 22 Z"/><path d="M14 19 L20 15 H26 L24 20 Z" class="va-glass"/><rect x="26" y="26" width="16" height="2"/><rect x="20" y="30" width="26" height="1.6"/>',
+    HELI_TRANSPORT: '<g class="va-rotor"><rect x="2" y="7" width="60" height="1.6" rx=".8"/></g><rect x="30" y="8" width="2" height="5"/><path d="M8 24 Q8 13 24 13 H44 Q52 14 54 19 L64 17 V21 L52 27 H14 Q8 27 8 24 Z"/><path d="M10 20 Q11 15 18 15 V20 Z" class="va-glass"/><rect x="18" y="29" width="30" height="1.6"/>',
+    PLANE_FIGHTER: '<g class="va-jet"><path d="M4 22 L18 19 L30 8 H35 L30 19 H48 L56 12 H60 L58 21 L62 24 L58 26 L4 26 Z"/><path d="M14 20 L22 18 L24 21 Z" class="va-glass"/><path d="M26 26 L40 34 H44 L38 26 Z"/></g>',
+    PLANE_CAS: '<g class="va-jet"><path d="M4 23 L16 20 H40 L50 14 H56 L54 21 L62 23 L54 27 H4 Z"/><path d="M20 26 L34 36 H40 L32 26 Z"/><circle cx="46" cy="18" r="3"/><path d="M8 21 L16 19 L16 22 Z" class="va-glass"/></g>',
+    PLANE_BOMBER: '<g class="va-jet"><path d="M2 23 Q6 19 18 19 H52 L60 13 H63 L61 23 L64 25 L60 27 H8 Q2 27 2 23 Z"/><path d="M22 27 L40 38 H46 L36 27 Z"/><path d="M22 19 L38 9 H44 L36 19 Z"/></g>',
+    PLANE_TRANSPORT: '<g class="va-jet"><path d="M3 24 Q4 17 16 17 H54 L60 9 H63 L62 22 L60 27 H10 Q3 27 3 24 Z"/><path d="M22 17 L36 8 H42 L34 17 Z"/><circle cx="34" cy="21" r="2" class="va-glass"/><rect x="18" y="28" width="5" height="3"/><rect x="40" y="28" width="5" height="3"/></g>',
+    PLANE: '<g class="va-jet"><path d="M4 23 L16 20 H48 L56 13 H60 L58 22 L62 24 L58 27 H4 Z"/><path d="M22 27 L36 35 H41 L34 27 Z"/></g>',
+    UAV: '<g class="va-jet"><path d="M6 22 L20 20 H44 L52 14 H56 L54 21 L58 23 L54 25 H6 Z"/><path d="M20 21 L34 8 H38 L32 21 Z"/><path d="M20 25 L34 36 H38 L32 25 Z"/><circle cx="12" cy="25" r="2" class="va-glass"/></g>',
+    BOAT: '<g class="va-boat"><path d="M2 26 H62 L54 34 H10 Z"/><rect x="20" y="18" width="20" height="8" rx="1"/><rect x="24" y="12" width="6" height="6"/><rect x="40" y="22" width="12" height="1.6"/></g><path class="va-wave" d="M0 37 Q8 34 16 37 T32 37 T48 37 T64 37" fill="none" stroke-width="1.4"/>',
+    STATIC: '<path d="M18 36 L28 24 L38 36 M28 24 V30"/><g class="va-gun"><rect x="20" y="17" width="16" height="7" rx="2"/><rect x="34" y="18.6" width="24" height="2.6" rx="1.2"/></g>',
+    INFANTRY: '<g class="va-walk"><circle cx="32" cy="7" r="4"/><path d="M28 12 H36 L38 24 H26 Z"/><path d="M27 24 L24 36 M37 24 L40 36" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="34" y="14" width="18" height="2.2" rx="1"/></g>'
+  };
+  ART.TANK = ART.MBT; ART.HELICOPTER = ART.HELI_TRANSPORT; ART.SHIP = ART.BOAT;
+  const css = `
+.va-icon{width:34px;height:20px;flex:0 0 auto;fill:currentColor;stroke:currentColor;stroke-width:0;color:var(--accent);opacity:.9;vertical-align:middle;margin-right:6px;overflow:visible}
+.va-icon .va-glass{fill:var(--card);opacity:.7}.va-icon .va-wave{stroke:currentColor;opacity:.5}
+.va-icon .va-tracks circle,.va-icon .va-wheels circle{fill:var(--card);stroke:currentColor;stroke-width:1.2}
+:is(label,.row,li,tr,div):hover>.va-icon,:is(label,.row,li,tr,div):hover .va-icon{opacity:1}
+:hover>.va-icon .va-turret,:hover .va-icon .va-turret{animation:vaTurret 1.6s ease-in-out infinite;transform-origin:34px 20px}
+:hover>.va-icon .va-tracks,:hover .va-icon .va-wheels,:hover .va-icon .va-walk{animation:vaRoll .5s linear infinite}
+:hover>.va-icon .va-rotor,:hover .va-icon .va-rotor{animation:vaRotor .25s linear infinite;transform-origin:32px 8px}
+:hover>.va-icon .va-jet,:hover .va-icon .va-jet{animation:vaJet 1.2s ease-in-out infinite}
+:hover>.va-icon .va-radar,:hover .va-icon .va-radar{animation:vaTurret 1s linear infinite;transform-origin:27px 12px}
+:hover>.va-icon .va-boat,:hover .va-icon .va-boat{animation:vaBoat 1.4s ease-in-out infinite}
+:hover>.va-icon .va-gun,:hover .va-icon .va-gun{animation:vaRecoil .9s ease-in-out infinite}
+@keyframes vaTurret{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+@keyframes vaRoll{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8px)}}
+@keyframes vaRotor{0%{transform:scaleX(1)}50%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
+@keyframes vaJet{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}
+@keyframes vaBoat{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg) translateY(1px)}}
+@keyframes vaRecoil{0%,100%{transform:translateX(0)}15%{transform:translateX(-2px)}}
+#vaCard{position:fixed;z-index:9999;pointer-events:none;width:260px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(6px);box-shadow:0 18px 50px rgba(0,0,0,.4);color:var(--text);font-size:12px;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+#vaCard.on{opacity:1;transform:none}
+#vaCard svg{width:100%;height:110px;fill:var(--accent);color:var(--accent)}
+#vaCard svg .va-glass{fill:var(--card)}#vaCard svg .va-tracks circle,#vaCard svg .va-wheels circle{fill:var(--card);stroke:var(--accent);stroke-width:1.2}
+#vaCard svg .va-turret{animation:vaTurret 2.4s ease-in-out infinite;transform-origin:34px 20px}#vaCard svg .va-rotor{animation:vaRotor .3s linear infinite;transform-origin:32px 8px}#vaCard svg .va-jet{animation:vaJet 1.6s ease-in-out infinite}#vaCard svg .va-radar{animation:vaTurret 1.2s linear infinite;transform-origin:27px 12px}#vaCard svg .va-boat{animation:vaBoat 1.6s ease-in-out infinite}
+#vaCard b{display:block;font-size:14px;margin:6px 0 2px}#vaCard .cat{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--wa-accent-soft);color:var(--accent);font-size:11px}#vaCard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:8px 0 0}#vaCard dt{color:var(--muted)}#vaCard dd{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.va-icon *,#vaCard svg *{animation:none!important}}`;
+  function inject(doc) { if (doc.getElementById('vaStyle')) return; const s = doc.createElement('style'); s.id = 'vaStyle'; s.textContent = css; doc.head.append(s); }
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const cat = a => (a && (a.category || a.kind)) || 'CAR';
+  function svg(category, cls = 'va-icon') { const body = ART[category] || ART.CAR; return `<svg class="${cls}" viewBox="0 0 64 40" aria-hidden="true" focusable="false">${body}</svg>`; }
+  function icon(asset) { return svg(cat(asset)); }
+  let card = null;
+  function show(asset, x, y) {
+    inject(document);
+    if (!card) { card = document.createElement('div'); card.id = 'vaCard'; document.body.append(card); }
+    const c = cat(asset);
+    card.innerHTML = svg(c, '') + `<b>${esc(asset.display || asset.label || asset.class)}</b><span class="cat">${esc(asset.categoryLabel || LABEL[c] || c)}</span><dl>${asset.factionTag ? `<dt>Фракция</dt><dd>${esc(asset.factionTag)}</dd>` : ''}${asset.mod ? `<dt>Мод</dt><dd>${esc(String(asset.mod).replace(/^@/, ''))}</dd>` : ''}<dt>Класс</dt><dd>${esc(asset.class)}</dd>${asset.cargo ? `<dt>Десант</dt><dd>${esc(asset.cargo)}</dd>` : ''}${asset.price ? `<dt>Цена</dt><dd>${esc(asset.price)} CP</dd>` : ''}</dl>`;
+    const w = 270, h = 250, left = Math.min(window.innerWidth - w - 8, x + 18), top = Math.min(window.innerHeight - h - 8, y + 12);
+    card.style.left = Math.max(8, left) + 'px'; card.style.top = Math.max(8, top) + 'px'; card.classList.add('on');
+  }
+  function hide() { card && card.classList.remove('on'); }
+  /* row: element to decorate; asset: catalog row. Adds the icon before the first text and the hover card. */
+  function decorate(row, asset, target) {
+    if (!row || !asset || row.dataset.vaDone) return;
+    row.dataset.vaDone = '1'; inject(row.ownerDocument);
+    const holder = target || row;
+    holder.insertAdjacentHTML('afterbegin', icon(asset));
+    row.addEventListener('mouseenter', e => show(asset, e.clientX, e.clientY));
+    row.addEventListener('mousemove', e => { if (card?.classList.contains('on')) show(asset, e.clientX, e.clientY); });
+    row.addEventListener('mouseleave', hide);
+  }
+  window.NeroVehicleArt = { svg, icon, decorate, show, hide, LABEL, inject };
+})();
+</script>
+<!-- vehicle-art:end -->

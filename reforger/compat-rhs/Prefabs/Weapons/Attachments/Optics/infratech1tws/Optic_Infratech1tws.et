@@ -1,0 +1,206 @@
+GenericEntity {
+ ID "60D93710EB3D853A"
+ components {
+  Persistence "{AAF038226167B0BD}" {
+  }
+  AttachmentSlotComponent "{60D93710EDA6ECA0}" {
+   AttachmentSlot InventoryStorageSlot rail_left {
+    PivotID "ris_side"
+    Offset 0 0 -0.0101
+    Angles 0 0 -90
+   }
+   AttachmentType AttachmentOpticsRIS1913Short "{60D93710EDA6ECAF}" {
+   }
+  }
+  InventoryItemComponent "{60D93710EDA6EFE2}" {
+   Attributes SCR_ItemAttributeCollection "{60D93710EDA6EFE9}" {
+    ItemDisplayName UIInfo "{60D93710EDA6ECFA}" {
+     Name "#RHS-Item_infratech1tws_Name"
+     Description "#RHS-Item_infratech1tws_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{60D93710EDA6EC1C}" {
+     Weight 0.58
+     SizeSetupStrategy Size
+     ItemDimensions 12 5 5
+     ItemVolume 400
+     RestingUP Right
+    }
+    CustomAttributes {
+     WeaponAttachmentAttributes "{60D93710EDA6EC7B}" {
+      AttachmentType AttachmentOpticsRIS1913Short "{60D93710EDA6EC66}" {
+      }
+     }
+     PreviewRenderAttributes "{60D93710EDA6EFB0}" {
+      CameraPreset Right
+      CameraDistanceToItem 1
+      FOV 20
+     }
+     CharacterModifierAttributes "{60D93710EDA6EF81}" {
+      ADSSpeedLimit 1.5
+      SpeedLimitHighready 1.7
+     }
+    }
+    m_Size SLOT_1x1
+    m_SlotType SLOT_ANY
+   }
+  }
+  MeshObject "{60D93710EDA6EF61}" {
+   Object "{BAE322D1DBCFAE24}Assets/Weapons/Attachments/Optics/infratech_1tws/1tws.xob"
+   Materials {
+    MaterialAssignClass "{60D93710EDA6EFC8}" {
+     SourceMaterial "linza"
+     AssignedMaterial "{850A9C5DE82B6294}Assets/Weapons/Attachments/Optics/infratech_1tws/data/Optic_1tws_lensglass.emat"
+    }
+   }
+  }
+  RHS_2DSightNightVisionComponent "{60DB259DD33FAA77}" {
+   m_sNVGGooglesHDRMatrial "{C0FA0BF40D859B9A}Assets/Weapons/Attachments/Optics/infratech_1tws/data/Thermal_Infratech_HDR.emat"
+   m_sNVGGooglesFilmGrainMaterial "{81FEF02C98CA2E7A}Assets/Weapons/Attachments/Optics/infratech_1tws/data/Thermal_Effect_Screen_Themral.emat"
+   m_sImageMask "{453A073FB7DAAB87}UI/Imagesets/SingleMask_ca.edds"
+   m_fWidthOverride 1100
+   m_fHeightOverride 1100
+   m_aBlemSet {
+    "" ""
+   }
+   m_aGainLevels {
+    0.001 0.003 0.01 0.05 0.1 0.3 0.6 1 3 5 10 20 30 40 60 80 100
+   }
+   m_bUseThermal 1
+   m_bUseMask 0
+   m_eUseMask CUSTOM
+   m_bManualGainControl 1
+  }
+  RHS_2DSightsComponentV2 "{60D93710EDA6D167}" {
+   SightsPosition PointInfo "{60D93710EDA6D113}" {
+    PivotID "eye"
+    Offset 0 0 0
+   }
+   SightsRanges {
+    SightRangeInfo "{60D93710EDA6D117}" {
+    }
+   }
+   SightsFOVInfo SCR_SightsZoomFOVInfo "{60D93710EDA6D16A}" {
+    m_fBaseZoom 3.3
+    m_fZoomMax 6.6
+    m_fStepZoomSize 3.3
+    m_fInterpolationSpeed 10
+   }
+   SightsPointFront PointInfo "{60D93710EDA6D16D}" {
+    PivotID "opt_out"
+   }
+   SightsPointRear PointInfo "{60D93710EDA6D161}" {
+    PivotID "opti_in"
+   }
+   CameraRecoilAmount -1.2
+   m_sReticleTexture "{56F9E68F9BAE6370}UI/layouts/Sights/empty_32.edds"
+   m_sReticleGlowTexture "{56F9E68F9BAE6370}UI/layouts/Sights/empty_32.edds"
+   m_cReticleTextureIllumination 0.246 0.698 0.202 1
+   m_fAnimationSpeedBlur 3
+   m_fRotationDampingSpeed 0
+   m_fMovementDampingSpeed 40
+   m_fVignetteMoveSpeed 60
+   m_fMotionBlurScale 10
+   m_eZeroingType EPZ_RETICLE_OFFSET
+   m_fReticleOffsetInterpSpeed 100
+   m_bShouldHideParentParentObject 1
+   m_bIsConfiguratedForRHSNVG 1
+   m_fObjectiveFov 30
+   m_fObjectiveScale 1.2
+   m_fReticleAngularSize 1
+   m_fReticlePortion 0.47
+   m_fReticleBaseZoom 4
+   m_fMagnification 3.3
+   m_sRHSLayoutOverlayResource "{0B9F33F5090339F2}UI/layouts/Sights/Optic_Infratech.layout"
+   m_bUseNVG 1
+   m_bUseReticleHook 1
+  }
+  RigidBody "{60D93710EDA6D170}" {
+   LayerPreset "ItemFireView"
+   ModelGeometry 1
+  }
+  SCR_SoundDataComponent "{60D93710EDA6D0AE}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{60D93710EDA6D153}" {
+     m_sSoundProject "{0026043E3CD828D0}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic_Metallic.acp"
+     m_sSoundEventName "SOUND_PICK_UP"
+    }
+    SCR_AudioSourceConfiguration "{60D93710EDA6D155}" {
+     m_sSoundProject "{0026043E3CD828D0}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic_Metallic.acp"
+     m_sSoundEventName "SOUND_EQUIP"
+     m_eFlags 0
+    }
+    SCR_AudioSourceConfiguration "{60D93710EDA6D0A8}" {
+     m_sSoundProject "{7F55C292FBA55048}Sounds/Items/_SharedData/Drop/Items_Drop_Generic_Metallic.acp"
+     m_sSoundEventName "SOUND_DROP"
+    }
+   }
+  }
+  ActionsManagerComponent "{60D93710EDA6D03D}" {
+   ActionContexts {
+    UserActionContext "{60D93710EDA6D0EB}" {
+     ContextName "user"
+     Position PointInfo "{60D93710EDA6D087}" {
+      Offset 0.0101 0.072 -0.0527
+     }
+     Radius 0.1
+    }
+   }
+   additionalActions {
+    SCR_EquipWeaponAttachment "{60D93710EDA6D0F2}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{60D93710EDA6D0FD}" {
+      Name "#AR-UserAction_AttachToWeapon"
+     }
+    }
+    SCR_PickUpItemAction "{60D93710EDA6D0D8}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{60D93710EDA6D0C3}" {
+      Name "#AR-Inventory_PickUp"
+     }
+    }
+    SCR_AttachementAction "{60D93710EDA6D029}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{60D93710EDA6D02A}" {
+      Name "#AR-UserAction_Detach"
+     }
+     Duration 2
+    }
+    SCR_AttachItemFromInventoryAction "{60D93710EDA6D03B}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{60D93710EDA6D024}" {
+      Name "#AR-UserAction_Attach"
+     }
+     Duration 2
+     "Inventory action" 1
+    }
+    RHS_SlideAttachmentAction "{6294A844FA74490E}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{6262FEA758C5940D}" {
+      Name "#RHS-Action_Slide"
+     }
+     Duration -1
+     PerformPerFrame 1
+     m_fAdjustmentStep 0.01
+     m_bManualAdjustment 1
+     m_fBaseHalfLength 0.02
+    }
+   }
+  }
+  RplComponent "{60D93710EDA6D036}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{60D93710EDA6D00F}" {
+  }
+ }
+}

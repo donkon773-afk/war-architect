@@ -1,0 +1,7 @@
+# Artillery candidate observation
+
+`[side, candidates] call WA_A3UE_Fires_fnc_inspectArtilleryCandidates` is a server-local on-demand read of at most 32 explicitly supplied objects. It checks local server ownership, life, the A3U `ownerSide` variable and the `shellType` marker used by A3U support routines. The vehicle's engine-reported side is included separately as `vehicleSideAtSample`; it can depend on crew and does not determine ownership. A missing or mismatched `ownerSide` causes omission. The result reports the sum of matching magazine rounds across turret magazine rows and whether the marked magazine appears in that vehicle's `getArtilleryAmmo` result. Any omitted candidate changes the result to `PARTIAL_CANDIDATE_OBSERVATION`; a successful `EXPLICIT_CANDIDATES_ONLY` describes just the provided array and does not assert complete discovery. An empty list does not mean no artillery exists.
+
+No scheduler, bridge or UI supplies candidates yet; no planner accepts this as trusted assets, and it does not reserve or issue fire orders. The game engine and HC transfer behavior are unverified. A candidate may be destroyed or consumed immediately after the sample; revalidate before any future decision. Magazine counts do not establish a usable crew, range, safe target, reload capability or successful shot.
+
+Engine command references: [magazinesAllTurrets](https://community.bohemia.net/wiki/magazinesAllTurrets), [getArtilleryAmmo](https://community.bohemia.net/wiki/getArtilleryAmmo).

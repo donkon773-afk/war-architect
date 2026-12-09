@@ -1,0 +1,79 @@
+{
+  "createdAt": "2026-10-28T15:23:05.955Z",
+  "mode": "simulation only; no game command dispatched",
+  "levels": [
+    {
+      "level": "strategic",
+      "provider": "OpenAI API",
+      "model": "gpt-6-luna",
+      "elapsedMs": 13435,
+      "valid": true,
+      "summary": "Consolidate Town2, then concentrate on nearby high-value Town1; rebuild toward InfantryAT for the enemy armor, and use a missile strike on the D30 while it remains a fresh fixed target.",
+      "directives": [
+        [
+          "PRIORITY_TOWN",
+          "Town1",
+          3,
+          "",
+          0,
+          600
+        ],
+        [
+          "ROLE_MIX",
+          "",
+          0,
+          "InfantryAT",
+          25,
+          600
+        ],
+        [
+          "MISSILE_STRIKE",
+          "2:12",
+          0,
+          "",
+          0,
+          300
+        ]
+      ],
+      "raw": {
+        "version": 2,
+        "summary": "Consolidate Town2, then concentrate on nearby high-value Town1; rebuild toward InfantryAT for the enemy armor, and use a missile strike on the D30 while it remains a fresh fixed target.",
+        "directives": [
+          {
+            "type": "PRIORITY_TOWN",
+            "target": "Town1",
+            "weight": 3,
+            "role": "",
+            "share": 0,
+            "ttl": 600
+          },
+          {
+            "type": "ROLE_MIX",
+            "target": "",
+            "weight": 0,
+            "role": "InfantryAT",
+            "share": 25,
+            "ttl": 600
+          },
+          {
+            "type": "MISSILE_STRIKE",
+            "target": "2:12",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 300
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "localModelExcluded": true,
+    "localModelUnloaded": true,
+    "openCodeModels": [
+      "deepseek-v4.1-flash-free",
+      "glm-5.3-flash-free"
+    ]
+  },
+  "error": "OpenCode deepseek-v4.1-flash-free: Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+}

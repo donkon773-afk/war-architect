@@ -1,0 +1,15 @@
+GameProject {
+ ID "FracturedFrontier2038"
+ GUID "AAF0382038000001"
+ TITLE "Расколотый рубеж — 2038, версия 0.4.1"
+ Dependencies {
+  "58D0FB3206B6F859"
+  "69A4D664A6284E06"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

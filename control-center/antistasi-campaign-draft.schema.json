@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-architect.local/schemas/antistasi-campaign-draft-v1.json",
+  "title": "Antistasi Ultimate Source Catalog Campaign Draft",
+  "description": "Source-only faction and parameter choices. Never applied to Antistasi or used to launch a mission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaId", "schemaVersion", "id", "revision", "status", "createdAt", "updatedAt", "catalogRef", "sourceEvidence", "runtimeAvailability", "factionTemplates", "a3uParams"],
+  "properties": {
+    "schemaId": { "const": "war-architect.antistasi-campaign-draft" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "format": "uuid" },
+    "revision": { "type": "integer", "minimum": 0 },
+    "status": { "const": "draft" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "catalogRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["catalogId", "schemaVersion", "catalogSha256", "sourceVersion", "sourceCommit", "sourceRootSha256", "paramsSourceSha256"],
+      "properties": {
+        "catalogId": { "const": "antistasi-ultimate-campaign-source-catalog" },
+        "schemaVersion": { "const": 1 },
+        "catalogSha256": { "$ref": "#/$defs/sha256" },
+        "sourceVersion": { "const": "12.0.3" },
+        "sourceCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "sourceRootSha256": { "$ref": "#/$defs/sha256" },
+        "paramsSourceSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "sourceEvidence": { "const": "source-only" },
+    "runtimeAvailability": { "const": "unknown" },
+    "factionTemplates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["Occ", "Inv", "Reb", "Riv", "Civ"],
+      "properties": {
+        "Occ": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_]+$" },
+        "Inv": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_]+$" },
+        "Reb": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_]+$" },
+        "Riv": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_]+$" },
+        "Civ": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_]+$" }
+      }
+    },
+    "a3uParams": { "type": "object", "additionalProperties": { "type": "number" } }
+  },
+  "$defs": { "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" } }
+}

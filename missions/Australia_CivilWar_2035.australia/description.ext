@@ -1,0 +1,10 @@
+#include "DCW\includes.hpp"
+#include "acw\ui.hpp"
+#include "acw\zeus\attributes.hpp"
+class CfgDebriefing {
+ class ACW_Victory {
+  title="Южный крест";
+  subtitle="Эвакуационный коридор открыт";
+  description="Связь восстановлена, электросеть работает, снабжение доставлено. Вы обеспечили эвакуацию гражданских из зоны конфликта.";
+ };
+};

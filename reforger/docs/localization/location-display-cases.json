@@ -1,0 +1,743 @@
+{
+  "scope": "Installed Open Resistance exact location display names; stored m_sId/m_sName and player names unchanged",
+  "cases": [
+    {
+      "source": "Entre-Deux",
+      "expected": "Антр-Дё",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 40
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "source": "Meaux",
+      "expected": "Мо",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 56
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "source": "Figari",
+      "expected": "Фигари",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 72
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "source": "Durras",
+      "expected": "Дюрас",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 88
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "source": "Camurac",
+      "expected": "Камюрак",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 104
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "source": "Provins",
+      "expected": "Провен",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 120
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 120
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_rowantrek_layers/civilianlocations.layer",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "source": "Kermovan",
+      "expected": "Кермован",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 136
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "source": "Gravette",
+      "expected": "Граветт",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 152
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "source": "Regina",
+      "expected": "Регина",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 168
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 168
+        }
+      ]
+    },
+    {
+      "source": "Villeneuve",
+      "expected": "Вильнёв",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 184
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 184
+        }
+      ]
+    },
+    {
+      "source": "Tyrone",
+      "expected": "Тайрон",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 200
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 200
+        }
+      ]
+    },
+    {
+      "source": "Saint-Philippe",
+      "expected": "Сен-Филипп",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 218
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 218
+        }
+      ]
+    },
+    {
+      "source": "Montignac",
+      "expected": "Монтинак",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 234
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 234
+        }
+      ]
+    },
+    {
+      "source": "Saint-Pierre",
+      "expected": "Сен-Пьер",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 250
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 250
+        }
+      ]
+    },
+    {
+      "source": "Morton",
+      "expected": "Мортон",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 266
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 266
+        }
+      ]
+    },
+    {
+      "source": "Lamentin",
+      "expected": "Ламантен",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 282
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 282
+        }
+      ]
+    },
+    {
+      "source": "Chotain",
+      "expected": "Шотен",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 298
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 298
+        }
+      ]
+    },
+    {
+      "source": "Levie",
+      "expected": "Леви",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/civilianlocations.layer",
+          "line": 314
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/civilianlocations.layer",
+          "line": 314
+        }
+      ]
+    },
+    {
+      "source": "USSR SUPPORT CORRIDOR",
+      "expected": "КОРИДОР СНАБЖЕНИЯ СССР",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/managers.layer",
+          "line": 1405
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/managers.layer",
+          "line": 1327
+        }
+      ]
+    },
+    {
+      "source": "Ironworks Outpost",
+      "expected": "Аванпост «Металлургический завод»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 6
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "source": "Wolf Wood Outpost",
+      "expected": "Аванпост «Волчий лес»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 236
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 236
+        }
+      ]
+    },
+    {
+      "source": "Beacon Point Outpost",
+      "expected": "Аванпост «Мыс Маяка»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 465
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 465
+        }
+      ]
+    },
+    {
+      "source": "Grey Quarry Outpost",
+      "expected": "Аванпост «Серый карьер»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 695
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 695
+        }
+      ]
+    },
+    {
+      "source": "Seawatch Base",
+      "expected": "База «Морской дозор»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 925
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 925
+        }
+      ]
+    },
+    {
+      "source": "Eagle Hill Base",
+      "expected": "База «Орлиный холм»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 1223
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 1223
+        }
+      ]
+    },
+    {
+      "source": "Morton Bluff Base",
+      "expected": "База «Мортонский обрыв»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 1589
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 1589
+        }
+      ]
+    },
+    {
+      "source": "Stronghold Delaware",
+      "expected": "Опорный пункт «Делавэр»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 1958
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 1958
+        }
+      ]
+    },
+    {
+      "source": "Mercy Hill Field Hospital",
+      "expected": "Полевой госпиталь «Холм Милосердия»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 3927
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 3927
+        }
+      ]
+    },
+    {
+      "source": "Stone Ridge Base",
+      "expected": "База «Каменный хребет»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 4457
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 4457
+        }
+      ]
+    },
+    {
+      "source": "Fortress Vostok",
+      "expected": "Крепость «Восток»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 5089
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 5089
+        }
+      ]
+    },
+    {
+      "source": "North Ridge Works",
+      "expected": "Завод «Северный хребет»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 5748
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 5748
+        }
+      ]
+    },
+    {
+      "source": "Lamentin Port",
+      "expected": "Порт Ламантен",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 6074
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 6074
+        }
+      ]
+    },
+    {
+      "source": "Saint-Philippe Port",
+      "expected": "Порт Сен-Филипп",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 6087
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 6087
+        }
+      ]
+    },
+    {
+      "source": "Morton Port",
+      "expected": "Порт Мортон",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 6100
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 6100
+        }
+      ]
+    },
+    {
+      "source": "Entre-Deux Ridge Depot",
+      "expected": "Склад на хребте Антр-Дё",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 6114
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 6114
+        }
+      ]
+    },
+    {
+      "source": "Montignac Ridge Depot",
+      "expected": "Склад на хребте Монтинак",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 6436
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 6436
+        }
+      ]
+    },
+    {
+      "source": "Barley Field Outpost",
+      "expected": "Аванпост «Ячменное поле»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 6783
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 6783
+        }
+      ]
+    },
+    {
+      "source": "Gull Point Outpost",
+      "expected": "Аванпост «Чаячий мыс»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 7048
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 7048
+        }
+      ]
+    },
+    {
+      "source": "Raven Ridge Outpost",
+      "expected": "Аванпост «Вороний хребет»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 7314
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 7314
+        }
+      ]
+    },
+    {
+      "source": "Pinewood Lake Outpost",
+      "expected": "Аванпост «Сосновое озеро»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 7580
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 7580
+        }
+      ]
+    },
+    {
+      "source": "Stag Hill Outpost",
+      "expected": "Аванпост «Олений холм»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 7846
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 7846
+        }
+      ]
+    },
+    {
+      "source": "Old Sawmill Outpost",
+      "expected": "Аванпост «Старая лесопилка»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 8112
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 8112
+        }
+      ]
+    },
+    {
+      "source": "Regina Heights Outpost",
+      "expected": "Аванпост «Регинские высоты»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 8377
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 8377
+        }
+      ]
+    },
+    {
+      "source": "Fox Valley Outpost",
+      "expected": "Аванпост «Лисья долина»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 8642
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 8642
+        }
+      ]
+    },
+    {
+      "source": "Hawk Ridge Outpost",
+      "expected": "Аванпост «Ястребиный хребет»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 8907
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 8907
+        }
+      ]
+    },
+    {
+      "source": "Crow Hill Outpost",
+      "expected": "Аванпост «Вороний холм»",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_chicken_layers/militaryinstallations.layer",
+          "line": 9173
+        },
+        {
+          "file": "worlds/aror_everon/aror_everon_layers/militaryinstallations.layer",
+          "line": 9173
+        }
+      ]
+    },
+    {
+      "source": "Everon International Airport",
+      "expected": "Международный аэропорт Эверон",
+      "occurrences": [
+        {
+          "file": "worlds/aror_everon/aror_everon_rowantrek_layers/militaryinstallations.layer",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "Resistance HQ",
+      "expected": "Штаб Сопротивления",
+      "occurrences": [
+        {
+          "file": "prefabs/locations/aror_location_hq.et",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "source": "Fortress",
+      "expected": "Крепость",
+      "occurrences": [
+        {
+          "file": "prefabs/compositions/locations/aror_defence_fortress_vostok.et",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "MilitaryOutpost CoastalFortified",
+      "expected": "Укреплённый прибрежный военный аванпост",
+      "occurrences": [
+        {
+          "file": "prefabs/compositions/locations/aror_defence_militaryoutpost_coastalfortified.et",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "MilitaryOutpost CompactFortified",
+      "expected": "Малый укреплённый военный аванпост",
+      "occurrences": [
+        {
+          "file": "prefabs/compositions/locations/aror_defence_militaryoutpost_compactfortified.et",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "Fortified Military Outpost",
+      "expected": "Укреплённый военный аванпост",
+      "occurrences": [
+        {
+          "file": "prefabs/compositions/locations/aror_defence_militaryoutpost_fortified.et",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "Outpost CheckpointFortified",
+      "expected": "Укреплённый блокпост",
+      "occurrences": [
+        {
+          "file": "prefabs/compositions/locations/aror_defence_outpost_checkpointfortified.et",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "Outpost CompactFortified",
+      "expected": "Малый укреплённый аванпост",
+      "occurrences": [
+        {
+          "file": "prefabs/compositions/locations/aror_defence_outpost_compactfortified.et",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "source": "Fortified Outpost",
+      "expected": "Укреплённый аванпост",
+      "occurrences": [
+        {
+          "file": "prefabs/compositions/locations/aror_defence_outpost_fortified.et",
+          "line": 5
+        }
+      ]
+    }
+  ]
+}

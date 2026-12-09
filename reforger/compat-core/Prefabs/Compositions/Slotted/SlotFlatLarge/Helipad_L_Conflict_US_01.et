@@ -1,0 +1,14 @@
+GenericEntity : "{6E9190BC2713551D}Prefabs/Compositions/Slotted/BuildableComposition_Base.et" {
+ ID "5282DCB5DFC8538F"
+ {
+  GameEntity {
+   ID "6308889467A8769E"
+   {
+    GenericEntity {
+     ID "61B2A377DDDEF07E"
+     coords 10.365 0 -2.902
+    }
+   }
+  }
+ }
+}

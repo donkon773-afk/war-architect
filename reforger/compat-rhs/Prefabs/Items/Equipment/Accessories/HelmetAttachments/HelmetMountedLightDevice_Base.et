@@ -1,0 +1,201 @@
+GameEntity {
+ ID "5F0902CA97C2A015"
+ components {
+  Persistence "{AAF03822322FD3B9}" {
+  }
+  SignalsManagerComponent "{5F0902CAA361D47F}" {
+  }
+  SoundComponent "{5F0902CAA361D455}" {
+   Filenames {
+    "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp" "{0737072109E39224}Sounds/Items/_SharedData/Drop/Items_Drop_Helmet.acp"
+   }
+   OnFrameUpdate 0
+   DistanceManagement 0
+  }
+  BaseLightManagerComponent "{5F0902CAA361D403}" {
+   LightsEnabled 1
+   HighBeamTurnsOffHeadLights 0
+   LightSlots {
+    BaseLightSlot "{5F0902CAA361D411}" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo bagno {
+      Offset 0.0213 0.0133 0.0592
+     }
+     LightPrefab "{BC02D6EE235EC648}Prefabs/Weapons/Attachments/Lasers/anpeq16/ANPEQ16_Iluminator_LightEntity.et"
+    }
+    BaseLightSlot "{5F0902CAA361D402}" {
+     LightType Rear
+     LightPositionInfo EntitySlotInfo sultan {
+      Offset -0.0208 0.0046 0.0592
+     }
+     LightPrefab "{90A256F4E00AFBEF}Prefabs/Weapons/Attachments/Lasers/anpeq16/ANPEQ16_Laser_IR_LightEntity.et"
+    }
+   }
+  }
+  InventoryItemComponent "{5F0902CAA361D56B}" {
+   Attributes SCR_ItemAttributeCollection "{5F0902CAA361D565}" {
+    ItemDisplayName UIInfo "{5F0902CAA361D5DE}" {
+     Name "HelmentMountedLightDevice_Base"
+     Description "Base prefab not meant to be only for developers"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5F0902CAA361D5C9}" {
+     Weight 0.15
+     SizeSetupStrategy Manual
+     ItemDimensions 5 5 5
+     ItemVolume 10
+     RestingAdditiveRotationLS 0 0 0
+     RestingAdditiveOffsetLS 0 0.04 0
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{5F0902CAA361D5BB}" {
+     HandAdditiveRotation -10 -95 90
+     HandAdditiveTranslation -0.01 0.03 0
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{5F0902CAA361D580}" {
+      CameraPreset Top
+      CameraOrbitAngles 0 0 0
+      CameraDistanceToItem 0.2
+      FOV 60
+      AspectRatio 1
+      PreviewWornModel 0
+     }
+     RHS_CustomAttributes "{5F0902CAA361D573}" {
+      m_sShortName "HelmentMountedLightDevice"
+      m_sCompatibleSlotNames {
+       "Rail_Right" "Rail_Left"
+      }
+     }
+    }
+    CommonItemType "NONE"
+    m_Size SLOT_1x1
+    m_SlotType SLOT_GADGETS_STORAGE
+   }
+  }
+  MeshObject "{5F0902CAA3619729}" {
+   Object "{1C24C8146841F951}Assets/Weapons/Attachments/Lasers/Laser_ANPEQ16/rhs_anpeq16.xob"
+   LODFactors {
+    1 1 1 1
+   }
+  }
+  ParametricMaterialInstanceComponent "{5F0902CAA361971B}" {
+   EmissiveMultiplier 0
+   UserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  RHS_HeadMountedLightDeviceComponent "{5F0902CAA3619701}" {
+   m_iAvailableLightTypes {
+    Head Rear
+   }
+   m_eSelectedLightType Rear
+  }
+  RHS_SGC_RadialMenuComponent "{5F0902CAA361970C}" {
+  }
+  BaseLoadoutClothComponent "{5F0902CAA36198BD}" {
+   AreaType RHS_LoadoutHelmetRightRailslotArea "{5F0902CAA36198DD}" {
+   }
+   Animate 0
+   WornModel "{1C24C8146841F951}Assets/Weapons/Attachments/Lasers/Laser_ANPEQ16/rhs_anpeq16.xob"
+   ItemModel "{1C24C8146841F951}Assets/Weapons/Attachments/Lasers/Laser_ANPEQ16/rhs_anpeq16.xob"
+   ItemMaterialsOverride {
+   }
+  }
+  ActionsManagerComponent "{5F0902CAA36199AA}" {
+   ActionContexts {
+    UserActionContext "{5F0902CAA361988F}" {
+     ContextName "default"
+     Position PointInfo "{5F0902CAA361989B}" {
+      Offset 0 0 0
+     }
+    }
+   }
+   additionalActions {
+    SCR_PickUpItemAction "{5F0902CAA361987D}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5F0902CAA361987F}" {
+      Name "#AR-Inventory_PickUp"
+     }
+    }
+    RHS_AttachToClothAction "{5F0902CAA361982B}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5F0902CAA3619868}" {
+      Name "#RHS-Action_Attach_To"
+     }
+     "Sort Priority" 1
+     "Inventory action" 1
+     m_ClothFromArea LoadoutHeadCoverArea "{5F0902CAA3619855}" {
+     }
+    }
+    RHS_DetachFromClothAction "{5F0902CAA36199E6}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5F0902CAA3619811}" {
+      Name "#RHS-Action_Detach_From"
+     }
+     "Sort Priority" 2
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "#RHS-Action_Detach_From"
+     m_ClothFromArea LoadoutHeadCoverArea "{5F0902CAA361981B}" {
+     }
+    }
+    RHS_ReplaceClothAction "{5F0902CAA36199D3}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5F0902CAA36199D6}" {
+      Name "#RHS-Action_Replace_With"
+     }
+     "Sort Priority" 1
+     "Inventory action" 1
+     m_sRadialLabelOverride "#RHS-Action_Replace_With"
+     m_ClothFromArea LoadoutHeadCoverArea "{5F0902CAA36199D2}" {
+     }
+    }
+    RHS_LightDevice_Toggle_Power_Action "{5F0902CAA36199CA}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5F0902CAA36199CC}" {
+      Name "#RHS_Action_TurnON"
+     }
+     "Sort Priority" 1
+     m_bIgnoreInRadial 0
+     m_sTurnOffString "#RHS_Action_TurnOFF"
+    }
+    RHS_LightDevice_ChangeLightTypeAction "{5F0902CAA36199BF}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5F0902CAA36199BE}" {
+      Name "#RHS_Action_MS2000_PutOnVisLightCover"
+     }
+     "Sort Priority" 2
+     m_bIgnoreInRadial 0
+     m_eLightType Rear
+    }
+    RHS_LightDevice_ChangeLightTypeAction "{5F0902CAA36199A0}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5F0902CAA36199A3}" {
+      Name "#RHS_Action_MS2000_TakeOffVisLightCover"
+     }
+     "Sort Priority" 2
+     m_bIgnoreInRadial 0
+     m_eLightType Head
+    }
+   }
+  }
+  RplComponent "{5F0902CAA3619995}" {
+   "Parent Node From Parent Entity" 0
+   AutoHierarchy 0
+  }
+  Hierarchy "{5F0902CAA3619991}" {
+  }
+ }
+ coords 153.312 1.14 118.311
+}

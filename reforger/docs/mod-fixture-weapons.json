@@ -1,0 +1,9 @@
+{
+  "rootIds": ["65CF7AE8574E06D2", "65F929DF622BAD50", "615CC2D870A39838"],
+  "cases": [
+    {"id":"wcs_urgi","prefab":"{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et","kind":"character","weaponPrefab":"{9DBD06E8BB867A19}Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI.et","rounds":7,"requireAmmo":true},
+    {"id":"wcs_ak12_gp25","prefab":"{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et","kind":"character","weaponPrefab":"{5257E1C1F28E80D4}Prefabs/Weapons/Rifles/AK12/Rifle_AK12_UBGL.et","rounds":5,"requireAmmo":true},
+    {"id":"wcs_rhs_m203","prefab":"{1FA45046DA1FC409}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et","kind":"character","weaponPrefab":"{6D093D682A732A7F}Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS_RCO_PEQ.et","rounds":0,"requireAmmo":true},
+    {"id":"wcs_clothing","prefab":"{95A43745E2DBFBE8}Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_1.et","kind":"character","rounds":13,"requireAmmo":false}
+  ]
+}

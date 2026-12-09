@@ -1,0 +1,32 @@
+{
+  "parent": "",
+  "values": {},
+  "classes": {
+    "CfgPatches": {
+      "parent": "",
+      "values": {},
+      "classes": {
+        "pook_Missilebox": {
+          "parent": "",
+          "values": {
+            "units": [],
+            "weapons": [],
+            "requiredVersion": 0.10000000149011612,
+            "requiredAddons": [
+              "pook_SovAF"
+            ]
+          },
+          "classes": {}
+        }
+      }
+    },
+    "cfgMods": {
+      "parent": "",
+      "values": {
+        "author": "hcpookie",
+        "timepacked": "1629452566"
+      },
+      "classes": {}
+    }
+  }
+}

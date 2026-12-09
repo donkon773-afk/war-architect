@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-architect.local/schemas/antistasi-scenario-document-v2.json",
+  "title": "Antistasi ScenarioDocument v2",
+  "description": "Single Control Center authoring source for an Antistasi Ultimate v12.0.3 scenario. A3U owns economy, garrisons, spawn/despawn and the campaign save; the runtime campaign save is a separate truth. Systems under extensions are draft-only and never actuate. Catalog-dependent checks (faction templates, the 135 selectable A3U params, worlds) are enforced by antistasi-scenario-document.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaId", "schemaVersion", "id", "revision", "status", "createdAt", "updatedAt", "title", "a3u", "ownership", "world", "sides", "a3uParams", "ai", "mods", "performance", "extensions", "legacy"],
+  "properties": {
+    "schemaId": { "const": "war-architect.antistasi-scenario-document" },
+    "schemaVersion": { "const": 2 },
+    "id": { "type": "string", "format": "uuid" },
+    "revision": { "type": "integer", "minimum": 0 },
+    "status": { "const": "draft" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "a3u": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mod", "workshopId", "version", "gitTag", "gitCommit"],
+      "properties": {
+        "mod": { "const": "Antistasi Ultimate" },
+        "workshopId": { "const": "3020755032" },
+        "version": { "const": "12.0.3" },
+        "gitTag": { "const": "v12.0.3" },
+        "gitCommit": { "const": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90" }
+      }
+    },
+    "ownership": {
+      "type": "object", "additionalProperties": false,
+      "required": ["economy", "garrisons", "spawnDespawn", "persistentSave", "runtimeCampaignSave"],
+      "properties": {
+        "economy": { "const": "a3u-native" },
+        "garrisons": { "const": "a3u-native" },
+        "spawnDespawn": { "const": "a3u-native" },
+        "persistentSave": { "const": "a3u-native" },
+        "runtimeCampaignSave": { "const": "a3u-separate-truth" }
+      }
+    },
+    "world": {
+      "type": "object", "additionalProperties": false, "required": ["worldId", "missionClass"],
+      "description": "worldId must exist in a3ue-extender/addons/maps/catalog/war-architect-map-compat-v1.json to compile; only native-a3u worlds that also match the pinned A3U worlds catalog are launchable.",
+      "properties": {
+        "worldId": { "type": ["string", "null"], "pattern": "^[A-Za-z_][A-Za-z0-9_]*$", "maxLength": 80 },
+        "missionClass": { "type": ["string", "null"], "pattern": "^[A-Za-z_][A-Za-z0-9_]*$", "maxLength": 120 }
+      }
+    },
+    "sides": {
+      "type": "object", "additionalProperties": false, "required": ["factionTemplates"],
+      "properties": {
+        "factionTemplates": {
+          "type": "object", "additionalProperties": false, "required": ["Occ", "Inv", "Reb", "Riv", "Civ"],
+          "properties": {
+            "Occ": { "$ref": "#/$defs/templateKey" }, "Inv": { "$ref": "#/$defs/templateKey" }, "Reb": { "$ref": "#/$defs/templateKey" },
+            "Riv": { "$ref": "#/$defs/templateKey" }, "Civ": { "$ref": "#/$defs/templateKey" }
+          }
+        }
+      }
+    },
+    "a3uParams": {
+      "type": "object", "maxProperties": 512,
+      "description": "Overrides for selectable A3U params; unset keys use the A3U source default. Blocked-ambiguous params are rejected.",
+      "propertyNames": { "pattern": "^[A-Za-z0-9_(),]{1,160}$" },
+      "additionalProperties": { "type": "number" }
+    },
+    "ai": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "profiles", "temperature", "maxTokens"],
+      "properties": {
+        "mode": { "enum": ["native", "one-llm", "two-llm"] },
+        "profiles": {
+          "type": "object", "additionalProperties": false, "required": ["strategy", "tactical"],
+          "properties": { "strategy": { "$ref": "#/$defs/profile" }, "tactical": { "$ref": "#/$defs/profile" } }
+        },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 1.5 },
+        "maxTokens": { "type": "integer", "minimum": 256, "maximum": 4096 }
+      }
+    },
+    "mods": {
+      "type": "object", "additionalProperties": false, "required": ["perWorld"],
+      "properties": {
+        "perWorld": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["requiredMods", "allowedMods", "conflicts", "unlistedMods"],
+            "properties": {
+              "requiredMods": { "type": "array", "maxItems": 512, "items": { "$ref": "#/$defs/modId" }, "uniqueItems": true },
+              "allowedMods": { "type": "array", "maxItems": 512, "items": { "$ref": "#/$defs/modId" }, "uniqueItems": true },
+              "conflicts": {
+                "type": "array", "maxItems": 512,
+                "items": { "type": "object", "additionalProperties": false, "required": ["a", "b", "reason"], "properties": { "a": { "$ref": "#/$defs/modId" }, "b": { "$ref": "#/$defs/modId" }, "reason": { "type": "string", "maxLength": 300 } } }
+              },
+              "unlistedMods": { "enum": ["block", "allow"] }
+            }
+          }
+        }
+      }
+    },
+    "performance": {
+      "type": "object", "additionalProperties": false, "required": ["status", "enforcement", "values"],
+      "properties": {
+        "status": { "const": "draft-only" },
+        "enforcement": { "const": "not-enforced" },
+        "values": {
+          "type": "object", "additionalProperties": false,
+          "required": ["maxLlmRequestsPerMinute", "maxPendingLlmRequests", "snapshotIntervalSec", "maxTrackedContacts", "maxExtensionPlansPerSide", "serverFpsFloor"],
+          "properties": {
+            "maxLlmRequestsPerMinute": { "type": "integer", "minimum": 1, "maximum": 120 },
+            "maxPendingLlmRequests": { "type": "integer", "minimum": 1, "maximum": 2 },
+            "snapshotIntervalSec": { "type": "integer", "minimum": 5, "maximum": 300 },
+            "maxTrackedContacts": { "type": "integer", "minimum": 0, "maximum": 512 },
+            "maxExtensionPlansPerSide": { "type": "integer", "minimum": 0, "maximum": 32 },
+            "serverFpsFloor": { "type": "integer", "minimum": 5, "maximum": 60 }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["bases", "radar", "airDefense", "artillery", "cruiseMissiles", "ballisticMissiles", "aircraft", "dynamicSpawn"],
+      "properties": {
+        "bases": { "$ref": "#/$defs/draftOnlySystem" }, "radar": { "$ref": "#/$defs/draftOnlySystem" }, "airDefense": { "$ref": "#/$defs/draftOnlySystem" },
+        "artillery": { "$ref": "#/$defs/draftOnlySystem" }, "cruiseMissiles": { "$ref": "#/$defs/draftOnlySystem" }, "ballisticMissiles": { "$ref": "#/$defs/draftOnlySystem" },
+        "aircraft": { "$ref": "#/$defs/draftOnlySystem" }, "dynamicSpawn": { "$ref": "#/$defs/draftOnlySystem" }
+      }
+    },
+    "legacy": {
+      "type": "object", "additionalProperties": false,
+      "description": "Verbatim copies of imported v1 records; exported unchanged when the document has not changed the mapped fields.",
+      "required": ["campaignDraft", "worldSelectionDraft", "missionPreset", "controlPreset", "imports"],
+      "properties": {
+        "campaignDraft": { "type": ["object", "null"] },
+        "worldSelectionDraft": { "type": ["object", "null"] },
+        "missionPreset": { "type": ["object", "null"] },
+        "controlPreset": { "oneOf": [{ "type": "null" }, { "type": "object", "additionalProperties": false, "required": ["name", "value"], "properties": { "name": { "type": "string", "maxLength": 60 }, "value": { "type": "object" } } }] },
+        "imports": {
+          "type": "array", "maxItems": 64,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["kind", "id", "revision", "sha256"],
+            "properties": {
+              "kind": { "enum": ["campaignDraft", "worldSelectionDraft", "missionPreset", "controlPreset"] },
+              "id": { "type": ["string", "null"] }, "revision": { "type": ["integer", "null"] },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "templateKey": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_]{1,120}$" },
+    "profile": { "oneOf": [{ "type": "null" }, { "type": "object", "additionalProperties": false, "required": ["nodeId", "model"], "properties": { "nodeId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,80}$" }, "model": { "type": "string", "minLength": 1, "maxLength": 200 } } }] },
+    "modId": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[^\\u0000-\\u001f\"\\\\/;<>|?*]+$" },
+    "draftOnlySystem": {
+      "type": "object", "additionalProperties": false, "required": ["status", "actuator", "planned", "notes", "entries"],
+      "properties": {
+        "status": { "const": "draft-only" },
+        "actuator": { "const": "disabled" },
+        "planned": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "entries": { "type": "array", "maxItems": 256, "items": { "type": "object" } }
+      }
+    }
+  }
+}

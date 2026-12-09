@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "candidate": "dist/a3ue-extender-candidate-2026-10-29-stage4-counterattack3",
+  "checkedAt": "2026-10-28T23:16:33.131Z",
+  "verified": true,
+  "addons": [
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-stage4-counterattack3/addons/wa_a3ue_ai.pbo",
+      "sizeBytes": 59651,
+      "sha256": "DB88E6C67288569E5809F7218BADCD512479A665441BFCCCD5E2336319DDA536",
+      "internalSha1": "DB7907439E0F7D72F608ECDBCD9611D3C6784587",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\ai",
+      "actualPrefix": "x\\wa_a3ue\\addons\\ai",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_aiRuntimeInit.sqf",
+        "functions/fn_aiRuntimeInit.sqfc",
+        "functions/fn_aiValidateIntent.sqf",
+        "functions/fn_aiValidateIntent.sqfc",
+        "functions/fn_aiAcceptIntent.sqf",
+        "functions/fn_aiAcceptIntent.sqfc",
+        "functions/fn_aiDispatchCounterAttack.sqf",
+        "functions/fn_aiDispatchCounterAttack.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_aiAcceptIntent.sqf",
+        "functions/fn_aiAcceptIntent.sqfc",
+        "functions/fn_aiDispatchCounterAttack.sqf",
+        "functions/fn_aiDispatchCounterAttack.sqfc",
+        "functions/fn_aiRuntimeInit.sqf",
+        "functions/fn_aiRuntimeInit.sqfc",
+        "functions/fn_aiValidateIntent.sqf",
+        "functions/fn_aiValidateIntent.sqfc",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": []
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-stage4-counterattack3/addons/wa_a3ue_air.pbo",
+      "sizeBytes": 84612,
+      "sha256": "483FF191C3B44955C1DBC71F86E43363E0A689B6AB433C341E737965FB65DE8F",
+      "internalSha1": "D875DD2E2DBB02BFF158340864A8D187FC90AA81",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\air",
+      "actualPrefix": "x\\wa_a3ue\\addons\\air",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_getMissileProfile.sqf",
+        "functions/fn_getMissileProfile.sqfc",
+        "functions/fn_onAIVehicleInit.sqf",
+        "functions/fn_onAIVehicleInit.sqfc",
+        "functions/fn_planEnemyLongRangeSortie.sqf",
+        "functions/fn_planEnemyLongRangeSortie.sqfc",
+        "functions/fn_registerAIVehicleInitAdapter.sqf",
+        "functions/fn_registerAIVehicleInitAdapter.sqfc",
+        "functions/fn_validateLinkedRadarDryRun.sqf",
+        "functions/fn_validateLinkedRadarDryRun.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_getMissileProfile.sqf",
+        "functions/fn_getMissileProfile.sqfc",
+        "functions/fn_onAIVehicleInit.sqf",
+        "functions/fn_onAIVehicleInit.sqfc",
+        "functions/fn_planEnemyLongRangeSortie.sqf",
+        "functions/fn_planEnemyLongRangeSortie.sqfc",
+        "functions/fn_registerAIVehicleInitAdapter.sqf",
+        "functions/fn_registerAIVehicleInitAdapter.sqfc",
+        "functions/fn_validateLinkedRadarDryRun.sqf",
+        "functions/fn_validateLinkedRadarDryRun.sqfc",
+        "profiles/aircraft.json",
+        "profiles/enemy-air-defense-policy.json",
+        "profiles/enemy-air-defense-policy.schema.json",
+        "profiles/missiles.json",
+        "profiles/radar-network.json",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": []
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-stage4-counterattack3/addons/wa_a3ue_fires.pbo",
+      "sizeBytes": 75495,
+      "sha256": "A9B8F6184C3D594AEF82AF6887D3CEE360A793209EC1AC9CC5AA6E3DD4F73350",
+      "internalSha1": "0EB57D39AB0F766592CA570EAEC1AF87314DFE06",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\fires",
+      "actualPrefix": "x\\wa_a3ue\\addons\\fires",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_planFireTask.sqf",
+        "functions/fn_planFireTask.sqfc",
+        "functions/fn_validateFireTask.sqf",
+        "functions/fn_validateFireTask.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_planFireTask.sqf",
+        "functions/fn_planFireTask.sqfc",
+        "functions/fn_validateFireTask.sqf",
+        "functions/fn_validateFireTask.sqfc",
+        "README.md",
+        "schema/fire-task.schema.json",
+        "schema/source-capability-contract.v1.json"
+      ],
+      "verified": true,
+      "errors": []
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-stage4-counterattack3/addons/wa_a3ue_integration.pbo",
+      "sizeBytes": 25305,
+      "sha256": "056670C58D60B3EBFA7C03F120CE1111503AD7A30D70A7979F0F95DFC7C1D37A",
+      "internalSha1": "E0B43072143618CF551F398DF98535E6D01FFF83",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\integration",
+      "actualPrefix": "x\\wa_a3ue\\addons\\integration",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_planIntentFireDryRun.sqf",
+        "functions/fn_planIntentFireDryRun.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_planIntentFireDryRun.sqf",
+        "functions/fn_planIntentFireDryRun.sqfc",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+GenericEntity {
+ ID "64D3303A28F09279"
+ components {
+  Persistence "{AAF03822ACDBC6DA}" {
+  }
+  SignalsManagerComponent "{64D330352FCCF77B}" {
+  }
+  MeshObject "{64D330352FCCF5E8}" {
+   Object "{8840866E41FE37E0}Assets/Items/Equipment/Accessories/RadioBeacon/radiobeacon.xob"
+   LODFactors {
+    1
+   }
+   PixelSizeScale 2.5
+  }
+  RigidBody "{64D330352FCCEB64}" {
+   ResponseIndex "TinyDestructible"
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_ExplosiveChargeInventoryItemComponent "{64D330352FCCEC12}" {
+   Attributes SCR_ItemAttributeCollection "{64D330352FCCEFED}" {
+    ItemDisplayName WeaponUIInfo "{64D330352FCCEBF6}" {
+     Name "name"
+     Description "description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{64D330352FCCE818}" {
+     Weight 0.4
+     SizeSetupStrategy Manual
+     ItemDimensions 10 10 10
+     ItemVolume 200
+     DimensionScaler 1
+     RestingAdditiveRotationLS 0 0 0
+     RestingAdditiveOffsetLS 0 0 0
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{64D330352FCCE89D}" {
+     IkSettings {
+      ItemIKSettings "{64D330352FCCE84B}" {
+       MovementSpeedRange 0 3
+      }
+      ItemIKSettings "{64D330352FCCE867}" {
+       Lowered 1
+       InAds 0
+       OutAds 0
+       MovementSpeedRange 0 0
+      }
+      ItemIKSettings "{64D330352FCCE874}" {
+       Jumping 1
+       InAds 0
+       OutAds 0
+       MovementSpeedRange 0 0
+      }
+      ItemIKSettings "{64D330352FCCE89C}" {
+       ProneTurn 1
+       MovementSpeedRange 0 0
+      }
+     }
+     AnimationInstance "{4FCBEA45CAEBC9C0}anims/workspaces/player/player_main_1h.asi"
+     AnimationIKPose "{2EA363B18AA6CD27}Assets/Weapons/Explosives/DemoBlock_TSh400g/anims/p_TSh_400g_IK.anm"
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{64D330352FCCE989}" {
+      CameraPreset Top
+      CameraOrbitAngles -25 -30 0
+      FOV 27
+      AspectRatio 1
+      LodModel 1
+     }
+     CharacterModifierAttributes "{64D330352FCCEEF0}" {
+     }
+    }
+    CommonItemType "GPS"
+    m_Size SLOT_1x1
+    m_SlotType SLOT_BACKPACK
+   }
+  }
+  SCR_PlaceableItemComponent "{64D330352FCCE31D}" {
+   m_bCanAttachToDynamicObject 1
+   m_eIgnoredPhysicsLayers 4718592
+   m_aIgnoredComponents {
+    "WeaponComponent" "SCR_RotorDamageManagerComponent"
+   }
+   m_eMeasurementMethod FROM_CENTER_OF_MASS
+   m_fMaxPlacementDistance 1.4
+   m_ePlacementType XYZ
+  }
+  SCR_SoundDataComponent "{64D330352FCC4F69}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{64D330352FCCE33A}" {
+     m_sSoundProject "{CC0E5A1324E761C1}Sounds/Items/_SharedData/Drop/Items_Drop_Generic.acp"
+     m_sSoundEventName "SOUND_DROP"
+    }
+    SCR_AudioSourceConfiguration "{64D330352FCCE348}" {
+     m_sSoundProject "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp"
+     m_sSoundEventName "SOUND_PICK_UP"
+    }
+    SCR_AudioSourceConfiguration "{64D330352FCCE359}" {
+     m_sSoundProject "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp"
+     m_sSoundEventName "SOUND_EQUIP"
+    }
+   }
+  }
+  WeaponComponent "{64D330352FCC4865}" {
+   Enabled 1
+   WeaponType FragGrenade
+   AllowedRaise "ADS and raised allowed"
+   shouldHandleObstruction 0
+   SoundInt 1000200
+   UIInfo GrenadeUIInfo "{64D330352FCC4A44}" {
+    Name "#AR-Weapon_ExplosiveCharge_TNT400g_Name"
+    Description "#AR-Weapon_ExplosiveCharge_TNT400g_Description"
+    m_eAmmoTypeFlags 0
+   }
+   WeaponSlotType "grenade"
+   WeaponOffset 0 0 0
+   WeaponOffsetADS 0 0 0
+   BeActiveWhenDropped 1
+   BeActiveWhenInitWithoutParent 1
+  }
+  ActionsManagerComponent "{64D330352FCC716A}" {
+   ActionContexts {
+    UserActionContext "{64D330352FCC4832}" {
+     ContextName "default"
+     Position PointInfo "{64D330352FCC4835}" {
+     }
+    }
+   }
+   additionalActions {
+    SCR_PickUpItemAction "{64D330352FCC4935}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{64D330352FCC480F}" {
+      Name "#AR-Inventory_PickUp"
+     }
+     "Sort Priority" 10
+    }
+    SCR_EquipWeaponAction "{64D330352FCC7613}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo SCR_ActionUIInfo "{64D330352FCC4904}" {
+      Name "#AR-Inventory_Equip"
+      m_sIconName "pick-up"
+     }
+     "Sort Priority" 11
+    }
+   }
+  }
+  WeaponAnimationComponent "{64D330352FCC7E0A}" {
+   AnimGraph "{0BB9F9EB94ED6ED0}Assets/Weapons/Explosives/workspace/TSh400g.agr"
+   AnimInstance "{E6D3AC3088E43C3E}Assets/Weapons/Explosives/workspace/TSh400g.asi"
+   AnimInjection AnimationAttachmentInfo "{64D330352FCC711E}" {
+    AnimGraph "{0BB9F9EB94ED6ED0}Assets/Weapons/Explosives/workspace/TSh400g.agr"
+    AnimInstance "{E6D3AC3088E43C3E}Assets/Weapons/Explosives/workspace/TSh400g.asi"
+    BindingName "Weapon"
+   }
+   BindWithInjection 1
+   AnimCommandsToBind {
+    "" ""
+   }
+   AutoVariablesBind 1
+   AnimVariablesToBind {
+    "" ""
+   }
+  }
+  RplComponent "{64D330352FCC7FF4}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{64D330352FCC7FF1}" {
+  }
+ }
+ coords 1297.744 51 2196.844
+}

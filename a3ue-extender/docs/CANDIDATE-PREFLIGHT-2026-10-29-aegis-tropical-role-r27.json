@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "candidate": "dist/a3ue-extender-candidate-2026-10-29-aegis-tropical-role-r27",
+  "checkedAt": "2026-10-29T07:41:08.990Z",
+  "verified": true,
+  "candidateBuild": {
+    "files": {
+      "wa_a3ue_ai.pbo": {
+        "sha256": "919C359CF6F320F322790F3855ABC8F02D649F8EEC777BFB6B9AB027A8C2BCA1"
+      },
+      "wa_a3ue_air.pbo": {
+        "sha256": "FE9231A5951D95A3E175FD38878A2F49BD35940F41124CF591B78222EFBA404D"
+      },
+      "wa_a3ue_fires.pbo": {
+        "sha256": "B9D37A1B3B81CE7232146F4372EB4199F03450D81827A622CF7994F23867FCF8"
+      },
+      "wa_a3ue_integration.pbo": {
+        "sha256": "7D536CE2CE6D715B5F7F5D9396A49C9BFF194A91E88E1010FEA98C3DBF4A9C84"
+      }
+    }
+  },
+  "addons": [
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-aegis-tropical-role-r27/addons/wa_a3ue_ai.pbo",
+      "sizeBytes": 239936,
+      "sha256": "919C359CF6F320F322790F3855ABC8F02D649F8EEC777BFB6B9AB027A8C2BCA1",
+      "internalSha1": "1EE029E0D24BB8074E6618865D738DF31A64FA02",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\ai",
+      "actualPrefix": "x\\wa_a3ue\\addons\\ai",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_aiRuntimeInit.sqf",
+        "functions/fn_aiRuntimeInit.sqfc",
+        "functions/fn_aiValidateIntent.sqf",
+        "functions/fn_aiValidateIntent.sqfc",
+        "functions/fn_aiAcceptIntent.sqf",
+        "functions/fn_aiAcceptIntent.sqfc",
+        "functions/fn_aiGetAcceptedIntent.sqf",
+        "functions/fn_aiGetAcceptedIntent.sqfc",
+        "functions/fn_aiDispatchCounterAttack.sqf",
+        "functions/fn_aiDispatchCounterAttack.sqfc",
+        "functions/fn_aiRequestTacticalContacts.sqf",
+        "functions/fn_aiRequestTacticalContacts.sqfc",
+        "functions/fn_aiCollectTacticalContacts.sqf",
+        "functions/fn_aiCollectTacticalContacts.sqfc",
+        "functions/fn_aiAcceptTacticalContacts.sqf",
+        "functions/fn_aiAcceptTacticalContacts.sqfc",
+        "functions/fn_aiBuildTacticalSnapshot.sqf",
+        "functions/fn_aiBuildTacticalSnapshot.sqfc",
+        "functions/fn_aiScheduleTacticalContacts.sqf",
+        "functions/fn_aiScheduleTacticalContacts.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_aiAcceptBridgeResponse.sqf",
+        "functions/fn_aiAcceptBridgeResponse.sqfc",
+        "functions/fn_aiAcceptIntent.sqf",
+        "functions/fn_aiAcceptIntent.sqfc",
+        "functions/fn_aiAcceptTacticalContacts.sqf",
+        "functions/fn_aiAcceptTacticalContacts.sqfc",
+        "functions/fn_aiBuildStrategicSnapshot.sqf",
+        "functions/fn_aiBuildStrategicSnapshot.sqfc",
+        "functions/fn_aiBuildTacticalSnapshot.sqf",
+        "functions/fn_aiBuildTacticalSnapshot.sqfc",
+        "functions/fn_aiCollectTacticalContacts.sqf",
+        "functions/fn_aiCollectTacticalContacts.sqfc",
+        "functions/fn_aiDispatchCounterAttack.sqf",
+        "functions/fn_aiDispatchCounterAttack.sqfc",
+        "functions/fn_aiGetAcceptedIntent.sqf",
+        "functions/fn_aiGetAcceptedIntent.sqfc",
+        "functions/fn_aiPollBridgeResponses.sqf",
+        "functions/fn_aiPollBridgeResponses.sqfc",
+        "functions/fn_aiQueueBridgeRequest.sqf",
+        "functions/fn_aiQueueBridgeRequest.sqfc",
+        "functions/fn_aiRequestTacticalContacts.sqf",
+        "functions/fn_aiRequestTacticalContacts.sqfc",
+        "functions/fn_aiRuntimeInit.sqf",
+        "functions/fn_aiRuntimeInit.sqfc",
+        "functions/fn_aiScheduleTacticalContacts.sqf",
+        "functions/fn_aiScheduleTacticalContacts.sqfc",
+        "functions/fn_aiValidateIntent.sqf",
+        "functions/fn_aiValidateIntent.sqfc",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": [],
+      "sourceComparison": {
+        "method": "raw uncompressed PBO SQF bytes compared with current addon source",
+        "comparedFileCount": 14,
+        "files": [
+          {
+            "path": "functions/fn_aiAcceptBridgeResponse.sqf",
+            "sourceSha256": "BBB8A5F0B2546C8D7710DE72F996CADFB15C080A960605A099183F20071038C4",
+            "pboSha256": "BBB8A5F0B2546C8D7710DE72F996CADFB15C080A960605A099183F20071038C4",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiAcceptIntent.sqf",
+            "sourceSha256": "EA1F93178DC49CE58D736444F8C872B3DC47A84D863D842ECE543A7338EF234A",
+            "pboSha256": "EA1F93178DC49CE58D736444F8C872B3DC47A84D863D842ECE543A7338EF234A",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiAcceptTacticalContacts.sqf",
+            "sourceSha256": "DC4B5A159335B79F383F1795350B7D1E6AEF6A880B94608AFA972FA9B02DF3A3",
+            "pboSha256": "DC4B5A159335B79F383F1795350B7D1E6AEF6A880B94608AFA972FA9B02DF3A3",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiBuildStrategicSnapshot.sqf",
+            "sourceSha256": "C4B07A35D909B69844075DBE89B5C7E7A983F67A912727A3D4295D421B594357",
+            "pboSha256": "C4B07A35D909B69844075DBE89B5C7E7A983F67A912727A3D4295D421B594357",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiBuildTacticalSnapshot.sqf",
+            "sourceSha256": "5BD7C6944FFD949E9DD0E9ADA170B84BFDBA2BFB259BCAB3C57C1EF41A1CACD3",
+            "pboSha256": "5BD7C6944FFD949E9DD0E9ADA170B84BFDBA2BFB259BCAB3C57C1EF41A1CACD3",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiCollectTacticalContacts.sqf",
+            "sourceSha256": "283E3A1961940BCBDDA467E91D72417EF7EFBA11D2F1B0CFDB6F29D47422DDB9",
+            "pboSha256": "283E3A1961940BCBDDA467E91D72417EF7EFBA11D2F1B0CFDB6F29D47422DDB9",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiDispatchCounterAttack.sqf",
+            "sourceSha256": "68855060AD268E8B4B1EBD2988F2B1C016C97CFBE9C6F5C15856E498C264BFDE",
+            "pboSha256": "68855060AD268E8B4B1EBD2988F2B1C016C97CFBE9C6F5C15856E498C264BFDE",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiGetAcceptedIntent.sqf",
+            "sourceSha256": "32450CDB7D88193FF141E409E17DB3E71C6AB60F8BE13A5E9AF674E54F0CB6CA",
+            "pboSha256": "32450CDB7D88193FF141E409E17DB3E71C6AB60F8BE13A5E9AF674E54F0CB6CA",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiPollBridgeResponses.sqf",
+            "sourceSha256": "503DAB25AC0D9C8C309AE69610EC72B37D98245F969E68F044E043CBE0977C8C",
+            "pboSha256": "503DAB25AC0D9C8C309AE69610EC72B37D98245F969E68F044E043CBE0977C8C",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiQueueBridgeRequest.sqf",
+            "sourceSha256": "FD4D9949479C2E1A41C6B21ABC4C55847C71BCEAD38B838147AAAFF36B34881F",
+            "pboSha256": "FD4D9949479C2E1A41C6B21ABC4C55847C71BCEAD38B838147AAAFF36B34881F",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiRequestTacticalContacts.sqf",
+            "sourceSha256": "7E1C50C0C1843DB648404E5C2A4F6D9F0A297F76DC905C751CC43CFEFA6A7A3C",
+            "pboSha256": "7E1C50C0C1843DB648404E5C2A4F6D9F0A297F76DC905C751CC43CFEFA6A7A3C",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiRuntimeInit.sqf",
+            "sourceSha256": "7FD06FB91BC95C1CA20F73118FD2A68C199D4AAD9E41DFC555E216FEC8CC4516",
+            "pboSha256": "7FD06FB91BC95C1CA20F73118FD2A68C199D4AAD9E41DFC555E216FEC8CC4516",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiScheduleTacticalContacts.sqf",
+            "sourceSha256": "01BF3EE7393B22509B139E231B33B4EEB6DCD2F9F3B5B08D3DD36FC78BE25A76",
+            "pboSha256": "01BF3EE7393B22509B139E231B33B4EEB6DCD2F9F3B5B08D3DD36FC78BE25A76",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_aiValidateIntent.sqf",
+            "sourceSha256": "1527CBE7F48FCC9F39220387346BE856C84A49DABFAE445A47BD86D0B512D092",
+            "pboSha256": "1527CBE7F48FCC9F39220387346BE856C84A49DABFAE445A47BD86D0B512D092",
+            "byteIdentical": true
+          }
+        ],
+        "verified": true,
+        "errors": []
+      }
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-aegis-tropical-role-r27/addons/wa_a3ue_air.pbo",
+      "sizeBytes": 176585,
+      "sha256": "FE9231A5951D95A3E175FD38878A2F49BD35940F41124CF591B78222EFBA404D",
+      "internalSha1": "574369EB3CD74EDC9CE4CD8D362E379D23FA85D3",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\air",
+      "actualPrefix": "x\\wa_a3ue\\addons\\air",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_getMissileProfile.sqf",
+        "functions/fn_getMissileProfile.sqfc",
+        "functions/fn_getRadarTemplateClasses.sqf",
+        "functions/fn_getRadarTemplateClasses.sqfc",
+        "functions/fn_onAIVehicleInit.sqf",
+        "functions/fn_onAIVehicleInit.sqfc",
+        "functions/fn_onRadarPairAIVehInit.sqf",
+        "functions/fn_onRadarPairAIVehInit.sqfc",
+        "functions/fn_onRadarPairLocationSpawned.sqf",
+        "functions/fn_onRadarPairLocationSpawned.sqfc",
+        "functions/fn_planEnemyLongRangeSortie.sqf",
+        "functions/fn_planEnemyLongRangeSortie.sqfc",
+        "functions/fn_reconcileRadarPairs.sqf",
+        "functions/fn_reconcileRadarPairs.sqfc",
+        "functions/fn_resolveRadarTemplateRole.sqf",
+        "functions/fn_resolveRadarTemplateRole.sqfc",
+        "functions/fn_registerAIVehicleInitAdapter.sqf",
+        "functions/fn_registerAIVehicleInitAdapter.sqfc",
+        "functions/fn_registerRadarPairObserver.sqf",
+        "functions/fn_registerRadarPairObserver.sqfc",
+        "functions/fn_shouldLogSensorSummary.sqf",
+        "functions/fn_shouldLogSensorSummary.sqfc",
+        "functions/fn_validateLinkedRadarDryRun.sqf",
+        "functions/fn_validateLinkedRadarDryRun.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_getMissileProfile.sqf",
+        "functions/fn_getMissileProfile.sqfc",
+        "functions/fn_getRadarTemplateClasses.sqf",
+        "functions/fn_getRadarTemplateClasses.sqfc",
+        "functions/fn_onAIVehicleInit.sqf",
+        "functions/fn_onAIVehicleInit.sqfc",
+        "functions/fn_onRadarPairAIVehInit.sqf",
+        "functions/fn_onRadarPairAIVehInit.sqfc",
+        "functions/fn_onRadarPairLocationSpawned.sqf",
+        "functions/fn_onRadarPairLocationSpawned.sqfc",
+        "functions/fn_planEnemyLongRangeSortie.sqf",
+        "functions/fn_planEnemyLongRangeSortie.sqfc",
+        "functions/fn_reconcileRadarPairs.sqf",
+        "functions/fn_reconcileRadarPairs.sqfc",
+        "functions/fn_registerAIVehicleInitAdapter.sqf",
+        "functions/fn_registerAIVehicleInitAdapter.sqfc",
+        "functions/fn_registerRadarPairObserver.sqf",
+        "functions/fn_registerRadarPairObserver.sqfc",
+        "functions/fn_resolveRadarTemplateRole.sqf",
+        "functions/fn_resolveRadarTemplateRole.sqfc",
+        "functions/fn_sampleRadarPairSensors.sqf",
+        "functions/fn_sampleRadarPairSensors.sqfc",
+        "functions/fn_shouldLogSensorSummary.sqf",
+        "functions/fn_shouldLogSensorSummary.sqfc",
+        "functions/fn_summarizeSensorContactRows.sqf",
+        "functions/fn_summarizeSensorContactRows.sqfc",
+        "functions/fn_validateLinkedRadarDryRun.sqf",
+        "functions/fn_validateLinkedRadarDryRun.sqfc",
+        "profiles/aircraft.json",
+        "profiles/enemy-air-defense-policy.json",
+        "profiles/enemy-air-defense-policy.schema.json",
+        "profiles/missiles.json",
+        "profiles/radar-network.json",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": [],
+      "sourceComparison": {
+        "method": "raw uncompressed PBO SQF bytes compared with current addon source",
+        "comparedFileCount": 14,
+        "files": [
+          {
+            "path": "functions/fn_getMissileProfile.sqf",
+            "sourceSha256": "6292EF58E4606A4DEB73F0A0F28A63DB4DB6B7542A9B7F299494CFD42C53347D",
+            "pboSha256": "6292EF58E4606A4DEB73F0A0F28A63DB4DB6B7542A9B7F299494CFD42C53347D",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_getRadarTemplateClasses.sqf",
+            "sourceSha256": "B6188B6AEB2E23256EADE97111FB759952E779487F88E5B5179DB980B2084A04",
+            "pboSha256": "B6188B6AEB2E23256EADE97111FB759952E779487F88E5B5179DB980B2084A04",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_onAIVehicleInit.sqf",
+            "sourceSha256": "E9BB869ED4F4416DF0EE1709A962E5C080C1B4AD9F97C981CF416EA913E6BF43",
+            "pboSha256": "E9BB869ED4F4416DF0EE1709A962E5C080C1B4AD9F97C981CF416EA913E6BF43",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_onRadarPairAIVehInit.sqf",
+            "sourceSha256": "05BB11EFA635835390C3C3EF640C51471C57AA6D2C227C6DAE9708DE923E941F",
+            "pboSha256": "05BB11EFA635835390C3C3EF640C51471C57AA6D2C227C6DAE9708DE923E941F",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_onRadarPairLocationSpawned.sqf",
+            "sourceSha256": "565EFFE420DD957DCDD7D8C3634E6DF3CE501543E1E4F4516E2F3AE047A4791D",
+            "pboSha256": "565EFFE420DD957DCDD7D8C3634E6DF3CE501543E1E4F4516E2F3AE047A4791D",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_planEnemyLongRangeSortie.sqf",
+            "sourceSha256": "97059CE3EC5732FBE9858A64D61E959EA0A54CD3970C2B33BFB7C4711B939DB2",
+            "pboSha256": "97059CE3EC5732FBE9858A64D61E959EA0A54CD3970C2B33BFB7C4711B939DB2",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_reconcileRadarPairs.sqf",
+            "sourceSha256": "D03F3FEB9503A021074ED574D7A6FA9EB073A1AA5907514945DF8F938E1AC907",
+            "pboSha256": "D03F3FEB9503A021074ED574D7A6FA9EB073A1AA5907514945DF8F938E1AC907",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_registerAIVehicleInitAdapter.sqf",
+            "sourceSha256": "4D419B42C493DAD7E878C53963CA8A5CD563EF100C1FA443FCAA73CADEFAB68C",
+            "pboSha256": "4D419B42C493DAD7E878C53963CA8A5CD563EF100C1FA443FCAA73CADEFAB68C",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_registerRadarPairObserver.sqf",
+            "sourceSha256": "3B57595675309121F462C353F4DE8627D55B0C9056445EDEC175704BDB759345",
+            "pboSha256": "3B57595675309121F462C353F4DE8627D55B0C9056445EDEC175704BDB759345",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_resolveRadarTemplateRole.sqf",
+            "sourceSha256": "CDD7AA7356F066736256FCAFC17238C3125756773D7901C6C4046C5924C72C8C",
+            "pboSha256": "CDD7AA7356F066736256FCAFC17238C3125756773D7901C6C4046C5924C72C8C",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_sampleRadarPairSensors.sqf",
+            "sourceSha256": "CAD259D81409E738BD7E99C5FB5742E673E02445F04D8CFA48328742A4D19DF5",
+            "pboSha256": "CAD259D81409E738BD7E99C5FB5742E673E02445F04D8CFA48328742A4D19DF5",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_shouldLogSensorSummary.sqf",
+            "sourceSha256": "73A5422B7BE319FCDB49FA99B97AD300A67108612C7716213B329EC9CE8A2364",
+            "pboSha256": "73A5422B7BE319FCDB49FA99B97AD300A67108612C7716213B329EC9CE8A2364",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_summarizeSensorContactRows.sqf",
+            "sourceSha256": "6883E2C941FA862EEE57C9C3D648082EA6F67EE2084BC54FE86042BB60AF5FFF",
+            "pboSha256": "6883E2C941FA862EEE57C9C3D648082EA6F67EE2084BC54FE86042BB60AF5FFF",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_validateLinkedRadarDryRun.sqf",
+            "sourceSha256": "9DA6D77DE03118FBCC84CE404583A1ECFB327134A5838D2B60B62625686AD2F0",
+            "pboSha256": "9DA6D77DE03118FBCC84CE404583A1ECFB327134A5838D2B60B62625686AD2F0",
+            "byteIdentical": true
+          }
+        ],
+        "verified": true,
+        "errors": []
+      }
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-aegis-tropical-role-r27/addons/wa_a3ue_fires.pbo",
+      "sizeBytes": 89426,
+      "sha256": "B9D37A1B3B81CE7232146F4372EB4199F03450D81827A622CF7994F23867FCF8",
+      "internalSha1": "600E79F294D22D371623052854E5C2E1B1AEA7AA",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\fires",
+      "actualPrefix": "x\\wa_a3ue\\addons\\fires",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_planFireTask.sqf",
+        "functions/fn_planFireTask.sqfc",
+        "functions/fn_registerArtilleryObserver.sqf",
+        "functions/fn_registerArtilleryObserver.sqfc",
+        "functions/fn_validateFireTask.sqf",
+        "functions/fn_validateFireTask.sqfc",
+        "functions/fn_validateNoFireZoneSnapshot.sqf",
+        "functions/fn_validateNoFireZoneSnapshot.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_planFireTask.sqf",
+        "functions/fn_planFireTask.sqfc",
+        "functions/fn_registerArtilleryObserver.sqf",
+        "functions/fn_registerArtilleryObserver.sqfc",
+        "functions/fn_validateFireTask.sqf",
+        "functions/fn_validateFireTask.sqfc",
+        "functions/fn_validateNoFireZoneSnapshot.sqf",
+        "functions/fn_validateNoFireZoneSnapshot.sqfc",
+        "README.md",
+        "schema/fire-task.schema.json",
+        "schema/source-capability-contract.v1.json"
+      ],
+      "verified": true,
+      "errors": [],
+      "sourceComparison": {
+        "method": "raw uncompressed PBO SQF bytes compared with current addon source",
+        "comparedFileCount": 4,
+        "files": [
+          {
+            "path": "functions/fn_planFireTask.sqf",
+            "sourceSha256": "B6796C2F91B7BDD678232D42112913A4DD3616990A8A5A2E573480DD188615DE",
+            "pboSha256": "B6796C2F91B7BDD678232D42112913A4DD3616990A8A5A2E573480DD188615DE",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_registerArtilleryObserver.sqf",
+            "sourceSha256": "1199735533DEF85C903D9A89D19C4D4AACD87587F908FAB137FAE74ABC028651",
+            "pboSha256": "1199735533DEF85C903D9A89D19C4D4AACD87587F908FAB137FAE74ABC028651",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_validateFireTask.sqf",
+            "sourceSha256": "73B3EF24CEA34F8DEF045CEC0DF4A2926D96DE75F5E7F326DE7918F68A118920",
+            "pboSha256": "73B3EF24CEA34F8DEF045CEC0DF4A2926D96DE75F5E7F326DE7918F68A118920",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_validateNoFireZoneSnapshot.sqf",
+            "sourceSha256": "251E60F7D309DCDA88864CD00793DD59318FB978C52F30C6B44C6B2CC25BE3EE",
+            "pboSha256": "251E60F7D309DCDA88864CD00793DD59318FB978C52F30C6B44C6B2CC25BE3EE",
+            "byteIdentical": true
+          }
+        ],
+        "verified": true,
+        "errors": []
+      }
+    },
+    {
+      "path": "dist/a3ue-extender-candidate-2026-10-29-aegis-tropical-role-r27/addons/wa_a3ue_integration.pbo",
+      "sizeBytes": 25775,
+      "sha256": "7D536CE2CE6D715B5F7F5D9396A49C9BFF194A91E88E1010FEA98C3DBF4A9C84",
+      "internalSha1": "5E3850F0B378E0AD5B1962328FC738A672B90E51",
+      "expectedPrefix": "x\\wa_a3ue\\addons\\integration",
+      "actualPrefix": "x\\wa_a3ue\\addons\\integration",
+      "requiredFiles": [
+        "config.bin",
+        "functions/fn_planIntentFireDryRun.sqf",
+        "functions/fn_planIntentFireDryRun.sqfc",
+        "functions/fn_planAcceptedIntentFireDryRun.sqf",
+        "functions/fn_planAcceptedIntentFireDryRun.sqfc"
+      ],
+      "missingFiles": [],
+      "entries": [
+        "config.bin",
+        "functions/fn_planAcceptedIntentFireDryRun.sqf",
+        "functions/fn_planAcceptedIntentFireDryRun.sqfc",
+        "functions/fn_planIntentFireDryRun.sqf",
+        "functions/fn_planIntentFireDryRun.sqfc",
+        "README.md"
+      ],
+      "verified": true,
+      "errors": [],
+      "sourceComparison": {
+        "method": "raw uncompressed PBO SQF bytes compared with current addon source",
+        "comparedFileCount": 2,
+        "files": [
+          {
+            "path": "functions/fn_planAcceptedIntentFireDryRun.sqf",
+            "sourceSha256": "828E8349A499069F662EB076BA765818D220F1C793CEE98689F19D04CCB16AE3",
+            "pboSha256": "828E8349A499069F662EB076BA765818D220F1C793CEE98689F19D04CCB16AE3",
+            "byteIdentical": true
+          },
+          {
+            "path": "functions/fn_planIntentFireDryRun.sqf",
+            "sourceSha256": "73A1B21E79D6C9397BAEFBDD8764784D7ACC01FAF46761E7CE1943645359E965",
+            "pboSha256": "73A1B21E79D6C9397BAEFBDD8764784D7ACC01FAF46761E7CE1943645359E965",
+            "byteIdentical": true
+          }
+        ],
+        "verified": true,
+        "errors": []
+      }
+    }
+  ]
+}

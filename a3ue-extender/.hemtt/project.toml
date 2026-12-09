@@ -1,0 +1,18 @@
+name = "War Architect Antistasi Ultimate Extender"
+prefix = "wa_a3ue"
+mainprefix = "x"
+
+[files]
+include = ["README.md", "mod.cpp"]
+
+[version]
+major = 0
+minor = 1
+patch = 0
+git_hash = 0
+
+[hemtt.build]
+optional_mod_folders = false
+
+[hemtt.dev]
+exclude = ["addons/maps"]

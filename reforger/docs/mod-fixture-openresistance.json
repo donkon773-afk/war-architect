@@ -1,0 +1,25 @@
+{
+  "rootIds": [
+    "6AC718E283A70A5E", "595F2BF2F44836FB", "65F929DF622BAD50", "65CF7AE8574E06D2",
+    "615CC2D870A39838", "5D1880C4AD410C14", "5B02128D896F7DE8", "5E524E4FEECCA92B",
+    "63120AE07E6C0966", "684CE0507D2F8AD2", "64900A5A31F5DCB5", "6A3E76326382FB6A"
+  ],
+  "cases": [
+    {"id":"marsoc","prefab":"{1FA45046DA1FC409}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et","kind":"character","rounds":7,"requireAmmo":true,"requireFuel":false},
+    {"id":"marsoc_empty","prefab":"{1FA45046DA1FC409}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et","kind":"character","rounds":0,"requireAmmo":true,"requireFuel":false},
+    {"id":"mi8_armed","prefab":"{80C975F8482DEE97}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_black.et","kind":"vehicle","rounds":9,"fuelFraction":0.31,"requireAmmo":true,"requireFuel":true},
+    {"id":"mi8_empty","prefab":"{80C975F8482DEE97}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_black.et","kind":"vehicle","rounds":0,"fuelFraction":0,"requireAmmo":true,"requireFuel":true},
+    {"id":"wcs_ak12_gp25","prefab":"{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et","kind":"character","weaponPrefab":"{5257E1C1F28E80D4}Prefabs/Weapons/Rifles/AK12/Rifle_AK12_UBGL.et","rounds":5,"requireAmmo":true},
+    {"id":"wcs_rhs_m203","prefab":"{1FA45046DA1FC409}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et","kind":"character","weaponPrefab":"{6D093D682A732A7F}Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS_RCO_PEQ.et","rounds":0,"requireAmmo":true},
+    {"id":"wcs_clothing","prefab":"{95A43745E2DBFBE8}Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_1.et","kind":"character","rounds":13,"requireAmmo":false},
+    {"id":"m1a1","prefab":"{E80B119CFDF50ABE}Prefabs/Vehicles/Tracked/M1A1/M1A1_Olive.et","kind":"vehicle","rounds":3,"fuelFraction":0.37,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"stryker_crows_javelin","prefab":"{91325B8E3EE8E4DD}Prefabs/Vehicles/Wheeled/Stryker/M1126/CROWS/Javelin/Stryker_CROWS_Javelin.et","kind":"vehicle","rounds":0,"fuelFraction":0,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"bmp1","prefab":"{6307F39383D2EEB9}Prefabs/Vehicles/Tracked/BMP1/BMP1_Green.et","kind":"vehicle","rounds":7,"fuelFraction":0.23,"requireAmmo":true,"requireFuel":true},
+    {"id":"m2a2","prefab":"{24223D0679CDD612}Prefabs/Vehicles/Tracked/M2A2/M2A2_OD.et","kind":"vehicle","rounds":3,"fuelFraction":0.41,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"kba105","prefab":"{09B071FCB865C208}Prefabs/Vehicles/Wheeled/BTR70/BTR70_KBA105_Green.et","kind":"vehicle","rounds":3,"fuelFraction":0.19,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"mrzr_integer_fuel","prefab":"{497CF28714CD35CB}Prefabs/Vehicles/Wheeled/MRZR/M2HB/MRZR_D4_M2HB_Olive.et","kind":"vehicle","rounds":1,"fuelFraction":0.5,"requireAmmo":true,"requireFuel":true},
+    {"id":"stryker_smoke_partial","prefab":"{91325B8E3EE8E4DD}Prefabs/Vehicles/Wheeled/Stryker/M1126/CROWS/Javelin/Stryker_CROWS_Javelin.et","kind":"vehicle","rounds":2,"fuelFraction":0.43,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"bm21_partial","prefab":"{7B7E2210A4C61D05}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_BM21.et","kind":"vehicle","rounds":11,"fuelFraction":0.37,"requireAmmo":true,"requireFuel":true},
+    {"id":"bm21_empty","prefab":"{7B7E2210A4C61D05}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_BM21.et","kind":"vehicle","rounds":0,"fuelFraction":0,"requireAmmo":true,"requireFuel":true}
+  ]
+}

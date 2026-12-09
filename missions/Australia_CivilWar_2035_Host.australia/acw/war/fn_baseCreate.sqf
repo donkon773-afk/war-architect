@@ -1,0 +1,20 @@
+params ["_kind","_position","_title",["_stock",0],["_id",""]];
+if(!isServer)exitWith{createHashMap};
+private _pos=[_position,0,60,6]call ACW_fnc_safePos;
+if(count _pos!=3)exitWith{createHashMap};
+private _list=if(_kind=="CAMP")then{"camps"}else{"bases"};
+private _serial=(ACW_war getOrDefault["baseSerial",0])+1;ACW_war set["baseSerial",_serial];
+if(_id=="")then{_id=format["ACW_%1_%2",_kind,_serial];};
+private _object=createVehicle[if(_kind=="CAMP")then{"Land_TentDome_F"}else{"Land_RepairDepot_01_green_F"},_pos,[],0,"NONE"];
+if(isNull _object)exitWith{createHashMap};
+_object setVariable["DCW_disable_cache",true];_object setVariable["ACW_baseId",_id,true];
+_object setVectorUp surfaceNormal _pos;
+_object setAmmoCargo 0;_object setFuelCargo 0;_object setRepairCargo 0;
+createMarker[_id,_pos];_id setMarkerType(if(_kind=="CAMP")then{"mil_pickup"}else{"b_support"});_id setMarkerColor "ColorWEST";_id setMarkerText _title;
+private _respawn=[SIDE_FRIENDLY,_pos,_title]call BIS_fnc_addRespawnPosition;
+private _record=createHashMapFromArray[["id",_id],["kind",_kind],["title",_title],["pos",_pos],["object",_object],["stock",_stock],["capacity",if(_kind=="HQ")then{1200}else{ACW_warConfig get "baseCapacity"}],["respawn",_respawn],["busy",false]];
+(ACW_war get _list)pushBack _record;
+ACW_war set["nextExposure",0];
+_object addAction["Полевой штаб: база и снабжение",{ACW_tab="base";[]call ACW_fnc_openUI;},nil,2,true,true,"","true",12];
+_object addEventHandler["Killed",{params["_object"];{if(_x get "id"==_object getVariable["ACW_baseId",""])then{(_x get "respawn")call BIS_fnc_removeRespawnPosition;(_x get "id")setMarkerColor "ColorBlack";_x set["stock",0];};}forEach((ACW_war get "bases")+(ACW_war get "camps"));}];
+_record

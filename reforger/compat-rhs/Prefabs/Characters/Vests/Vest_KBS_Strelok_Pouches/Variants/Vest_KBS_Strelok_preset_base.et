@@ -1,0 +1,115 @@
+GameEntity {
+ ID "64CB7543FFC780EA"
+ components {
+  Persistence "{AAF0382266835CCA}" {
+  }
+  SignalsManagerComponent "{64CB7543FFC780D0}" {
+  }
+  MeshObject "{64CB7543FFC780D9}" {
+   Object "{DFAE86B2C79ACBD4}Assets/Characters/Vests/Vest_KBS/KBS_belt_ground.xob"
+  }
+  RHS_ClothNodeStorageComponent "{64CB7543FFC780C5}" {
+   Attributes SCR_ItemAttributeCollection "{64CB7543FFC780C7}" {
+    ItemDisplayName UIInfo "{64CB7543FFC780C1}" {
+     Name "#RHS-Vest_Preset_Prefix #RHS-Vest_KBS_Name"
+     Description "#RHS-Vest_KBS_Pouch_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{64CB7543FFC780CC}" {
+     Weight 0.1
+     SizeSetupStrategy Manual
+     ItemDimensions 25 25 25
+     ItemVolume 25001
+     DimensionScaler 1
+     RestingAdditiveRotationLS 0 0 0
+     RestingAdditiveOffsetLS 0 0 0
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{64CB7543FFC780CA}" {
+      CameraDistanceToItem 2.66
+      CameraOffset 0 -0.012 0
+      FOV 10
+      PreviewWornModel 1
+     }
+    }
+    m_Size SLOT_2x2
+   }
+   Priority 2
+   StoragePurpose 0x40 0x1
+   MaxCumulativeVolume 100
+  }
+  RigidBody "{64CB7543FFC780B7}" {
+   ModelGeometry 1
+   Static 1
+   Kinematic 1
+  }
+  SCR_SoundDataComponent "{64CB7543FFC780B1}" {
+   m_aAudioSourceConfiguration {
+    SCR_AudioSourceConfiguration "{64CB7543FFC780BE}" {
+     m_sSoundProject "{A4549939684B6820}Sounds/Items/_SharedData/PickUp/Items_PickUp_Vest.acp"
+     m_sSoundEventName "SOUND_PICK_UP"
+    }
+    SCR_AudioSourceConfiguration "{64CB7543FFC780B9}" {
+     m_sSoundProject "{A4549939684B6820}Sounds/Items/_SharedData/PickUp/Items_PickUp_Vest.acp"
+     m_sSoundEventName "SOUND_EQUIP"
+     m_eFlags 0
+    }
+    SCR_AudioSourceConfiguration "{64CB7543FFC780BA}" {
+     m_sSoundProject "{087200FA6DF8D1D2}Sounds/Items/_SharedData/Drop/Items_Drop_Vest.acp"
+     m_sSoundEventName "SOUND_DROP"
+    }
+   }
+  }
+  BaseLoadoutClothComponent "{64CB7543FFC780A5}" {
+   AreaType LoadoutVestArea "{64CB7543FFC780A3}" {
+   }
+   WornModel "{AD1E9B20BF9B8CB3}Assets/Characters/Vests/Vest_KBS/KBS_belt.xob"
+   ItemModel "{DFAE86B2C79ACBD4}Assets/Characters/Vests/Vest_KBS/KBS_belt_ground.xob"
+   SoundInt 400
+   DepthFront 0.04
+   DepthBack -0.04
+   DepthLeft 0.016
+   DepthRight 0.016
+   OffsetShoulderLeft 0
+   OffsetShoulderRight 0
+   AreaOcludders {
+    "ChestLeftBottomFront"
+   }
+  }
+  ActionsManagerComponent "{64CB7543FFC780A9}" {
+   ActionContexts {
+    UserActionContext "{64CB7543FFC780AB}" {
+     ContextName "default"
+     Position PointInfo "{64CB7543FFC78095}" {
+      Offset 0 0.0354 0
+     }
+     Radius 0.5
+    }
+   }
+   additionalActions {
+    SCR_EquipClothAction "{64CB7543FFC78090}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{64CB7543FFC78091}" {
+      Name "#AR-Inventory_Equip"
+     }
+    }
+    SCR_PickUpItemAction "{64CB7543FFC78093}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{64CB7543FFC7809C}" {
+      Name "#AR-Inventory_PickUp"
+     }
+    }
+   }
+  }
+  RplComponent "{64CB7543FFC7809F}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{64CB7543FFC78099}" {
+  }
+ }
+ coords 622.413 51 2270.422
+}

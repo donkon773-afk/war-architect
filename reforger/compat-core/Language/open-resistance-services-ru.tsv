@@ -1,0 +1,265 @@
+%1 captured by %2	%1 — контролирующая фракция: %2
+%1 destroyed: +%2 points	Уничтожено: %1. +%2 очков
+%1 imported %2 for %3	%1 заказал %2 за %3
+%1 items	Предметов: %1
+%1 needs more import facilities.	Для покупки %1 требуется больше объектов снабжения.
+%1 PLAYERS  ·  P TO CLOSE	ИГРОКОВ: %1  ·  P — ЗАКРЫТЬ
+%1%% support	Поддержка: %1%%
++%1 funds	+%1 средств
+%1 (last seen %2s)	%1 (обнаружен %2 с назад)
+A player is controlling this rifleman	Этим стрелком управляет игрок
+A saved campaign was resumed on this server. Load a save, or restart the mission to start a new one	На сервере продолжена сохранённая кампания. Загрузите сохранение или перезапустите миссию для новой кампании.
+ACTIONS	ДЕЙСТВИЯ
+ADMIN TOOLS  -  TESTING AND CAMPAIGN CONTROL	ИНСТРУМЕНТЫ АДМИНИСТРАТОРА — ПРОВЕРКА И УПРАВЛЕНИЕ КАМПАНИЕЙ
+Admin: Economy	Администратор: экономика
+Admin: Faction funds	Администратор: средства фракций
+Admin: More	Администратор: дополнительно
+Admin: Support	Администратор: поддержка
+ADMINISTRATION	АДМИНИСТРИРОВАНИЕ
+AIRCRAFT	АВИАЦИЯ
+An item in your cart is no longer sold.	Один из товаров в корзине больше не продаётся.
+APC / IFV	БТР / БМП
+ARMOUR	БРОНЕТЕХНИКА
+ARMOURED VEHICLE	БРОНИРОВАННАЯ МАШИНА
+ASSISTS	СОДЕЙСТВИЕ
+ASSISTS: KILLS BY YOUR HICOMM SQUADS AND SQUAD AI	СОДЕЙСТВИЕ: ЦЕЛИ, УНИЧТОЖЕННЫЕ ВАШИМИ ПОДРАЗДЕЛЕНИЯМИ И БОЙЦАМИ ОТРЯДА
+BALANCES	БАЛАНСЫ
+Bank unavailable	Банк недоступен
+Base Game	Базовая игра
+Campaign ended	Кампания завершена
+Campaign saved	Кампания сохранена
+Can't capture: hostiles in the area	Захват невозможен: в районе противник
+Can't capture: recently captured	Захват невозможен: объект недавно захвачен
+Can't capture: %1	Захват невозможен: %1
+Cannot place here (need clear ground within range).	Здесь нельзя разместить технику: нужен свободный участок в пределах допустимой дальности.
+Cannot place in water	Нельзя разместить в воде
+Capture %1	Захватить %1
+Capture failed: that location no longer exists.	Захват не удался: объекта больше нет.
+CAPTURE FOR %1	ПЕРЕДАТЬ СТОРОНЕ: %1
+Capture for %1: click locations on the map. M or Esc to finish.	Передача объектов стороне %1: нажимайте на карте. M или Esc — завершить.
+CAPTURE LOADOUT	СОХРАНИТЬ КОМПЛЕКТ
+Capture loadout only works in Workbench.	Сохранение комплекта этим способом доступно только в Workbench.
+Capture loadout: another capture is still running.	Комплект уже сохраняется. Дождитесь завершения.
+Capture loadout: could not write '%1'; see the console.	Не удалось сохранить комплект в «%1». Подробности в журнале.
+Capture loadout: type a name first (letters, numbers, _ and -).	Сначала введите название комплекта: буквы, цифры, _ и -.
+Capture loadout: you have no character to read.	Невозможно сохранить комплект: у вас нет персонажа.
+CAPTURE ON MAP	ЗАХВАТ НА КАРТЕ
+Capture points on the map	Передача объектов на карте
+Cart not accepted	Заказ отклонён
+Choose a side. The map opens and every click gives the nearest location to that side. Towns and cities get 100% support for the side; military sites change hands at once, ignoring the flip cooldown. Close the map (Esc) when you are done and this menu comes back.	Выберите сторону. На карте каждое нажатие передаёт ей ближайший объект. Поддержка в населённых пунктах станет 100%; военные объекты перейдут немедленно, без ожидания. Esc — закрыть карту и вернуться в меню.
+CLOSE  (ESC)	ЗАКРЫТЬ (ESC)
+Could not prepare your native squad command group	Не удалось подготовить группу управления отрядом
+Could not reserve that vehicle (missing or in use).	Не удалось зарезервировать технику: она отсутствует или уже используется.
+Could not store vehicle.	Не удалось поместить технику в гараж.
+Defence deployment delayed	Развёртывание обороны задерживается
+Defence site unsuitable - relocation required	Участок не подходит для обороны — требуется сменить позицию
+Defenders awaiting deployment	Защитники ожидают развёртывания
+Dress your character as the unit should look, name the kit, and capture it. It is saved to the profile folder (AROR_Loadouts) for a faction preset.	Экипируйте персонажа, введите название и сохраните комплект. Он появится в папке профиля AROR_Loadouts для использования в настройках фракции.
+ECONOMY	ЭКОНОМИКА
+Economy unavailable	Экономика недоступна
+Everon Civilians	Жители Эверона
+Every action is checked again on the server: only administrators can use them.	Сервер проверяет каждое действие. Эти инструменты доступны только администраторам.
+faction funds	средства фракции
+Faction funds	Средства фракции
+Failed to apply loadout	Не удалось применить комплект снаряжения
+Failed to spawn the arsenal	Не удалось разместить арсенал
+Failed to spawn the garage	Не удалось разместить гараж
+Failed to spawn the Resistance HQ	Не удалось разместить штаб Сопротивления
+Fill Resistance stock	Пополнить склад Сопротивления
+FILL RESISTANCE STOCK (10 EACH)	ПОПОЛНИТЬ СКЛАД СОПРОТИВЛЕНИЯ (ПО 10)
+Free a garage slot before importing another vehicle.	Освободите место в гараже перед заказом следующей машины.
+Funds, income, stock	Средства, доходы, запасы
+Game Master	Мастер игры
+GAME MASTER	МАСТЕР ИГРЫ
+Garage full	Гараж заполнен
+Garage inventory	Содержимое гаража
+Garage is empty.	Гараж пуст.
+Garage is full.	Гараж заполнен.
+Garage unavailable	Гараж недоступен
+Garage unavailable.	Гараж недоступен.
+GUNSHIP	УДАРНЫЙ ВЕРТОЛЁТ
+HC + SQ	ПОДРАЗД. + ОТРЯД
+Heliport or airport	Вертолётная площадка или аэропорт
+Hold a seaport, heliport or airport to import.	Для поставок удерживайте порт, аэропорт или вертолётную площадку.
+Holds %1 military sites, %2 towns and cities	Под контролем: военных объектов — %1, населённых пунктов — %2
+Hostiles in the area	В районе противник
+IFV	БМП
+Import failed	Поставка не удалась
+In vehicle	В технике
+INFANTRY	ПЕХОТА
+INTEL	РАЗВЕДДАННЫЕ
+Invalid placement	Недопустимое место размещения
+Leader only	Только для командира
+LEADERBOARD	ТАБЛИЦА РЕЗУЛЬТАТОВ
+LIGHT	ЛЁГКАЯ ТЕХНИКА
+LIGHT ARMED VEHICLE	ЛЁГКАЯ ВООРУЖЁННАЯ МАШИНА
+Light vehicles	Лёгкая техника
+Load Loadout %1	Загрузить комплект %1
+Loadout %1 loaded	Комплект %1 загружен
+Loadout %1 saved	Комплект %1 сохранён
+Loadout captured to %1	Комплект сохранён: %1
+Loadout name, e.g. us_rifleman	Название комплекта, например us_rifleman
+Loadout slot empty	Ячейка комплекта пуста
+Loadouts unavailable	Комплекты недоступны
+Location captured	Объект захвачен
+Location manager missing on the game mode	В сценарии отсутствует управление объектами
+LOCATIONS	ОБЪЕКТЫ
+Look farther than store range.	Выберите точку за пределами зоны помещения в гараж.
+MILITARY SITES	ВОЕННЫЕ ОБЪЕКТЫ
+More testing tools.	Дополнительные инструменты проверки.
+Motor Truck	Грузовик
+Move closer to the flag	Подойдите ближе к флагу
+Must be near a Resistance HQ or military site.	Нужно находиться рядом со штабом Сопротивления или военным объектом.
+Native squad commanding is unavailable in this scenario	Управление отрядом недоступно в этом сценарии
+NEAREST TOWN OR CITY	БЛИЖАЙШИЙ НАСЕЛЁННЫЙ ПУНКТ
+Need a clear %1x%2 m area free of buildings and props	Нужен свободный участок %1 × %2 м без зданий и предметов
+No AROR_EconomyComponent on the game mode.	В сценарии отсутствует экономический компонент.
+No cargo stored on this vehicle.	В этой машине нет сохранённого груза.
+No clear ground beside this flag; try again	Рядом с флагом нет свободного места. Попробуйте ещё раз.
+No controlled character.	Нет управляемого персонажа.
+No import facilities	Нет объектов снабжения
+No kills yet. Kill enemy soldiers and destroy their vehicles to get on the board.	Результатов пока нет. Уничтожайте бойцов и технику противника, чтобы попасть в таблицу.
+No location there. Click closer to one.	Здесь нет объекта. Нажмите ближе к нему.
+No longer on offer	Больше не продаётся
+No Resistance HQ to raise squads at	Нет штаба Сопротивления для формирования отрядов
+No town or city near your character. Spawn in, or move closer to one, then come back.	Рядом с персонажем нет населённого пункта. Появитесь в мире или подойдите ближе и вернитесь в меню.
+No vehicle in view.	В поле зрения нет техники.
+Not a vehicle.	Это не техника.
+Not enough faction funds	Недостаточно средств фракции
+Not enough personal funds	Недостаточно личных средств
+Not enough resources: %1 needs %2 and %3 MP	Недостаточно ресурсов: для %1 требуется %2 средств и %3 личного состава
+Not enough stock for this loadout	На складе недостаточно снаряжения для этого комплекта
+Not looking at a vehicle.	Вы не смотрите на технику.
+Nothing to save	Нечего сохранять
+Only a Resistance Leader can raise squads	Формировать отряды может только командир Сопротивления
+Only letters A-Z, digits 0-9 and spaces are allowed	Допустимы только латинские буквы A–Z, цифры 0–9 и пробелы
+Only Resistance-held locations can be defended	Оборонять можно только объекты Сопротивления
+Only the current squad leader can manage this squad	Управлять отрядом может только его текущий командир
+Only the host can appoint Resistance Leaders	Назначать командиров Сопротивления может только хост
+Only the Resistance can import vehicles.	Заказывать технику может только Сопротивление.
+Only the Resistance can trade on the Black Market.	Торговать на чёрном рынке может только Сопротивление.
+Only the Resistance Leader can spend faction funds.	Расходовать средства фракции может только командир Сопротивления.
+Only the server admin can save the campaign	Сохранить кампанию может только администратор сервера
+Only your squad leader can recruit riflemen	Нанимать стрелков может только командир вашего отряда
+OPEN GAME MASTER	ОТКРЫТЬ МАСТЕР ИГРЫ
+Opens the map. Click a position to move your character there.	Откроется карта. Нажмите на точку, чтобы переместить туда персонажа.
+Order failed: the defend waypoint prefab is not set or invalid	Приказ не выполнен: недоступен шаблон точки обороны
+Order failed: the move waypoint prefab is not set or invalid	Приказ не выполнен: недоступен шаблон точки перемещения
+Order failed: the waypoint prefab is not set or invalid	Приказ не выполнен: недоступен шаблон маршрутной точки
+Paid %1 from %2. In the Garage.	Оплачено %1 из %2. Техника в гараже.
+Paid %1 from %2. Items are in Storage.	Оплачено %1 из %2. Предметы на складе.
+Paid $1,800 from faction funds. Delivered to the Garage.	Оплачено 1800 $ из средств фракции. Доставлено в гараж.
+Pay income now	Начислить доход сейчас
+PAY INCOME NOW	НАЧИСЛИТЬ ДОХОД
+personal funds	личные средства
+Pick again	Выбрать другое место
+Placement blocked	Размещение заблокировано
+Player %1	Игрок %1
+POINTS	ОЧКИ
+Received %1 from %2	Получено %1 от %2
+Recently captured	Объект недавно захвачен
+Recipient unavailable	Получатель недоступен
+Recruit at a Resistance-owned territory flag	Нанимайте бойцов у флага территории Сопротивления
+Recruit rifleman	Нанять стрелка
+Recruitment requires a living Resistance player in a running campaign	Для найма нужен живой игрок Сопротивления в активной кампании
+Requirement not met	Условие не выполнено
+Resistance Garage	Гараж Сопротивления
+Resistance HQ	Штаб Сопротивления
+Resistance HQ established	Штаб Сопротивления развёрнут
+RESISTANCE MANPOWER	ЛИЧНЫЙ СОСТАВ СОПРОТИВЛЕНИЯ
+Resistance only	Только для Сопротивления
+RESISTANCE STOCK LINES	ПОЗИЦИИ НА СКЛАДЕ СОПРОТИВЛЕНИЯ
+Resistance Storage is not ready.	Склад Сопротивления ещё не готов.
+Resistance Storage unavailable	Склад Сопротивления недоступен
+Retrieve failed (range, collision, or entry gone).	Выдача не удалась: слишком далеко, место занято или запись отсутствует.
+Retrieve vehicle	Выдать технику
+Rifleman arriving. Use the native squad command wheel to give orders	Стрелок прибывает. Отдавайте приказы через круговое меню отряда.
+Rifleman could not be spawned from the Resistance preset	Не удалось создать стрелка из настроек Сопротивления
+Rifleman dismissed	Стрелок отпущен
+Rifleman recruitment failed; squad space released	Не удалось нанять стрелка; место в отряде освобождено
+Save Loadout %1	Сохранить комплект %1
+Save not found, refresh the list	Сохранение не найдено. Обновите список.
+Saving failed	Сохранение не удалось
+Saving is busy, try again in a moment	Идёт сохранение. Попробуйте немного позже.
+Saving is not available	Сохранение недоступно
+Saving is not available right now	Сейчас сохранение недоступно
+SCORE	СЧЁТ
+Select a target location	Выберите целевой объект
+Select an order	Выберите приказ
+SEND TEST NOTIFICATIONS	ОТПРАВИТЬ ТЕСТОВЫЕ УВЕДОМЛЕНИЯ
+Sends a headline and a notification to everyone and a hint to you, to check the notification styles.	Отправляет всем заголовок и уведомление, а вам — подсказку для проверки оформления.
+Short %1. Nothing was bought.	Не хватает %1. Покупка не выполнена.
+SIDE	СТОРОНА
+SIGNED IN AS	ВЫ ВОШЛИ КАК
+Slot empty	Ячейка пуста
+Soviet Army	Советская армия
+Space place · Esc/RMB cancel · Q/E or Shift+Wheel rotate	Пробел — разместить · Esc/ПКМ — отмена · Q/E или Shift+колесо — поворот
+Squad filled before the rifleman arrived; recruitment cancelled	К прибытию стрелка отряд уже заполнился; найм отменён
+Squad name: %1	Название отряда: %1
+Squad renamed to %1	Отряд переименован: %1
+Squads can only move over land	Отряды могут перемещаться только по суше
+Storage unavailable	Склад недоступен
+Store failed.	Не удалось поместить на хранение.
+Store vehicle	Убрать технику в гараж
+Support changes by 10 points per press; the other sides share the rest. A side above 50% takes the town.	Каждое нажатие меняет поддержку на 10 пунктов. Остаток делится между другими сторонами. Сторона с поддержкой выше 50% получает населённый пункт.
+TELEPORT	ПЕРЕМЕЩЕНИЕ
+TELEPORT ON MAP	ПЕРЕМЕСТИТЬСЯ ПО КАРТЕ
+Teleport, Game Master	Перемещение, мастер игры
+Teleport: click a position on the map.	Перемещение: нажмите на точку карты.
+TERRITORY	ТЕРРИТОРИЯ
+TERRITORY UNDER ATTACK / %1	ТЕРРИТОРИЯ ПОД АТАКОЙ / %1
+Test headline	Тестовый заголовок
+Test hint: only you can see this	Тестовая подсказка: видна только вам
+Test notification from the admin menu	Тестовое уведомление из меню администратора
+Test notifications	Тестовые уведомления
+TEST NOTIFICATIONS	ТЕСТОВЫЕ УВЕДОМЛЕНИЯ
+Testing tools.	Инструменты проверки.
+That player is not connected	Этот игрок не подключён
+That point is off the map	Эта точка находится за пределами карты
+That rifleman is no longer in your squad	Этого стрелка больше нет в вашем отряде
+That squad no longer exists	Этого отряда больше нет
+That vehicle is no longer sold.	Эта техника больше не продаётся.
+The campaign is already being saved	Кампания уже сохраняется
+The cart is empty or too large.	Корзина пуста или слишком велика.
+The cart is empty.	Корзина пуста.
+The host is always a Resistance Leader	Хост всегда является командиром Сопротивления
+The HQ must be placed on land	Штаб необходимо разместить на суше
+The name can be at most %1 characters	Название должно содержать не более %1 символов
+The name cannot start or end with a space	Название не должно начинаться или заканчиваться пробелом
+The Resistance Garage is not ready.	Гараж Сопротивления ещё не готов.
+The resistance needs a name	У движения Сопротивления должно быть название
+The squad could not be raised (group setup failed)	Не удалось сформировать отряд: ошибка создания группы
+The vehicle could not be added to the Garage. You were not charged.	Не удалось добавить технику в гараж. Средства не списаны.
+Too close to %1: the HQ must be at least %2 m outside any location	Слишком близко к %1: штаб должен быть не менее чем в %2 м от границы любого объекта
+Too far from garage	Слишком далеко от гаража
+TOOLS	ИНСТРУМЕНТЫ
+Town and city support	Поддержка в населённых пунктах
+TOWNS AND CITIES	НАСЕЛЁННЫЕ ПУНКТЫ
+Transferred %1 to %2	Переведено %1 получателю %2
+Transferred %1 to Resistance Fund	В фонд Сопротивления переведено %1
+TRANSPORT HELICOPTER	ТРАНСПОРТНЫЙ ВЕРТОЛЁТ
+TRANSPORT VEHICLE	ТРАНСПОРТНАЯ МАШИНА
+Try again in a moment.	Попробуйте немного позже.
+Unknown squad type	Неизвестный тип отряда
+Unlocks the Game Master editor for you and opens it.	Предоставляет доступ к редактору мастера игры и открывает его.
+US Army	Армия США
+Use single spaces between words	Между словами должен быть один пробел
+Vehicle %1 of %2\nID %3\n%4\nHealth %5%%\nFuel %6%%\n\nSpawn: place a ghost within %7 m of this garage.	Техника %1 из %2\nКод %3\n%4\nСостояние %5%%\nТопливо %6%%\n\nРазмещение: поставьте силуэт в пределах %7 м от гаража.
+Vehicle cannot be networked.	Невозможно синхронизировать эту технику по сети.
+Vehicle is occupied.	В технике находятся люди.
+Vehicle is too far away.	Техника слишком далеко.
+Vehicle retrieved.	Техника выдана.
+Vehicle stored.	Техника помещена в гараж.
+World missing	Игровой мир недоступен
+You already command %1 squads (the maximum)	Вы уже командуете максимальным числом отрядов: %1
+You are no longer a Resistance Leader	Вы больше не командир Сопротивления
+You are now a Resistance Leader: open HICOMM on your phone	Вы назначены командиром Сопротивления. Откройте раздел командования в телефоне.
+YOUR MONEY	ВАШИ СРЕДСТВА
+Your squad is full	Ваш отряд заполнен
+%1 is forming up at the HQ	%1 собирается в штабе
+%1 could not form up and was refunded	%1 не удалось сформировать; средства возвращены
+%1 has been wiped out	%1 уничтожен
+%1 is already held by the Resistance	%1 уже под контролем Сопротивления
+%1 is no longer a Resistance Leader	%1 больше не командир Сопротивления
+%1 is now a Resistance Leader	%1 назначен командиром Сопротивления
+%1 is not under your command	%1 вам не подчиняется

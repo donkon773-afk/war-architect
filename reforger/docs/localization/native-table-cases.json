@@ -1,0 +1,137 @@
+{
+  "enabled": true,
+  "tables": [
+    {
+      "source": "#WCS-Backpack_PackZipOnPanel2_Name",
+      "expected": "Рюкзачная панель Zip-On 2.0 на молнии"
+    },
+    {
+      "source": "#WCS-UserAction_CMDS",
+      "expected": "Система отстрела ловушек"
+    },
+    {
+      "source": "#WCS-Vehicle_Mi24P_Armed_GUV8700_X2_Name",
+      "expected": "Ми-24П - ГУВ-8700 ×2"
+    },
+    {
+      "source": "#WCS-XPBoost_Tag",
+      "expected": "%1× опыта"
+    },
+    {
+      "source": "#SPC-AmmunitionType_APFSDS",
+      "expected": "Бронебойный подкалиберный"
+    },
+    {
+      "source": "#WCS-Vehicle_M1278_CROWS_M240_Name",
+      "expected": "M1278 JLTV (тяжёлый носитель вооружения) - CROWS (M240)"
+    },
+    {
+      "source": "#WCS-Vehicle_M1126_Name",
+      "expected": "БТР M1126 Stryker"
+    },
+    {
+      "source": "#WCS-Camo_FDE",
+      "expected": "Тёмно-песочный (FDE)"
+    },
+    {
+      "source": "#WCS-Optic_Kobra_Name",
+      "expected": "Аксион «Кобра» ЭКП-8-02"
+    },
+    {
+      "source": "#WCS-Handguard_Dong",
+      "expected": "Цевьё с передней рукояткой"
+    },
+    {
+      "source": "#WCS-Vehicle_BM21_Name",
+      "expected": "Урал-4320 БМ-21 «Град»"
+    },
+    {
+      "source": "#WCS-Vehicle_AH6M_OPFOR_AIM92_X1_Name",
+      "expected": "AH-6M (восточный блок) - AIM-92 ×1"
+    },
+    {
+      "source": "#WCS-KBA105_SightTitle",
+      "expected": "БТР-70 · КБА-105"
+    },
+    {
+      "source": "#WCS-Vehicle_KA52K_9K127_X4_Name",
+      "expected": "Ка-52К - 9К127 ×4"
+    },
+    {
+      "source": "#WCS-Vehicle_MRZR_D4_NSV_Name",
+      "expected": "MRZR D4 - НСВ"
+    },
+    {
+      "source": "#WCS-Ammo_OFZT_BZT_Name",
+      "expected": "Осколочно-зажигательный / бронебойно-зажигательный трассирующий"
+    },
+    {
+      "source": "#WCS-UserAction_HMD",
+      "expected": "Нашлемный индикатор"
+    },
+    {
+      "source": "#RHS-Action_ChangeModeToIR",
+      "expected": "Включить ИК-подсветку"
+    },
+    {
+      "source": "#WCS-Attachment_AK_Handguard_Description",
+      "expected": "Цевьё для совместимых автоматов семейства АК."
+    },
+    {
+      "source": "#WCS-Attachment_ARD_Name",
+      "expected": "Антибликовая насадка ARD"
+    },
+    {
+      "source": "#WCS-Ammo_AP_300BLK_M62_Name",
+      "expected": ".300 BLK, бронебойный + M62"
+    },
+    {
+      "source": "#WCS-Ammo_MK262_M856_Description",
+      "expected": "Снаряжён высокоточными патронами MK262 с открытой головной частью пули и трассирующими M856 в соотношении 4:1."
+    },
+    {
+      "source": "#WCS-Vehicle_K17_Berezhok_Name",
+      "expected": "К-17 «Бумеранг» («Бережок»)"
+    },
+    {
+      "source": "#WCS-Vehicle_Motorbike_FIA_Name",
+      "expected": "RX100, повстанцы"
+    },
+    {
+      "source": "#WCS-RHS_Camo_AOR1",
+      "expected": "АОР1"
+    },
+    {
+      "source": "#AR-Faction_US",
+      "expected": "НАТО"
+    },
+    {
+      "source": "#ACE-ControlsHint_InspectTurret",
+      "expected": "Осмотреть башню"
+    },
+    {
+      "source": "#ACE_Trenches-EditableEntity_PersonalTrench_01_big_Name",
+      "expected": "Индивидуальный окоп (большой)"
+    },
+    {
+      "source": "#ace-item-facepaint-uk-description",
+      "expected": "Британский маскировочный грим в карандаше. На каждом конце расположен состав разного цвета."
+    },
+    {
+      "source": "#ACE_Medical-AddonName",
+      "expected": "Медицина"
+    },
+    {
+      "source": "#ACE_TacticalLadder-Item_Description",
+      "expected": "Переносная лестница для преодоления препятствий и проникновения в здания."
+    },
+    {
+      "source": "#ACE_TacticalPeriscope-Item_Periscope_Description",
+      "expected": "Ручной перископ для наблюдения из-за укрытия."
+    },
+    {
+      "source": "#ACE_Weather-AddonName",
+      "expected": "Погода ACE"
+    }
+  ]
+}

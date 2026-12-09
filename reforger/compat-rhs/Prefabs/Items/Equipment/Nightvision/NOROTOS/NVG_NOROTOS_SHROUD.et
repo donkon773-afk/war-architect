@@ -1,0 +1,120 @@
+GameEntity {
+ ID "5DF2A1D70E291A11"
+ components {
+  Persistence "{AAF03822561509CA}" {
+  }
+  SignalsManagerComponent "{5DF2A1D70E291A17}" {
+  }
+  SoundComponent "{5DF2A1D70E291A1A}" {
+   Filenames {
+    "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp" "{0737072109E39224}Sounds/Items/_SharedData/Drop/Items_Drop_Helmet.acp"
+   }
+   OnFrameUpdate 0
+   DistanceManagement 0
+  }
+  InventoryItemComponent "{5DF2A1D70E291A1C}" {
+   Attributes SCR_ItemAttributeCollection "{5DF2A1D70E291A1E}" {
+    ItemDisplayName UIInfo "{5DF2A1D70E291A00}" {
+     Name "Base Attachment ItemDisplayName.Name"
+     Description "Change:"\
+     " MeshObject -> Object;"\
+     " BaseLoadoutClothComponent -> WornModel, ItemModel, AreaType;"\
+     " ActionsManagerComponent -> RHS_AttachToClothAction.ClothFromArea;"\
+     " InventoryItemComponent -> CustomAttributes.PreviewRenderAttributes, ItemDisplayName.Name, ItemDisplayName.Description"\
+     " RHS_SGC_RadialMenuComponent -> DisplayName"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5DF2A1D70E291A02}" {
+     Weight 0.17
+     SizeSetupStrategy Size
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{5DF2A1D70E291A07}" {
+      CameraOrbitAngles 0 0 0
+      CameraDistanceToItem 1
+      FOV 10
+      PreviewWornModel 1
+     }
+     RHS_CustomAttributes "{5DF2A1D70E291A09}" {
+     }
+    }
+    m_Size SLOT_1x1
+    m_SlotType SLOT_ANY
+   }
+  }
+  MeshObject "{5DF2A1D70E291A0B}" {
+   Object "{D14A4B9A5F1A6A02}Assets/Items/Equipment/NVG/norotos/NOR_shroud_ach.xob"
+  }
+  RHS_SGC_RadialMenuComponent "{5DF2A1D70E291A0C}" {
+  }
+  BaseLoadoutClothComponent "{5DF2A1D70E291A0E}" {
+   AreaType LoadoutGooglesArea "{5DF2A1D70E291A31}" {
+   }
+   WornModel "{D14A4B9A5F1A6A02}Assets/Items/Equipment/NVG/norotos/NOR_shroud_ach.xob"
+  }
+  ActionsManagerComponent "{5DF2A1D70E291A33}" {
+   ActionContexts {
+    UserActionContext "{5DF2A1D70E291A35}" {
+     ContextName "default"
+     Position PointInfo "{5DF2A1D70E291A37}" {
+     }
+    }
+   }
+   additionalActions {
+    SCR_PickUpItemAction "{5DF2A1D70E291A39}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5DF2A1D70E291A38}" {
+      Name "#AR-Inventory_PickUp"
+     }
+    }
+    RHS_AttachToClothAction "{5DF2A1D70E291A3B}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5DF2A1D70E2AF017}" {
+      Name "#RHS-Action_Attach_To"
+     }
+     "Sort Priority" 1
+     "Inventory action" 1
+     m_bIgnoreInRadial 1
+     m_ClothFromArea LoadoutHeadCoverArea "{5DF2A1D70E2AF010}" {
+     }
+    }
+    RHS_DetachFromClothAction "{5DF2A1D70E2AF013}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5DF2A1D70E2AF012}" {
+      Name "#RHS-Action_Detach_From"
+     }
+     "Sort Priority" 2
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "#RHS-Action_Detach_From"
+     m_ClothFromArea LoadoutHeadCoverArea "{5DF2A1D70E2AF00D}" {
+     }
+    }
+    RHS_ReplaceClothAction "{5DF2A1D70E2AD19D}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5DF2A1D70E2AD19C}" {
+      Name "#RHS-Action_Replace_With"
+     }
+     "Sort Priority" 1
+     "Inventory action" 1
+     m_sRadialLabelOverride "#RHS-Action_Replace_With"
+     m_ClothFromArea LoadoutHeadCoverArea "{5DF2A1D70E2AD19F}" {
+     }
+    }
+   }
+  }
+  RplComponent "{5DF2A1D70E2AD19E}" {
+   "Parent Node From Parent Entity" 0
+   AutoHierarchy 0
+  }
+  Hierarchy "{5DF2A1D70E291A0D}" {
+  }
+ }
+ coords 124.173 0.942 125.749
+}

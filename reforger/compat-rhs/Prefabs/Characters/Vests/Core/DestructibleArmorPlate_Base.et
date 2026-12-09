@@ -1,0 +1,71 @@
+GameEntity {
+ ID "5E8AAD43E9190F4B"
+ components {
+  Persistence "{AAF0382038720102}" {
+  }
+  ColliderHistoryComponent "{6168AEF753A629EB}" {
+  }
+  InventoryItemComponent "{5E8ECC640173D51A}" {
+   Attributes SCR_ItemAttributeCollection "{5E8ECC64FE0C8C3D}" {
+    ItemDisplayName UIInfo "{5E8ECC64FFFC5902}" {
+     Name "Armour"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5E8ECC64FC3AF3E7}" {
+     RestingAdditiveRotationLS 0 0 0
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{5E8ECC64CBF92A57}" {
+      CameraPreset Top
+      CameraOrbitAngles 0 0 -90
+     }
+     RHS_CustomAttributes "{5E8ECC652DAE2BB5}" {
+     }
+    }
+    m_Size SLOT_1x1
+   }
+  }
+  MeshObject "{5E8AAD426FFDF856}" {
+   Object "{A4048C2AA75EF832}Common/Models/Default.xob"
+  }
+  RigidBody "{5E8AAD4268B901DB}" {
+   SimState None
+   ModelGeometry 1
+   Static 1
+  }
+  SCR_ArmorDamageManagerComponent "{5E8AAD42631A3C7B}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone Plate {
+     HZDefault 1
+     MaxHealth 52
+     DamageReduction 4.5
+     DamageThreshold 2
+     "Collision multiplier" 4
+     "Melee multiplier" 0.1
+     "Incendiary multiplier" 0
+     "DamageState threshold" {
+      0.7 0.4 0.2
+     }
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5584D7FD19D422CB}" {
+      m_sWreckModel "{E1BBDA1F6E3A4F0E}Assets/Characters/Vests/Vest_Common/rhs_equipment_empty.xob"
+      m_bDisablePhysicsAfterDestroyed 1
+     }
+     m_sDestructionSoundEvent "SOUND_VEHICLE_WINDOW_DESTRUCTION"
+    }
+   }
+   m_fPassedDamageScale 1.73
+   m_bDestructible 1
+  }
+  BaseLoadoutClothComponent "{5E8AB8C5B004EA04}" {
+   ItemModel "{CAE3A65CA40FD481}Assets/Characters/Uniforms/Pants_VKPO/rhs_undershorts_vkpo_item.xob"
+   PhysicsOnWearEnabled 1
+   AnimateCollidersOnWear 1
+  }
+  RplComponent "{5E8AAD425F5C9823}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{5E8AAD425D295151}" {
+  }
+ }
+ coords 2.961 3.134 3.155
+}

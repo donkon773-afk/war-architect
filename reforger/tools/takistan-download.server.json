@@ -1,0 +1,20 @@
+{
+  "bindAddress": "127.0.0.1",
+  "bindPort": 20091,
+  "publicAddress": "127.0.0.1",
+  "publicPort": 20091,
+  "a2s": { "address": "127.0.0.1", "port": 20092 },
+  "game": {
+    "name": "Local Takistan installation check",
+    "scenarioId": "{AE093AC2115FA23D}Missions/Takistan_Gamemaster.conf",
+    "maxPlayers": 1,
+    "visible": false,
+    "crossPlatform": false,
+    "gameProperties": { "battlEye": false },
+    "mods": [
+      { "modId": "60B524F7A5AE96A8", "name": "ArmaTerrainCore", "required": true },
+      { "modId": "61F0D506562D9BC9", "name": "Outside Terrain Core", "required": true },
+      { "modId": "615EEBD9BDFEEE9B", "name": "Takistan", "required": true }
+    ]
+  }
+}

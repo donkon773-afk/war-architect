@@ -1,0 +1,2692 @@
+{
+  "scope": "Bounded read-only installed WCS/RHS/ACE direct render calls and action-name getter literal spot audit",
+  "addons": [
+    {
+      "id": "65AD7D0D9941A380",
+      "name": "ACE Core Dev",
+      "scripts": 123
+    },
+    {
+      "id": "68EAA4B96976D557",
+      "name": "ACE Facepaint Dev",
+      "scripts": 4
+    },
+    {
+      "id": "6586079789278413",
+      "name": "ACE Medical Core Dev",
+      "scripts": 60
+    },
+    {
+      "id": "65AD7CB89F219E38",
+      "name": "ACE Tactical Ladder Dev",
+      "scripts": 4
+    },
+    {
+      "id": "65AD7CD09CAEC4E2",
+      "name": "ACE Tactical Periscope Dev",
+      "scripts": 6
+    },
+    {
+      "id": "65AD7CE59E8DB349",
+      "name": "ACE Trenches Dev",
+      "scripts": 7
+    },
+    {
+      "id": "667B230F9505C8BA",
+      "name": "ACE Weather Dev",
+      "scripts": 23
+    },
+    {
+      "id": "1337C0DE5DABBEEF",
+      "name": "RHS: Status Quo - Content Pack 01",
+      "scripts": 0
+    },
+    {
+      "id": "BADC0DEDABBEDA5E",
+      "name": "RHS: Status Quo - Content Pack 02",
+      "scripts": 0
+    },
+    {
+      "id": "595F2BF2F44836FB",
+      "name": "RHS: Status Quo",
+      "scripts": 532
+    },
+    {
+      "id": "64CB39E57377C861",
+      "name": "WCS_AH-1S",
+      "scripts": 3
+    },
+    {
+      "id": "6303360DA719E832",
+      "name": "WCS_AH-64D",
+      "scripts": 10
+    },
+    {
+      "id": "6326F0C7E748AB8A",
+      "name": "WCS_AH-64D_Upgrade",
+      "scripts": 0
+    },
+    {
+      "id": "6273146ADFE8241D",
+      "name": "WCS_AH-6M",
+      "scripts": 10
+    },
+    {
+      "id": "629B2BA37EFFD577",
+      "name": "WCS_Armaments",
+      "scripts": 255
+    },
+    {
+      "id": "61E42AE6714A3CC2",
+      "name": "WCS_Armbands",
+      "scripts": 7
+    },
+    {
+      "id": "615CC2D870A39838",
+      "name": "WCS_Arsenal",
+      "scripts": 4
+    },
+    {
+      "id": "61C74A8B647617DA",
+      "name": "WCS_Attachments",
+      "scripts": 0
+    },
+    {
+      "id": "6A3E76326382FB6A",
+      "name": "WCS_BM-21",
+      "scripts": 0
+    },
+    {
+      "id": "5E524E4FEECCA92B",
+      "name": "WCS_BMP-1",
+      "scripts": 1
+    },
+    {
+      "id": "6152CB0BD0684837",
+      "name": "WCS_Clothing",
+      "scripts": 8
+    },
+    {
+      "id": "6602C1EC7E5A4A87",
+      "name": "WCS_Clothing_Assets",
+      "scripts": 0
+    },
+    {
+      "id": "61A25BD1C99515B5",
+      "name": "WCS_Commands",
+      "scripts": 234
+    },
+    {
+      "id": "64610AFB74AA9842",
+      "name": "WCS_Core",
+      "scripts": 148
+    },
+    {
+      "id": "65B60A48AEC31157",
+      "name": "WCS_FMTV",
+      "scripts": 0
+    },
+    {
+      "id": "6ABCB52366D76C97",
+      "name": "WCS_Halloween",
+      "scripts": 1
+    },
+    {
+      "id": "6146FAED5AAD7C55",
+      "name": "WCS_Helicopters",
+      "scripts": 0
+    },
+    {
+      "id": "6A20948448913FD7",
+      "name": "WCS_Hescos",
+      "scripts": 0
+    },
+    {
+      "id": "5C721177A220B42F",
+      "name": "WCS_JLTV",
+      "scripts": 0
+    },
+    {
+      "id": "6528B3CE24C85120",
+      "name": "WCS_JLTV_Upgrade",
+      "scripts": 0
+    },
+    {
+      "id": "64CB35D07BAEE60F",
+      "name": "WCS_KA-52",
+      "scripts": 5
+    },
+    {
+      "id": "6508EDDEF93B2B29",
+      "name": "WCS_KA-52_Upgrade",
+      "scripts": 0
+    },
+    {
+      "id": "684CE0507D2F8AD2",
+      "name": "WCS_KBA-105",
+      "scripts": 1
+    },
+    {
+      "id": "5D1880C4AD410C14",
+      "name": "WCS_M1A1",
+      "scripts": 1
+    },
+    {
+      "id": "63120AE07E6C0966",
+      "name": "WCS_M2A2",
+      "scripts": 1
+    },
+    {
+      "id": "628933A0D3A0D700",
+      "name": "WCS_Mi-24V",
+      "scripts": 1
+    },
+    {
+      "id": "6608EB45061AFC69",
+      "name": "WCS_Mi-24V_Upgrade",
+      "scripts": 0
+    },
+    {
+      "id": "6503091A7B264FC3",
+      "name": "WCS_Motorbikes",
+      "scripts": 1
+    },
+    {
+      "id": "64900A5A31F5DCB5",
+      "name": "WCS_MRZR",
+      "scripts": 0
+    },
+    {
+      "id": "615806DC6C57AF02",
+      "name": "WCS_NATO",
+      "scripts": 0
+    },
+    {
+      "id": "6A717EEA63A35E67",
+      "name": "WCS_RHS_Attachments",
+      "scripts": 0
+    },
+    {
+      "id": "6AAEEB19367529A1",
+      "name": "WCS_RHS_Clothing",
+      "scripts": 10
+    },
+    {
+      "id": "3B8081D9CAD979D2",
+      "name": "WCS_RHS_Scopes",
+      "scripts": 2
+    },
+    {
+      "id": "6AAE2A3269AD5C39",
+      "name": "WCS_RHS_Sounds",
+      "scripts": 0
+    },
+    {
+      "id": "6A50528453E5FF27",
+      "name": "WCS_RHS_Vehicles",
+      "scripts": 1
+    },
+    {
+      "id": "65F929DF622BAD50",
+      "name": "WCS_RHS_Weapons",
+      "scripts": 1
+    },
+    {
+      "id": "615818DA7C0343FD",
+      "name": "WCS_RU",
+      "scripts": 0
+    },
+    {
+      "id": "62A668F513428630",
+      "name": "WCS_Scopes",
+      "scripts": 0
+    },
+    {
+      "id": "631C3C1AEE9C90BC",
+      "name": "WCS_Sounds",
+      "scripts": 0
+    },
+    {
+      "id": "5E389BB9F58B79A6",
+      "name": "WCS_SpaceCore",
+      "scripts": 20
+    },
+    {
+      "id": "5B02128D896F7DE8",
+      "name": "WCS_Stryker",
+      "scripts": 1
+    },
+    {
+      "id": "685EDA5A6ACD53C5",
+      "name": "WCS_Suppression",
+      "scripts": 9
+    },
+    {
+      "id": "61BA4EB5C886D396",
+      "name": "WCS_VehicleLock",
+      "scripts": 25
+    },
+    {
+      "id": "615A80027C5C9170",
+      "name": "WCS_Vehicles",
+      "scripts": 1
+    },
+    {
+      "id": "68F006D910E7546F",
+      "name": "WCS_Weapon_Scripts",
+      "scripts": 57
+    },
+    {
+      "id": "65CF7AE8574E06D2",
+      "name": "WCS_Weapons",
+      "scripts": 0
+    },
+    {
+      "id": "63294BA2D9F0339B",
+      "name": "WCS_ZU-23-2",
+      "scripts": 1
+    }
+  ],
+  "scriptCount": 1578,
+  "rawCandidateCount": 178,
+  "candidates": [
+    {
+      "mod": "ACE Core Dev",
+      "addonId": "65AD7D0D9941A380",
+      "file": "scripts/game/ace_core/useractions/scr_removecasualtyuseraction.c",
+      "line": 73,
+      "text": "outName = \"#ACE-UserAction_LoadCarried\" + \"%CTX_HACK%\" + compartmentInfo.GetName();",
+      "values": [
+        "%CTX_HACK%"
+      ],
+      "kind": "action-getter",
+      "review": "internal-translation-token",
+      "reason": "%CTX_HACK% is a control token appended to an existing localized label"
+    },
+    {
+      "mod": "ACE Weather Dev",
+      "addonId": "667B230F9505C8BA",
+      "file": "scripts/game/ace_weather/ui/gadgetscreens/windmeter/ace_weather_kestrelcompassscreen.c",
+      "line": 34,
+      "text": "footer.SetText(\"Magnetic North\\n— set mode\");",
+      "values": [
+        "Magnetic North\\n— set mode"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "Scoped Kestrel render hooks preserve registered screen attributes"
+    },
+    {
+      "mod": "ACE Weather Dev",
+      "addonId": "667B230F9505C8BA",
+      "file": "scripts/game/ace_weather/ui/gadgetscreens/windmeter/ace_weather_kestreldirmodescreen.c",
+      "line": 32,
+      "text": "m_wMode.SetText(\"True\");",
+      "values": [
+        "True"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "Scoped Kestrel render hooks preserve registered screen attributes"
+    },
+    {
+      "mod": "ACE Weather Dev",
+      "addonId": "667B230F9505C8BA",
+      "file": "scripts/game/ace_weather/ui/gadgetscreens/windmeter/ace_weather_kestreldirmodescreen.c",
+      "line": 36,
+      "text": "m_wMode.SetText(\"Magnetic\");",
+      "values": [
+        "Magnetic"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "Scoped Kestrel render hooks preserve registered screen attributes"
+    },
+    {
+      "mod": "ACE Weather Dev",
+      "addonId": "667B230F9505C8BA",
+      "file": "scripts/game/ace_weather/ui/gadgetscreens/windmeter/setrefheading/ace_weather_ikestrelrefheadingscreen.c",
+      "line": 28,
+      "text": "title.SetText(\"TRUE DIRECTION\");",
+      "values": [
+        "TRUE DIRECTION"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "Scoped Kestrel render hooks preserve registered screen attributes"
+    },
+    {
+      "mod": "ACE Weather Dev",
+      "addonId": "667B230F9505C8BA",
+      "file": "scripts/game/ace_weather/ui/gadgetscreens/windmeter/setrefheading/ace_weather_ikestrelrefheadingscreen.c",
+      "line": 30,
+      "text": "title.SetText(\"MAGNETIC DIRECTION\");",
+      "values": [
+        "MAGNETIC DIRECTION"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "Scoped Kestrel render hooks preserve registered screen attributes"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/gadgets/rhs_dagrpospagecomponent.c",
+      "line": 64,
+      "text": "m_wGridWE.SetText(\"15T XG \" + posWE.Substring(0, 5)+\"e\");",
+      "values": [
+        "15T XG "
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/gadgets/rhs_wristwatchcomponent.c",
+      "line": 411,
+      "text": "m_wAltitude.SetText(\"ALT \" + err1.ToString(4, 0));",
+      "values": [
+        "ALT "
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/gadgets/rhs_wristwatchcomponent.c",
+      "line": 437,
+      "text": "m_wAzDir.SetText(\"NW\");",
+      "values": [
+        "NW"
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/gadgets/rhs_wristwatchcomponent.c",
+      "line": 441,
+      "text": "m_wAzDir.SetText(\"SW\");",
+      "values": [
+        "SW"
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/gadgets/rhs_wristwatchcomponent.c",
+      "line": 445,
+      "text": "m_wAzDir.SetText(\"SE\");",
+      "values": [
+        "SE"
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/gadgets/rhs_wristwatchcomponent.c",
+      "line": 449,
+      "text": "m_wAzDir.SetText(\"NE\");",
+      "values": [
+        "NE"
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/vehicletriplex/rhs_triplexaction.c",
+      "line": 82,
+      "text": "outName = \"Use Triplex\";",
+      "values": [
+        "Use Triplex"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/weapons/guidedmissile/rhs_tvcameracomponent.c",
+      "line": 514,
+      "text": "m_wHUDFPS.SetText(fakeFPS.ToString() + \" FPS\");",
+      "values": [
+        " FPS"
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/components/weapons/guidedmissile/rhs_tvcameracomponent.c",
+      "line": 520,
+      "text": "m_wHUDSpeed.SetText(speedKmh.ToString() + \" km/h\");",
+      "values": [
+        " km/h"
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/debug/rhs_ballisticrange.c",
+      "line": 522,
+      "text": "m_wInfo.SetText(\"F6: pick weapon, attachments and ammunition\\nFire at a target to see the impact data\\n\\nWeapon sway: Diag menu > Weapons >\\nDisable aim modifiers\");",
+      "values": [
+        "F6: pick weapon, attachments and ammunition\\nFire at a target to see the impact data\\n\\nWeapon sway: Diag menu > Weapons >\\nDisable aim modifiers"
+      ],
+      "kind": "direct-render",
+      "review": "diagnostic-test-scope",
+      "reason": "Ballistic diagnostics and explicitly named test actions excluded from production localization"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/debug/rhs_ballisticrange.c",
+      "line": 1486,
+      "text": "m_wInfo.SetText(\"Sight trim: no SightRangeInfo found for this sight and range\");",
+      "values": [
+        "Sight trim: no SightRangeInfo found for this sight and range"
+      ],
+      "kind": "direct-render",
+      "review": "diagnostic-test-scope",
+      "reason": "Ballistic diagnostics and explicitly named test actions excluded from production localization"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrimageviewerpagewidgetcomponent.c",
+      "line": 107,
+      "text": "m_Info.SetText((m_View.GetImage() + 1).ToString() + \" OF \" + GetImageCount() + \" X\" + m_View.GetZoom());",
+      "values": [
+        " OF "
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 328,
+      "text": "m_Speed.SetText(((int)speed).ToString() + \"kph\");",
+      "values": [
+        "kph"
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 408,
+      "text": "m_WPHeader.SetText(\"UNKNOWN WP: \");",
+      "values": [
+        "UNKNOWN WP: "
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 409,
+      "text": "m_WPAzimuth.SetText(\"ASIMUTH: \");",
+      "values": [
+        "ASIMUTH: "
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 410,
+      "text": "m_WPELA.SetText(\"ELA: \");",
+      "values": [
+        "ELA: "
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 411,
+      "text": "m_WPRange.SetText(\"RANGE: \");",
+      "values": [
+        "RANGE: "
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 412,
+      "text": "m_WPSR.SetText(\"SP: \");",
+      "values": [
+        "SP: "
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 422,
+      "text": "m_WPHeader.SetText(\"UNKNOWN WP: \" + waypoint.m_Marker.m_iNumber + \"-\" + waypoint.m_Marker.m_sName);",
+      "values": [
+        "UNKNOWN WP: "
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 423,
+      "text": "m_WPAzimuth.SetText(\"ASIMUTH: \" + anglesTo[0].ToString(5, 1));",
+      "values": [
+        "ASIMUTH: "
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 424,
+      "text": "m_WPELA.SetText(\"ELA: \" + waypoint.m_Marker.m_vWorldPosition[1].ToString(5, 1));",
+      "values": [
+        "ELA: "
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 425,
+      "text": "m_WPRange.SetText(\"RANGE: \" + (distance / 1000).ToString(4, 2) + \"km\");",
+      "values": [
+        "RANGE: ",
+        "km"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrmappagewidgetcomponent.c",
+      "line": 426,
+      "text": "m_WPSR.SetText(\"SP: \" + (distance / 1000).ToString(4, 2) + \"km\");",
+      "values": [
+        "SP: ",
+        "km"
+      ],
+      "kind": "direct-render",
+      "review": "instrument-notation-preserved",
+      "reason": "Coordinates, units, compass/instrument abbreviations are outside the approved label change"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 107,
+      "text": "m_Mode.SetText(\"DIRECT\");",
+      "values": [
+        "DIRECT"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 108,
+      "text": "m_ModeTo.SetText(\"To\");",
+      "values": [
+        "To"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 112,
+      "text": "m_Mode.SetText(\"DIRECT\");",
+      "values": [
+        "DIRECT"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 113,
+      "text": "m_ModeTo.SetText(\"To TARGET\");",
+      "values": [
+        "To TARGET"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 122,
+      "text": "m_ModeTo.SetText(\"LEG \" + navigation.GetLeg().ToString(3));",
+      "values": [
+        "LEG "
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 126,
+      "text": "m_Mode.SetText(\"NAV OFF\");",
+      "values": [
+        "NAV OFF"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 131,
+      "text": "m_ModeTo.SetText(\"ARRIVED\");",
+      "values": [
+        "ARRIVED"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 136,
+      "text": "m_WPName.SetText(\"NO WP\");",
+      "values": [
+        "NO WP"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrnavpointerpagewidgetcomponent.c",
+      "line": 153,
+      "text": "m_WPName.SetText(\"TARGET\");",
+      "values": [
+        "TARGET"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrrouteeditpagewidgetcomponent.c",
+      "line": 118,
+      "text": "m_SA.SetText(\"Yes\");",
+      "values": [
+        "Yes"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrrouteeditpagewidgetcomponent.c",
+      "line": 120,
+      "text": "m_SA.SetText(\"No\");",
+      "values": [
+        "No"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/gps/dagr/rhs_dagrwaypointentrywidgetcomponent.c",
+      "line": 95,
+      "text": "m_Identity.SetText(\"UNKNOWN\");",
+      "values": [
+        "UNKNOWN"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 174,
+      "text": "TxtDebug.SetText(\"Pretap AZ SET\");",
+      "values": [
+        "Pretap AZ SET"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 180,
+      "text": "TxtDebug.SetText(\"Pretap RANGE SET\");",
+      "values": [
+        "Pretap RANGE SET"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 199,
+      "text": "TxtDebug.SetText(\"Pretap CLEARED\");",
+      "values": [
+        "Pretap CLEARED"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 270,
+      "text": "TxtDebug.SetText(\"Lasing Range\");",
+      "values": [
+        "Lasing Range"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 284,
+      "text": "TxtDebug.SetText(\"Lasing Azimuth\");",
+      "values": [
+        "Lasing Azimuth"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 300,
+      "text": "TxtDebug.SetText(\"Lase Range Released\");",
+      "values": [
+        "Lase Range Released"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 305,
+      "text": "TxtDebug.SetText(\"No Function\");",
+      "values": [
+        "No Function"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 318,
+      "text": "TxtDebug.SetText(\"Function\");",
+      "values": [
+        "Function"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 329,
+      "text": "TxtDebug.SetText(\"Lase Azimuth Released\");",
+      "values": [
+        "Lase Azimuth Released"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 334,
+      "text": "TxtDebug.SetText(\"No Function\");",
+      "values": [
+        "No Function"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 346,
+      "text": "TxtDebug.SetText(\"Function\");",
+      "values": [
+        "Function"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 370,
+      "text": "TxtDebug.SetText(\"R Pressed\");",
+      "values": [
+        "R Pressed"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 392,
+      "text": "TxtDebug.SetText(\"A Pressed\");",
+      "values": [
+        "A Pressed"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 411,
+      "text": "TxtDebug.SetText(\"R+A Pressed\");",
+      "values": [
+        "R+A Pressed"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 457,
+      "text": "TxtDebug.SetText(\"R Released\" + pretapString);",
+      "values": [
+        "R Released"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 534,
+      "text": "TxtDebug.SetText(\"A Released\" + pretapString);",
+      "values": [
+        "A Released"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/hud/rhs_scr_2dvector21component.c",
+      "line": 576,
+      "text": "TxtDebug.SetText(\"R+A Released\");",
+      "values": [
+        "R+A Released"
+      ],
+      "kind": "direct-render",
+      "review": "hidden-debug-display",
+      "reason": "ui/layouts/sights/opticvector21_widgets.layout TxtDebug Is Visible=0; RHS_SCR_2DLRFComponent:171-174 enables only when RHS_DebugRangeFinder"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/ui/radial/rhs_radialmenubackentry.c",
+      "line": 51,
+      "text": "SetDescription(\"Go Back to Previous\");",
+      "values": [
+        "Go Back to Previous"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/rhs_mountedlightaction.c",
+      "line": 99,
+      "text": "outName = string.Format(\"Switch to %1\", m_sModeName);",
+      "values": [
+        "Switch to %1"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/rhs_mountedlightaction.c",
+      "line": 180,
+      "text": "outName = string.Format(\"Turn strobe %1\", modeToSet);",
+      "values": [
+        "Turn strobe %1"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/rhs_openvehicledooruseraction.c",
+      "line": 30,
+      "text": "SetCannotPerformReason(\"Ramp is open\");",
+      "values": [
+        "Ramp is open"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/rhs_vehiclerampaction.c",
+      "line": 34,
+      "text": "SetCannotPerformReason(\"Rear door is open\");",
+      "values": [
+        "Rear door is open"
+      ],
+      "kind": "direct-render",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/tow/rhs_attachtowcableaction.c",
+      "line": 74,
+      "text": "outName = \"Detach Tow Cable\";",
+      "values": [
+        "Detach Tow Cable"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/tow/rhs_attachtowcableaction.c",
+      "line": 76,
+      "text": "outName = \"Attach Tow Cable\";",
+      "values": [
+        "Attach Tow Cable"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/tow/rhs_attachtowcableaction.c",
+      "line": 89,
+      "text": "outName = \"Attaches or detaches the tow cable on this vehicle\";",
+      "values": [
+        "Attaches or detaches the tow cable on this vehicle"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/tow/rhs_preparetowcableaction.c",
+      "line": 42,
+      "text": "outName = \"Cancel Tow Cable\";",
+      "values": [
+        "Cancel Tow Cable"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/tow/rhs_preparetowcableaction.c",
+      "line": 44,
+      "text": "outName = \"Prepare Tow Cable\";",
+      "values": [
+        "Prepare Tow Cable"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/tow/rhs_preparetowcableaction.c",
+      "line": 57,
+      "text": "outName = \"Arms the tow cable so it can be attached to another vehicle\";",
+      "values": [
+        "Arms the tow cable so it can be attached to another vehicle"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkballisticcomputeraction.c",
+      "line": 125,
+      "text": "outName = \"Ballistic Computer [ON]\";",
+      "values": [
+        "Ballistic Computer [ON]"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkballisticcomputeraction.c",
+      "line": 127,
+      "text": "outName = \"Ballistic Computer [OFF]\";",
+      "values": [
+        "Ballistic Computer [OFF]"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkballisticcomputeraction.c",
+      "line": 133,
+      "text": "outName = \"Toggle Ballistic Computer\";",
+      "values": [
+        "Toggle Ballistic Computer"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkclosehatchesvehicleaction.c",
+      "line": 106,
+      "text": "outName = string.Format(\"Close Hatches (%1)\", count);",
+      "values": [
+        "Close Hatches (%1)"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkclosehatchesvehicleaction.c",
+      "line": 111,
+      "text": "outName = \"Close Hatches\";",
+      "values": [
+        "Close Hatches"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkclosehatchesvehicleaction.c",
+      "line": 118,
+      "text": "outName = \"Close all open hatches and doors\";",
+      "values": [
+        "Close all open hatches and doors"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkdetachtowcableaction.c",
+      "line": 45,
+      "text": "outName = \"Detach Tow Cable\";",
+      "values": [
+        "Detach Tow Cable"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkdetachtowcableaction.c",
+      "line": 58,
+      "text": "outName = \"Disconnects the tow cable from this vehicle\";",
+      "values": [
+        "Disconnects the tow cable from this vehicle"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkejectpassengersvehicleaction.c",
+      "line": 76,
+      "text": "outName = string.Format(\"Eject Passengers (%1)\", count);",
+      "values": [
+        "Eject Passengers (%1)"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkejectpassengersvehicleaction.c",
+      "line": 78,
+      "text": "outName = \"Eject Passengers\";",
+      "values": [
+        "Eject Passengers"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkejectpassengersvehicleaction.c",
+      "line": 85,
+      "text": "outName = \"Eject all passengers from the vehicle\";",
+      "values": [
+        "Eject all passengers from the vehicle"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkenginevehicleaction.c",
+      "line": 42,
+      "text": "outName = \"Engine: OFF\";",
+      "values": [
+        "Engine: OFF"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkenginevehicleaction.c",
+      "line": 44,
+      "text": "outName = \"Engine: ON\";",
+      "values": [
+        "Engine: ON"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkenginevehicleaction.c",
+      "line": 52,
+      "text": "outName = \"Toggle Engine\";",
+      "values": [
+        "Toggle Engine"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkessv2vehicleaction.c",
+      "line": 54,
+      "text": "outName = \"Engine Smoke Generating System\";",
+      "values": [
+        "Engine Smoke Generating System"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkessv2vehicleaction.c",
+      "line": 61,
+      "text": "outName = \"Engine Smoke Generating System\";",
+      "values": [
+        "Engine Smoke Generating System"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkessv2vehicleaction.c",
+      "line": 76,
+      "text": "outName = string.Format(\"Cooldown %1\", remainingSec);",
+      "values": [
+        "Cooldown %1"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkfcsaction.c",
+      "line": 60,
+      "text": "outName = \"FCS [ON]\";",
+      "values": [
+        "FCS [ON]"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkfcsaction.c",
+      "line": 62,
+      "text": "outName = \"FCS [OFF]\";",
+      "values": [
+        "FCS [OFF]"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkfcsaction.c",
+      "line": 70,
+      "text": "outName = \"Toggle Fire Control System\";",
+      "values": [
+        "Toggle Fire Control System"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkfiresuppressionvehicleaction.c",
+      "line": 73,
+      "text": "outName = \"Fire Suppression\";",
+      "values": [
+        "Fire Suppression"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkfiresuppressionvehicleaction.c",
+      "line": 79,
+      "text": "outName = \"Fire Suppression: Cooldown\";",
+      "values": [
+        "Fire Suppression: Cooldown"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkfiresuppressionvehicleaction.c",
+      "line": 89,
+      "text": "outName = \"Fire Suppression\";",
+      "values": [
+        "Fire Suppression"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkfiresuppressionvehicleaction.c",
+      "line": 94,
+      "text": "outName = string.Format(\"Fire Suppression: %1\", remainingSec);",
+      "values": [
+        "Fire Suppression: %1"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhardkillvehicleaction.c",
+      "line": 46,
+      "text": "outName = \"Hardkill\";",
+      "values": [
+        "Hardkill"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhardkillvehicleaction.c",
+      "line": 52,
+      "text": "outName = \"Hardkill: Need Reload\";",
+      "values": [
+        "Hardkill: Need Reload"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhardkillvehicleaction.c",
+      "line": 57,
+      "text": "outName = \"Hardkill: ON\";",
+      "values": [
+        "Hardkill: ON"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhardkillvehicleaction.c",
+      "line": 59,
+      "text": "outName = \"Hardkill: OFF\";",
+      "values": [
+        "Hardkill: OFF"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhardkillvehicleaction.c",
+      "line": 67,
+      "text": "outName = \"Toggle hardkill APS interceptors\";",
+      "values": [
+        "Toggle hardkill APS interceptors"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhkcommandermarkaction.c",
+      "line": 48,
+      "text": "outName = \"HK: Mark (full)\";",
+      "values": [
+        "HK: Mark (full)"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhkcommandermarkaction.c",
+      "line": 50,
+      "text": "outName = string.Format(\"HK: Add Mark (%1/3)\", count);",
+      "values": [
+        "HK: Add Mark (%1/3)"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhkcommandermarkaction.c",
+      "line": 53,
+      "text": "outName = \"HK: Add Mark\";",
+      "values": [
+        "HK: Add Mark"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkhkcommandermarkaction.c",
+      "line": 59,
+      "text": "outName = \"Mark target at camera crosshair for gunner\";",
+      "values": [
+        "Mark target at camera crosshair for gunner"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkinvoicervehicleaction.c",
+      "line": 49,
+      "text": "outName = \"Invoicer\";",
+      "values": [
+        "Invoicer"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkinvoicervehicleaction.c",
+      "line": 54,
+      "text": "outName = \"Invoicer: ON\";",
+      "values": [
+        "Invoicer: ON"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkinvoicervehicleaction.c",
+      "line": 56,
+      "text": "outName = \"Invoicer: OFF\";",
+      "values": [
+        "Invoicer: OFF"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkinvoicervehicleaction.c",
+      "line": 64,
+      "text": "outName = \"Toggle Invoicer\";",
+      "values": [
+        "Toggle Invoicer"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stklightvehicleaction.c",
+      "line": 66,
+      "text": "outName = baseName + \": ON\";",
+      "values": [
+        ": ON"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stklightvehicleaction.c",
+      "line": 68,
+      "text": "outName = baseName + \": OFF\";",
+      "values": [
+        ": OFF"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stklightvehicleaction.c",
+      "line": 76,
+      "text": "outName = \"Toggle light\";",
+      "values": [
+        "Toggle light"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stksoftkillvehicleaction.c",
+      "line": 45,
+      "text": "outName = \"Softkill\";",
+      "values": [
+        "Softkill"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stksoftkillvehicleaction.c",
+      "line": 51,
+      "text": "outName = \"Softkill: Need Reload\";",
+      "values": [
+        "Softkill: Need Reload"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stksoftkillvehicleaction.c",
+      "line": 56,
+      "text": "outName = \"Softkill: ON\";",
+      "values": [
+        "Softkill: ON"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stksoftkillvehicleaction.c",
+      "line": 58,
+      "text": "outName = \"Softkill: OFF\";",
+      "values": [
+        "Softkill: OFF"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stksoftkillvehicleaction.c",
+      "line": 66,
+      "text": "outName = \"Toggle softkill smoke countermeasures\";",
+      "values": [
+        "Toggle softkill smoke countermeasures"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stktestturretrotateaction.c",
+      "line": 122,
+      "text": "outName = string.Format(\"Rotate 360 (%1 deg)\", (int)m_fProgressDeg);",
+      "values": [
+        "Rotate 360 (%1 deg)"
+      ],
+      "kind": "action-getter",
+      "review": "diagnostic-test-scope",
+      "reason": "Ballistic diagnostics and explicitly named test actions excluded from production localization"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stktestturretrotateaction.c",
+      "line": 124,
+      "text": "outName = \"Rotate 360 Test\";",
+      "values": [
+        "Rotate 360 Test"
+      ],
+      "kind": "action-getter",
+      "review": "diagnostic-test-scope",
+      "reason": "Ballistic diagnostics and explicitly named test actions excluded from production localization"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stktestturretrotateaction.c",
+      "line": 131,
+      "text": "outName = \"Rotaciona a turret 360 graus (teste)\";",
+      "values": [
+        "Rotaciona a turret 360 graus (teste)"
+      ],
+      "kind": "action-getter",
+      "review": "diagnostic-test-scope",
+      "reason": "Ballistic diagnostics and explicitly named test actions excluded from production localization"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stktestvehicleaction.c",
+      "line": 26,
+      "text": "outName = \"Test Action\";",
+      "values": [
+        "Test Action"
+      ],
+      "kind": "action-getter",
+      "review": "diagnostic-test-scope",
+      "reason": "Ballistic diagnostics and explicitly named test actions excluded from production localization"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stktestvehicleaction.c",
+      "line": 33,
+      "text": "outName = \"STK vehicle menu - acao de teste\";",
+      "values": [
+        "STK vehicle menu - acao de teste"
+      ],
+      "kind": "action-getter",
+      "review": "diagnostic-test-scope",
+      "reason": "Ballistic diagnostics and explicitly named test actions excluded from production localization"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 149,
+      "text": "outName = \"Vision: Normal\";",
+      "values": [
+        "Vision: Normal"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 155,
+      "text": "outName = \"Switch to normal vision\";",
+      "values": [
+        "Switch to normal vision"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 179,
+      "text": "outName = \"Vision: NVG [ON]\";",
+      "values": [
+        "Vision: NVG [ON]"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 181,
+      "text": "outName = \"Vision: NVG\";",
+      "values": [
+        "Vision: NVG"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 187,
+      "text": "outName = \"Switch to night vision\";",
+      "values": [
+        "Switch to night vision"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 214,
+      "text": "outName = \"Vision: Thermal\";",
+      "values": [
+        "Vision: Thermal"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 223,
+      "text": "outName = \"Thermal: \" + filterName;",
+      "values": [
+        "Thermal: "
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 227,
+      "text": "outName = \"Vision: Thermal\";",
+      "values": [
+        "Vision: Thermal"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stkvisionactions.c",
+      "line": 235,
+      "text": "outName = \"Switch to thermal / cycle filters\";",
+      "values": [
+        "Switch to thermal / cycle filters"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "RHS: Status Quo",
+      "addonId": "595F2BF2F44836FB",
+      "file": "scripts/game/vehicle/rhs_firesuppressionuseraction.c",
+      "line": 39,
+      "text": "outName = \"Fire Suppressor\";",
+      "values": [
+        "Fire Suppressor"
+      ],
+      "kind": "action-getter",
+      "review": "implemented-representative-native-smoke-passed",
+      "reason": "RHS script action/getter or known DAGR display caption; bindings and raw device data retained"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 330,
+      "text": "SetText(\"KA52Azimuth\", Math.Round(m_vSightAim[0]).ToString());",
+      "values": [
+        "KA52Azimuth"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 331,
+      "text": "SetText(\"KA52Elevation\", Math.Round(m_vSightAim[1]).ToString());",
+      "values": [
+        "KA52Elevation"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 332,
+      "text": "SetText(\"KA52Pitch\", Math.Round(m_fPitch).ToString());",
+      "values": [
+        "KA52Pitch"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 386,
+      "text": "SetText(\"KA52Limit\", message);",
+      "values": [
+        "KA52Limit"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 413,
+      "text": "SetText(\"KA52Speed\", Math.Round(velocity.Length() * 3.6).ToString());",
+      "values": [
+        "KA52Speed"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 417,
+      "text": "SetText(\"KA52Speed\", \"--\");",
+      "values": [
+        "KA52Speed"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 426,
+      "text": "SetText(\"AmmoType\", ammunition);",
+      "values": [
+        "AmmoType"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 439,
+      "text": "SetText(\"KA52ClimbRate\", rate.ToString(-1, 1));",
+      "values": [
+        "KA52ClimbRate"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 485,
+      "text": "SetText(\"KA52Range\", (range * 0.001).ToString(-1, 2));",
+      "values": [
+        "KA52Range"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 489,
+      "text": "SetText(\"KA52Range\", \"--.--\");",
+      "values": [
+        "KA52Range"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_ka52sightdisplay.c",
+      "line": 505,
+      "text": "SetText(\"KA52Sensor\", sensor);",
+      "values": [
+        "KA52Sensor"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_tadssightdisplay.c",
+      "line": 364,
+      "text": "SetText(\"TADSRange\", Math.Round(range).ToString());",
+      "values": [
+        "TADSRange"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_tadssightdisplay.c",
+      "line": 368,
+      "text": "SetText(\"TADSRange\", \"----\");",
+      "values": [
+        "TADSRange"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_tadssightdisplay.c",
+      "line": 393,
+      "text": "SetText(\"TADSSensor\", tadsSensor);",
+      "values": [
+        "TADSSensor"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1388,
+      "text": "SetText(\"Range\", string.Format(m_Localization.Translate(\"#WCS_Armament-Sight_ValueMetres\"), Math.Round(range)));",
+      "values": [
+        "Range"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1390,
+      "text": "SetText(\"Range\", string.Format(m_Localization.Translate(\"#WCS_Armament-Sight_ValueMetres\"), \"—\"));",
+      "values": [
+        "Range"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1404,
+      "text": "SetText(\"RangeStatus\", m_Localization.Translate(label));",
+      "values": [
+        "RangeStatus"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1426,
+      "text": "SetText(\"AmmoType\", ammoName);",
+      "values": [
+        "AmmoType"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1440,
+      "text": "SetText(\"AmmoCount\", m_Localization.Translate(\"#WCS_Armament-Sight_AmmoRackDestroyed\"));",
+      "values": [
+        "AmmoCount"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1442,
+      "text": "SetText(\"AmmoCount\", m_Localization.Translate(\"#WCS_Armament-Sight_NoAmmo\"));",
+      "values": [
+        "AmmoCount"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1445,
+      "text": "SetText(\"AmmoCount\", FormatAmmoCount(count));",
+      "values": [
+        "AmmoCount"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1450,
+      "text": "SetText(\"GPS_X\", Math.Round(position[0]).ToString());",
+      "values": [
+        "GPS_X"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1451,
+      "text": "SetText(\"GPS_Y\", Math.Round(position[2]).ToString());",
+      "values": [
+        "GPS_Y"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1452,
+      "text": "SetText(\"GPS_Z\", Math.Round(position[1]).ToString());",
+      "values": [
+        "GPS_Z"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1467,
+      "text": "SetText(\"AzimuthDegrees\", Bearing(directionAngles[0]).ToString(-1, 1) + \"°\");",
+      "values": [
+        "AzimuthDegrees"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1468,
+      "text": "SetText(\"ElevationDegrees\", SignedAngle(directionAngles[1]).ToString(-1, 1) + \"°\");",
+      "values": [
+        "ElevationDegrees"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1469,
+      "text": "SetText(\"Azimuth\", Angle(directionAngles[0], true));",
+      "values": [
+        "Azimuth"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1470,
+      "text": "SetText(\"Elevation\", Angle(directionAngles[1]));",
+      "values": [
+        "Elevation"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1472,
+      "text": "SetText(\"TurretRelative\", Angle(turretLocalAngles[0]));",
+      "values": [
+        "TurretRelative"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1474,
+      "text": "SetText(\"TurretRelative\", \"—\");",
+      "values": [
+        "TurretRelative"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1475,
+      "text": "SetText(\"VehiclePitch\", SignedAngle(hullAngles[1]).ToString(-1, 1) + \"°\");",
+      "values": [
+        "VehiclePitch"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1476,
+      "text": "SetText(\"VehicleRoll\", SignedAngle(hullAngles[2]).ToString(-1, 1) + \"°\");",
+      "values": [
+        "VehicleRoll"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1481,
+      "text": "SetText(\"CommanderVehicleRelative\", Angle(commanderAngles[0]));",
+      "values": [
+        "CommanderVehicleRelative"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1483,
+      "text": "SetText(\"CommanderTurretRelative\", Angle(commanderAngles[0] - turretLocalAngles[0]));",
+      "values": [
+        "CommanderTurretRelative"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1485,
+      "text": "SetText(\"CommanderTurretRelative\", \"—\");",
+      "values": [
+        "CommanderTurretRelative"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1489,
+      "text": "SetText(\"CommanderVehicleRelative\", \"—\");",
+      "values": [
+        "CommanderVehicleRelative"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1490,
+      "text": "SetText(\"CommanderTurretRelative\", \"—\");",
+      "values": [
+        "CommanderTurretRelative"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1506,
+      "text": "SetText(\"StabilizationMode\", m_Localization.Translate(stabilizationName));",
+      "values": [
+        "StabilizationMode"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1508,
+      "text": "SetText(\"StabilizationStatus\", m_Localization.Translate(\"#WCS_Armament-Sight_StabOn\"));",
+      "values": [
+        "StabilizationStatus"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1510,
+      "text": "SetText(\"StabilizationStatus\", m_Localization.Translate(\"#WCS_Armament-Sight_StabOff\"));",
+      "values": [
+        "StabilizationStatus"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1511,
+      "text": "SetText(\"Zoom\", zoom.ToString(-1, 1) + \"×\");",
+      "values": [
+        "Zoom"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1513,
+      "text": "SetText(\"VisionModeName\", m_Localization.Translate(mode.GetDisplayName()));",
+      "values": [
+        "VisionModeName"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Armaments",
+      "addonId": "629B2BA37EFFD577",
+      "file": "scripts/game/ui/hud/wcs_armament_vehiclesightdisplay.c",
+      "line": 1515,
+      "text": "SetText(\"VisionModeName\", m_Localization.Translate(\"#WCS-VisionMode_Day\"));",
+      "values": [
+        "VisionModeName"
+      ],
+      "kind": "direct-render",
+      "review": "widget-id-or-already-localized",
+      "reason": "First SetText argument is a widget key; numeric values/localized strings/Russian KA52 display or standard sensor abbreviations remain unchanged"
+    },
+    {
+      "mod": "WCS_Commands",
+      "addonId": "61A25BD1C99515B5",
+      "file": "scripts/game/editor/ui/components/common/wcs_commands_editorbuttonuicomponent.c",
+      "line": 75,
+      "text": "m_WCSInputButton.SetLabel(string.Format(\"Login as %1\", WCS_RoleUtil.GetRolesName(roles)));",
+      "values": [
+        "Login as %1"
+      ],
+      "kind": "direct-render",
+      "review": "outside-selected-closure",
+      "reason": "Commands owner is not selected by the current full scenario; no new dependency added"
+    },
+    {
+      "mod": "WCS_Core",
+      "addonId": "64610AFB74AA9842",
+      "file": "scripts/game/license/wcs_core_unofficialserverui.c",
+      "line": 36,
+      "text": "m_wParent.SetText(\"UNOFFICIAL WCS SERVER\");",
+      "values": [
+        "UNOFFICIAL WCS SERVER"
+      ],
+      "kind": "direct-render",
+      "review": "sealed-warning-preserved",
+      "reason": "Sealed anti-tamper presenter/watermark; warning meaning and behavior retained, no bypass"
+    },
+    {
+      "mod": "WCS_Core",
+      "addonId": "64610AFB74AA9842",
+      "file": "scripts/game/license/wcs_core_unofficialserverui.c",
+      "line": 66,
+      "text": "m_pDialog.SetTitle(\"Unofficial Server Detected\");",
+      "values": [
+        "Unofficial Server Detected"
+      ],
+      "kind": "direct-render",
+      "review": "sealed-warning-preserved",
+      "reason": "Sealed anti-tamper presenter/watermark; warning meaning and behavior retained, no bypass"
+    },
+    {
+      "mod": "WCS_Core",
+      "addonId": "64610AFB74AA9842",
+      "file": "scripts/game/license/wcs_core_unofficialserverui.c",
+      "line": 67,
+      "text": "m_pDialog.SetMessage(\"\\nYou are currently playing on an unofficial W.C.S. server. Please note that the W.C.S. team does not provide support for unofficial servers.\\n\\nAdditionally, W.C.S. is not liable for any issues, data loss, or damages that may occur while playing on this server. Proceed at your own risk.\\n\\nFor a list of official W.C.S. servers, please visit our Discord: discord.armawcs.com\\n\\nTo disable this dialog, please relaunch the server without \\\"W.C.S.\\\" in the name.\");",
+      "values": [
+        "\\nYou are currently playing on an unofficial W.C.S. server. Please note that the W.C.S. team does not provide support for unofficial servers.\\n\\nAdditionally, W.C.S. is not liable for any issues, data loss, or damages that may occur while playing on this server. Proceed at your own risk.\\n\\nFor a list of official W.C.S. servers, please visit our Discord: discord.armawcs.com\\n\\nTo disable this dialog, please relaunch the server without \\\"W.C.S.\\\" in the name."
+      ],
+      "kind": "direct-render",
+      "review": "sealed-warning-preserved",
+      "reason": "Sealed anti-tamper presenter/watermark; warning meaning and behavior retained, no bypass"
+    },
+    {
+      "mod": "WCS_SpaceCore",
+      "addonId": "5E389BB9F58B79A6",
+      "file": "scripts/game/useractions/supportstations/spc_attachslotsupportstationaction.c",
+      "line": 326,
+      "text": "outName = WidgetManager.Translate(uiInfo.GetName(), token); // e.g. \"Install %1\"",
+      "values": [
+        "Install %1"
+      ],
+      "kind": "action-getter",
+      "review": "comment-example",
+      "reason": "Quoted English occurs in a comment, actual source is UIInfo name"
+    },
+    {
+      "mod": "WCS_SpaceCore",
+      "addonId": "5E389BB9F58B79A6",
+      "file": "scripts/game/useractions/supportstations/spc_removeslotsupportstationaction.c",
+      "line": 210,
+      "text": "outName = uiInfo.GetName(); // e.g., \"Remove Upgrade\"",
+      "values": [
+        "Remove Upgrade"
+      ],
+      "kind": "action-getter",
+      "review": "comment-example",
+      "reason": "Quoted English occurs in a comment, actual source is UIInfo name"
+    }
+  ],
+  "additionalTracedCandidates": [
+    {
+      "owner": "ACE Weather Dev",
+      "file": "scripts/game/ace_weather/ui/gadgetscreens/windmeter/ace_weather_kestrelcompassscreen.c",
+      "line": 30,
+      "text": "True N %1 %2\\n— set mode",
+      "review": "implemented-representative-native-smoke-passed"
+    },
+    {
+      "owner": "RHS: Status Quo",
+      "file": "scripts/game/ui/radial/rhs_radialmenubackentry.c",
+      "line": 8,
+      "text": "Back",
+      "review": "implemented-representative-native-smoke-passed"
+    },
+    {
+      "owner": "RHS: Status Quo",
+      "file": "scripts/game/useractions/vehiclemenu/rhs_stklightvehicleaction.c",
+      "line": 63,
+      "text": "Light",
+      "review": "implemented-representative-native-smoke-passed"
+    },
+    {
+      "owner": "WCS_Armaments",
+      "file": "scripts/game/ui/hud/wcs_armament_tadssightdisplay.c",
+      "line": 331,
+      "text": "LIMITS",
+      "review": "implemented-representative-native-smoke-passed"
+    },
+    {
+      "owner": "WCS_Armaments",
+      "file": "scripts/game/ui/hud/wcs_armament_tadssightdisplay.c",
+      "line": 346,
+      "text": "AZ LIMIT",
+      "review": "implemented-representative-native-smoke-passed"
+    },
+    {
+      "owner": "WCS_Armaments",
+      "file": "scripts/game/ui/hud/wcs_armament_tadssightdisplay.c",
+      "line": 350,
+      "text": "EL LIMIT",
+      "review": "implemented-representative-native-smoke-passed"
+    },
+    {
+      "owner": "WCS_Armaments",
+      "file": "scripts/game/ui/hud/wcs_armament_tadssightdisplay.c",
+      "line": 375,
+      "text": "ROUNDS ",
+      "review": "implemented-representative-native-smoke-passed"
+    }
+  ],
+  "reviewCounts": {
+    "internal-translation-token": 1,
+    "implemented-representative-native-smoke-passed": 91,
+    "instrument-notation-preserved": 13,
+    "diagnostic-test-scope": 7,
+    "hidden-debug-display": 17,
+    "widget-id-or-already-localized": 43,
+    "outside-selected-closure": 1,
+    "sealed-warning-preserved": 3,
+    "comment-example": 2
+  },
+  "confirmedImplementedSourceSites": 98,
+  "typeOwners": {
+    "AWCompatRHSLocalization": [
+      "595F2BF2F44836FB"
+    ],
+    "AWCompatWCSLocalization": [
+      "629B2BA37EFFD577",
+      "667B230F9505C8BA"
+    ]
+  },
+  "productionEdits": "Only authored adapters; original Workshop packages unchanged",
+  "nativeStatus": "Full014607 passed112 rows before and after native save/load;17 representative RHS/WCS/ACE native render/factory assertions passed, no claim that all98 sites were individually exercised.",
+  "limits": [
+    "Bounded direct-render and action-name spot audit, not an exhaustive scan of all installed resources.",
+    "Additional traced candidates follow variables feeding the inspected render calls.",
+    "WCS Commands excluded because not selected; no new content dependencies added.",
+    "Three WCS sealed unofficial-server warning strings intentionally remain untouched; report does not claim every installed mod string is Russian.",
+    "Debug/test labels and instrument notations retained."
+  ],
+  "nativeProof": "reforger/runtime/openresistance-full-final-20261116-014607/profile/AWC-localization-proof.json"
+}

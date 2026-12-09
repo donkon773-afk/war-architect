@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 3,
+  "dictionaryEntries": 1266,
+  "sourceLiteralAccounting": {
+    "reviewed-layout-composition": 22,
+    "fragment-linked-to-reviewed-template": 181,
+    "reviewed-internal": 521,
+    "reviewed-exact": 1077,
+    "technical-identifier": 1682,
+    "reviewed-generated-display": 39,
+    "reviewed-proper-name": 1
+  },
+  "unreviewedSourceContexts": 0,
+  "nodeTests": {
+    "command": "node --test reforger/docs/localization/audit.test.js",
+    "passed": 6,
+    "failed": 0
+  },
+  "nativeLocalization": {
+    "status": "Passed all112 native localization assertions before and after the full76-container transfer/depletion/save/load cycle; exact current source and display resources verified.",
+    "proof": "reforger/runtime/openresistance-full-final-20261116-014607/profile/AWC-localization-proof.json",
+    "result": "reforger/runtime/openresistance-full-final-20261116-014607/standalone-result.json",
+    "localizationPassed": true,
+    "checks": 112,
+    "openResistanceAndDialogChecks": 62,
+    "thirdPartyScriptUiChecks": 17,
+    "stringTableChecks": 33,
+    "overallRunPassed": true,
+    "overallRunErrors": [],
+    "functionalPassed": true,
+    "scriptErrors": 0,
+    "persistenceErrors": 0,
+    "unknownButtonClassErrors": 0,
+    "rawDefaultErrors": 1,
+    "sourceMatchesCurrentCandidate": true,
+    "testedSourceHashes": {
+      "compat-core/Scripts/Game/AWCompatLocalization/AWC_ActionsRussian.c": "a4c9c31cabf7882848de1515e88e442bca9b77418f2c473ef3798233550bdaee",
+      "compat-core/Scripts/Game/AWCompatLocalization/AWC_BankRussian.c": "5c145c00d0ea0d6bf652ff9c56c91b970c2f258909ff0496364dd887e579fc23",
+      "compat-core/Scripts/Game/AWCompatLocalization/AWC_InterfaceRussian.c": "df82801caddc912fa912a49c4d6e238261485a148aaed678b5fa8f039808691f",
+      "compat-core/Scripts/Game/AWCompatLocalization/AWC_LocalizationSmoke.c": "d84f6a1f5761cb0a1468ecdcbe843e179aec0ccde2e4d4d4465788c89e2440c3",
+      "compat-core/Scripts/Game/AWCompatLocalization/AWC_RussianCodename.c": "214ab0323cc9930e38af0a5c0a94b401869ee70554f20f4c7856ae7999212dd9",
+      "compat-core/Scripts/Game/AWCompatLocalization/AWC_RussianDictionary.c": "4a40ed99969c379147181b6d8687106296e31c5b71a6ebbbe2b0802e9c77a64d",
+      "compat-core/Scripts/Game/AWCompatLocalization/AWC_RussianLocations.c": "f81bf51e94373549181feddb97155123cfb8a7151fdabca50090618380b6a0cc",
+      "compat-core/Scripts/Game/AWCompatLocalization/AWC_RussianText.c": "ba34c4e6652fbc7c5a6553fe70ecc8753cf93ee7b76ba9244c32baa762b69767",
+      "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_ActionLabels.c": "3380687c7a63ff522c3ab8b2d9a4df4e27d87263494b9ef8d8f750fb00aaee19",
+      "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_DAGRLabels.c": "50a77c41c906ed7f69d580b0829c50a7d435f3e19612c82fd603e5172a9ec7af",
+      "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_LocalizationProbe.c": "79ae7a1e8848de1ddfa9bfb63854daf954af0d704d473dc236dd6f7e0c46e3dd",
+      "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_RussianText.c": "b28a2d986286148a584243bb37e64ed29db5367b466019a8afac4a7914f6fa10",
+      "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_DeviceLabels.c": "34f631def00b6a5972772a94d0b4d441d7c629f3e8d2cc94c6eeb57bf7199a42",
+      "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_LocalizationProbe.c": "2e4f9fbcd75d9dc447e7af9e93835806f3d6f36d8a61da79df680a50c3bc1fd4",
+      "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_RussianText.c": "d0b23ad80f145ec21c7af4b4c71295717dc2501d1fafc862f7cb93a16f093068"
+    },
+    "resourceHashes": {
+      "Prefabs/Managers/AROR_FactionManager.et": "55b5423178634b0cf160a1704248f2912682176876c754af690cfcfd7538837d",
+      "Prefabs/Props/Locations/AROR_Prop_CaptureFlag.et": "7f7f707ea81d361a98982c8b0fc686073733fff3f050a15164dbbf56fec9d40f",
+      "Prefabs/Props/Locations/AROR_Prop_Garage.et": "2712a8c373559d7c1f26b9fd917d4d3c2579f7af8d77912f60e534d03bace738"
+    },
+    "markers": [
+      {
+        "file": "reforger/runtime/openresistance-full-final-20261116-014607/logs/logs_2026-11-16_01-46-09/console.log",
+        "line": 1010,
+        "text": "01:46:42.805 SCRIPT       : [AWC_RU] PASS: native OR rendered text, dynamic placeholders, paragraph, notification and requested StringTables"
+      },
+      {
+        "file": "reforger/runtime/openresistance-full-final-20261116-014607/logs/logs_2026-11-16_01-46-09/console.log",
+        "line": 2324,
+        "text": "01:50:11.518 SCRIPT       : [AWC_RU] PASS: native OR rendered text, dynamic placeholders, paragraph, notification and requested StringTables"
+      },
+      {
+        "file": "reforger/runtime/openresistance-full-final-20261116-014607/logs/logs_2026-11-16_01-46-09/console.log",
+        "line": 2431,
+        "text": "01:50:16.921 SCRIPT       : [AWC_STORAGE] DESERIALIZED: real stock-marker callbacks=76"
+      },
+      {
+        "file": "reforger/runtime/openresistance-full-final-20261116-014607/logs/logs_2026-11-16_01-46-09/console.log",
+        "line": 2435,
+        "text": "01:50:16.936 SCRIPT       : [AWC_STORAGE] PASS: inventory transfer, finite stock, actual zones and native save/load containers=76 transfers=76 zones=5 stations=5"
+      }
+    ],
+    "dialogRows": [
+      {
+        "kind": "native dialog loaded button count",
+        "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+        "expected": "2",
+        "actual": "2",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog confirm label",
+        "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+        "expected": "Подтвердить",
+        "actual": "Подтвердить",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog cancel label",
+        "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+        "expected": "Отмена",
+        "actual": "Отмена",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog confirm tag",
+        "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog cancel tag",
+        "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog language",
+        "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+        "expected": "Russian",
+        "actual": "Russian",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog loaded button count",
+        "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+        "expected": "2",
+        "actual": "2",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog confirm label",
+        "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+        "expected": "Подтвердить",
+        "actual": "Подтвердить",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog cancel label",
+        "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+        "expected": "Закрыть",
+        "actual": "Закрыть",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog confirm tag",
+        "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+        "expected": "confirm",
+        "actual": "confirm",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog cancel tag",
+        "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+        "expected": "cancel",
+        "actual": "cancel",
+        "passed": 1
+      },
+      {
+        "kind": "native dialog language",
+        "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+        "expected": "Russian",
+        "actual": "Russian",
+        "passed": 1
+      }
+    ],
+    "thirdPartyUiRows": [
+      {
+        "kind": "RHS radial native label",
+        "source": "Close Hatches (3)",
+        "expected": "Закрыть люки (3)",
+        "actual": "Закрыть люки (3)",
+        "passed": 1
+      },
+      {
+        "kind": "RHS radial changed label",
+        "source": "Engine: OFF",
+        "expected": "Двигатель: ВЫКЛ",
+        "actual": "Двигатель: ВЫКЛ",
+        "passed": 1
+      },
+      {
+        "kind": "RHS model identity",
+        "source": "M1A1 TUSK",
+        "expected": "M1A1 TUSK",
+        "actual": "M1A1 TUSK",
+        "passed": 1
+      },
+      {
+        "kind": "RHS back entry",
+        "source": "Back",
+        "expected": "Назад",
+        "actual": "Назад",
+        "passed": 1
+      },
+      {
+        "kind": "RHS back description",
+        "source": "Go Back to Previous",
+        "expected": "Вернуться к предыдущему меню",
+        "actual": "Вернуться к предыдущему меню",
+        "passed": 1
+      },
+      {
+        "kind": "DAGR native Cyrillic caption",
+        "source": "NAV OFF",
+        "expected": "НАВ. ВЫКЛ.",
+        "actual": "НАВ. ВЫКЛ.",
+        "passed": 1
+      },
+      {
+        "kind": "DAGR raw state identity",
+        "source": "NAV OFF",
+        "expected": "NAV OFF",
+        "actual": "NAV OFF",
+        "passed": 1
+      },
+      {
+        "kind": "DAGR native font metrics",
+        "source": "Cyrillic",
+        "expected": "rendered",
+        "actual": "rendered",
+        "passed": 1
+      },
+      {
+        "kind": "DAGR dynamic label",
+        "source": "UNKNOWN WP: 7-Eagle",
+        "expected": "ТОЧКА: 7-Eagle",
+        "actual": "ТОЧКА: 7-Eagle",
+        "passed": 1
+      },
+      {
+        "kind": "DAGR coordinate identity",
+        "source": "15T XG 12345e",
+        "expected": "15T XG 12345e",
+        "actual": "15T XG 12345e",
+        "passed": 1
+      },
+      {
+        "kind": "DAGR original renderer",
+        "source": "coordinates",
+        "expected": "original bitmap",
+        "actual": "original bitmap",
+        "passed": 1
+      },
+      {
+        "kind": "ACE native screen registration",
+        "source": "Kestrel prefab",
+        "expected": "11",
+        "actual": "11",
+        "passed": 1
+      },
+      {
+        "kind": "ACE native compass label",
+        "source": "Magnetic North",
+        "expected": "Магнитный север\n— выбор режима",
+        "actual": "Магнитный север\n— выбор режима",
+        "passed": 1
+      },
+      {
+        "kind": "ACE native compass variation",
+        "source": "True N 3.5 E",
+        "expected": "Истинный север 3.5 E\n— выбор режима",
+        "actual": "Истинный север 3.5 E\n— выбор режима",
+        "passed": 1
+      },
+      {
+        "kind": "ACE native title",
+        "source": "WIND SPEED",
+        "expected": "СКОРОСТЬ ВЕТРА",
+        "actual": "СКОРОСТЬ ВЕТРА",
+        "passed": 1
+      },
+      {
+        "kind": "WCS limit render helper",
+        "source": "AZ LIMIT",
+        "expected": "ПРЕДЕЛ ПО АЗИМУТУ",
+        "actual": "ПРЕДЕЛ ПО АЗИМУТУ",
+        "passed": 1
+      },
+      {
+        "kind": "WCS models and units",
+        "source": "FLIR / 120 mm / M230",
+        "expected": "FLIR / 120 mm / M230",
+        "actual": "FLIR / 120 mm / M230",
+        "passed": 1
+      }
+    ],
+    "directPatternTrace": "tracedMatch=1 input='PAGE 2 OF 9' inputLength=11 prefix='PAGE ' prefixLength=5 literalCount=3 slotCount=2 outputCount=3 numeric=0 | iteration=0 slot=1 cursor=5 tail=' OF ' tailLength=4 remainder='2 OF 9' indexOf=1 end=6 value='2' found=0 previous='' nextCursor=10 | iteration=1 slot=2 cursor=10 tail='' tailLength=0 end=11 value='9' found=0 previous='' nextCursor=11 | finalCursor=11 inputLength=11 MATCH output='СТРАНИЦА 2 ИЗ 9'",
+    "startupDiagnostics": [
+      {
+        "line": 744,
+        "message": "Couldn't resolve world path '{360E2B0E9C588C7E}Worlds/AROR_Everon/AROR_Everon.ent' to an exact or absolute path.",
+        "classification": "Recorded startup diagnostic; native world and full save/load passed. No claim of zero raw DEFAULT(E) lines."
+      }
+    ]
+  },
+  "nativeOwnCampaign": {
+    "log": "reforger/runtime/openresistance-own-runtime-20261115-234424/logs/logs_2026-11-15_23-44-27/console.log",
+    "russianMarkerLine": 649,
+    "runtimePassLine": 667,
+    "catalogEntries": 337
+  },
+  "fullExtendedNativeCycle": {
+    "status": "passed",
+    "run": "reforger/runtime/openresistance-full-final-20261116-014607",
+    "result": "reforger/runtime/openresistance-full-final-20261116-014607/standalone-result.json",
+    "passed": true,
+    "functionalPassed": true,
+    "localizationPassed": true,
+    "errors": [],
+    "scope": "isolated storage and service-zone regression, including a QA-only native playthrough save/load"
+  },
+  "limits": "112 native assertions cover recorded render seams/resources and representative dynamic values before and after full save/load. Source matches all15 localization scripts and3 display resource overlays. This does not claim every string in every installed/future addon is Russian; scoped exceptions are explicit. Debug/test labels, models, brands, IDs and instrument notations remain unchanged. Game processes/install are controlled separately by the parent task.",
+  "historicalNativeLocalization": {
+    "status": "Isolated native reload passed; not sufficient: later full heavy reload failed. Diagnosis in progress.",
+    "proof": "reforger/runtime/openresistance-reload-probe-20261116-002053/profile/AWC-localization-proof.json",
+    "result": "reforger/runtime/openresistance-reload-probe-20261116-002053/standalone-result.json",
+    "passed": true,
+    "checks": 72,
+    "openResistanceChecks": 39,
+    "stringTableChecks": 33,
+    "failures": [],
+    "scriptErrors": 0,
+    "initialPassLogLine": 1020,
+    "afterLoadPassLogLine": 2103,
+    "nativeReloadPassLogLine": 2212,
+    "worldGeneration": 1,
+    "translatorState": "exact=978 patterns=286 cache=149 firstParts=1 firstSlots=0 firstOutput=1",
+    "stress": {
+      "uniquePlaceholderPairs": 128,
+      "reusedRejectedAndMatchedPairs": 64,
+      "executedBeforeDiagnostics": true
+    },
+    "sourceMatchesStaged": true,
+    "productionHashes": {
+      "AWC_ActionsRussian.c": "0d99a2072bb70673fbbcf62a4bcf7261fba80c8aadfa731f6e3e3d20898ae45e",
+      "AWC_BankRussian.c": "5c145c00d0ea0d6bf652ff9c56c91b970c2f258909ff0496364dd887e579fc23",
+      "AWC_InterfaceRussian.c": "3f4fe8a1d135cbddee7d61e35d1cc8f0043d920212e116648e3ab35489b4cde9",
+      "AWC_RussianCodename.c": "214ab0323cc9930e38af0a5c0a94b401869ee70554f20f4c7856ae7999212dd9",
+      "AWC_RussianDictionary.c": "1956ed4e725eeeede9db93570aec51b9bc857c9171e2c47aa22bb4a8576e2ef2",
+      "AWC_RussianText.c": "99e49dafe36fb9363ec42e0b9ac2990d7363e249d7c4384cc238ba92c7ef22af"
+    },
+    "fixtureHash": "f758265b6fd11fe574ec8d5f8511ed6e51009e8a20fd0d1e01132249126ae6b1"
+  },
+  "confirmedPriorRegression": {
+    "run": "reforger/runtime/openresistance-reload-probe-20261116-003210",
+    "localizationPassed": false,
+    "failedChecks": 18,
+    "trace": "tracedMatch=0 input='PAGE 2 OF 9' inputLength=11 prefix='PAGE ' prefixLength=5 literalCount=3 slotCount=2 outputCount=3 numeric=0 | iteration=0 slot=1 cursor=5 tail=' OF ' tailLength=4 remainder='2 OF 9' indexOf=1 end=6 value='2' seen=0 previous='' REJECT repeated slot mismatch",
+    "observedFailure": "After load, repeated-slot rejection executed while indexed seen[slot] was false. Healthy pattern parts and cursor/tail values excluded parsing as the observed failure point.",
+    "fix": "Use map<int,string> captures and two explicit nested branches; no fixed indexed bool bookkeeping.",
+    "claimLimit": "The trace shows the wrong branch; no independent engine VM root-cause investigation is claimed."
+  },
+  "currentCandidate": {
+    "status": "frozen; full native112 localization and storage integration passed",
+    "expectedChecks": 112,
+    "locationDisplayCases": 55,
+    "hashes": {
+      "AWC_ActionsRussian.c": "a4c9c31cabf7882848de1515e88e442bca9b77418f2c473ef3798233550bdaee",
+      "AWC_BankRussian.c": "5c145c00d0ea0d6bf652ff9c56c91b970c2f258909ff0496364dd887e579fc23",
+      "AWC_InterfaceRussian.c": "df82801caddc912fa912a49c4d6e238261485a148aaed678b5fa8f039808691f",
+      "AWC_LocalizationSmoke.c": "d84f6a1f5761cb0a1468ecdcbe843e179aec0ccde2e4d4d4465788c89e2440c3",
+      "AWC_RussianCodename.c": "214ab0323cc9930e38af0a5c0a94b401869ee70554f20f4c7856ae7999212dd9",
+      "AWC_RussianDictionary.c": "4a40ed99969c379147181b6d8687106296e31c5b71a6ebbbe2b0802e9c77a64d",
+      "AWC_RussianLocations.c": "f81bf51e94373549181feddb97155123cfb8a7151fdabca50090618380b6a0cc",
+      "AWC_RussianText.c": "ba34c4e6652fbc7c5a6553fe70ecc8753cf93ee7b76ba9244c32baa762b69767"
+    },
+    "resourceHashes": {
+      "Prefabs/Managers/AROR_FactionManager.et": "55b5423178634b0cf160a1704248f2912682176876c754af690cfcfd7538837d",
+      "Prefabs/Props/Locations/AROR_Prop_CaptureFlag.et": "7f7f707ea81d361a98982c8b0fc686073733fff3f050a15164dbbf56fec9d40f",
+      "Prefabs/Props/Locations/AROR_Prop_Garage.et": "2712a8c373559d7c1f26b9fd917d4d3c2579f7af8d77912f60e534d03bace738"
+    },
+    "newScope": [
+      "Three more native faction UIInfo labels",
+      "55 exact location display names through display getter; backing fields/IDs unchanged",
+      "Default Campaign update notification label",
+      "Popup Russian uppercase and captured-location notification",
+      "Untranslated player name Morton remains exact in generic translator"
+    ],
+    "nodeTests": {
+      "command": "node --test reforger/docs/localization/audit.test.js",
+      "passed": 6,
+      "failed": 0
+    },
+    "adapterHashes": {
+      "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_ActionLabels.c": "3380687c7a63ff522c3ab8b2d9a4df4e27d87263494b9ef8d8f750fb00aaee19",
+      "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_DAGRLabels.c": "50a77c41c906ed7f69d580b0829c50a7d435f3e19612c82fd603e5172a9ec7af",
+      "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_LocalizationProbe.c": "79ae7a1e8848de1ddfa9bfb63854daf954af0d704d473dc236dd6f7e0c46e3dd",
+      "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_RussianText.c": "b28a2d986286148a584243bb37e64ed29db5367b466019a8afac4a7914f6fa10",
+      "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_DeviceLabels.c": "34f631def00b6a5972772a94d0b4d441d7c629f3e8d2cc94c6eeb57bf7199a42",
+      "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_LocalizationProbe.c": "2e4f9fbcd75d9dc447e7af9e93835806f3d6f36d8a61da79df680a50c3bc1fd4",
+      "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_RussianText.c": "d0b23ad80f145ec21c7af4b4c71295717dc2501d1fafc862f7cb93a16f093068"
+    },
+    "additionalEvidence": {
+      "sourceAudit": "reforger/docs/localization/third-party-script-spot-audit.json",
+      "verifiedModdedTypeOwners": 34,
+      "overridePrototypesChecked": 54,
+      "nodeTests": {
+        "passed": 6,
+        "failed": 0
+      },
+      "nativeCompileCorrection": "SetDescription argument name corrected to exactBI description after compiler feedback"
+    }
+  },
+  "additionalUiAudit": "reforger/docs/localization/additional-ui-audit.json",
+  "previousNativeLocalizations": [
+    {
+      "status": "Map-capture fix passed isolated real native save/load; complete full cycle and newer location/faction additions pending.",
+      "proof": "reforger/runtime/openresistance-reload-probe-20261116-004025/profile/AWC-localization-proof.json",
+      "result": "reforger/runtime/openresistance-reload-probe-20261116-004025/standalone-result.json",
+      "localizationPassed": true,
+      "checks": 72,
+      "openResistanceChecks": 39,
+      "stringTableChecks": 33,
+      "failures": [],
+      "initialPassLogLine": 1021,
+      "afterLoadPassLogLine": 2107,
+      "overallRunPassed": false,
+      "overallRunErrors": [
+        "00:41:45.943 SCRIPT    (E): [AWC_RELOAD] FAIL: native reload changed depleted inventory/stock marker at everon_outpost_chotain_industrial/Ammunition\r"
+      ],
+      "scope": "isolated native reload diagnostic; does not replace the full inventory transfer/depletion regression",
+      "directPatternTrace": "tracedMatch=1 input='PAGE 2 OF 9' inputLength=11 prefix='PAGE ' prefixLength=5 literalCount=3 slotCount=2 outputCount=3 numeric=0 | iteration=0 slot=1 cursor=5 tail=' OF ' tailLength=4 remainder='2 OF 9' indexOf=1 end=6 value='2' found=0 previous='' nextCursor=10 | iteration=1 slot=2 cursor=10 tail='' tailLength=0 end=11 value='9' found=0 previous='' nextCursor=11 | finalCursor=11 inputLength=11 MATCH output='СТРАНИЦА 2 ИЗ 9'",
+      "sourceMatchesCurrentCandidate": false,
+      "stagedSourceHashes": {
+        "AWC_ActionsRussian.c": "0d99a2072bb70673fbbcf62a4bcf7261fba80c8aadfa731f6e3e3d20898ae45e",
+        "AWC_BankRussian.c": "5c145c00d0ea0d6bf652ff9c56c91b970c2f258909ff0496364dd887e579fc23",
+        "AWC_InterfaceRussian.c": "3f4fe8a1d135cbddee7d61e35d1cc8f0043d920212e116648e3ab35489b4cde9",
+        "AWC_LocalizationSmoke.c": "199d1ac6c0b90e67afa85733bf0c24ad9ad1305a4a5128e2503b2db284eeb9b8",
+        "AWC_RussianCodename.c": "214ab0323cc9930e38af0a5c0a94b401869ee70554f20f4c7856ae7999212dd9",
+        "AWC_RussianDictionary.c": "1956ed4e725eeeede9db93570aec51b9bc857c9171e2c47aa22bb4a8576e2ef2",
+        "AWC_RussianText.c": "ba34c4e6652fbc7c5a6553fe70ecc8753cf93ee7b76ba9244c32baa762b69767"
+      },
+      "matcherMatchesCurrentCandidate": true
+    },
+    {
+      "status": "Full current localization source passed isolated real native save/load; heavy transfer/depletion cycle still pending.",
+      "proof": "reforger/runtime/openresistance-reload-probe-20261116-004755/profile/AWC-localization-proof.json",
+      "result": "reforger/runtime/openresistance-reload-probe-20261116-004755/standalone-result.json",
+      "localizationPassed": true,
+      "checks": 83,
+      "openResistanceChecks": 50,
+      "stringTableChecks": 33,
+      "failures": [],
+      "initialPassLogLine": 1021,
+      "afterLoadPassLogLine": 2107,
+      "overallRunPassed": true,
+      "overallRunErrors": [],
+      "reloadPassed": true,
+      "restoredStockMarkerCallbacks": 76,
+      "stockCallbacksLogLine": 2214,
+      "nativeReloadPassLogLine": 2218,
+      "scope": "isolated native reload diagnostic; does not replace the full inventory transfer/depletion regression",
+      "directPatternTrace": "tracedMatch=1 input='PAGE 2 OF 9' inputLength=11 prefix='PAGE ' prefixLength=5 literalCount=3 slotCount=2 outputCount=3 numeric=0 | iteration=0 slot=1 cursor=5 tail=' OF ' tailLength=4 remainder='2 OF 9' indexOf=1 end=6 value='2' found=0 previous='' nextCursor=10 | iteration=1 slot=2 cursor=10 tail='' tailLength=0 end=11 value='9' found=0 previous='' nextCursor=11 | finalCursor=11 inputLength=11 MATCH output='СТРАНИЦА 2 ИЗ 9'",
+      "sourceMatchesCurrentCandidate": true,
+      "stagedSourceHashes": {
+        "AWC_ActionsRussian.c": "0d99a2072bb70673fbbcf62a4bcf7261fba80c8aadfa731f6e3e3d20898ae45e",
+        "AWC_BankRussian.c": "5c145c00d0ea0d6bf652ff9c56c91b970c2f258909ff0496364dd887e579fc23",
+        "AWC_InterfaceRussian.c": "df82801caddc912fa912a49c4d6e238261485a148aaed678b5fa8f039808691f",
+        "AWC_LocalizationSmoke.c": "4c2c21edc78f20e43bc744a931f89c127548154368aac441747bae67c6be3ec3",
+        "AWC_RussianCodename.c": "214ab0323cc9930e38af0a5c0a94b401869ee70554f20f4c7856ae7999212dd9",
+        "AWC_RussianDictionary.c": "4a40ed99969c379147181b6d8687106296e31c5b71a6ebbbe2b0802e9c77a64d",
+        "AWC_RussianLocations.c": "f81bf51e94373549181feddb97155123cfb8a7151fdabca50090618380b6a0cc",
+        "AWC_RussianText.c": "ba34c4e6652fbc7c5a6553fe70ecc8753cf93ee7b76ba9244c32baa762b69767"
+      },
+      "resourceHashes": {
+        "Prefabs/Managers/AROR_FactionManager.et": "55b5423178634b0cf160a1704248f2912682176876c754af690cfcfd7538837d"
+      }
+    },
+    {
+      "status": "Current localization source passed all83 assertions before and after the full transfer/depletion native save/load; overall integration failed a separate storage assertion.",
+      "proof": "reforger/runtime/openresistance-full-final-20261116-005042/profile/AWC-localization-proof.json",
+      "result": "reforger/runtime/openresistance-full-final-20261116-005042/standalone-result.json",
+      "localizationPassed": true,
+      "checks": 83,
+      "openResistanceChecks": 50,
+      "stringTableChecks": 33,
+      "failures": [],
+      "overallRunPassed": false,
+      "overallRunErrors": [
+        "00:54:51.737 SCRIPT    (E): [AWC_STORAGE] FAIL: native reload changed depleted inventory/stock marker at everon_outpost_old_wood/Equipment\r"
+      ],
+      "scriptErrors": 1,
+      "persistenceErrors": 0,
+      "sourceMatchesCurrentCandidate": false,
+      "stagedSourceHashes": {
+        "AWC_ActionsRussian.c": "0d99a2072bb70673fbbcf62a4bcf7261fba80c8aadfa731f6e3e3d20898ae45e",
+        "AWC_BankRussian.c": "5c145c00d0ea0d6bf652ff9c56c91b970c2f258909ff0496364dd887e579fc23",
+        "AWC_InterfaceRussian.c": "df82801caddc912fa912a49c4d6e238261485a148aaed678b5fa8f039808691f",
+        "AWC_LocalizationSmoke.c": "4c2c21edc78f20e43bc744a931f89c127548154368aac441747bae67c6be3ec3",
+        "AWC_RussianCodename.c": "214ab0323cc9930e38af0a5c0a94b401869ee70554f20f4c7856ae7999212dd9",
+        "AWC_RussianDictionary.c": "4a40ed99969c379147181b6d8687106296e31c5b71a6ebbbe2b0802e9c77a64d",
+        "AWC_RussianLocations.c": "f81bf51e94373549181feddb97155123cfb8a7151fdabca50090618380b6a0cc",
+        "AWC_RussianText.c": "ba34c4e6652fbc7c5a6553fe70ecc8753cf93ee7b76ba9244c32baa762b69767"
+      },
+      "resourceHashes": {
+        "Prefabs/Managers/AROR_FactionManager.et": "55b5423178634b0cf160a1704248f2912682176876c754af690cfcfd7538837d"
+      },
+      "markers": [
+        {
+          "file": "reforger/runtime/openresistance-full-final-20261116-005042/logs/logs_2026-11-16_00-50-45/console.log",
+          "line": 1021,
+          "text": "00:51:17.950 SCRIPT       : [AWC_RU] PASS: native OR rendered text, dynamic placeholders, paragraph, notification and requested StringTables"
+        },
+        {
+          "file": "reforger/runtime/openresistance-full-final-20261116-005042/logs/logs_2026-11-16_00-50-45/console.log",
+          "line": 2243,
+          "text": "00:54:46.277 SCRIPT       : [AWC_RU] PASS: native OR rendered text, dynamic placeholders, paragraph, notification and requested StringTables"
+        },
+        {
+          "file": "reforger/runtime/openresistance-full-final-20261116-005042/logs/logs_2026-11-16_00-50-45/console.log",
+          "line": 2374,
+          "text": "00:54:51.737 SCRIPT       : [AWC_STORAGE] DESERIALIZED: real stock-marker callbacks=76"
+        },
+        {
+          "file": "reforger/runtime/openresistance-full-final-20261116-005042/logs/logs_2026-11-16_00-50-45/console.log",
+          "line": 2379,
+          "text": "00:54:51.737 SCRIPT    (E): [AWC_STORAGE] FAIL: native reload changed depleted inventory/stock marker at everon_outpost_old_wood/Equipment"
+        }
+      ],
+      "directPatternTrace": "tracedMatch=1 input='PAGE 2 OF 9' inputLength=11 prefix='PAGE ' prefixLength=5 literalCount=3 slotCount=2 outputCount=3 numeric=0 | iteration=0 slot=1 cursor=5 tail=' OF ' tailLength=4 remainder='2 OF 9' indexOf=1 end=6 value='2' found=0 previous='' nextCursor=10 | iteration=1 slot=2 cursor=10 tail='' tailLength=0 end=11 value='9' found=0 previous='' nextCursor=11 | finalCursor=11 inputLength=11 MATCH output='СТРАНИЦА 2 ИЗ 9'",
+      "knownUncoveredDialogRegression": {
+        "count": 6,
+        "logLines": [
+          475,
+          476,
+          477,
+          1703,
+          1704,
+          1705
+        ],
+        "message": "DEFAULT(E): Unknown class 'SCR_ConfigurableDialogUiButtonPreset'",
+        "limitation": "These errors existed despite83 localization assertions passing; assertions did not load/render native confirmation dialogs."
+      }
+    },
+    {
+      "status": "Current112-check localization source passed isolated native save/load; latest full integration cycle still running.",
+      "proof": "reforger/runtime/openresistance-reload-probe-20261116-014435/profile/AWC-localization-proof.json",
+      "result": "reforger/runtime/openresistance-reload-probe-20261116-014435/standalone-result.json",
+      "localizationPassed": true,
+      "checks": 112,
+      "openResistanceAndDialogChecks": 62,
+      "thirdPartyScriptUiChecks": 17,
+      "stringTableChecks": 33,
+      "overallRunPassed": true,
+      "overallRunErrors": [],
+      "unknownButtonClassErrors": 0,
+      "sourceMatchesCurrentCandidate": true,
+      "testedSourceHashes": {
+        "compat-core/Scripts/Game/AWCompatLocalization/AWC_ActionsRussian.c": "a4c9c31cabf7882848de1515e88e442bca9b77418f2c473ef3798233550bdaee",
+        "compat-core/Scripts/Game/AWCompatLocalization/AWC_BankRussian.c": "5c145c00d0ea0d6bf652ff9c56c91b970c2f258909ff0496364dd887e579fc23",
+        "compat-core/Scripts/Game/AWCompatLocalization/AWC_InterfaceRussian.c": "df82801caddc912fa912a49c4d6e238261485a148aaed678b5fa8f039808691f",
+        "compat-core/Scripts/Game/AWCompatLocalization/AWC_LocalizationSmoke.c": "d84f6a1f5761cb0a1468ecdcbe843e179aec0ccde2e4d4d4465788c89e2440c3",
+        "compat-core/Scripts/Game/AWCompatLocalization/AWC_RussianCodename.c": "214ab0323cc9930e38af0a5c0a94b401869ee70554f20f4c7856ae7999212dd9",
+        "compat-core/Scripts/Game/AWCompatLocalization/AWC_RussianDictionary.c": "4a40ed99969c379147181b6d8687106296e31c5b71a6ebbbe2b0802e9c77a64d",
+        "compat-core/Scripts/Game/AWCompatLocalization/AWC_RussianLocations.c": "f81bf51e94373549181feddb97155123cfb8a7151fdabca50090618380b6a0cc",
+        "compat-core/Scripts/Game/AWCompatLocalization/AWC_RussianText.c": "ba34c4e6652fbc7c5a6553fe70ecc8753cf93ee7b76ba9244c32baa762b69767",
+        "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_ActionLabels.c": "3380687c7a63ff522c3ab8b2d9a4df4e27d87263494b9ef8d8f750fb00aaee19",
+        "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_DAGRLabels.c": "50a77c41c906ed7f69d580b0829c50a7d435f3e19612c82fd603e5172a9ec7af",
+        "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_LocalizationProbe.c": "79ae7a1e8848de1ddfa9bfb63854daf954af0d704d473dc236dd6f7e0c46e3dd",
+        "compat-rhs/Scripts/Game/AWCompatRHSLocalization/AWCR_RussianText.c": "b28a2d986286148a584243bb37e64ed29db5367b466019a8afac4a7914f6fa10",
+        "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_DeviceLabels.c": "34f631def00b6a5972772a94d0b4d441d7c629f3e8d2cc94c6eeb57bf7199a42",
+        "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_LocalizationProbe.c": "2e4f9fbcd75d9dc447e7af9e93835806f3d6f36d8a61da79df680a50c3bc1fd4",
+        "compat-wcs/Scripts/Game/AWCompatWCSLocalization/AWCW_RussianText.c": "d0b23ad80f145ec21c7af4b4c71295717dc2501d1fafc862f7cb93a16f093068"
+      },
+      "dialogRows": [
+        {
+          "kind": "native dialog loaded button count",
+          "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+          "expected": "2",
+          "actual": "2",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog confirm label",
+          "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+          "expected": "Подтвердить",
+          "actual": "Подтвердить",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog cancel label",
+          "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+          "expected": "Отмена",
+          "actual": "Отмена",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog confirm tag",
+          "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+          "expected": "confirm",
+          "actual": "confirm",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog cancel tag",
+          "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+          "expected": "cancel",
+          "actual": "cancel",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog language",
+          "source": "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+          "expected": "Russian",
+          "actual": "Russian",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog loaded button count",
+          "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+          "expected": "2",
+          "actual": "2",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog confirm label",
+          "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+          "expected": "Подтвердить",
+          "actual": "Подтвердить",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog cancel label",
+          "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+          "expected": "Закрыть",
+          "actual": "Закрыть",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog confirm tag",
+          "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+          "expected": "confirm",
+          "actual": "confirm",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog cancel tag",
+          "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+          "expected": "cancel",
+          "actual": "cancel",
+          "passed": 1
+        },
+        {
+          "kind": "native dialog language",
+          "source": "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf",
+          "expected": "Russian",
+          "actual": "Russian",
+          "passed": 1
+        }
+      ],
+      "thirdPartyUiRows": [
+        {
+          "kind": "RHS radial native label",
+          "source": "Close Hatches (3)",
+          "expected": "Закрыть люки (3)",
+          "actual": "Закрыть люки (3)",
+          "passed": 1
+        },
+        {
+          "kind": "RHS radial changed label",
+          "source": "Engine: OFF",
+          "expected": "Двигатель: ВЫКЛ",
+          "actual": "Двигатель: ВЫКЛ",
+          "passed": 1
+        },
+        {
+          "kind": "RHS model identity",
+          "source": "M1A1 TUSK",
+          "expected": "M1A1 TUSK",
+          "actual": "M1A1 TUSK",
+          "passed": 1
+        },
+        {
+          "kind": "RHS back entry",
+          "source": "Back",
+          "expected": "Назад",
+          "actual": "Назад",
+          "passed": 1
+        },
+        {
+          "kind": "RHS back description",
+          "source": "Go Back to Previous",
+          "expected": "Вернуться к предыдущему меню",
+          "actual": "Вернуться к предыдущему меню",
+          "passed": 1
+        },
+        {
+          "kind": "DAGR native Cyrillic caption",
+          "source": "NAV OFF",
+          "expected": "НАВ. ВЫКЛ.",
+          "actual": "НАВ. ВЫКЛ.",
+          "passed": 1
+        },
+        {
+          "kind": "DAGR raw state identity",
+          "source": "NAV OFF",
+          "expected": "NAV OFF",
+          "actual": "NAV OFF",
+          "passed": 1
+        },
+        {
+          "kind": "DAGR native font metrics",
+          "source": "Cyrillic",
+          "expected": "rendered",
+          "actual": "rendered",
+          "passed": 1
+        },
+        {
+          "kind": "DAGR dynamic label",
+          "source": "UNKNOWN WP: 7-Eagle",
+          "expected": "ТОЧКА: 7-Eagle",
+          "actual": "ТОЧКА: 7-Eagle",
+          "passed": 1
+        },
+        {
+          "kind": "DAGR coordinate identity",
+          "source": "15T XG 12345e",
+          "expected": "15T XG 12345e",
+          "actual": "15T XG 12345e",
+          "passed": 1
+        },
+        {
+          "kind": "DAGR original renderer",
+          "source": "coordinates",
+          "expected": "original bitmap",
+          "actual": "original bitmap",
+          "passed": 1
+        },
+        {
+          "kind": "ACE native screen registration",
+          "source": "Kestrel prefab",
+          "expected": "11",
+          "actual": "11",
+          "passed": 1
+        },
+        {
+          "kind": "ACE native compass label",
+          "source": "Magnetic North",
+          "expected": "Магнитный север\n— выбор режима",
+          "actual": "Магнитный север\n— выбор режима",
+          "passed": 1
+        },
+        {
+          "kind": "ACE native compass variation",
+          "source": "True N 3.5 E",
+          "expected": "Истинный север 3.5 E\n— выбор режима",
+          "actual": "Истинный север 3.5 E\n— выбор режима",
+          "passed": 1
+        },
+        {
+          "kind": "ACE native title",
+          "source": "WIND SPEED",
+          "expected": "СКОРОСТЬ ВЕТРА",
+          "actual": "СКОРОСТЬ ВЕТРА",
+          "passed": 1
+        },
+        {
+          "kind": "WCS limit render helper",
+          "source": "AZ LIMIT",
+          "expected": "ПРЕДЕЛ ПО АЗИМУТУ",
+          "actual": "ПРЕДЕЛ ПО АЗИМУТУ",
+          "passed": 1
+        },
+        {
+          "kind": "WCS models and units",
+          "source": "FLIR / 120 mm / M230",
+          "expected": "FLIR / 120 mm / M230",
+          "actual": "FLIR / 120 mm / M230",
+          "passed": 1
+        }
+      ]
+    }
+  ],
+  "dialogRegistrationFix": {
+    "status": "Passed real loaded confirmation/kick dialogs before/after full native reload; zero Unknown class errors",
+    "removedHook": "modded SCR_ConfigurableDialogUiButtonPreset.GetLabel",
+    "replacement": "SCR_ConfigurableDialogUi.CreateButton: translate actual native button after super",
+    "nativeResourceProbes": [
+      "{A1A24C0D7D3A7EF0}Configs/ConfigurableDialogs/DialogPrefabs/MessageOkCancel.conf",
+      "{ED803ED06B8442D8}Configs/ServerBrowser/DialogPresets/ServerBrowserKickDialog.conf"
+    ],
+    "checks": "Loaded typed preset,2buttons,actualTextHint labels,confirm/cancel tags,Russian base labels; hidden native layouts, no OpenDialog or activated inputs",
+    "newChecks": 12
+  },
+  "scopedExceptions": [
+    {
+      "scope": "WCS Core unofficial-server warning",
+      "count": 3,
+      "reason": "Sealed anti-tamper watermark/presenter remain unchanged; warning is neither suppressed nor bypassed."
+    },
+    {
+      "scope": "WCS Commands Login as %1",
+      "count": 1,
+      "reason": "Addon not in selected scenario closure; no dependency added for this label."
+    }
+  ]
+}

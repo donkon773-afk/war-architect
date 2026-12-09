@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-only",
+  "enabled": false,
+  "runtimeApplied": false,
+  "source": {
+    "workshopId": "3020755032",
+    "sourceVersion": "12.0.3",
+    "sourceCommit": "ac1d1a2",
+    "installedFingerprint": null
+  },
+  "sides": {
+    "occupants": {
+      "posture": "layered",
+      "radarNetwork": "sector",
+      "trackAircraft": true,
+      "trackCruiseMissiles": true,
+      "trackBallisticMissiles": false,
+      "ballisticSupport": "unknown"
+    },
+    "invaders": {
+      "posture": "layered",
+      "radarNetwork": "sector",
+      "trackAircraft": true,
+      "trackCruiseMissiles": true,
+      "trackBallisticMissiles": false,
+      "ballisticSupport": "unknown"
+    }
+  }
+}

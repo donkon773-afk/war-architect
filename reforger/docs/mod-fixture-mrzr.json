@@ -1,0 +1,7 @@
+{
+  "rootIds": ["64900A5A31F5DCB5"],
+  "cases": [
+    {"id":"mrzr_partial","prefab":"{497CF28714CD35CB}Prefabs/Vehicles/Wheeled/MRZR/M2HB/MRZR_D4_M2HB_Olive.et","kind":"vehicle","rounds":11,"fuelFraction":0.37,"requireAmmo":true,"requireFuel":true},
+    {"id":"mrzr_empty","prefab":"{497CF28714CD35CB}Prefabs/Vehicles/Wheeled/MRZR/M2HB/MRZR_D4_M2HB_Olive.et","kind":"vehicle","rounds":0,"fuelFraction":0,"requireAmmo":true,"requireFuel":true}
+  ]
+}

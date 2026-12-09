@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-architect.local/schemas/antistasi-mission-preset-v1.json",
+  "title": "Antistasi Ultimate Mission Preset",
+  "description": "Versioned source-only merge of saved campaign and world drafts. It is not delivered to or applied by the Arma mission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaId", "schemaVersion", "id", "revision", "status", "createdAt", "updatedAt", "sourceEvidence", "runtimeAvailability", "sourceFingerprint", "sourceRefs", "catalogPins", "target", "selections", "missionFields", "eligibility", "delivery", "presetSha256"],
+  "properties": {
+    "schemaId": { "const": "war-architect.antistasi-mission-preset" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "format": "uuid" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "status": { "const": "draft" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "sourceEvidence": { "const": "source-only" },
+    "runtimeAvailability": { "const": "unknown" },
+    "sourceFingerprint": { "$ref": "#/$defs/sha256" },
+    "sourceRefs": { "type": "object", "additionalProperties": false, "required": ["campaign", "worldSelection"], "properties": { "campaign": { "$ref": "#/$defs/draftRef" }, "worldSelection": { "$ref": "#/$defs/draftRef" } } },
+    "catalogPins": { "type": "object", "required": ["campaign", "worlds"], "properties": { "campaign": { "type": "object" }, "worlds": { "type": "object" } } },
+    "target": { "type": "object", "required": ["workshopId", "version", "sourceCommit", "worldId", "missionClass"], "properties": { "workshopId": { "type": "string" }, "version": { "type": "string" }, "sourceCommit": { "type": "string" }, "worldId": { "type": "string" }, "missionClass": { "type": "string" } } },
+    "selections": { "type": "object", "required": ["world", "factionTemplates", "a3uParams"], "properties": { "world": { "type": "object" }, "factionTemplates": { "type": "object" }, "a3uParams": { "type": "object" } } },
+    "missionFields": { "type": "object" },
+    "eligibility": { "type": "object", "required": ["status", "conflicts"], "properties": { "status": { "const": "source-eligible" }, "conflicts": { "type": "array", "maxItems": 0 } } },
+    "delivery": { "type": "object", "required": ["status", "gate"], "properties": { "status": { "const": "not-delivered" }, "gate": { "const": "user-runtime-acceptance-required" } } },
+    "presetSha256": { "$ref": "#/$defs/sha256" }
+  },
+  "$defs": { "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }, "draftRef": { "type": "object", "additionalProperties": false, "required": ["id", "revision", "sha256"], "properties": { "id": { "type": "string", "format": "uuid" }, "revision": { "type": "integer", "minimum": 1 }, "sha256": { "$ref": "#/$defs/sha256" } } } }
+}

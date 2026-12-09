@@ -1,0 +1,157 @@
+{
+  "id": "fractured-frontier-2038",
+  "title": "Fractured Frontier 2038",
+  "schemaVersion": 1,
+  "language": "ru",
+  "status": "rules-and-narrative; world-bindings-pending",
+  "premise": "В 2038 году восточная коалиция провела стремительное наступление. Основная территория потеряна; силы быстрого реагирования западной коалиции удерживают единственный коридор снабжения. Игрок — сержант ССО, командир группы из десяти человек. Сначала нужно сохранить плацдарм до прибытия основных сил, затем вернуть инициативу и освободить регион. Побочные операции и свободное перемещение остаются доступны между сюжетными задачами.",
+  "phases": ["hold", "reinforcements", "liberation", "secured"],
+  "initialSupplies": 300,
+  "initialAwareness": 15,
+  "coalitionFactionIds": ["US", "USMC", "UK", "AU", "LOCAL_ALLIED"],
+  "factions": {
+    "US": {"title": "Силы специальных операций США", "lore": "Группу перебросили с учений после потери дипломатического канала. Приказ Вашингтона — сохранить аэродромы и узлы связи для экспедиционного корпуса. Сержант отвечает за людей, которых штаб уже включил в рискованный план задержки наступления; доверие местных приходится заслуживать собственными решениями."},
+    "UK": {"title": "Британская группа специального назначения", "lore": "Группа прибыла вместе с эвакуационной миссией. Когда транспортные маршруты оказались под огнём, приказ изменили: удерживать коридор, вывезти переводчиков и подготовить высадку союзников. Сержант знает цену обещаниям гражданским и может выбирать между быстрым военным результатом и долгосрочным доверием."},
+    "AU": {"title": "Австралийская группа ССО", "lore": "Австралийский контингент стал частью срочного союзного усиления. Группа сержанта работала с местными инструкторами ещё до наступления и сохранила несколько личных контактов. Эти связи дают шанс восстановить разведывательную сеть, но каждая потерянная деревня превращает знакомых в заложников чужой войны."},
+    "LOCAL_ALLIED": {"title": "Союзное местное подразделение", "lore": "Сержант служил в региональных силах обороны и прошёл подготовку ССО у западных инструкторов. Его группа знает местность и говорит с жителями без переводчика, однако родственники солдат остались по обе стороны линии фронта. Союзники обеспечивают снабжение, а решение о судьбе каждого населённого пункта принимать ему."}
+  },
+  "squad": [
+    {"slot": "S1", "role": "signals", "name": "Мартин", "trait": "Радист, собирает старые приёмники. Говорит спокойно; уточняет канал и адресата, если приказ двусмысленен."},
+    {"slot": "S2", "role": "medic", "name": "Льюис", "trait": "Медик, до службы работал в скорой помощи. Помнит имена спасённых жителей; шутит редко и без бравады."},
+    {"slot": "S3", "role": "engineer", "name": "Рид", "trait": "Инженер, любит чинить технику. Объясняет практические ограничения простыми словами и не обещает невозможного."},
+    {"slot": "S4", "role": "automatic_rifleman", "name": "Кларк", "trait": "Пулемётчик, бывший школьный тренер. В спокойной обстановке обсуждает спорт; под огнём отвечает коротко."},
+    {"slot": "S5", "role": "grenadier", "name": "Уолш", "trait": "Гранатомётчик, увлекается фотографией. Замечает детали местности и болезненно реагирует на разрушенные дома."},
+    {"slot": "S6", "role": "marksman", "name": "Хейз", "trait": "Стрелок-наблюдатель, ходит в горы. Не превращает каждый разговор в доклад; сначала слушает собеседника."},
+    {"slot": "S7", "role": "anti_armor", "name": "Коул", "trait": "Специалист по бронетехнике, любит старые автомобили. Осторожен с дорогими боеприпасами, но выполняет подтверждённый приказ."},
+    {"slot": "S8", "role": "rifleman", "name": "Паркер", "trait": "Стрелок, молодой отец. Может рассказывать о семье, если игрок сам начинает личный разговор."},
+    {"slot": "S9", "role": "scout", "name": "Брукс", "trait": "Разведчик, выращивал растения до службы. С интересом говорит с местными и не выдаёт предположения за проверенную разведку."}
+  ],
+  "maps": {
+    "everon": {
+      "title": "Эверон — Западный рубеж",
+      "terrain": "Everon",
+      "vanilla": true,
+      "bindingStatus": "pending-workbench-world-and-town-bindings",
+      "smokeScenarioId": "{59AD59368755F41A}Missions/21_GM_Eden.conf",
+      "smokeScenarioPurpose": "stock Game Master validation only; not this campaign",
+      "foothold": "западный порт и примыкающий лесной коридор",
+      "arrival": "высадка корпуса через западную гавань",
+      "geography": "Леса и сельские дороги скрывают передвижение пехоты, но мосты и перекрёстки делают снабжение уязвимым. Восточное, северное и южное побережье потеряны. Центральные поселения пока не заняты постоянно; туда уже входят разведывательные группы противника.",
+      "story": "Уцелевшие портовые рабочие помогают выгружать суда ночью. В городах оккупационная администрация обещает стабильность, а в сельской местности боятся возобновления боёв. Задача группы — сохранить связь с флотом, сорвать окружение западного порта и подготовить возвращение армии через центральные дороги.",
+      "towns": [
+        {"id": "west_port", "label": "Поселение у западного порта", "reputation": 35, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Докеры ценят защиту конвоев, но устали от обещаний скорого подкрепления."},
+        {"id": "central_market", "label": "Торговый город центрального коридора", "reputation": 0, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Торговцы хотят открытых дорог и стараются не говорить о политике при посторонних."},
+        {"id": "east_garrison", "label": "Город у восточного гарнизона", "reputation": -35, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Часть семей связана с новым гарнизоном, часть молчит из страха. Не каждый враждебный ответ означает донос."}
+      ]
+    },
+    "arland": {
+      "title": "Арланд — Последняя полоса",
+      "terrain": "Arland",
+      "vanilla": true,
+      "bindingStatus": "pending-workbench-world-and-town-bindings",
+      "smokeScenarioId": "{2BBBE828037C6F4B}Missions/22_GM_Arland.conf",
+      "smokeScenarioPurpose": "stock Game Master validation only; not this campaign",
+      "foothold": "небольшой западный участок побережья с полевым причалом",
+      "arrival": "морской конвой и последующее открытие воздушного коридора",
+      "geography": "Небольшой остров почти целиком простреливается с ключевых высот. Аэродром и дорожные развязки важнее площади контролируемой территории. Дальние операции здесь заменяются короткими рейдами с быстрым отходом.",
+      "story": "Ночной штурм аэродрома сорван, и остатки сил быстрого реагирования отступили к западному причалу. Гарнизон противника собирается закрыть последнюю точку выгрузки. Группа сержанта должна нарушить координацию наступления и открыть безопасное окно для союзного конвоя.",
+      "towns": [
+        {"id": "west_quay", "label": "Дома у западного причала", "reputation": 25, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Рыбаки знают берег, но опасаются, что военные уйдут на последнем катере."},
+        {"id": "airfield_homes", "label": "Жилой квартал работников аэродрома", "reputation": -20, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Семьи работников зависят от снабжения гарнизона и не доверяют незнакомым солдатам."},
+        {"id": "inland_farms", "label": "Фермы внутренней части острова", "reputation": 5, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Фермеры готовы обменять сведения на лекарства и возможность добраться до родственников."}
+      ]
+    },
+    "kolguyev": {
+      "title": "Колгуев — Пепельный коридор",
+      "terrain": "Kolguyev",
+      "vanilla": true,
+      "bindingStatus": "pending-workbench-world-and-town-bindings",
+      "smokeScenarioId": "{F45C6C15D31252E6}Missions/27_GM_Cain.conf",
+      "smokeScenarioPurpose": "stock Game Master validation only; not this campaign",
+      "foothold": "западный берег у заброшенной промышленной площадки",
+      "arrival": "десант в восстановленный промышленный порт",
+      "geography": "Вулканические хребты разделяют дороги и ограничивают радиосвязь. Заброшенные промышленные объекты дают укрытие, но подходы к ним хорошо видны с высот. Восточный блок контролирует основные базы и продвигается к западному берегу.",
+      "story": "Местные шахтёрские семьи видят в новой войне очередную попытку чужой армии распоряжаться островом. Союзная группа заняла старую промышленную площадку, где можно принять тяжёлое снабжение. До прибытия корпуса нужно восстановить ретрансляторы и удержать проходы через хребты; затем лишить гарнизоны взаимной поддержки.",
+      "towns": [
+        {"id": "west_workers", "label": "Посёлок западной промышленной зоны", "reputation": 10, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Рабочие обсуждают закрытые предприятия и не верят, что военное снабжение улучшит жизнь гражданских."},
+        {"id": "ridge_village", "label": "Посёлок у горного прохода", "reputation": -10, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Жители привыкли договариваться с любым гарнизоном ради свободной дороги."},
+        {"id": "east_industry", "label": "Восточный промышленный городок", "reputation": -40, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "У многих есть родственники на службе у противника; гуманитарная помощь важнее пропаганды."}
+      ]
+    },
+    "takistan": {
+      "title": "Такистан — Горловина",
+      "terrain": "Takistan",
+      "vanilla": false,
+      "bindingStatus": "pending-workshop-install-and-world-bindings",
+      "workshopId": "615EEBD9BDFEEE9B",
+      "workshopVersionObserved": "1.0.6",
+      "gameVersionDeclared": "1.7.0.49",
+      "compatibilityStatus": "not-runtime-verified-on-1.9",
+      "smokeScenarioId": "{AE093AC2115FA23D}Missions/Takistan_Gamemaster.conf",
+      "smokeScenarioPurpose": "terrain author Game Master validation only; not this campaign",
+      "dependencies": [
+        {"name": "ArmaTerrainCore", "workshopId": "60B524F7A5AE96A8", "versionObserved": "1.1.10", "url": "https://reforger.armaplatform.com/workshop/60B524F7A5AE96A8-ArmaTerrainCore"},
+        {"name": "Outside Terrain Core", "workshopId": "61F0D506562D9BC9", "versionObserved": "1.1.0", "url": "https://reforger.armaplatform.com/workshop/61F0D506562D9BC9-OutsideTerrainCore"}
+      ],
+      "foothold": "западный пограничный коридор через горный перевал",
+      "arrival": "наземный корпус через удержанный перевал; воздушная доставка после восстановления аэродрома",
+      "geography": "Материковый театр: моря и морского десанта в этом варианте нет. Перевалы, длинные долины и удалённые населённые пункты делают проход снабжения главным условием выживания. Восточная коалиция контролирует северные, восточные и южные направления; западный переход остаётся последней связью с союзниками.",
+      "story": "Союзная группа сопровождала эвакуацию инструкторов, когда армейские части противника перерезали долину. Одни местные общины помогают им из убеждения, другие меняют лояльность ради воды, топлива и безопасности. Сержанту нужно удержать пограничный переход, восстановить договорённости с общинами и подготовить проход основных сил без уничтожения гражданской инфраструктуры.",
+      "towns": [
+        {"id": "west_crossing", "label": "Посёлок западного пограничного перехода", "reputation": 20, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Перевозчики поддержат тех, кто обеспечит безопасный проход и не станет отбирать груз."},
+        {"id": "central_valley", "label": "Рыночный город центральной долины", "reputation": 0, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Старейшины требуют конкретных гарантий для колодцев, рынков и семей, не торгуясь лозунгами."},
+        {"id": "east_compound", "label": "Поселение восточного гарнизона", "reputation": -45, "bindingStatus": "logical-zone-awaiting-editor-binding", "voice": "Влиятельные семьи сотрудничают с гарнизоном; открытое сочувствие союзникам может навредить их соседям."}
+      ]
+    }
+  },
+  "mainOperations": [
+    {"id": "main-01", "title": "Своя сторона рубежа", "phase": "hold", "requires": [], "objective": "Найти пропавший передовой дозор, восстановить наблюдение на подходах к плацдарму и вывести уцелевших. Игрок выбирает скрытный поиск, отвлекающий рейд или сопровождение местного проводника.", "bindingRoles": ["foothold", "patrol_route"], "rewards": {"supplies": 160, "reputation": 5, "awareness": 8}},
+    {"id": "main-02", "title": "То, что держит оборону", "phase": "hold", "requires": ["main-01"], "objective": "Вернуть колонну с топливом и медицинским грузом до того, как противник замкнёт окружение. Сохранность гражданского груза важнее числа уничтоженных машин.", "bindingRoles": ["supply_route", "civilian_hub"], "rewards": {"supplies": 220, "reputation": 8, "awareness": 10}},
+    {"id": "main-03", "title": "Голос за горизонтом", "phase": "hold", "requires": ["main-02"], "objective": "Получить расписание противника и восстановить ретранслятор, чтобы подтвердить маршрут союзного усиления. Можно перехватить документы, захватить узел связи или договориться с обслуживающим персоналом.", "bindingRoles": ["radio_relay", "enemy_signals_post"], "rewards": {"supplies": 200, "reputation": 3, "awareness": -8}},
+    {"id": "main-04", "title": "Не отдать проход", "phase": "hold", "requires": ["main-03"], "objective": "Сорвать последнее наступление на плацдарм. Подготовить запасной маршрут, эвакуировать гражданских из зоны боя и сохранить узел выгрузки. После подтверждённого удержания командование начинает ввод основных сил.", "bindingRoles": ["foothold", "fallback_route"], "rewards": {"supplies": 300, "reputation": 10, "awareness": 12}, "nextPhase": "reinforcements"},
+    {"id": "main-05", "title": "Основные силы", "phase": "reinforcements", "requires": ["main-04"], "objective": "Обеспечить прибытие первой крупной колонны и развёртывание связи. На островах это высадка через порт, в Такистане — переход пограничного перевала. Ввод подкреплений открывает освобождение региона, но не завершает войну автоматически.", "bindingRoles": ["arrival_point", "assembly_area"], "rewards": {"supplies": 450, "reputation": 6, "awareness": 10}, "nextPhase": "liberation"},
+    {"id": "main-06", "title": "Разрезать сеть", "phase": "liberation", "requires": ["main-05"], "objective": "Лишить вражеские гарнизоны общей системы снабжения и связи. Игрок выбирает порядок ударов по транспортному узлу, ретранслятору и складу, сохраняя гражданские объекты.", "bindingRoles": ["logistics_hub", "radio_relay"], "rewards": {"supplies": 350, "reputation": 5, "awareness": -10}},
+    {"id": "main-07", "title": "Город после боя", "phase": "liberation", "requires": ["main-06"], "objective": "Освободить ключевой населённый пункт и удержать его после отхода основной колонны. Защита медиков и восстановление доступа к воде определяют доверие жителей к новой администрации.", "bindingRoles": ["civilian_hub", "medical_point"], "rewards": {"supplies": 400, "reputation": 18, "awareness": 8}},
+    {"id": "main-08", "title": "Разомкнутый круг", "phase": "liberation", "requires": ["main-07"], "objective": "Разрушить управление последней группировкой противника, открыть пути эвакуации для сдающихся и подтвердить контроль региональных сил. После завершения остаются свободные операции против изолированных групп и помощь населению.", "bindingRoles": ["enemy_command", "evacuation_route"], "rewards": {"supplies": 500, "reputation": 12, "awareness": -25}, "nextPhase": "secured"}
+  ],
+  "sideOperations": [
+    {"id": "rescue_patrol", "title": "Вытащить своих", "objective": "Найти раненый патруль, стабилизировать пострадавших и доставить к эвакуации.", "requiredCapabilities": ["infantry"], "rewards": {"supplies": 100, "reputation": 4, "awareness": 4}},
+    {"id": "medical_aid", "title": "Лекарства к утру", "objective": "Доставить медикаменты местному врачу; сохранить груз и безопасность сопровождающих.", "requiredCapabilities": ["transport"], "rewards": {"supplies": 70, "reputation": 16, "awareness": -3}},
+    {"id": "water_repair", "title": "Вода для посёлка", "objective": "Охранять ремонт водоснабжения и найти недостающие детали, не превращая ремонтную площадку в опорный пункт.", "requiredCapabilities": ["engineer"], "rewards": {"supplies": 80, "reputation": 18, "awareness": 2}},
+    {"id": "relay_intercept", "title": "Чужая частота", "objective": "Установить перехват на ретрансляторе, собрать подтверждённые переговоры и уйти до проверки линии.", "requiredCapabilities": ["signals"], "rewards": {"supplies": 110, "reputation": 0, "awareness": -8}},
+    {"id": "convoy_interdict", "title": "Закрыть дорогу", "objective": "Остановить военную колонну снабжения; отличить транспорт противника от гражданских машин.", "requiredCapabilities": ["infantry"], "rewards": {"supplies": 140, "reputation": 2, "awareness": 12}},
+    {"id": "supply_recovery", "title": "Потерянный груз", "objective": "Найти разрозненный груз и вывезти доступные контейнеры до появления поисковой группы противника.", "requiredCapabilities": ["transport"], "rewards": {"supplies": 130, "reputation": 3, "awareness": 5}},
+    {"id": "hostage_release", "title": "Имена в списке", "objective": "Установить место содержания задержанных и освободить их. Проверить сведения до штурма, чтобы не подвергать гражданских лишнему риску.", "requiredCapabilities": ["infantry"], "rewards": {"supplies": 130, "reputation": 15, "awareness": 10}},
+    {"id": "counter_battery", "title": "Тишина после залпа", "objective": "Разведать действующую огневую позицию и сорвать обстрелы. Задача выдаётся только при наличии соответствующих средств у противника.", "requiredCapabilities": ["enemy_artillery"], "rewards": {"supplies": 170, "reputation": 8, "awareness": 15}},
+    {"id": "downed_aircrew", "title": "Последний маяк", "objective": "Найти экипаж сбитой машины по последнему сигналу и организовать эвакуацию до прибытия поисковых сил.", "requiredCapabilities": ["aircraft"], "rewards": {"supplies": 150, "reputation": 4, "awareness": 9}},
+    {"id": "radar_sabotage", "title": "Слепое окно", "objective": "Отключить обнаруженную РЛС и передать подтверждение воздушному командованию; доступно только с подходящим модом техники.", "requiredCapabilities": ["enemy_radar"], "rewards": {"supplies": 180, "reputation": 0, "awareness": 14}},
+    {"id": "civilian_evacuation", "title": "Дорога домой", "objective": "Провести гражданский транспорт через опасный участок и проверить безопасность места назначения.", "requiredCapabilities": ["transport"], "rewards": {"supplies": 90, "reputation": 17, "awareness": 3}},
+    {"id": "officer_capture", "title": "Живой источник", "objective": "Изолировать штабную группу и принять сдачу нужного офицера; полученные сведения требуют проверки.", "requiredCapabilities": ["capture"], "rewards": {"supplies": 160, "reputation": 0, "awareness": -12}},
+    {"id": "route_recon", "title": "Проверить путь", "objective": "Обследовать маршрут снабжения, подтвердить препятствия и передать снимок обстановки без обязательного вступления в бой.", "requiredCapabilities": ["infantry"], "rewards": {"supplies": 85, "reputation": 2, "awareness": -5}},
+    {"id": "outpost_defence", "title": "Ночная смена", "objective": "Усилить изолированный пост, провести смену караула и отразить подтверждённую атаку, сохранив эвакуационный путь.", "requiredCapabilities": ["infantry"], "rewards": {"supplies": 120, "reputation": 6, "awareness": 8}},
+    {"id": "heavy_qrf", "title": "Тяжёлый ответ", "objective": "Вывести союзный патруль из-под удара механизированной группы противника; бронетехника появляется только из проверенного установленного каталога.", "requiredCapabilities": ["enemy_armor"], "rewards": {"supplies": 190, "reputation": 5, "awareness": 18}}
+  ],
+  "purchaseCategories": {
+    "infantry": {"title": "Пехота", "minimumPhase": "hold"},
+    "cars": {"title": "Автомобили", "minimumPhase": "hold"},
+    "logistics": {"title": "Снабжение и инженерная техника", "minimumPhase": "hold"},
+    "armor": {"title": "Бронетехника", "minimumPhase": "reinforcements"},
+    "artillery": {"title": "Артиллерия", "minimumPhase": "reinforcements"},
+    "mlrs": {"title": "РСЗО", "minimumPhase": "reinforcements"},
+    "air_defence": {"title": "ПВО и РЛС", "minimumPhase": "reinforcements"},
+    "static": {"title": "Стационарное вооружение", "minimumPhase": "hold"},
+    "helicopters": {"title": "Вертолёты", "minimumPhase": "reinforcements"},
+    "planes": {"title": "Самолёты", "minimumPhase": "liberation"},
+    "uav": {"title": "БПЛА", "minimumPhase": "hold"},
+    "building": {"title": "Постройки базы", "minimumPhase": "hold"},
+    "camp": {"title": "Перевалочные лагеря", "minimumPhase": "hold"}
+  },
+  "externalReferences": [
+    {"url": "https://reforger.armaplatform.com/faq", "verifiedOn": "2026-11-15", "supports": "Vanilla terrains: Everon, Arland, Kolguyev"},
+    {"url": "https://reforger.armaplatform.com/news/update-october-30-2025", "verifiedOn": "2026-11-15", "supports": "Kolguyev geography: volcanic ridges, springs, former coal industry; released in 1.6"},
+    {"url": "https://community.bistudio.com/wiki/Arma_Reforger%3AServer_Config", "verifiedOn": "2026-11-15", "supports": "Exact vanilla Game Master scenario resource IDs"},
+    {"url": "https://reforger.armaplatform.com/workshop/615EEBD9BDFEEE9B-Takistan", "verifiedOn": "2026-11-15", "supports": "Takistan workshop ID, author, version and dependencies"},
+    {"url": "https://reforger.armaplatform.com/workshop/615EEBD9BDFEEE9B/scenarios", "verifiedOn": "2026-11-15", "supports": "Exact Takistan Gamemaster scenario resource ID"},
+    {"url": "https://reforger.armaplatform.com/workshop/615EEBD9BDFEEE9B/changelog", "verifiedOn": "2026-11-15", "supports": "Version 1.0.6 regenerated navigation meshes; does not establish runtime compatibility with 1.9"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "checkedAtUtc": "2026-11-10T19:45:53.520478+00:00",
+  "spPboUnchanged": true,
+  "mpPboUnchanged": true,
+  "sourceFiles": 233,
+  "changedSourceFiles": [],
+  "missingSourceFiles": [],
+  "extraSourceFiles": [],
+  "checkedDocumentLinks": 257,
+  "invalidDocumentLinks": [],
+  "sqfFiles": 195,
+  "parsePassed": 193,
+  "parseFailedFiles": [
+    "DCW/functions/Objective/fn_FoundCommander.sqf",
+    "DCW/functions/Objective/fn_Hostage.sqf"
+  ],
+  "runtimeExecuted": false
+}

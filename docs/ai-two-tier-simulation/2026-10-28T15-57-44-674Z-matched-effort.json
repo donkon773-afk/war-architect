@@ -1,0 +1,216 @@
+{
+  "createdAt": "2026-10-28T15:57:44.674Z",
+  "mode": "two-level BECTI simulation; no Arma command dispatched",
+  "strategic": {
+    "provider": "OpenAI API",
+    "model": "gpt-6-luna",
+    "elapsedMs": 13799,
+    "summary": "Secure newly captured Rasman, then concentrate on Nur; favor the missile strike against the D-30 and rebuild some anti-tank and air-intercept capability before pressing the defended town.",
+    "directives": [
+      [
+        "PRIORITY_TOWN",
+        "Town1",
+        2,
+        "",
+        0,
+        600
+      ],
+      [
+        "ROLE_MIX",
+        "",
+        0,
+        "InfantryAT",
+        25,
+        600
+      ],
+      [
+        "ROLE_MIX",
+        "",
+        0,
+        "AirIntercept",
+        15,
+        600
+      ],
+      [
+        "MISSILE_STRIKE",
+        "2:12",
+        0,
+        "",
+        0,
+        300
+      ]
+    ],
+    "raw": {
+      "version": 2,
+      "summary": "Secure newly captured Rasman, then concentrate on Nur; favor the missile strike against the D-30 and rebuild some anti-tank and air-intercept capability before pressing the defended town.",
+      "directives": [
+        {
+          "type": "PRIORITY_TOWN",
+          "target": "Town1",
+          "weight": 2,
+          "role": "",
+          "share": 0,
+          "ttl": 600
+        },
+        {
+          "type": "ROLE_MIX",
+          "target": "",
+          "weight": 0,
+          "role": "InfantryAT",
+          "share": 25,
+          "ttl": 600
+        },
+        {
+          "type": "ROLE_MIX",
+          "target": "",
+          "weight": 0,
+          "role": "AirIntercept",
+          "share": 15,
+          "ttl": 600
+        },
+        {
+          "type": "MISSILE_STRIKE",
+          "target": "2:12",
+          "weight": 0,
+          "role": "",
+          "share": 0,
+          "ttl": 300
+        }
+      ]
+    }
+  },
+  "tacticalBenchmarks": [
+    {
+      "provider": "Antigravity CLI",
+      "model": "gemini-3.8-flash-low",
+      "effort": "low",
+      "elapsedMs": 17867,
+      "valid": true,
+      "summary": "Engage the stationary T-72 threat near the front with artillery and CAS air support while avoiding Nur temporarily due to heavy infantry losses.",
+      "directives": [
+        [
+          "FIRE_SUPPORT",
+          "2:11",
+          0,
+          "",
+          0,
+          180
+        ],
+        [
+          "AIR_SUPPORT",
+          "2:11",
+          0,
+          "",
+          0,
+          240
+        ]
+      ],
+      "raw": {
+        "version": 2,
+        "summary": "Engage the stationary T-72 threat near the front with artillery and CAS air support while avoiding Nur temporarily due to heavy infantry losses.",
+        "directives": [
+          {
+            "type": "AVOID_TOWN",
+            "target": "Town1",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 240
+          },
+          {
+            "type": "FIRE_SUPPORT",
+            "target": "2:11",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 180
+          },
+          {
+            "type": "AIR_SUPPORT",
+            "target": "2:11",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 240
+          }
+        ]
+      },
+      "rejectedCount": 1
+    },
+    {
+      "provider": "Antigravity CLI",
+      "model": "gemini-3.8-flash-medium",
+      "effort": "medium",
+      "elapsedMs": 61783,
+      "valid": true,
+      "summary": "Engaging the newly detected stationary T-72 tank with artillery fire support.",
+      "directives": [
+        [
+          "FIRE_SUPPORT",
+          "2:11",
+          0,
+          "",
+          0,
+          300
+        ]
+      ],
+      "rejectedCount": 0,
+      "raw": {
+        "version": 2,
+        "summary": "Engaging the newly detected stationary T-72 tank with artillery fire support.",
+        "directives": [
+          {
+            "type": "FIRE_SUPPORT",
+            "target": "2:11",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 300
+          }
+        ]
+      }
+    },
+    {
+      "provider": "Antigravity CLI",
+      "model": "gemini-3.8-flash-high",
+      "effort": "high",
+      "elapsedMs": 90138,
+      "valid": false,
+      "error": "Antigravity gemini-3.8-flash-high timed out after 90 s"
+    }
+  ],
+  "selectedFastest": "gemini-3.8-flash-low",
+  "comparison": "Gemini Flash low/medium/high, effort matched to each model; protocol validator received live strategic priorities and role mix.",
+  "twoLevelMeasurement": {
+    "apiStrategicMs": 13799,
+    "antigravityTacticalMs": 17867,
+    "sequentialTotalMs": 31666,
+    "selectedModel": "gemini-3.8-flash-low",
+    "strategicValid": true,
+    "tacticalValid": true
+  },
+  "localModel": {
+    "loaded": false,
+    "called": false
+  },
+  "success": true,
+  "notes": [
+    "Antigravity time includes CLI startup and model response.",
+    "Tactical output is revalidated against the live strategic plan; conflicting directives are dropped.",
+    "Also timed Antigravity Claude Sonnet, Claude Opus, and GPT-OSS model entries with a 45 second timeout."
+  ],
+  "otherAntigravityModels": [
+    {
+      "model": "claude-sonnet-4-6",
+      "elapsedMs": 30139,
+      "valid": false,
+      "error": "Antigravity claude-sonnet-4-6 timed out after 30 s"
+    },
+    {
+      "model": "claude-opus-4-6-thinking",
+      "elapsedMs": 30132,
+      "valid": false,
+      "error": "Antigravity claude-opus-4-6-thinking timed out after 30 s"
+    }
+  ]
+}

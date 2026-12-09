@@ -1,0 +1,55 @@
+GenericEntity : "{287E14F25D6322D9}Prefabs/Weapons/Attachments/Optics/pas13g/Optic_Thermal_pas13g_base.et" {
+ ID "6232A0643548AA95"
+ components {
+  Persistence "{AAF03822ADABB74F}" {
+  }
+  InventoryItemComponent "{6232A06435488067}" {
+   Enabled 1
+   Attributes SCR_ItemAttributeCollection "{6232A0643548807A}" {
+    ItemDisplayName UIInfo "{6232A0643548807D}" {
+     Name "#RHS-Item_ta30a2_Name + #RHS-Item_pas13g_Name"
+     Description "#RHS-Item_ta30a2_PAS13G_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{6232A06435488077}" {
+     Weight 1.2
+    }
+    CustomAttributes {
+     WeaponAttachmentAttributes "{6232A06435488049}" {
+      AttachmentType AttachmentOpticsRIS1913 "{6232A0660F06EFD9}" {
+      }
+     }
+    }
+   }
+  }
+  MeshObject "{6232A0643548805D}" {
+   Object "{2A594DCF09DD00A4}Assets/Weapons/Attachments/Optics/ts30a2/ts_30a2_pas13g.xob"
+  }
+  RHS_2DSightsComponentV2 "{6232A06435488388}" {
+   Enabled 1
+   SightsFOVInfo SCR_SightsZoomFOVInfo "{6232A066DAADA6A4}" {
+    m_fBaseZoom 2.5
+    m_fZoomMax 8
+    m_fStepZoomSize 0.5
+    m_fInterpolationSpeed 5
+   }
+   m_fReticleOffsetInterpSpeed 40
+   m_bShouldHideParentParentObject 0
+   m_fObjectiveFov 6.772
+   m_fObjectiveScale 1
+   m_fReticleAngularSize 1.125
+   m_fReticlePortion 0.625
+   m_fReticleBaseZoom 8
+   m_fMagnification 2.5
+   m_sRHSLayoutOverlayResource "{F738B5DBD8ED4D2D}UI/layouts/Sights/Optic_Widget_pas13g_clipon_ts30a2.layout"
+  }
+  ActionsManagerComponent "{6232A064354883C1}" {
+   additionalActions {
+    RHS_SlideAttachmentAction "{6294A85A5E9841E2}" {
+     m_bAffectEyeDistanceForOptic 0
+     m_bIsDisabled 1
+     m_fBaseHalfLength 0
+    }
+   }
+  }
+ }
+}

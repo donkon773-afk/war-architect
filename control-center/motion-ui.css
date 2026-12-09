@@ -1,0 +1,36 @@
+/* motion-ui (02.11.2026): modern motion layer over military.css for every page of the centre.
+ * Embedded as the <!-- motion-ui --> block right after <!-- military-ui -->; colours come from the theme
+ * tokens, so all seven colour themes keep working. Respects prefers-reduced-motion. */
+:root{--wa-ease:cubic-bezier(.2,.8,.2,1);--wa-glow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 8px 28px color-mix(in srgb,var(--accent) 22%,transparent)}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(1200px 600px at 10% -10%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),radial-gradient(900px 500px at 110% 10%,color-mix(in srgb,var(--wa-west,#6f9dff) 7%,transparent),transparent 60%)}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-track{background:transparent}
+button,select,input,textarea,a{transition:background-color .18s,border-color .18s,box-shadow .2s,color .18s,transform .12s var(--wa-ease)}
+button:not(:disabled):hover{box-shadow:var(--wa-glow)}
+button:not(:disabled):active{transform:translateY(1px) scale(.98)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--accent),0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+[role=tab]{position:relative;transition:color .2s,background-color .2s}
+[role=tab]::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .28s var(--wa-ease)}
+[role=tab][aria-selected=true]::after,[role=tab]:hover::after{transform:scaleX(1)}
+.bar{backdrop-filter:blur(12px) saturate(1.25)}
+label.check,.row,.asset-row,.mods-row{transition:background-color .15s,transform .15s var(--wa-ease)}
+label.check:hover,.asset-row:hover{background:var(--hover)}
+details>summary{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+ [role=tabpanel]:not([hidden]){animation:waRise .36s var(--wa-ease) both}
+ .card:not(:has(iframe)){transition:transform .22s var(--wa-ease),box-shadow .22s,border-color .22s}
+ .card:not(:has(iframe)):hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+ details[open]>summary~*{animation:waFade .28s ease both}
+ button.primary,#launch{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;animation:waShine 5s linear infinite}
+ header [class*=emblem],header h1::before{animation:waBreath 4s ease-in-out infinite}
+ .mission-library .card,.preset-card{animation:waRise .4s var(--wa-ease) both}
+ .mission-library .card:nth-child(2n){animation-delay:.04s}.mission-library .card:nth-child(3n){animation-delay:.08s}
+}
+@keyframes waRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes waFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes waShine{from{background-position:130% 0}to{background-position:-130% 0}}
+@keyframes waBreath{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}}
+.wa-fold{margin-top:16px;border:1px solid var(--border);border-radius:var(--wa-r-lg,14px);background:var(--card);padding:10px 14px}
+.wa-fold>summary{font-weight:600;font-family:var(--wa-display);font-size:16px;padding:4px 0}

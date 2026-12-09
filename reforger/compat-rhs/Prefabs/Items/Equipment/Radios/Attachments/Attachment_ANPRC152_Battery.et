@@ -1,0 +1,86 @@
+GenericEntity {
+ ID "5AE6A8F469E50141"
+ components {
+  Persistence "{AAF03822FB4CA397}" {
+  }
+  SignalsManagerComponent "{5AE6A8F41844F30B}" {
+  }
+  SoundComponent "{5AE6A8F41844F335}" {
+   Filenames {
+    "{12A94705DF2BFD25}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic.acp" "{CC0E5A1324E761C1}Sounds/Items/_SharedData/Drop/Items_Drop_Generic.acp"
+   }
+  }
+  InventoryItemComponent "{5AE6A8F41844F391}" {
+   Attributes SCR_ItemAttributeCollection "{5AE6A8F41844F390}" {
+    ItemDisplayName UIInfo "{5AE6A8F41844F3F3}" {
+     Name "#RHS-Item_ANPRC152_Battery_Name"
+     Description "#RHS-Item_ANPRC152_Battery_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5AE6A8F41844F3E1}" {
+     Weight 0.5
+     SizeSetupStrategy Manual
+     ItemDimensions 5 5 4
+     ItemVolume 100
+     PivotBoneName "Scene_Root"
+     RestingAdditiveOffsetLS 0 -0.05 0
+    }
+    CustomAttributes {
+     PreviewRenderAttributes "{5AE6A8F41844F393}" {
+      CameraPreset Left
+      CameraDistanceToItem 0.6
+      ItemRenderRotation 25 30 15
+      FOV 10
+      PreviewModel "{61F9DB7C20CC4F74}Assets/Items/Equipment/Radios/Radio_ANPRC152/PRC_152_Battery.xob"
+     }
+    }
+    CommonItemType "AMMO"
+    m_Size SLOT_1x1
+    m_SlotType SLOT_GADGETS_STORAGE
+   }
+  }
+  MeshObject "{5AE6A8F41844F3A0}" {
+   Object "{61F9DB7C20CC4F74}Assets/Items/Equipment/Radios/Radio_ANPRC152/PRC_152_Battery.xob"
+  }
+  RHS_RadioAttachmentTypeComponent "{6A6D63EEFFEC431A}" {
+   m_iAttachmentType EARS_BATTERY
+   m_iCompatibleRadios {
+    ANPRC152
+   }
+  }
+  RHS_RadioBatteryComponent "{5AE6A8F402C5C985}" {
+   m_fMaxCharge 44.5
+   m_fCurrentCharge 44.5
+  }
+  RigidBody "{5AE6A8F41844F258}" {
+   Enabled 0
+   ModelGeometry 1
+  }
+  ActionsManagerComponent "{5AE6A8F4184485E9}" {
+   ActionContexts {
+    UserActionContext "{5AE6A8F41844F26B}" {
+     ContextName "default"
+     Position PointInfo "{5AE6A8F41844F26D}" {
+     }
+    }
+   }
+   additionalActions {
+    SCR_PickUpItemAction "{5AE6A8F41844F211}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5AE6A8F41844F213}" {
+      Name "#AR-Inventory_PickUp"
+     }
+     VisibilityRange -1
+    }
+   }
+  }
+  RplComponent "{5AE6A8F4184485FE}" {
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{5D43656545C8596E}" {
+  }
+ }
+ Flags 0x400003 0
+ coords 3.277 3.713 -0.793
+}

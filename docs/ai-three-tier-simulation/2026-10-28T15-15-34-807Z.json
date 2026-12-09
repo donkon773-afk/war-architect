@@ -1,0 +1,158 @@
+{
+  "createdAt": "2026-10-28T15:15:11.673Z",
+  "mode": "simulation-only; no game commands dispatched",
+  "snapshot": {
+    "side": "WEST",
+    "time": 600,
+    "trigger": [
+      "TOWN_CAPTURED:Town2"
+    ],
+    "towns": 4,
+    "contacts": 4,
+    "roles": 8
+  },
+  "layers": [
+    {
+      "tier": "strategic",
+      "provider": "OpenAI API",
+      "model": "gpt-6-luna",
+      "elapsedMs": 22919,
+      "summary": "Consolidate Town2 and make Town1 the next objective; leave unreachable Town3 alone. Keep Town2 and the home front protected, rebuild anti-tank strength for the enemy armor, and use a missile strike on",
+      "directives": [],
+      "raw": {
+        "version": 2,
+        "summary": "Consolidate Town2 and make Town1 the next objective; leave unreachable Town3 alone. Keep Town2 and the home front protected, rebuild anti-tank strength for the enemy armor, and use a missile strike on",
+        "directives": []
+      }
+    },
+    {
+      "tier": "tactical",
+      "provider": "LM Studio on local RTX 3060 host",
+      "model": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+      "elapsedMs": 3952,
+      "alerts": [
+        "TRIGGER NEW_THREAT:Tank, HEAVY_LOSSES",
+        "ENEMY_NEAR_TOWN contact=2:13 Man value=1 900 m from our nearest town, moving 6 m/s bearing 95",
+        "ENEMY_AIR contacts=2:14",
+        "NEW_CONTACTS count=2 (now 4)",
+        "SUPPORT_AVAILABLE FIRE_SUPPORT (2 pieces, 36 rounds); AIR_SUPPORT (1 ready air squads); MISSILE_STRIKE (1 launchers, 4 rounds, 0 strikes in 10 min)"
+      ],
+      "summary": "Consolidate defenses in Town1 (Rasman) against the approaching tank group, then execute a Missile Strike to destroy the high-value static weapon (D30) protecting it. Shift focus from Infantry losses (",
+      "directives": [
+        [
+          "MISSILE_STRIKE",
+          "2:12",
+          0,
+          "",
+          0,
+          60
+        ],
+        [
+          "ROLE_MIX",
+          "",
+          0,
+          "InfantryAT",
+          40,
+          90
+        ]
+      ],
+      "raw": {
+        "version": 2,
+        "summary": "Consolidate defenses in Town1 (Rasman) against the approaching tank group, then execute a Missile Strike to destroy the high-value static weapon (D30) protecting it. Shift focus from Infantry losses (",
+        "directives": [
+          {
+            "type": "MISSILE_STRIKE",
+            "target": "2:12",
+            "weight": 3,
+            "role": "",
+            "share": 1,
+            "ttl": 60
+          },
+          {
+            "type": "ROLE_MIX",
+            "target": "Armored",
+            "weight": 2,
+            "role": "InfantryAT",
+            "share": 40,
+            "ttl": 90
+          }
+        ]
+      }
+    },
+    {
+      "tier": "rapid-response",
+      "provider": "Antigravity CLI",
+      "model": "gemini-3.8-flash-low",
+      "elapsedMs": 19179,
+      "promptMode": "plan + sandbox",
+      "summary": "Nominate missile strike on enemy D-30 artillery, call artillery fire support on stationary T-72 threat, and reinforce InfantryAT to counter armored advance.",
+      "directives": [
+        [
+          "MISSILE_STRIKE",
+          "2:12",
+          0,
+          "",
+          0,
+          180
+        ],
+        [
+          "FIRE_SUPPORT",
+          "2:11",
+          0,
+          "",
+          0,
+          180
+        ],
+        [
+          "ROLE_MIX",
+          "",
+          0,
+          "InfantryAT",
+          30,
+          300
+        ]
+      ],
+      "raw": {
+        "version": 2,
+        "summary": "Nominate missile strike on enemy D-30 artillery, call artillery fire support on stationary T-72 threat, and reinforce InfantryAT to counter armored advance.",
+        "directives": [
+          {
+            "type": "MISSILE_STRIKE",
+            "target": "2:12",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 180
+          },
+          {
+            "type": "FIRE_SUPPORT",
+            "target": "2:11",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 180
+          },
+          {
+            "type": "ROLE_MIX",
+            "target": "",
+            "weight": 0,
+            "role": "InfantryAT",
+            "share": 30,
+            "ttl": 300
+          }
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "allThreeLayersReturnedValidBectiV2": true,
+    "liveDispatch": false,
+    "interpretation": "BECTI protocol validation succeeded; accepted directives are proposals only, not applied in Arma."
+  },
+  "executionNotes": [
+    "Strategic API response was measured in the first live call; this final rehearsal reused its saved response, so the saved timing was corrected to the original 22919 ms.",
+    "The local Qwen profile was temporarily overridden in memory to reasoning_effort=none and max_tokens=2048. With the configured blank effort and 1024 token limit, LM Studio used all 1024 tokens for reasoning and returned empty content.",
+    "Antigravity was explicitly routed through agy CLI in sandbox/plan mode; the persistent BECTI config still points urgent requests at OpenCode profiles.",
+    "Strategic and local tactical summaries hit the 200 character schema ceiling; strategic returned no directives despite naming Town1 as the next objective."
+  ]
+}

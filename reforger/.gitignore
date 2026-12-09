@@ -1,0 +1,6 @@
+runtime/
+dist/
+node_modules/
+addon/resourceDatabase.rdb
+addon/.cache/
+addon/.meta/

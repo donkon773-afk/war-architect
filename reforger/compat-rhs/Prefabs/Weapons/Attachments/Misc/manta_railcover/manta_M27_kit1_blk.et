@@ -1,0 +1,113 @@
+GenericEntity {
+ ID "607616316FA4119A"
+ components {
+  Persistence "{AAF0382271F8E223}" {
+  }
+  SignalsManagerComponent "{607616316FA411A0}" {
+  }
+  SoundComponent "{607616316FA411A7}" {
+   Filenames {
+    "{0026043E3CD828D0}Sounds/Items/_SharedData/PickUp/Items_PickUp_Generic_Metallic.acp" "{7F55C292FBA55048}Sounds/Items/_SharedData/Drop/Items_Drop_Generic_Metallic.acp"
+   }
+   IncludeInactive 1
+  }
+  InventoryItemComponent "{607616316FA411AA}" {
+   Attributes SCR_ItemAttributeCollection "{607616316FA411AD}" {
+    ItemDisplayName UIInfo "{607616316FA411AF}" {
+     Name "#RHS-Item_Manta6in_Name (M27)"
+     Description "#RHS-Item_Manta6in_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{607616316FA411B1}" {
+     Weight 0.1
+     SizeSetupStrategy Size
+     ItemDimensions 10 3 1
+    }
+    CustomAttributes {
+     WeaponAttachmentAttributes "{607616316FA411B3}" {
+      AttachmentType AttachmentM27RailCover "{607616316FA411B5}" {
+      }
+     }
+     PreviewRenderAttributes "{607616316FA411B7}" {
+      CameraOrbitAngles 25 25 0
+      CameraDistanceToItem 0.55
+      FOV 30
+      PreviewWornModel 1
+     }
+    }
+    m_Size SLOT_1x1
+    m_SlotType SLOT_ANY
+   }
+  }
+  MeshObject "{607616316FA411BA}" {
+   Object "{F19E57CD0736A227}Assets/Weapons/Attachments/Misc/manta_railcover/manta_m27.xob"
+   Materials {
+    MaterialAssignClass "{60761625CE639BF0}" {
+     SourceMaterial "manta_railcover"
+     AssignedMaterial "{DCA186AFF386881E}Assets/Weapons/Attachments/Misc/manta_railcover/Data/manta_railcover_blk.emat"
+    }
+   }
+  }
+  RigidBody "{607616316FA411BC}" {
+   ModelGeometry 1
+  }
+  ActionsManagerComponent "{607616316FA411BD}" {
+   ActionContexts {
+    UserActionContext "{607616316FA411BF}" {
+     ContextName "user"
+     Position PointInfo "{607616316FA41140}" {
+      Offset 0 0.0858 0.2427
+     }
+     Radius 0.1
+    }
+   }
+   additionalActions {
+    SCR_EquipWeaponAttachment "{607616316FA41144}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{607616316FA41146}" {
+      Name "#AR-UserAction_AttachToWeapon"
+     }
+     VisibilityRange -1
+    }
+    SCR_PickUpItemAction "{607616316FA41148}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{607616316FA41149}" {
+      Name "#AR-Inventory_PickUp"
+     }
+     VisibilityRange -1
+    }
+    SCR_AttachementAction "{607616316FA4114A}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{607616316FA4114C}" {
+      Name "#AR-UserAction_Detach"
+     }
+     VisibilityRange -1
+     Duration 2
+    }
+    SCR_AttachItemFromInventoryAction "{607616316FA4114D}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{607616316FA43501}" {
+      Name "#AR-UserAction_Attach"
+     }
+     VisibilityRange -1
+     Duration 2
+     "Inventory action" 1
+    }
+   }
+  }
+  RplComponent "{607616316FA4351D}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{607616316FA4351F}" {
+  }
+ }
+ coords 2.993 3.779 -1.689
+}

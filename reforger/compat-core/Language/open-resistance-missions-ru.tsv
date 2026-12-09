@@ -1,0 +1,180 @@
+# Mission briefings, outcomes, map alerts and equipment hints. Reviewed human-facing text only.
+# Complete patterns cover native concatenations; identifiers and operation codenames remain unchanged.
+Arms Cache Recovery	Поиск оружейного тайника
+Supply Theft	Захват снабжения
+Convoy Ambush	Засада на колонну
+Prisoner Rescue	Спасение пленных
+Supply Sabotage	Срыв снабжения
+Officer Assassination	Ликвидация офицера
+Operation	Операция
+Assault	Штурм
+Logistics	Снабжение
+Rescue	Спасение
+Sabotage	Диверсия
+A senior officer of %1 is visiting %2 with two bodyguards and a security detail. Security is tight but complacent. Remove him before he leaves.	В район «%2» прибыл старший офицер фракции «%1» с двумя телохранителями и охраной. Меры безопасности строгие, но охранники потеряли бдительность. Ликвидируйте офицера до его отъезда.
+A supply truck belonging to %1 is parked at %2 under a guard of %3. Get in, take the truck and drive it to any Resistance-held location before the shift changes.	На объекте «%2» стоит грузовик снабжения фракции «%1». Численность охраны: %3. Захватите машину и доставьте её в любой район под контролем Сопротивления до смены караула.
+Before the occupation a smuggler buried weapons crates in the countryside near %1. A villager has narrowed it down to the marked area. Find the cache and secure it; patrols may be close.	Ещё до оккупации контрабандист закопал ящики с оружием в окрестностях «%1». Местный житель помог сузить район поиска до отмеченной зоны. Найдите тайник и возьмите его под контроль. Поблизости могут быть патрули.
+Signals intercept puts a convoy of %1 on the road from %2 to %3: an armed escort and a cargo truck. Catch it on the road and stop it before it arrives.	Радиоперехват выявил колонну фракции «%1» на маршруте «%2» — «%3»: грузовик и вооружённое сопровождение. Перехватите колонну на дороге и не дайте ей добраться до пункта назначения.
+Three of our sympathisers are being held at %1 ahead of transfer, watched by %2 guards from %3. Clear the guards, free the prisoners and escort them to safety. Each one brought home joins the Resistance.	Троих наших сторонников держат на объекте «%1», готовясь к переводу. Их охраняет фракция «%3»; численность охраны: %2. Устраните охрану, освободите пленных и выведите их в безопасное место. Каждый спасённый пополнит ряды Сопротивления.
+Two loaded supply trucks of %1 are parked at %2 for their forward units. Destroying both cuts their resupply in the area. Expect %3 guards.	На объекте «%2» стоят два загруженных грузовика фракции «%1», предназначенных для передовых подразделений. Уничтожение обеих машин сорвёт снабжение в этом районе. Ожидаемая численность охраны: %3.
+All prisoners killed	Все пленные погибли
+Cache found: stay with it to secure it	Тайник найден. Оставайтесь рядом, чтобы взять его под контроль
+cache secured	тайник взят под контроль
+Clear the guards around the prisoners	Устраните охрану рядом с пленными
+convoy destroyed	колонна уничтожена
+Convoy en route to %1, %2.%3 km out	Колонна движется к пункту «%1». До него %2,%3 км
+Destroy the supply trucks at %1 (%2 of %3)	Уничтожьте грузовики снабжения на объекте «%1» (%2 из %3)
+Destroy the supply trucks at %1 (0 of %2)	Уничтожьте грузовики снабжения на объекте «%1» (0 из %2)
+Destroy the vehicles or kill their crews	Уничтожьте машины или их экипажи
+Destroy them (explosives or AT recommended)	Уничтожьте их: рекомендуется взрывчатка или противотанковое оружие
+Drive it into a Resistance-held location	Доставьте машину в район под контролем Сопротивления
+Eliminate the officer	Ликвидируйте офицера
+Escort them to the nearest friendly location	Сопроводите их к ближайшему дружественному объекту
+Intercept the convoy on the road	Перехватите колонну на дороге
+Locate both supply trucks	Найдите оба грузовика снабжения
+Locate the officer	Найдите офицера
+Neutralise or bypass the guard	Устраните или обойдите охрану
+officer eliminated	офицер ликвидирован
+Only a Resistance Leader can accept operations	Принимать операции может только командир Сопротивления
+Operation failed	Операция провалена
+Operation started	Операция началась
+Prisoners at destination: %1/%2 survivors	Пленные в безопасном месте: %1 из %2 выживших
+Reach the prisoners to free them	Подойдите к пленным, чтобы освободить их
+Search the marked area	Обыщите отмеченную область
+Search the marked area near %1 (%2 m radius)	Обыщите отмеченную область возле «%1» (радиус %2 м)
+Seize the supply truck intact	Захватите грузовик снабжения неповреждённым
+Stay at the cache to secure it	Оставайтесь у тайника, чтобы взять его под контроль
+supply trucks destroyed	грузовики снабжения уничтожены
+That intel is out of date; the board has been updated	Разведданные устарели. Список операций обновлён
+That operation is no longer on the board	Этой операции больше нет в списке
+That operation is not running	Эта операция сейчас не выполняется
+the area	этот район
+a friendly location	дружественный объект
+safe location	безопасное место
+the cache was lost	тайник утрачен
+the convoy could not set off before the deadline	колонна не успела отправиться до истечения срока
+the convoy slipped through	колонна прорвалась
+the Invaders	силы вторжения
+the Occupiers	оккупационные силы
+The officer leaves when time runs out	По истечении времени офицер покинет район
+the officer left the area	офицер покинул район
+the operation could not be set up	не удалось подготовить операцию
+the operation failed	операция провалена
+the prisoners were killed	пленные погибли
+the prisoners were transferred	пленных перевели в другое место
+The Resistance already runs %1 operations. Finish or abort one first	Сопротивление уже проводит операции: %1. Сначала завершите или отмените одну из них
+the target is no longer valid	цель больше недоступна
+the trail went cold	след потерян
+the truck was destroyed	грузовик уничтожен
+the truck was not delivered in time	грузовик не доставлен вовремя
+the trucks moved out	грузовики покинули объект
+Time limit expires	Истечение отведённого времени
+time ran out	время истекло
+Truck destroyed	Грузовик уничтожен
+Truck seized: drive it into a Resistance-held location	Грузовик захвачен. Доставьте его в район под контролем Сопротивления
+%1 accepted %2	%1 принял операцию «%2»
+%1 complete   %2	%1: выполнено   %2
+%1 complete (%2)	%1: выполнено (%2)
+%1 failed: %2	%1: провал — %2
+%1 prisoners rescued	Спасено пленных: %1
+%1: %2 at %3 is under way	%1: операция «%2» на объекте «%3» началась
+%1: truck %2 of %3 destroyed	%1: уничтожено грузовиков %2 из %3
++%1  +%2 MP	+%1  +%2 бойцов
+AT launcher	Противотанковый гранатомёт
+Binoculars	Бинокль
+Demolition charge	Подрывной заряд
+Engineer	Инженер
+Fast vehicle	Быстрая машина
+Light vehicle	Лёгкая машина
+Machine gunner	Пулемётчик
+Marksman rifle	Марксманская винтовка
+Medic	Медик
+Repair kit	Ремкомплект
+Smoke grenades	Дымовые гранаты
+Suppressed weapon	Оружие с глушителем
+Suppressed weapons	Оружие с глушителями
+Transport vehicle	Транспортная машина
+rec.	реком.
+all	всем
+AIR + GROUND	АВИАЦИЯ И НАЗЕМНЫЕ СИЛЫ
+AIRBORNE	ВОЗДУШНЫЙ ДЕСАНТ
+COMBINED ARMS	ОБЩЕВОЙСКОВАЯ ГРУППА
+LIGHT SUPPORT	ЛЁГКАЯ ПОДДЕРЖКА
+MECHANIZED	МЕХАНИЗИРОВАННАЯ ГРУППА
+MOTORIZED	МОТОРИЗОВАННАЯ ГРУППА
+AUTHORED RESPONSE	ЗАДАННЫЙ СОСТАВ СИЛ
+Airborne adapter is disabled	Воздушный десант отключён
+No authored response at these Readiness / Crackdown levels	Для этих уровней готовности и противодействия состав сил не задан
+Requires Readiness %1 (selected %2)	Требуется готовность %1 (выбрано %2)
+EXTREME	КРИТИЧЕСКИЙ
+HIGH	ВЫСОКИЙ
+LOW	НИЗКИЙ
+MODERATE	УМЕРЕННЫЙ
+Enemy movement	Передвижения противника
+NATO	НАТО
+USSR	СССР
+Head to %1 and find the officer	Отправляйтесь в район «%1» и найдите офицера
+Head to %1 and find the prisoners	Отправляйтесь в район «%1» и найдите пленных
+Head to %1 and find the supply trucks	Отправляйтесь в район «%1» и найдите грузовики снабжения
+Head to %1 and find the truck	Отправляйтесь в район «%1» и найдите грузовик
+Head to %1	Отправляйтесь в район «%1»
+%1: cache found	%1: тайник найден
+%1: convoy has left %2	%1: колонна покинула пункт «%2»
+%1: prisoners freed	%1: пленные освобождены
+%1: truck seized	%1: грузовик захвачен
+aborted by %1	операцию отменил %1
+Clear the guards and free the prisoners at %1	Устраните охрану и освободите пленных на объекте «%1»
+Convoy forming up at %1	Колонна формируется в пункте «%1»
+Convoy preparing to leave %1	Колонна готовится покинуть пункт «%1»
+Convoy reaches %1	Колонна достигает пункта «%1»
+Locate and eliminate the officer at %1	Найдите и ликвидируйте офицера на объекте «%1»
+Only the leader who accepted it (or the host) can abort %1	Отменить операцию «%1» может только принявший её командир или хост
+prisoners freed, escort them to %1	пленные освобождены; сопроводите их к пункту «%1»
+Prisoners freed: escort them to %1	Пленные освобождены. Сопроводите их к пункту «%1»
+Seize the supply truck at %1	Захватите грузовик снабжения на объекте «%1»
+the convoy reached %1	колонна добралась до пункта «%1»
+SEARCH AREA %1 M	ОБЛАСТЬ ПОИСКА: %1 М
+%1  ·  SEARCH AREA %2 M	%1  ·  ОБЛАСТЬ ПОИСКА: %2 М
+%1 ATTACK INCOMING / %2	ОЖИДАЕТСЯ АТАКА: %1 / %2
+%1 ATTACK PREPARING	%1: ПОДГОТОВКА АТАКИ
+%1 QRF DISPATCHED / %2	%1: СИЛЫ БЫСТРОГО РЕАГИРОВАНИЯ ВЫДВИНУЛИСЬ / %2
+%1 QRF INBOUND	%1: СИЛЫ БЫСТРОГО РЕАГИРОВАНИЯ НА ПОДХОДЕ
+%1 QRF ON SITE	%1: СИЛЫ БЫСТРОГО РЕАГИРОВАНИЯ НА МЕСТЕ
+%1 QRF PREPARING	%1: ПОДГОТОВКА СИЛ БЫСТРОГО РЕАГИРОВАНИЯ
+UNDER %1 ATTACK	ПОД АТАКОЙ СИЛ %1
+A living player is required	Игрок должен быть жив
+An operation already targets %1	На объект «%1» уже назначена операция
+Another attack is still running, or the scheduler is at capacity	Уже идёт другая атака либо достигнут предел одновременных операций
+Invalid request	Недопустимый запрос
+MARS is disabled in this scenario	MARS отключён в этом сценарии
+No campaign is running yet	Кампания ещё не запущена
+No Rebel-owned territory is available	Нет доступной территории под контролем повстанцев
+Operations are unavailable on this server	Операции на этом сервере недоступны
+Scheduler capacity or army availability blocks this request	Запрос недоступен: достигнут предел операций или нужные силы отсутствуют
+Server administrator access is required	Требуются права администратора сервера
+Test attacks are only available in Workbench	Тестовые атаки доступны только в Workbench
+This selection is not available for that army	Этот вариант недоступен выбранной армии
+Wait a few seconds between requests	Подождите несколько секунд между запросами
+the %1	%1
+%1 QRF INBOUND  ·  %2	%1: СИЛЫ БЫСТРОГО РЕАГИРОВАНИЯ НА ПОДХОДЕ  ·  %2
+UNDER %1 ATTACK  ·  %2	ПОД АТАКОЙ СИЛ %1  ·  %2
+%1 ATTACK INCOMING / %2  ·  %3	ОЖИДАЕТСЯ АТАКА: %1 / %2  ·  %3
+%1 QRF DISPATCHED / %2  ·  %3	%1: СИЛЫ БЫСТРОГО РЕАГИРОВАНИЯ ВЫДВИНУЛИСЬ / %2  ·  %3
+ARMS CACHE RECOVERY	ПОИСК ОРУЖЕЙНОГО ТАЙНИКА
+%1  ·  ARMS CACHE RECOVERY  ·  %2	%1  ·  ПОИСК ОРУЖЕЙНОГО ТАЙНИКА  ·  %2
+%1  ·  ARMS CACHE RECOVERY  ·  %2  ·  SEARCH AREA %3 M	%1  ·  ПОИСК ОРУЖЕЙНОГО ТАЙНИКА  ·  %2  ·  ОБЛАСТЬ ПОИСКА: %3 М
+SUPPLY THEFT	ЗАХВАТ СНАБЖЕНИЯ
+%1  ·  SUPPLY THEFT  ·  %2	%1  ·  ЗАХВАТ СНАБЖЕНИЯ  ·  %2
+%1  ·  SUPPLY THEFT  ·  %2  ·  SEARCH AREA %3 M	%1  ·  ЗАХВАТ СНАБЖЕНИЯ  ·  %2  ·  ОБЛАСТЬ ПОИСКА: %3 М
+CONVOY AMBUSH	ЗАСАДА НА КОЛОННУ
+%1  ·  CONVOY AMBUSH  ·  %2	%1  ·  ЗАСАДА НА КОЛОННУ  ·  %2
+%1  ·  CONVOY AMBUSH  ·  %2  ·  SEARCH AREA %3 M	%1  ·  ЗАСАДА НА КОЛОННУ  ·  %2  ·  ОБЛАСТЬ ПОИСКА: %3 М
+PRISONER RESCUE	СПАСЕНИЕ ПЛЕННЫХ
+%1  ·  PRISONER RESCUE  ·  %2	%1  ·  СПАСЕНИЕ ПЛЕННЫХ  ·  %2
+%1  ·  PRISONER RESCUE  ·  %2  ·  SEARCH AREA %3 M	%1  ·  СПАСЕНИЕ ПЛЕННЫХ  ·  %2  ·  ОБЛАСТЬ ПОИСКА: %3 М
+SUPPLY SABOTAGE	СРЫВ СНАБЖЕНИЯ
+%1  ·  SUPPLY SABOTAGE  ·  %2	%1  ·  СРЫВ СНАБЖЕНИЯ  ·  %2
+%1  ·  SUPPLY SABOTAGE  ·  %2  ·  SEARCH AREA %3 M	%1  ·  СРЫВ СНАБЖЕНИЯ  ·  %2  ·  ОБЛАСТЬ ПОИСКА: %3 М
+OFFICER ASSASSINATION	ЛИКВИДАЦИЯ ОФИЦЕРА
+%1  ·  OFFICER ASSASSINATION  ·  %2	%1  ·  ЛИКВИДАЦИЯ ОФИЦЕРА  ·  %2
+%1  ·  OFFICER ASSASSINATION  ·  %2  ·  SEARCH AREA %3 M	%1  ·  ЛИКВИДАЦИЯ ОФИЦЕРА  ·  %2  ·  ОБЛАСТЬ ПОИСКА: %3 М

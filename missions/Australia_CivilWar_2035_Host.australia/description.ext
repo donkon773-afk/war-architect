@@ -1,0 +1,10 @@
+#include "DCW\includes.hpp"
+#include "acw\ui.hpp"
+#include "acw\zeus\attributes.hpp"
+class CfgDebriefing {
+ class ACW_Victory {
+  title="Южный крест";
+  subtitle="Союзники обеспечили превосходство";
+  description="Командование и ключевые объекты врага уничтожены. Союзники контролируют большую часть карты, а армия противника истощена.";
+ };
+};

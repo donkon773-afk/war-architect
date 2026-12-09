@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-architect.local/schemas/antistasi-mission-draft-v1.schema.json",
+  "title": "War Architect Antistasi Mission Draft",
+  "description": "Draft-only profile contract. It is not connected to the Control Center UI, mission launch, A3U campaign parameters, or an extender runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaId",
+    "schemaVersion",
+    "id",
+    "revision",
+    "status",
+    "source",
+    "world",
+    "mapPlanRef",
+    "campaign",
+    "extenderDraft"
+  ],
+  "properties": {
+    "schemaId": {
+      "const": "war-architect.antistasi-mission-draft"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "const": "draft",
+      "description": "This schema records an editable draft only; validation here does not imply A3U compatibility or launch readiness."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workshopId",
+        "sourceVersion",
+        "sourceCommit",
+        "installedFingerprint"
+      ],
+      "properties": {
+        "workshopId": {
+          "const": "3020755032"
+        },
+        "sourceVersion": {
+          "const": "12.0.3"
+        },
+        "sourceCommit": {
+          "const": "ac1d1a2"
+        },
+        "installedFingerprint": {
+          "description": "SHA-256 fingerprint of the installed Workshop content when measured; null means the installed build has not been verified against the cited source.",
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" }
+          ]
+        }
+      }
+    },
+    "world": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "description": "Arma world ID, not a localized display name."
+    },
+    "mapPlanRef": {
+      "description": "Reference to a separately stored Control Center map plan. Null means this mission draft is not linked to a saved map plan.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "revision"],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "revision": { "type": "integer", "minimum": 1 }
+          }
+        }
+      ]
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["presetId", "factions", "a3uParams"],
+      "properties": {
+        "presetId": {
+          "description": "Local draft preset identifier; no built-in preset catalog or A3U launch mapping is implied.",
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[A-Za-z0-9._-]+$" }
+          ]
+        },
+        "factions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reb", "occ", "inv", "civ", "riv"],
+          "properties": {
+            "reb": { "$ref": "#/$defs/factionTemplateId" },
+            "occ": { "$ref": "#/$defs/factionTemplateId" },
+            "inv": { "$ref": "#/$defs/factionTemplateId" },
+            "civ": { "$ref": "#/$defs/factionTemplateId" },
+            "riv": { "$ref": "#/$defs/factionTemplateId" }
+          }
+        },
+        "a3uParams": {
+          "type": "object",
+          "description": "Proposed parameter values keyed by A3U parameter class name. Keys and values are draft data only and require validation against the exact installed A3U catalog before any application.",
+          "propertyNames": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[A-Za-z_][A-Za-z0-9_:]*$" },
+          "additionalProperties": {
+            "description": "Untrusted proposed value. The schema deliberately does not claim this value is supported by A3U.",
+            "type": ["boolean", "integer", "number", "string"]
+          }
+        }
+      }
+    },
+    "extenderDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enemyAirDefense"],
+      "properties": {
+        "enemyAirDefense": {
+          "type": "object",
+          "description": "Draft-only War Architect policy intent. It is separate from A3U Params.hpp and does not alter native A3U radar, SAM, or support behavior.",
+          "additionalProperties": false,
+          "required": ["status", "presetId", "posture", "overrides"],
+          "properties": {
+            "status": { "const": "draft" },
+            "presetId": {
+              "oneOf": [
+                { "type": "null" },
+                { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[A-Za-z0-9._-]+$" }
+              ]
+            },
+            "posture": {
+              "oneOf": [
+                { "type": "null" },
+                { "enum": ["native-default", "restrained", "balanced", "high", "custom"] }
+              ],
+              "description": "Planning label only; no runtime behavior or balance level is guaranteed."
+            },
+            "overrides": {
+              "type": "object",
+              "description": "Namespaced future extender policy proposals. No keys are currently approved for runtime application.",
+              "propertyNames": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[A-Za-z][A-Za-z0-9._-]*$" },
+              "additionalProperties": {
+                "type": ["boolean", "integer", "number", "string"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000
+    }
+  },
+  "$defs": {
+    "factionTemplateId": {
+      "description": "A template class identifier from the version/modset/map-specific A3U template catalog; null means unselected. This schema does not validate existence or compatibility.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" }
+      ]
+    }
+  }
+}

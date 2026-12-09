@@ -1,0 +1,118 @@
+{
+  "createdAt": "2026-10-28T15:14:58.763Z",
+  "mode": "simulation-only; no game commands dispatched",
+  "snapshot": {
+    "side": "WEST",
+    "time": 600,
+    "trigger": [
+      "TOWN_CAPTURED:Town2"
+    ],
+    "towns": 4,
+    "contacts": 4,
+    "roles": 8
+  },
+  "layers": [
+    {
+      "tier": "strategic",
+      "provider": "OpenAI API",
+      "model": "gpt-6-luna",
+      "elapsedMs": 2,
+      "summary": "Consolidate Town2 and make Town1 the next objective; leave unreachable Town3 alone. Keep Town2 and the home front protected, rebuild anti-tank strength for the enemy armor, and use a missile strike on",
+      "directives": [],
+      "raw": {
+        "version": 2,
+        "summary": "Consolidate Town2 and make Town1 the next objective; leave unreachable Town3 alone. Keep Town2 and the home front protected, rebuild anti-tank strength for the enemy armor, and use a missile strike on",
+        "directives": []
+      }
+    },
+    {
+      "tier": "tactical",
+      "provider": "LM Studio on local RTX 3060 host",
+      "model": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+      "elapsedMs": 6715,
+      "alerts": [
+        "TRIGGER NEW_THREAT:Tank, HEAVY_LOSSES",
+        "ENEMY_NEAR_TOWN contact=2:13 Man value=1 900 m from our nearest town, moving 6 m/s bearing 95",
+        "ENEMY_AIR contacts=2:14",
+        "NEW_CONTACTS count=2 (now 4)",
+        "SUPPORT_AVAILABLE FIRE_SUPPORT (2 pieces, 36 rounds); AIR_SUPPORT (1 ready air squads); MISSILE_STRIKE (1 launchers, 4 rounds, 0 strikes in 10 min)"
+      ],
+      "summary": "Rebuild Anti-Tank/InfantryAT capability against the heavy T-72 tank and D-30 static battery at Town1; prioritize AirCAS for suppression of the air threat (Su-25) and the ground column. Use Artillery/F",
+      "directives": [
+        [
+          "ROLE_MIX",
+          "",
+          0,
+          "InfantryAT",
+          40,
+          300
+        ],
+        [
+          "ROLE_MIX",
+          "",
+          0,
+          "Mechanized",
+          30,
+          300
+        ],
+        [
+          "AIR_SUPPORT",
+          "2:14",
+          0,
+          "",
+          0,
+          300
+        ],
+        [
+          "FIRE_SUPPORT",
+          "2:11",
+          0,
+          "",
+          0,
+          300
+        ]
+      ],
+      "raw": {
+        "version": 2,
+        "summary": "Rebuild Anti-Tank/InfantryAT capability against the heavy T-72 tank and D-30 static battery at Town1; prioritize AirCAS for suppression of the air threat (Su-25) and the ground column. Use Artillery/F",
+        "directives": [
+          {
+            "type": "ROLE_MIX",
+            "target": "InfantryAT",
+            "weight": 2,
+            "role": "InfantryAT",
+            "share": 40,
+            "ttl": 600
+          },
+          {
+            "type": "ROLE_MIX",
+            "target": "Mechanized",
+            "weight": 2,
+            "role": "Mechanized",
+            "share": 30,
+            "ttl": 600
+          },
+          {
+            "type": "AIR_SUPPORT",
+            "target": "2:14",
+            "weight": 3,
+            "role": "AirCAS",
+            "share": 100,
+            "ttl": 300
+          },
+          {
+            "type": "FIRE_SUPPORT",
+            "target": "2:11",
+            "weight": 2,
+            "role": "Artillery",
+            "share": 80,
+            "ttl": 600
+          }
+        ]
+      }
+    }
+  ],
+  "error": {
+    "message": "Antigravity CLI failed: invalid value \"120000\" for flag -print-timeout: time: missing unit in duration \"120000\"\nUsage of agy.exe:\n  --add-dir                       Add a directory to the workspace (repeatable) (default [])\n  --agent                         Agent for the current CLI session\n  -c                              Short alias for --continue\n  --continue                      Continue the most recent conversation\n  --conversation                  Resume a previous conversation by ID\n  --dangerously-skip-permissions  Auto-approve all tool permission requests without prompting\n  --disable-slash-commands        Disable slash command and skill expansion in print mode\n  --effort                        Reasoning effort for the current CLI session (low|medium|high|xhigh|max)\n  -i                              Short alias for --prompt-interactive\n  --input-format                  Input format for print mode (text, stream-json). stream-json reads one NDJSON message per line from stdin and runs a turn for each; it requires --output-format stream-json (default text)\n  --json-schema                   Optional JSON schema string or path to a schema file to enforce structured output (for stream-json, only applica"
+  }
+}

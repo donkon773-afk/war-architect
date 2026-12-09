@@ -1,0 +1,32 @@
+params["_data"];
+if !(_data isEqualType [] && {count _data in[10,12,13]})exitWith{[false,"Повреждён снимок фронта."]};
+_data params["_strength","_hq","_suppressed","_ops","_serial","_sectors","_targets","_bases","_events","_support"];
+private _numbers={params["_a","_n","_min","_max"];_a isEqualType [] && {count _a==_n} && {(_a findIf {!(_x isEqualType 0) || {!finite _x} || {_x<_min} || {_x>_max}})<0}};
+private _position={params["_p"];[_p,3,-1000,worldSize+1000]call _numbers};
+if!([[_data param[12,0]],1,0,100]call _numbers)exitWith{[false,"Повреждена репутация штаба."]};
+if !([_strength,2,0,100]call _numbers && {[_hq,2,0,ACW_warConfig get "hqCapacity"]call _numbers} && {[[_suppressed,_ops,_serial,_support],4,0,1e8]call _numbers})exitWith{[false,"Неверные ресурсы или боеспособность фронта."]};
+if !(_sectors isEqualType [] && {_targets isEqualType []} && {_bases isEqualType []} && {_events isEqualType []})exitWith{[false,"Повреждены списки фронта."]};
+private _sectorIds=(ACW_war get "sectors")apply{_x get "id"};
+private _targetIds=(ACW_war get "targets")apply{_x get "id"};
+if (count _sectors!=count _sectorIds || {count _targets!=count _targetIds} || {count _bases>13})exitWith{[false,"Не совпадают точки, цели или базы кампании."]};
+if ((_sectors findIf {!(_x isEqualType []) || {count _x!=4} || {!((_x select 0)in _sectorIds)} || {!((_x select 1)in[0,1])} || {!([[_x select 2],1,0,750]call _numbers)} || {!([[_x select 3],1,-60,60]call _numbers)}})>=0)exitWith{[false,"Неверное состояние территории."]};
+if (count((_sectors apply{_x select 0})arrayIntersect _sectorIds)!=count _sectorIds)exitWith{[false,"Повторение территорий в сохранении."]};
+if ((_targets findIf {!(_x isEqualType []) || {count _x!=5} || {!((_x select 0)in _targetIds)} || {!((_x select 1)isEqualType true)} || {!((_x select 2)isEqualType [])} || {((_x select 2)findIf{!(_x in[0,1])})>=0} || {!((_x select 3)isEqualType true)} || {!([_x select 4]call _position)}})>=0)exitWith{[false,"Неверное состояние ключевой цели."]};
+if (count((_targets apply{_x select 0})arrayIntersect _targetIds)!=count _targetIds)exitWith{[false,"Повторение целей в сохранении."]};
+private _bad=false;
+{
+ private _saved=_x;private _target=((ACW_war get "targets")select{_x get "id"==_saved select 0})select 0;
+ private _required=if(_target get "kind"=="mlrs")then{2}else{1};private _killed=_saved select 2;
+ if (count(_killed arrayIntersect _killed)!=count _killed || {count _killed>_required} || {(_killed findIf{_x>=_required})>=0} || {(_saved select 1)!=(count _killed==_required)})exitWith{_bad=true;};
+}forEach _targets;
+if(_bad)exitWith{[false,"Прогресс уничтожения целей повреждён."]};
+if ((_bases findIf {!(_x isEqualType []) || {count _x!=6} || {!((_x select 0)isEqualType "")} || {!((_x select 1)in["HQ","FOB","CAMP"])} || {!((_x select 2)isEqualType "")} || {!([_x select 3]call _position)} || {!([[_x select 4],1,0,if(_x select 1=="HQ")then{1200}else{600}]call _numbers)} || {!([[_x select 5],1,0,0.999999]call _numbers)}})>=0)exitWith{[false,"Повреждены базы или их запас."]};
+private _baseIds=_bases apply{_x select 0};
+private _exposure=_data param[10,[]];private _cruise=_data param[11,600];
+private _exposureIds=_baseIds+(_sectorIds apply{"SECTOR_"+_x});
+if !([[_cruise],1,0,1e8]call _numbers && {_exposure isEqualType []} && {count _exposure<=count _exposureIds})exitWith{[false,"Повреждён риск ракетного удара."]};
+if((_exposure findIf{!(_x isEqualType []) || {!(count _x in[3,4])} || {!((_x select 0)in _exposureIds)} || {!([[_x select 1,_x param[3,0]],2,0,100]call _numbers)} || {!((_x select 2)isEqualType true)}})>=0)exitWith{[false,"Повреждены сведения об обнаружении баз."]};
+private _riskIds=_exposure apply{_x select 0};if(count(_riskIds arrayIntersect _riskIds)!=count _riskIds)exitWith{[false,"Повторение разведданных базы."]};
+if(count(_baseIds arrayIntersect _baseIds)!=count _baseIds)exitWith{[false,"Повторение баз в сохранении."]};
+if ((_events findIf {!(_x isEqualType []) || {count _x!=2} || {!((_x select 0)isEqualType 0)} || {!((_x select 1)isEqualType "")}})>=0)exitWith{[false,"Повреждён журнал войны."]};
+[true,""]

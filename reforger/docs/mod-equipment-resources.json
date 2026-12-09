@@ -1,0 +1,2836 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-11-15",
+  "scope": "Read-only installed PAK/RDB and addon.gproj inventory; no mod/game modifications, no game launched; no third-party implementation copied.",
+  "installedRoot": "C:\\Users\\Admin\\Documents\\My Games\\ArmaReforger\\addons",
+  "baseGameDataRoot": "D:/SteamLibrary/steamapps/common/Arma Reforger/addons/data",
+  "verification": "All resource GUIDs checked against the source addon resourceDatabase.rdb and resource bytes located in listed PAK. Parent/reference data is authored configuration, not a claim about the final engine load order or live ammunition count. Cross-addon parent lookup is restricted to declared dependency closure. Vanilla source is preferred for vanilla cross-addon paths and other declared overrides are listed separately; this is not a reconstruction of final merged engine inheritance.",
+  "mods": [
+    {
+      "id": "65CF7AE8574E06D2",
+      "title": "WCS_Weapons",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Weapons_65CF7AE8574E06D2",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "615806DC6C57AF02",
+        "615818DA7C0343FD",
+        "68F006D910E7546F",
+        "631C3C1AEE9C90BC",
+        "61C74A8B647617DA",
+        "62A668F513428630"
+      ],
+      "entityPrefabCount": 1590,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/65CF7AE8574E06D2"
+    },
+    {
+      "id": "58D0FB3206B6F859",
+      "title": "Arma Reforger vanilla",
+      "installedInScannedRoot": false,
+      "folder": "BI vanilla data",
+      "directDependencies": [],
+      "entityPrefabCount": 19552,
+      "scriptCount": 5871,
+      "workshopUrl": null
+    },
+    {
+      "id": "615806DC6C57AF02",
+      "title": "WCS_NATO",
+      "installedInScannedRoot": true,
+      "folder": "WCS_NATO_615806DC6C57AF02",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "631C3C1AEE9C90BC"
+      ],
+      "entityPrefabCount": 0,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/615806DC6C57AF02"
+    },
+    {
+      "id": "631C3C1AEE9C90BC",
+      "title": "WCS_Sounds",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Sounds_631C3C1AEE9C90BC",
+      "directDependencies": [
+        "58D0FB3206B6F859"
+      ],
+      "entityPrefabCount": 18,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/631C3C1AEE9C90BC"
+    },
+    {
+      "id": "615818DA7C0343FD",
+      "title": "WCS_RU",
+      "installedInScannedRoot": true,
+      "folder": "WCS_RU_615818DA7C0343FD",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "631C3C1AEE9C90BC"
+      ],
+      "entityPrefabCount": 0,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/615818DA7C0343FD"
+    },
+    {
+      "id": "68F006D910E7546F",
+      "installedInScannedRoot": true,
+      "title": "WCS_Weapon_Scripts",
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/68F006D910E7546F",
+      "folder": "WCS_Weapon_Scripts_68F006D910E7546F",
+      "directDependencies": [
+        "58D0FB3206B6F859"
+      ],
+      "entityPrefabCount": 0,
+      "scriptCount": 57
+    },
+    {
+      "id": "61C74A8B647617DA",
+      "title": "WCS_Attachments",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Attachments_61C74A8B647617DA",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "68F006D910E7546F",
+        "615806DC6C57AF02",
+        "615818DA7C0343FD",
+        "62A668F513428630"
+      ],
+      "entityPrefabCount": 355,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/61C74A8B647617DA"
+    },
+    {
+      "id": "62A668F513428630",
+      "title": "WCS_Scopes",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Scopes_62A668F513428630",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "68F006D910E7546F",
+        "615806DC6C57AF02",
+        "615818DA7C0343FD"
+      ],
+      "entityPrefabCount": 238,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/62A668F513428630"
+    },
+    {
+      "id": "65F929DF622BAD50",
+      "title": "WCS_RHS_Weapons",
+      "installedInScannedRoot": true,
+      "folder": "WCS_RHS_Weapons_65F929DF622BAD50",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "65CF7AE8574E06D2",
+        "595F2BF2F44836FB",
+        "68F006D910E7546F",
+        "6A717EEA63A35E67",
+        "3B8081D9CAD979D2",
+        "6AAE2A3269AD5C39"
+      ],
+      "entityPrefabCount": 1055,
+      "scriptCount": 1,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/65F929DF622BAD50"
+    },
+    {
+      "id": "595F2BF2F44836FB",
+      "title": "RHS: Status Quo",
+      "installedInScannedRoot": true,
+      "folder": "RHS-StatusQuo_595F2BF2F44836FB",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "1337C0DE5DABBEEF",
+        "BADC0DEDABBEDA5E"
+      ],
+      "entityPrefabCount": 5546,
+      "scriptCount": 532,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/595F2BF2F44836FB"
+    },
+    {
+      "id": "1337C0DE5DABBEEF",
+      "installedInScannedRoot": true,
+      "title": "RHS - Content Pack 01",
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/1337C0DE5DABBEEF",
+      "folder": "RHS-ContentPack01_1337C0DE5DABBEEF"
+    },
+    {
+      "id": "BADC0DEDABBEDA5E",
+      "title": "RHS: Status Quo - Content Pack 02",
+      "installedInScannedRoot": true,
+      "folder": "RHS-ContentPack02_BADC0DEDABBEDA5E",
+      "directDependencies": [
+        "58D0FB3206B6F859"
+      ],
+      "entityPrefabCount": 0,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/BADC0DEDABBEDA5E"
+    },
+    {
+      "id": "6A717EEA63A35E67",
+      "title": "WCS_RHS_Attachments",
+      "installedInScannedRoot": true,
+      "folder": "WCS_RHS_Attachments_6A717EEA63A35E67",
+      "directDependencies": [
+        "61C74A8B647617DA",
+        "58D0FB3206B6F859",
+        "595F2BF2F44836FB",
+        "615818DA7C0343FD"
+      ],
+      "entityPrefabCount": 296,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/6A717EEA63A35E67"
+    },
+    {
+      "id": "3B8081D9CAD979D2",
+      "title": "WCS_RHS_Scopes",
+      "installedInScannedRoot": true,
+      "folder": "WCS_RHS_Scopes_3B8081D9CAD979D2",
+      "directDependencies": [
+        "6A717EEA63A35E67",
+        "58D0FB3206B6F859",
+        "595F2BF2F44836FB",
+        "68F006D910E7546F",
+        "62A668F513428630"
+      ],
+      "entityPrefabCount": 94,
+      "scriptCount": 2,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/3B8081D9CAD979D2"
+    },
+    {
+      "id": "6AAE2A3269AD5C39",
+      "title": "WCS_RHS_Sounds",
+      "installedInScannedRoot": true,
+      "folder": "WCS_RHS_Sounds_6AAE2A3269AD5C39",
+      "directDependencies": [
+        "595F2BF2F44836FB",
+        "631C3C1AEE9C90BC",
+        "58D0FB3206B6F859"
+      ],
+      "entityPrefabCount": 0,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/6AAE2A3269AD5C39"
+    },
+    {
+      "id": "6AAEEB19367529A1",
+      "title": "WCS_RHS_Clothing",
+      "installedInScannedRoot": true,
+      "folder": "WCS_RHS_Clothing_6AAEEB19367529A1",
+      "directDependencies": [
+        "6A717EEA63A35E67",
+        "595F2BF2F44836FB",
+        "6152CB0BD0684837",
+        "58D0FB3206B6F859",
+        "65F929DF622BAD50"
+      ],
+      "entityPrefabCount": 2235,
+      "scriptCount": 10,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/6AAEEB19367529A1"
+    },
+    {
+      "id": "6152CB0BD0684837",
+      "title": "WCS_Clothing",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Clothing_6152CB0BD0684837",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "6602C1EC7E5A4A87"
+      ],
+      "entityPrefabCount": 1082,
+      "scriptCount": 8,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/6152CB0BD0684837"
+    },
+    {
+      "id": "6602C1EC7E5A4A87",
+      "title": "WCS_Clothing_Assets",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Clothing_Assets_6602C1EC7E5A4A87",
+      "directDependencies": [
+        "58D0FB3206B6F859"
+      ],
+      "entityPrefabCount": 0,
+      "scriptCount": 0,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/6602C1EC7E5A4A87"
+    },
+    {
+      "id": "615CC2D870A39838",
+      "title": "WCS_Arsenal",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Arsenal_615CC2D870A39838",
+      "directDependencies": [
+        "58D0FB3206B6F859",
+        "64610AFB74AA9842",
+        "1337C0DE5DABBEEF",
+        "BADC0DEDABBEDA5E",
+        "595F2BF2F44836FB",
+        "631C3C1AEE9C90BC",
+        "6152CB0BD0684837",
+        "61E42AE6714A3CC2",
+        "62A668F513428630",
+        "61C74A8B647617DA",
+        "65CF7AE8574E06D2",
+        "3B8081D9CAD979D2",
+        "6A717EEA63A35E67",
+        "65F929DF622BAD50",
+        "629B2BA37EFFD577",
+        "6AAEEB19367529A1"
+      ],
+      "entityPrefabCount": 72,
+      "scriptCount": 4,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/615CC2D870A39838"
+    },
+    {
+      "id": "64610AFB74AA9842",
+      "title": "WCS_Core",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Core_64610AFB74AA9842",
+      "directDependencies": [
+        "58D0FB3206B6F859"
+      ],
+      "entityPrefabCount": 23,
+      "scriptCount": 148,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/64610AFB74AA9842"
+    },
+    {
+      "id": "61E42AE6714A3CC2",
+      "title": "WCS_Armbands",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Armbands_61E42AE6714A3CC2",
+      "directDependencies": [
+        "58D0FB3206B6F859"
+      ],
+      "entityPrefabCount": 73,
+      "scriptCount": 7,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/61E42AE6714A3CC2"
+    },
+    {
+      "id": "629B2BA37EFFD577",
+      "title": "WCS_Armaments",
+      "installedInScannedRoot": true,
+      "folder": "WCS_Armaments_629B2BA37EFFD577",
+      "directDependencies": [
+        "58D0FB3206B6F859"
+      ],
+      "entityPrefabCount": 446,
+      "scriptCount": 255,
+      "workshopUrl": "https://reforger.armaplatform.com/workshop/629B2BA37EFFD577"
+    }
+  ],
+  "missingDependencies": [],
+  "resources": [
+    {
+      "id": "rhs_marsoc_rifleman",
+      "addonId": "595F2BF2F44836FB",
+      "kind": "character",
+      "path": "Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et",
+      "guid": "1FA45046DA1FC409",
+      "resource": "{1FA45046DA1FC409}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Preferred friendly ready-loadout fixture: scoped M4A1, inherited M18 pistol, nested AVS/pouches, mixed STANAG loads.",
+      "hierarchy": [
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et",
+          "guid": "1FA45046DA1FC409",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_EditableCharacterComponent",
+            "CharacterWeaponSlotComponent",
+            "BaseLoadoutManagerComponent",
+            "SCR_InventoryStorageManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "3260D71D5EFE2C56",
+            "path": "Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_BaseLoadout.et",
+            "resource": "{3260D71D5EFE2C56}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_BaseLoadout.et"
+          }
+        },
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_BaseLoadout.et",
+          "guid": "3260D71D5EFE2C56",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_CharacterInventoryStorageComponent",
+            "SCR_EquipmentStorageComponent",
+            "SCR_EditableCharacterComponent",
+            "CharacterWeaponSlotComponent",
+            "BaseLoadoutManagerComponent",
+            "SCR_InventoryStorageManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "FDAEA6C9F2673B02",
+            "path": "Prefabs/Characters/Factions/BLUFOR/RHS_USAF/Character_RHS_USAF_Base.et",
+            "resource": "{FDAEA6C9F2673B02}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/Character_RHS_USAF_Base.et"
+          }
+        },
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Characters/Factions/BLUFOR/RHS_USAF/Character_RHS_USAF_Base.et",
+          "guid": "FDAEA6C9F2673B02",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_CommunicationSoundComponent",
+            "SCR_CharacterFactionAffiliationComponent",
+            "SCR_EditableCharacterComponent",
+            "CharacterWeaponSlotComponent",
+            "SCR_CharacterIdentityComponent",
+            "BaseLoadoutManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "37578B1666981FCE",
+            "path": "Prefabs/Characters/Core/Character_Base.et",
+            "resource": "{37578B1666981FCE}Prefabs/Characters/Core/Character_Base.et"
+          }
+        },
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Characters/Core/Character_Base.et",
+          "guid": "37578B1666981FCE",
+          "alsoProvidedByDeclaredDependencies": [
+            "58D0FB3206B6F859"
+          ],
+          "componentClasses": [
+            "SCR_CharacterInventoryStorageComponent",
+            "SCR_EquipmentStorageComponent",
+            "RHS_RadioSourceCharacterComponent",
+            "RHS_ThermalSlotManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "3260D71D5EFE2C56",
+          "path": "Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_BaseLoadout.et",
+          "resource": "{3260D71D5EFE2C56}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_BaseLoadout.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "5A14B8374A929933",
+          "path": "Prefabs/Weapons/Rifles/M4A1/Rifle_M4A1_BLOCK_II_SU230_nocovers.et",
+          "resource": "{5A14B8374A929933}Prefabs/Weapons/Rifles/M4A1/Rifle_M4A1_BLOCK_II_SU230_nocovers.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "42D72A37A26D143F",
+          "path": "Prefabs/Characters/HeadGear/Helmet_OPSCORE/variants/Helmet_OPSCORE_MT_Marcoc1.et",
+          "resource": "{42D72A37A26D143F}Prefabs/Characters/HeadGear/Helmet_OPSCORE/variants/Helmet_OPSCORE_MT_Marcoc1.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "8EA3CB650C1DF461",
+          "path": "Prefabs/Characters/Vests/Vest_AVS/Vest_AVS_6x9_Coy.et",
+          "resource": "{8EA3CB650C1DF461}Prefabs/Characters/Vests/Vest_AVS/Vest_AVS_6x9_Coy.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "3E010420ECE9FC0D",
+          "path": "Prefabs/Characters/Vests/Vest_AVS/Variants/Vest_AVS_okinawa_Coy_6x9.et",
+          "resource": "{3E010420ECE9FC0D}Prefabs/Characters/Vests/Vest_AVS/Variants/Vest_AVS_okinawa_Coy_6x9.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "8D4A4DF9111F0682",
+          "path": "Prefabs/Characters/Handwear/Gloves_MechanixMpact/Gloves_mpack_Blk.et",
+          "resource": "{8D4A4DF9111F0682}Prefabs/Characters/Handwear/Gloves_MechanixMpact/Gloves_mpack_Blk.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "32FEAE3A26BBF05D",
+          "path": "Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M995.et",
+          "resource": "{32FEAE3A26BBF05D}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M995.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "DD5358193169908B",
+          "path": "Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M855A1.et",
+          "resource": "{DD5358193169908B}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M855A1.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "9749CCE07F466A68",
+          "path": "Prefabs/Weapons/Magazines/Pmag/Magazine_556x45_PmagWindowed_30rnd_M995.et",
+          "resource": "{9749CCE07F466A68}Prefabs/Weapons/Magazines/Pmag/Magazine_556x45_PmagWindowed_30rnd_M995.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "rhs_rf_rifleman",
+      "addonId": "595F2BF2F44836FB",
+      "kind": "character",
+      "path": "Prefabs/Characters/Factions/OPFOR/RHS_AFRF/MSV/VKPO3_EMR/Character_RHS_RF_MSV_VKPO_3.0_Rifleman.et",
+      "guid": "E569F066E35DA06F",
+      "resource": "{E569F066E35DA06F}Prefabs/Characters/Factions/OPFOR/RHS_AFRF/MSV/VKPO3_EMR/Character_RHS_RF_MSV_VKPO_3.0_Rifleman.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "OPFOR ready loadout. Run separately from US actors to avoid combat disturbing the inventory test.",
+      "hierarchy": [
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Characters/Factions/OPFOR/RHS_AFRF/MSV/VKPO3_EMR/Character_RHS_RF_MSV_VKPO_3.0_Rifleman.et",
+          "guid": "E569F066E35DA06F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_EditableCharacterComponent",
+            "CharacterWeaponSlotComponent",
+            "BaseLoadoutManagerComponent",
+            "SCR_InventoryStorageManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "5B236FF3A449A4E1",
+            "path": "Prefabs/Characters/Factions/OPFOR/RHS_AFRF/MSV/VKPO3_EMR/Character_RHS_RF_MSV_VKPO_3.0_BaseLoadout.et",
+            "resource": "{5B236FF3A449A4E1}Prefabs/Characters/Factions/OPFOR/RHS_AFRF/MSV/VKPO3_EMR/Character_RHS_RF_MSV_VKPO_3.0_BaseLoadout.et"
+          }
+        },
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Characters/Factions/OPFOR/RHS_AFRF/MSV/VKPO3_EMR/Character_RHS_RF_MSV_VKPO_3.0_BaseLoadout.et",
+          "guid": "5B236FF3A449A4E1",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_CharacterInventoryStorageComponent",
+            "SCR_EquipmentStorageComponent",
+            "SCR_EditableCharacterComponent",
+            "BaseLoadoutManagerComponent",
+            "SCR_InventoryStorageManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "EDCFF009262F881C",
+            "path": "Prefabs/Characters/Factions/OPFOR/RHS_AFRF/Character_RHS_AFRF_Base.et",
+            "resource": "{EDCFF009262F881C}Prefabs/Characters/Factions/OPFOR/RHS_AFRF/Character_RHS_AFRF_Base.et"
+          }
+        },
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Characters/Factions/OPFOR/RHS_AFRF/Character_RHS_AFRF_Base.et",
+          "guid": "EDCFF009262F881C",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_CommunicationSoundComponent",
+            "SCR_CharacterFactionAffiliationComponent",
+            "SCR_EditableCharacterComponent",
+            "CharacterWeaponSlotComponent",
+            "SCR_CharacterIdentityComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "37578B1666981FCE",
+            "path": "Prefabs/Characters/Core/Character_Base.et",
+            "resource": "{37578B1666981FCE}Prefabs/Characters/Core/Character_Base.et"
+          }
+        },
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Characters/Core/Character_Base.et",
+          "guid": "37578B1666981FCE",
+          "alsoProvidedByDeclaredDependencies": [
+            "58D0FB3206B6F859"
+          ],
+          "componentClasses": [
+            "SCR_CharacterInventoryStorageComponent",
+            "SCR_EquipmentStorageComponent",
+            "RHS_RadioSourceCharacterComponent",
+            "RHS_ThermalSlotManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "5B236FF3A449A4E1",
+          "path": "Prefabs/Characters/Factions/OPFOR/RHS_AFRF/MSV/VKPO3_EMR/Character_RHS_RF_MSV_VKPO_3.0_BaseLoadout.et",
+          "resource": "{5B236FF3A449A4E1}Prefabs/Characters/Factions/OPFOR/RHS_AFRF/MSV/VKPO3_EMR/Character_RHS_RF_MSV_VKPO_3.0_BaseLoadout.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "B13B5C6B439B210A",
+          "path": "Prefabs/Weapons/Rifles/AK74M/variants/VKPO3/Rifle_AK74M_npz_rail_camo_VKPO3_1p86.et",
+          "resource": "{B13B5C6B439B210A}Prefabs/Weapons/Rifles/AK74M/variants/VKPO3/Rifle_AK74M_npz_rail_camo_VKPO3_1p86.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "E31C0D9445DA7EB5",
+          "path": "Prefabs/Characters/HeadGear/Helmet_LShZ/variants/Helmet_LShZ_emr_kondor.et",
+          "resource": "{E31C0D9445DA7EB5}Prefabs/Characters/HeadGear/Helmet_LShZ/variants/Helmet_LShZ_emr_kondor.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "1056A8F8C87BB36E",
+          "path": "Prefabs/Characters/Vests/Vest_TV102/Vest_TV102_Neck_Groin_EMR.et",
+          "resource": "{1056A8F8C87BB36E}Prefabs/Characters/Vests/Vest_TV102/Vest_TV102_Neck_Groin_EMR.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "D4CF867BB816E15E",
+          "path": "Prefabs/Characters/Vests/Vest_TV102/variants/Vest_TV102_rifleman_EMR_4.et",
+          "resource": "{D4CF867BB816E15E}Prefabs/Characters/Vests/Vest_TV102/variants/Vest_TV102_rifleman_EMR_4.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "FD34D121FA55CB10",
+          "path": "Prefabs/Weapons/Magazines/6l23_plastic/Magazine_545x39_plastic_AK_30rnd_Last_5Tracer.et",
+          "resource": "{FD34D121FA55CB10}Prefabs/Weapons/Magazines/6l23_plastic/Magazine_545x39_plastic_AK_30rnd_Last_5Tracer.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "645C73791ECA1698",
+          "path": "Prefabs/Weapons/Grenades/Grenade_RGD5.et",
+          "resource": "{645C73791ECA1698}Prefabs/Weapons/Grenades/Grenade_RGD5.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "58D0FB3206B6F859"
+          ]
+        },
+        {
+          "guid": "77EAE5E07DC4678A",
+          "path": "Prefabs/Weapons/Grenades/Smoke_RDG2.et",
+          "resource": "{77EAE5E07DC4678A}Prefabs/Weapons/Grenades/Smoke_RDG2.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "58D0FB3206B6F859"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_civilian",
+      "addonId": "615CC2D870A39838",
+      "kind": "character",
+      "path": "Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_1.et",
+      "guid": "95A43745E2DBFBE8",
+      "resource": "{95A43745E2DBFBE8}Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_1.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "WCS civilian preset: inspect clothing/container graph; no ammunition requirement unless actual capture finds a weapon.",
+      "hierarchy": [
+        {
+          "addonId": "615CC2D870A39838",
+          "path": "Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_1.et",
+          "guid": "95A43745E2DBFBE8",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_EditableCharacterComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "612CBF51C04B900A",
+            "path": "Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_Base.et",
+            "resource": "{612CBF51C04B900A}Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_Base.et"
+          }
+        },
+        {
+          "addonId": "615CC2D870A39838",
+          "path": "Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_Base.et",
+          "guid": "612CBF51C04B900A",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_CharacterInventoryStorageComponent",
+            "SCR_EquipmentStorageComponent",
+            "SCR_CharacterControllerComponent",
+            "SCR_CharacterDamageManagerComponent",
+            "SCR_CharacterStaminaComponent",
+            "SCR_EditableCharacterComponent",
+            "SCR_ExtendedCharacterIdentityComponent",
+            "CharacterGrenadeSlotComponent",
+            "CharacterWeaponSlotComponent",
+            "BaseLoadoutManagerComponent",
+            "SCR_InventoryStorageManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "9B443DD4C1F6DCAD",
+            "path": "Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et",
+            "resource": "{9B443DD4C1F6DCAD}Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Characters/Factions/CIV/Character_CIV_baseLoadout.et",
+          "guid": "9B443DD4C1F6DCAD",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_CharacterInventoryStorageComponent",
+            "SCR_EquipmentStorageComponent",
+            "SCR_EditableCharacterComponent",
+            "BaseLoadoutManagerComponent",
+            "SCR_InventoryStorageManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "99F600AD4C6BA6A4",
+            "path": "Prefabs/Characters/Factions/CIV/Character_CIV_base.et",
+            "resource": "{99F600AD4C6BA6A4}Prefabs/Characters/Factions/CIV/Character_CIV_base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Characters/Factions/CIV/Character_CIV_base.et",
+          "guid": "99F600AD4C6BA6A4",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_CommunicationSoundComponent",
+            "SCR_CharacterFactionAffiliationComponent",
+            "SCR_EditableCharacterComponent",
+            "SCR_ExtendedCharacterIdentityComponent",
+            "CharacterWeaponSlotComponent",
+            "SCR_CharacterIdentityComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "37578B1666981FCE",
+            "path": "Prefabs/Characters/Core/Character_Base.et",
+            "resource": "{37578B1666981FCE}Prefabs/Characters/Core/Character_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Characters/Core/Character_Base.et",
+          "guid": "37578B1666981FCE",
+          "alsoProvidedByDeclaredDependencies": [
+            "595F2BF2F44836FB",
+            "615CC2D870A39838",
+            "64610AFB74AA9842",
+            "61E42AE6714A3CC2"
+          ],
+          "componentClasses": [
+            "EventHandlerManagerComponent",
+            "SignalsManagerComponent",
+            "CharacterSoundComponent",
+            "SCR_CommunicationSoundComponent",
+            "SCR_CharacterInventoryStorageComponent",
+            "SCR_EquipmentStorageComponent",
+            "SCR_HandSlotStorageComponent",
+            "SCR_IdentityItemStorageComponent",
+            "SCR_SalineStorageComponent",
+            "SCR_TourniquetStorageComponent",
+            "SCR_CharacterControllerComponent",
+            "ActionsPerformerComponent",
+            "CharacterAimingComponent",
+            "CharacterHeadAimingComponent",
+            "CharacterHeadingAnimComponent",
+            "CharacterWeaponManagerComponent",
+            "ChimeraAIControlComponent",
+            "AICharacterAimingComponent",
+            "AICharacterHeadAimingComponent",
+            "AICharacterMovementComponent",
+            "AIPathfindingComponent",
+            "PerceptionComponent",
+            "SCR_AICombatComponent",
+            "ClimbingDataComponent",
+            "ColliderHistoryComponent",
+            "ControllersManagerComponent",
+            "EquipedWeaponStorageComponent",
+            "SCR_BaseHUDComponent",
+            "SCR_CallsignCharacterComponent",
+            "SCR_CharacterDamageManagerComponent",
+            "SCR_CharacterRankComponent",
+            "SCR_CharacterRegistrationComponent",
+            "SCR_CharacterStaminaComponent",
+            "SCR_CharacterVicinityComponent",
+            "SCR_CompartmentAccessComponent",
+            "SCR_EditableCharacterComponent",
+            "SCR_ExtendedCharacterIdentityComponent",
+            "SCR_GadgetManagerComponent",
+            "SCR_MeleeComponent",
+            "SCR_PreviewEntityComponent",
+            "SCR_VoNComponent",
+            "TagComponent",
+            "BaseFlattenGrassComponent",
+            "SCR_CharacterPerceivableComponent",
+            "CharacterGrenadeSlotComponent",
+            "CharacterHandWeaponSlotComponent",
+            "CharacterWeaponSlotComponent",
+            "SCR_CharacterIdentityComponent",
+            "BaseLoadoutManagerComponent",
+            "SCR_InventoryStorageManagerComponent",
+            "ActionsManagerComponent",
+            "SCR_CharacterAnimationComponent",
+            "SCR_CharacterBuoyancyComponent",
+            "SCR_CharacterCommandHandlerComponent",
+            "SCR_CharacterCameraHandlerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "612CBF51C04B900A",
+          "path": "Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_Base.et",
+          "resource": "{612CBF51C04B900A}Prefabs/Characters/Factions/CIV/WCS/Character_CIV_WCS_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "615CC2D870A39838"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_urgi",
+      "addonId": "65CF7AE8574E06D2",
+      "kind": "weapon",
+      "path": "Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI.et",
+      "guid": "9DBD06E8BB867A19",
+      "resource": "{9DBD06E8BB867A19}Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Scoped/modular US rifle; parent sets EXPS3/G33 optic and PMAG.",
+      "hierarchy": [
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI.et",
+          "guid": "9DBD06E8BB867A19",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "B8D532FF4DAA5271",
+            "path": "Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI_145_Base.et",
+            "resource": "{B8D532FF4DAA5271}Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI_145_Base.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI_145_Base.et",
+          "guid": "B8D532FF4DAA5271",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_WeaponAttachmentsStorageComponent",
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "MuzzleComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "A42C12D31A852AA0",
+            "path": "Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI_Base.et",
+            "resource": "{A42C12D31A852AA0}Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI_Base.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI_Base.et",
+          "guid": "A42C12D31A852AA0",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "WeaponSoundComponent",
+            "SCR_WeaponAttachmentsStorageComponent",
+            "SCR_WeaponStatsManagerComponent",
+            "WCS_BipodSupportComponent",
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "SightsComponent",
+            "MuzzleComponent",
+            "CaseEjectingEffectComponent",
+            "SCR_MuzzleEffectComponent",
+            "WeaponAnimationComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [
+            "{1E2783A6429C4521}Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_4AP_1Tracer_M855A1_M856.et"
+          ],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "911D6C8DC7BA2D63",
+            "path": "Prefabs/Weapons/Core/Rifle_Base.et",
+            "resource": "{911D6C8DC7BA2D63}Prefabs/Weapons/Core/Rifle_Base.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Core/Rifle_Base.et",
+          "guid": "911D6C8DC7BA2D63",
+          "alsoProvidedByDeclaredDependencies": [
+            "58D0FB3206B6F859"
+          ],
+          "componentClasses": [
+            "SCR_WeaponAttachmentsStorageComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "E1F14DB52DBFBC57",
+            "path": "Prefabs/Weapons/Core/Weapon_Base.et",
+            "resource": "{E1F14DB52DBFBC57}Prefabs/Weapons/Core/Weapon_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Weapon_Base.et",
+          "guid": "E1F14DB52DBFBC57",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SignalsManagerComponent",
+            "WeaponSoundComponent",
+            "SCR_WeaponAttachmentsStorageComponent",
+            "WeaponComponent",
+            "SightsComponent",
+            "WeaponAnimationComponent",
+            "ActionsManagerComponent",
+            "WeaponGamepadEffectsManagerComponent",
+            "NwkPhysicsMovementComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "B8D532FF4DAA5271",
+          "path": "Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI_145_Base.et",
+          "resource": "{B8D532FF4DAA5271}Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI_145_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "65CF7AE8574E06D2"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_ak12_gp25",
+      "addonId": "65CF7AE8574E06D2",
+      "kind": "weapon",
+      "path": "Prefabs/Weapons/Rifles/AK12/Rifle_AK12_UBGL.et",
+      "guid": "5257E1C1F28E80D4",
+      "resource": "{5257E1C1F28E80D4}Prefabs/Weapons/Rifles/AK12/Rifle_AK12_UBGL.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Modular AK12 plus GP25; native capture must distinguish rifle muzzle from underbarrel weapon.",
+      "hierarchy": [
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Rifles/AK12/Rifle_AK12_UBGL.et",
+          "guid": "5257E1C1F28E80D4",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "MuzzleComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "E54F4C40155DC491",
+            "path": "Prefabs/Weapons/Rifles/AK12/Rifle_AK12.et",
+            "resource": "{E54F4C40155DC491}Prefabs/Weapons/Rifles/AK12/Rifle_AK12.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Rifles/AK12/Rifle_AK12.et",
+          "guid": "E54F4C40155DC491",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "MuzzleComponent",
+            "SCR_WeaponAttachmentsStorageComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "DE95B0C3CA5F9D5D",
+            "path": "Prefabs/Weapons/Rifles/AK12/Rifle_AK12_Base.et",
+            "resource": "{DE95B0C3CA5F9D5D}Prefabs/Weapons/Rifles/AK12/Rifle_AK12_Base.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Rifles/AK12/Rifle_AK12_Base.et",
+          "guid": "DE95B0C3CA5F9D5D",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "WeaponSoundComponent",
+            "SCR_WeaponAttachmentsStorageComponent",
+            "SCR_WeaponStatsManagerComponent",
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "SightsComponent",
+            "MuzzleComponent",
+            "CaseEjectingEffectComponent",
+            "SCR_MuzzleEffectComponent",
+            "WeaponAnimationComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [
+            "{62DEC638B985B3FE}Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_4AP_1Tracer_7N10_7T3.et"
+          ],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "911D6C8DC7BA2D63",
+            "path": "Prefabs/Weapons/Core/Rifle_Base.et",
+            "resource": "{911D6C8DC7BA2D63}Prefabs/Weapons/Core/Rifle_Base.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Core/Rifle_Base.et",
+          "guid": "911D6C8DC7BA2D63",
+          "alsoProvidedByDeclaredDependencies": [
+            "58D0FB3206B6F859"
+          ],
+          "componentClasses": [
+            "SCR_WeaponAttachmentsStorageComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "E1F14DB52DBFBC57",
+            "path": "Prefabs/Weapons/Core/Weapon_Base.et",
+            "resource": "{E1F14DB52DBFBC57}Prefabs/Weapons/Core/Weapon_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Weapon_Base.et",
+          "guid": "E1F14DB52DBFBC57",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SignalsManagerComponent",
+            "WeaponSoundComponent",
+            "SCR_WeaponAttachmentsStorageComponent",
+            "WeaponComponent",
+            "SightsComponent",
+            "WeaponAnimationComponent",
+            "ActionsManagerComponent",
+            "WeaponGamepadEffectsManagerComponent",
+            "NwkPhysicsMovementComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "E54F4C40155DC491",
+          "path": "Prefabs/Weapons/Rifles/AK12/Rifle_AK12.et",
+          "resource": "{E54F4C40155DC491}Prefabs/Weapons/Rifles/AK12/Rifle_AK12.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "65CF7AE8574E06D2"
+          ]
+        },
+        {
+          "guid": "0ECA70851C2F5D16",
+          "path": "Prefabs/Weapons/Attachments/Stocks/AK12/Buttstock_AK12.et",
+          "resource": "{0ECA70851C2F5D16}Prefabs/Weapons/Attachments/Stocks/AK12/Buttstock_AK12.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "61C74A8B647617DA"
+          ]
+        },
+        {
+          "guid": "1ABABE3551512B0A",
+          "path": "Prefabs/Weapons/Attachments/Underbarrel/UGL_GP25.et",
+          "resource": "{1ABABE3551512B0A}Prefabs/Weapons/Attachments/Underbarrel/UGL_GP25.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "65CF7AE8574E06D2",
+            "58D0FB3206B6F859"
+          ]
+        },
+        {
+          "guid": "5EAB424D6475E443",
+          "path": "Prefabs/Weapons/Attachments/Handguards/AK12/Handguard_AK12.et",
+          "resource": "{5EAB424D6475E443}Prefabs/Weapons/Attachments/Handguards/AK12/Handguard_AK12.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "61C74A8B647617DA"
+          ]
+        },
+        {
+          "guid": "7C5627DF173F8FD5",
+          "path": "Prefabs/Weapons/Attachments/Stocks/AK12/Buttstock_AK12_Adapter.et",
+          "resource": "{7C5627DF173F8FD5}Prefabs/Weapons/Attachments/Stocks/AK12/Buttstock_AK12_Adapter.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "61C74A8B647617DA"
+          ]
+        },
+        {
+          "guid": "E62B9F0E53519A41",
+          "path": "Prefabs/Weapons/Attachments/PistolGrips/AK12/PistolGrip_AK12.et",
+          "resource": "{E62B9F0E53519A41}Prefabs/Weapons/Attachments/PistolGrips/AK12/PistolGrip_AK12.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "61C74A8B647617DA"
+          ]
+        },
+        {
+          "guid": "E2E4A5A05389DCA5",
+          "path": "Prefabs/Weapons/Attachments/Muzzle/545x39/MuzzleBrakes/AK12/MuzzleBrake_AK12.et",
+          "resource": "{E2E4A5A05389DCA5}Prefabs/Weapons/Attachments/Muzzle/545x39/MuzzleBrakes/AK12/MuzzleBrake_AK12.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "61C74A8B647617DA"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_rhs_m4_m203",
+      "addonId": "65F929DF622BAD50",
+      "kind": "weapon",
+      "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS_RCO_PEQ.et",
+      "guid": "6D093D682A732A7F",
+      "resource": "{6D093D682A732A7F}Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS_RCO_PEQ.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "M4 plus M203, RCO optic, PMAG; useful multi-weapon/muzzle fixture.",
+      "hierarchy": [
+        {
+          "addonId": "65F929DF622BAD50",
+          "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS_RCO_PEQ.et",
+          "guid": "6D093D682A732A7F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "MuzzleComponent"
+          ],
+          "magazineTemplates": [
+            "{CB0AA6D263C663BC}Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_4AP_1Tracer_M855A1_M856.et"
+          ],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "F5B65A97388DFA3E",
+            "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS.et",
+            "resource": "{F5B65A97388DFA3E}Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS.et"
+          }
+        },
+        {
+          "addonId": "65F929DF622BAD50",
+          "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS.et",
+          "guid": "F5B65A97388DFA3E",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_WeaponAttachmentsStorageComponent",
+            "WeaponComponent",
+            "AttachmentSlotComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "C09D1CAAFB775B68",
+            "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_RAS.et",
+            "resource": "{C09D1CAAFB775B68}Prefabs/Weapons/Rifles/M4/Rifle_M4_RAS.et"
+          }
+        },
+        {
+          "addonId": "65F929DF622BAD50",
+          "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_RAS.et",
+          "guid": "C09D1CAAFB775B68",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "886DAC03F83FFE28",
+            "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_Base.et",
+            "resource": "{886DAC03F83FFE28}Prefabs/Weapons/Rifles/M4/Rifle_M4_Base.et"
+          }
+        },
+        {
+          "addonId": "65F929DF622BAD50",
+          "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_Base.et",
+          "guid": "886DAC03F83FFE28",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "WeaponSoundComponent",
+            "ProcAnimComponent",
+            "SCR_WeaponAttachmentsStorageComponent",
+            "SCR_WeaponStatsManagerComponent",
+            "WCS_BipodSupportComponent",
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "SightsComponent",
+            "MuzzleComponent",
+            "CaseEjectingEffectComponent",
+            "SCR_MuzzleEffectComponent",
+            "WeaponAnimationComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [
+            "{238541F5C5609C61}Prefabs/Weapons/Magazines/556x45_STANAG_30rnd/Magazine_556x45_STANAG_30rnd_4Ball_1Tracer_M855_M856.et"
+          ],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "911D6C8DC7BA2D63",
+            "path": "Prefabs/Weapons/Core/Rifle_Base.et",
+            "resource": "{911D6C8DC7BA2D63}Prefabs/Weapons/Core/Rifle_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Rifle_Base.et",
+          "guid": "911D6C8DC7BA2D63",
+          "alsoProvidedByDeclaredDependencies": [
+            "65CF7AE8574E06D2"
+          ],
+          "componentClasses": [
+            "SCR_WeaponAttachmentsStorageComponent",
+            "WeaponComponent",
+            "SightsComponent",
+            "MuzzleComponent",
+            "CaseEjectingEffectComponent",
+            "SCR_MuzzleEffectComponent",
+            "WeaponAnimationComponent",
+            "ActionsManagerComponent",
+            "WeaponGamepadEffectsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "E1F14DB52DBFBC57",
+            "path": "Prefabs/Weapons/Core/Weapon_Base.et",
+            "resource": "{E1F14DB52DBFBC57}Prefabs/Weapons/Core/Weapon_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Weapon_Base.et",
+          "guid": "E1F14DB52DBFBC57",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SignalsManagerComponent",
+            "WeaponSoundComponent",
+            "SCR_WeaponAttachmentsStorageComponent",
+            "WeaponComponent",
+            "SightsComponent",
+            "WeaponAnimationComponent",
+            "ActionsManagerComponent",
+            "WeaponGamepadEffectsManagerComponent",
+            "NwkPhysicsMovementComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "F5B65A97388DFA3E",
+          "path": "Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS.et",
+          "resource": "{F5B65A97388DFA3E}Prefabs/Weapons/Rifles/M4/Rifle_M4_M203_RAS.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "65F929DF622BAD50"
+          ]
+        },
+        {
+          "guid": "3559DF971E68ED5D",
+          "path": "Prefabs/Weapons/Attachments/Optics/Scopes/TA31RCO/Optic_TA31RCO.et",
+          "resource": "{3559DF971E68ED5D}Prefabs/Weapons/Attachments/Optics/Scopes/TA31RCO/Optic_TA31RCO.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "3B8081D9CAD979D2"
+          ]
+        },
+        {
+          "guid": "CB0AA6D263C663BC",
+          "path": "Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_4AP_1Tracer_M855A1_M856.et",
+          "resource": "{CB0AA6D263C663BC}Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_4AP_1Tracer_M855A1_M856.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "65F929DF622BAD50"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_rhs_vest_filbe",
+      "addonId": "6AAEEB19367529A1",
+      "kind": "wearable_container",
+      "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Variants/Vest_PCGen_III_rifleman_filbe.et",
+      "guid": "3F09E61DCB860B82",
+      "resource": "{3F09E61DCB860B82}Prefabs/Characters/Vests/Vest_PCGen_III/Variants/Vest_PCGen_III_rifleman_filbe.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Nested detachable pouches and custom clothing attachment slots.",
+      "hierarchy": [
+        {
+          "addonId": "6AAEEB19367529A1",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Variants/Vest_PCGen_III_rifleman_filbe.et",
+          "guid": "3F09E61DCB860B82",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "RHS_ClothNodeStorageComponent",
+            "BaseLoadoutClothComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "158F912CFD723FC2",
+            "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Vest_PCGen_III_Loadout_Base.et",
+            "resource": "{158F912CFD723FC2}Prefabs/Characters/Vests/Vest_PCGen_III/Vest_PCGen_III_Loadout_Base.et"
+          }
+        },
+        {
+          "addonId": "6AAEEB19367529A1",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Vest_PCGen_III_Loadout_Base.et",
+          "guid": "158F912CFD723FC2",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SignalsManagerComponent",
+            "SCR_UniversalInventoryStorageComponent",
+            "BaseLoadoutClothComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "93690AE7A4BAD926",
+            "path": "Prefabs/Characters/Core/Vest_Base.et",
+            "resource": "{93690AE7A4BAD926}Prefabs/Characters/Core/Vest_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Characters/Core/Vest_Base.et",
+          "guid": "93690AE7A4BAD926",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_SoundDataComponent",
+            "BaseLoadoutClothComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "158F912CFD723FC2",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Vest_PCGen_III_Loadout_Base.et",
+          "resource": "{158F912CFD723FC2}Prefabs/Characters/Vests/Vest_PCGen_III/Vest_PCGen_III_Loadout_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "D69760DB4614F2D5",
+          "path": "Assets/Characters/Belts/Belt_Okinawa/Okinawa_belt_ground.xob",
+          "resource": "{D69760DB4614F2D5}Assets/Characters/Belts/Belt_Okinawa/Okinawa_belt_ground.xob",
+          "rdbVerified": false,
+          "providerAddonIds": []
+        },
+        {
+          "guid": "2E6D01B80F33CA80",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/IFAK/Pouch_PCGEN3_ifak.et",
+          "resource": "{2E6D01B80F33CA80}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/IFAK/Pouch_PCGEN3_ifak.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "B247B2DBC34A26FF",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/filbedouble1/Pouch_FILBE_doubleM4_1.et",
+          "resource": "{B247B2DBC34A26FF}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/filbedouble1/Pouch_FILBE_doubleM4_1.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "A58BD06373D84C57",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/filbedouble2/Pouch_FILBE_doubleM4_2.et",
+          "resource": "{A58BD06373D84C57}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/filbedouble2/Pouch_FILBE_doubleM4_2.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "27CFF9183E577FBB",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/util/Pouch_PCGEN3_util.et",
+          "resource": "{27CFF9183E577FBB}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/util/Pouch_PCGEN3_util.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "63A54D7056F83823",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/PCG3_radio/Pouch_152_Radio.et",
+          "resource": "{63A54D7056F83823}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/PCG3_radio/Pouch_152_Radio.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "A8CFF1F4E3A995CF",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/filbedouble3/Pouch_FILBE_doubleM4_3.et",
+          "resource": "{A8CFF1F4E3A995CF}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/filbedouble3/Pouch_FILBE_doubleM4_3.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "E10D7C3A87B8B13D",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/pouch_filbeM67_1/Pouch_Filbe_M67_Base.et",
+          "resource": "{E10D7C3A87B8B13D}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/pouch_filbeM67_1/Pouch_Filbe_M67_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "438A0F1CD0706A27",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/pouch_filbeM67_2/Pouch_Filbe_M67_2.et",
+          "resource": "{438A0F1CD0706A27}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/pouch_filbeM67_2/Pouch_Filbe_M67_2.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "11E1AE1B1E728AA2",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/pouch_filbeM18_1/Pouch_Filbe_M18_1.et",
+          "resource": "{11E1AE1B1E728AA2}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/pouch_filbeM18_1/Pouch_Filbe_M18_1.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "F13D31AF9674BBE4",
+          "path": "Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/pouch_filbeM18_2/Pouch_Filbe_M18_2.et",
+          "resource": "{F13D31AF9674BBE4}Prefabs/Characters/Vests/Vest_PCGen_III/Pouches/pouch_filbeM18_2/Pouch_Filbe_M18_2.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "0A27B2BB9096D36F",
+          "path": "Assets/Characters/Belts/Belt_Okinawa/belt_okinawa.xob",
+          "resource": "{0A27B2BB9096D36F}Assets/Characters/Belts/Belt_Okinawa/belt_okinawa.xob",
+          "rdbVerified": false,
+          "providerAddonIds": []
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_rhs_ru_vest",
+      "addonId": "6AAEEB19367529A1",
+      "kind": "wearable_container",
+      "path": "Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6Sh117_6B45_Pouches_Rifleman.et",
+      "guid": "CDC5E0AB8579CDA6",
+      "resource": "{CDC5E0AB8579CDA6}Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6Sh117_6B45_Pouches_Rifleman.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Russian vest and pouch graph; not a character prefab.",
+      "hierarchy": [
+        {
+          "addonId": "6AAEEB19367529A1",
+          "path": "Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6Sh117_6B45_Pouches_Rifleman.et",
+          "guid": "CDC5E0AB8579CDA6",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "RHS_ClothNodeStorageComponent",
+            "BaseLoadoutClothComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "3112ABEF7C3D7319",
+            "path": "Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6Sh117_Pouches_Rifleman.et",
+            "resource": "{3112ABEF7C3D7319}Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6Sh117_Pouches_Rifleman.et"
+          }
+        },
+        {
+          "addonId": "6AAEEB19367529A1",
+          "path": "Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6Sh117_Pouches_Rifleman.et",
+          "guid": "3112ABEF7C3D7319",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "RHS_ClothNodeStorageComponent",
+            "BaseLoadoutClothComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "DB971F7875FBB75A",
+            "path": "Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6sh117_pouches_Base.et",
+            "resource": "{DB971F7875FBB75A}Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6sh117_pouches_Base.et"
+          }
+        },
+        {
+          "addonId": "6AAEEB19367529A1",
+          "path": "Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6sh117_pouches_Base.et",
+          "guid": "DB971F7875FBB75A",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "RHS_ClothNodeStorageComponent",
+            "BaseLoadoutClothComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "5E07E121D9688C30",
+            "path": "Prefabs/Characters/Vests/Vest_TV110/Variants/Vest_TV110_preset_Base.et",
+            "resource": "{5E07E121D9688C30}Prefabs/Characters/Vests/Vest_TV110/Variants/Vest_TV110_preset_Base.et"
+          }
+        },
+        {
+          "addonId": "6AAEEB19367529A1",
+          "path": "Prefabs/Characters/Vests/Vest_TV110/Variants/Vest_TV110_preset_Base.et",
+          "guid": "5E07E121D9688C30",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SignalsManagerComponent",
+            "RHS_ClothNodeStorageComponent",
+            "SCR_SoundDataComponent",
+            "BaseLoadoutClothComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "3112ABEF7C3D7319",
+          "path": "Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6Sh117_Pouches_Rifleman.et",
+          "resource": "{3112ABEF7C3D7319}Prefabs/Characters/Vests/Vest_6SH117/Variants/Vest_6Sh117_Pouches_Rifleman.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "8B529DDF8C0776EB",
+          "path": "Assets/Characters/Vests/Vest_6sh117/6sh117_gnd.xob",
+          "resource": "{8B529DDF8C0776EB}Assets/Characters/Vests/Vest_6sh117/6sh117_gnd.xob",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "BADC0DEDABBEDA5E"
+          ]
+        },
+        {
+          "guid": "0B2AC5A4FD374BED",
+          "path": "Prefabs/Characters/Vests/Vest_Ratnik/Pouches/ratnik_ak_pouch1/Pouch_Ratnik_ak_pouch_new_1.et",
+          "resource": "{0B2AC5A4FD374BED}Prefabs/Characters/Vests/Vest_Ratnik/Pouches/ratnik_ak_pouch1/Pouch_Ratnik_ak_pouch_new_1.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "6AAEEB19367529A1"
+          ]
+        },
+        {
+          "guid": "259DE389B14F80CD",
+          "path": "Assets/Characters/Vests/Vest_6sh117/6sh117_6b45.xob",
+          "resource": "{259DE389B14F80CD}Assets/Characters/Vests/Vest_6sh117/6sh117_6b45.xob",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "BADC0DEDABBEDA5E"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_rhs_backpack",
+      "addonId": "6AAEEB19367529A1",
+      "kind": "backpack",
+      "path": "Prefabs/Items/Equipment/Backpacks/Backpack_Ratnik_6sh117/Backpack_Ratnik_6sh117.et",
+      "guid": "99BF7EBF185CE568",
+      "resource": "{99BF7EBF185CE568}Prefabs/Items/Equipment/Backpacks/Backpack_Ratnik_6sh117/Backpack_Ratnik_6sh117.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Standalone mod backpack for nested storage restoration.",
+      "hierarchy": [
+        {
+          "addonId": "6AAEEB19367529A1",
+          "path": "Prefabs/Items/Equipment/Backpacks/Backpack_Ratnik_6sh117/Backpack_Ratnik_6sh117.et",
+          "guid": "99BF7EBF185CE568",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_UniversalInventoryStorageComponent",
+            "RHS_ClothNodeStorageComponent",
+            "BaseLoadoutClothComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "09D6A1C9543E4A95",
+            "path": "Prefabs/Items/Core/Backpack_Base.et",
+            "resource": "{09D6A1C9543E4A95}Prefabs/Items/Core/Backpack_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Items/Core/Backpack_Base.et",
+          "guid": "09D6A1C9543E4A95",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_SoundDataComponent",
+            "SCR_UniversalInventoryStorageComponent",
+            "BaseLoadoutClothComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "09D6A1C9543E4A95",
+          "path": "Prefabs/Items/Core/Backpack_Base.et",
+          "resource": "{09D6A1C9543E4A95}Prefabs/Items/Core/Backpack_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "58D0FB3206B6F859"
+          ]
+        },
+        {
+          "guid": "DB343B419D1BAC8C",
+          "path": "Assets/Items/Equipment/Backpacks/Backpack_Ratnik_6sh117/6sh117_backpack.xob",
+          "resource": "{DB343B419D1BAC8C}Assets/Items/Equipment/Backpacks/Backpack_Ratnik_6sh117/6sh117_backpack.xob",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "BADC0DEDABBEDA5E"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "rhs_filbe_backpack",
+      "addonId": "595F2BF2F44836FB",
+      "kind": "backpack",
+      "path": "Prefabs/Items/Equipment/Backpacks/FILBE_Backpack.et",
+      "guid": "48602F57998AB597",
+      "resource": "{48602F57998AB597}Prefabs/Items/Equipment/Backpacks/FILBE_Backpack.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "RHS standalone backpack.",
+      "hierarchy": [
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Items/Equipment/Backpacks/FILBE_Backpack.et",
+          "guid": "48602F57998AB597",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_UniversalInventoryStorageComponent",
+            "RHS_ClothNodeStorageComponent",
+            "BaseLoadoutClothComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "09D6A1C9543E4A95",
+            "path": "Prefabs/Items/Core/Backpack_Base.et",
+            "resource": "{09D6A1C9543E4A95}Prefabs/Items/Core/Backpack_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Items/Core/Backpack_Base.et",
+          "guid": "09D6A1C9543E4A95",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_SoundDataComponent",
+            "SCR_UniversalInventoryStorageComponent",
+            "BaseLoadoutClothComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "09D6A1C9543E4A95",
+          "path": "Prefabs/Items/Core/Backpack_Base.et",
+          "resource": "{09D6A1C9543E4A95}Prefabs/Items/Core/Backpack_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "58D0FB3206B6F859"
+          ]
+        },
+        {
+          "guid": "D545E0AC511A09DA",
+          "path": "Assets/Items/Equipment/Backpacks/Backpack_FILBE_Assault/Backpack_FILBE_Assault_Item.xob",
+          "resource": "{D545E0AC511A09DA}Assets/Items/Equipment/Backpacks/Backpack_FILBE_Assault/Backpack_FILBE_Assault_Item.xob",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "BADC0DEDABBEDA5E"
+          ]
+        },
+        {
+          "guid": "1A74BF5202BAF15D",
+          "path": "Assets/Items/Equipment/Backpacks/Backpack_FILBE_Assault/Backpack_FILBE_Assault.xob",
+          "resource": "{1A74BF5202BAF15D}Assets/Items/Equipment/Backpacks/Backpack_FILBE_Assault/Backpack_FILBE_Assault.xob",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "BADC0DEDABBEDA5E"
+          ]
+        },
+        {
+          "guid": "AC7A91AECDCE1C2B",
+          "path": "Assets/Items/Equipment/Backpacks/Backpack_FILBE_Assault/Backpack_FILBE_Assault_Deflated.xob",
+          "resource": "{AC7A91AECDCE1C2B}Assets/Items/Equipment/Backpacks/Backpack_FILBE_Assault/Backpack_FILBE_Assault_Deflated.xob",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "BADC0DEDABBEDA5E"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_rhs_night_scope",
+      "addonId": "3B8081D9CAD979D2",
+      "kind": "optic",
+      "path": "Prefabs/Weapons/Attachments/Optics/Scopes/1PN93/Optic_1PN93-1AS.et",
+      "guid": "1275A1825217F883",
+      "resource": "{1275A1825217F883}Prefabs/Weapons/Attachments/Optics/Scopes/1PN93/Optic_1PN93-1AS.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Custom optical/night-vision behavior; item restoration does not by itself preserve optic mode/zeroing/battery state.",
+      "hierarchy": [
+        {
+          "addonId": "3B8081D9CAD979D2",
+          "path": "Prefabs/Weapons/Attachments/Optics/Scopes/1PN93/Optic_1PN93-1AS.et",
+          "guid": "1275A1825217F883",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "B790DCF24969DE88",
+            "path": "Prefabs/Weapons/Attachments/Optics/Scopes/1PN93/Optic_1PN93_Base.et",
+            "resource": "{B790DCF24969DE88}Prefabs/Weapons/Attachments/Optics/Scopes/1PN93/Optic_1PN93_Base.et"
+          }
+        },
+        {
+          "addonId": "3B8081D9CAD979D2",
+          "path": "Prefabs/Weapons/Attachments/Optics/Scopes/1PN93/Optic_1PN93_Base.et",
+          "guid": "B790DCF24969DE88",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent",
+            "WCS_NightVision2DPIPSightsComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "966B4E5523D2F166",
+            "path": "Prefabs/Weapons/Attachments/Optics/WeaponOptic_Base.et",
+            "resource": "{966B4E5523D2F166}Prefabs/Weapons/Attachments/Optics/WeaponOptic_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Attachments/Optics/WeaponOptic_Base.et",
+          "guid": "966B4E5523D2F166",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent",
+            "SCR_2DPIPSightsComponent",
+            "SCR_SoundDataComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "3E15C1C882DBB587",
+            "path": "Prefabs/Weapons/Core/WeaponSight_Base.et",
+            "resource": "{3E15C1C882DBB587}Prefabs/Weapons/Core/WeaponSight_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/WeaponSight_Base.et",
+          "guid": "3E15C1C882DBB587",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "BaseSightsComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "2E0E3D7D1DD0FF8F",
+            "path": "Prefabs/Weapons/Core/Attachment_Base.et",
+            "resource": "{2E0E3D7D1DD0FF8F}Prefabs/Weapons/Core/Attachment_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Attachment_Base.et",
+          "guid": "2E0E3D7D1DD0FF8F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent",
+            "SCR_SoundDataComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "B790DCF24969DE88",
+          "path": "Prefabs/Weapons/Attachments/Optics/Scopes/1PN93/Optic_1PN93_Base.et",
+          "resource": "{B790DCF24969DE88}Prefabs/Weapons/Attachments/Optics/Scopes/1PN93/Optic_1PN93_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "3B8081D9CAD979D2"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_rhs_exps",
+      "addonId": "3B8081D9CAD979D2",
+      "kind": "optic",
+      "path": "Prefabs/Weapons/Attachments/Optics/Collimators/EOTech_EXPS3/Optic_EXPS3-1_FDE.et",
+      "guid": "C3FFD957CBBF041D",
+      "resource": "{C3FFD957CBBF041D}Prefabs/Weapons/Attachments/Optics/Collimators/EOTech_EXPS3/Optic_EXPS3-1_FDE.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Independent optical attachment fixture.",
+      "hierarchy": [
+        {
+          "addonId": "3B8081D9CAD979D2",
+          "path": "Prefabs/Weapons/Attachments/Optics/Collimators/EOTech_EXPS3/Optic_EXPS3-1_FDE.et",
+          "guid": "C3FFD957CBBF041D",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "0225C5035CB7F04A",
+            "path": "Prefabs/Weapons/Attachments/Optics/Collimators/EOTech_EXPS3/Optic_EXPS3-1.et",
+            "resource": "{0225C5035CB7F04A}Prefabs/Weapons/Attachments/Optics/Collimators/EOTech_EXPS3/Optic_EXPS3-1.et"
+          }
+        },
+        {
+          "addonId": "3B8081D9CAD979D2",
+          "path": "Prefabs/Weapons/Attachments/Optics/Collimators/EOTech_EXPS3/Optic_EXPS3-1.et",
+          "guid": "0225C5035CB7F04A",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "F88E3BB8720CD954",
+            "path": "Prefabs/Weapons/Attachments/Optics/Collimators/SU231A/Optic_SU231A_Base.et",
+            "resource": "{F88E3BB8720CD954}Prefabs/Weapons/Attachments/Optics/Collimators/SU231A/Optic_SU231A_Base.et"
+          }
+        },
+        {
+          "addonId": "3B8081D9CAD979D2",
+          "path": "Prefabs/Weapons/Attachments/Optics/Collimators/SU231A/Optic_SU231A_Base.et",
+          "guid": "F88E3BB8720CD954",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent",
+            "WCS_CollimatorSightsComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "78689FF321194268",
+            "path": "Prefabs/Weapons/Attachments/Optics/WeaponCollimator_Base.et",
+            "resource": "{78689FF321194268}Prefabs/Weapons/Attachments/Optics/WeaponCollimator_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Attachments/Optics/WeaponCollimator_Base.et",
+          "guid": "78689FF321194268",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent",
+            "SCR_CollimatorSightsComponent",
+            "SCR_CollimatorControllerComponent",
+            "SCR_SoundDataComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "3E15C1C882DBB587",
+            "path": "Prefabs/Weapons/Core/WeaponSight_Base.et",
+            "resource": "{3E15C1C882DBB587}Prefabs/Weapons/Core/WeaponSight_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/WeaponSight_Base.et",
+          "guid": "3E15C1C882DBB587",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "BaseSightsComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "2E0E3D7D1DD0FF8F",
+            "path": "Prefabs/Weapons/Core/Attachment_Base.et",
+            "resource": "{2E0E3D7D1DD0FF8F}Prefabs/Weapons/Core/Attachment_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Attachment_Base.et",
+          "guid": "2E0E3D7D1DD0FF8F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryItemComponent",
+            "SCR_SoundDataComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "0225C5035CB7F04A",
+          "path": "Prefabs/Weapons/Attachments/Optics/Collimators/EOTech_EXPS3/Optic_EXPS3-1.et",
+          "resource": "{0225C5035CB7F04A}Prefabs/Weapons/Attachments/Optics/Collimators/EOTech_EXPS3/Optic_EXPS3-1.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "3B8081D9CAD979D2"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "rhs_mk153",
+      "addonId": "595F2BF2F44836FB",
+      "kind": "weapon",
+      "path": "Prefabs/Weapons/Launchers/MK153/Launcher_MK153mod2.et",
+      "guid": "35022055DCDDE98B",
+      "resource": "{35022055DCDDE98B}Prefabs/Weapons/Launchers/MK153/Launcher_MK153mod2.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Custom MK153 magazine/empty-tube visuals; inspect actual muzzle graph, do not treat spent cosmetic debris as inventory.",
+      "hierarchy": [
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Weapons/Launchers/MK153/Launcher_MK153mod2.et",
+          "guid": "35022055DCDDE98B",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "WeaponComponent",
+            "AttachmentSlotComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "6EB3A5496BAFC8F3",
+            "path": "Prefabs/Weapons/Launchers/MK153/Launcher_MK153mod2_base.et",
+            "resource": "{6EB3A5496BAFC8F3}Prefabs/Weapons/Launchers/MK153/Launcher_MK153mod2_base.et"
+          }
+        },
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Weapons/Launchers/MK153/Launcher_MK153mod2_base.et",
+          "guid": "6EB3A5496BAFC8F3",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "WeaponSoundComponent",
+            "SCR_WeaponAttachmentsStorageComponent",
+            "SCR_WeaponBlastComponent",
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "SightsComponent",
+            "MuzzleComponent",
+            "CaseEjectingEffectComponent",
+            "MuzzleEffectComponent",
+            "SCR_MuzzleEffectComponent",
+            "RHS_MK153AnimationComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [
+            "{27AC9FC7F5E2BEEB}Prefabs/Weapons/Magazines/MK153/Container_MK153_HEDP.et"
+          ],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "9064206CBDE9CD95",
+            "path": "Prefabs/Weapons/Core/Launcher_Base.et",
+            "resource": "{9064206CBDE9CD95}Prefabs/Weapons/Core/Launcher_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Launcher_Base.et",
+          "guid": "9064206CBDE9CD95",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SCR_WeaponAttachmentsStorageComponent",
+            "SCR_WeaponBlastComponent",
+            "WeaponComponent",
+            "AttachmentSlotComponent",
+            "SCR_MuzzleInMagComponent",
+            "MuzzleEffectComponent",
+            "SightsComponent",
+            "WeaponGamepadEffectsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [
+            "MaxAmmo 1"
+          ],
+          "parent": {
+            "guid": "E1F14DB52DBFBC57",
+            "path": "Prefabs/Weapons/Core/Weapon_Base.et",
+            "resource": "{E1F14DB52DBFBC57}Prefabs/Weapons/Core/Weapon_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Weapon_Base.et",
+          "guid": "E1F14DB52DBFBC57",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "SignalsManagerComponent",
+            "WeaponSoundComponent",
+            "SCR_WeaponAttachmentsStorageComponent",
+            "WeaponComponent",
+            "SightsComponent",
+            "WeaponAnimationComponent",
+            "ActionsManagerComponent",
+            "WeaponGamepadEffectsManagerComponent",
+            "NwkPhysicsMovementComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "6EB3A5496BAFC8F3",
+          "path": "Prefabs/Weapons/Launchers/MK153/Launcher_MK153mod2_base.et",
+          "resource": "{6EB3A5496BAFC8F3}Prefabs/Weapons/Launchers/MK153/Launcher_MK153mod2_base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "B05910AE5C2526DD",
+          "path": "Prefabs/Weapons/Attachments/Optics/mbus/mbus_blk_folding_sight_front.et",
+          "resource": "{B05910AE5C2526DD}Prefabs/Weapons/Attachments/Optics/mbus/mbus_blk_folding_sight_front.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "6461605F9A86F10C",
+          "path": "Prefabs/Weapons/Attachments/Optics/mbs/MBS.et",
+          "resource": "{6461605F9A86F10C}Prefabs/Weapons/Attachments/Optics/mbs/MBS.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        },
+        {
+          "guid": "677E8A0792696783",
+          "path": "Prefabs/Weapons/Attachments/Optics/mbus/mbus_blk_folding_sight_rear.et",
+          "resource": "{677E8A0792696783}Prefabs/Weapons/Attachments/Optics/mbus/mbus_blk_folding_sight_rear.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_urgi_mag",
+      "addonId": "65CF7AE8574E06D2",
+      "kind": "magazine",
+      "path": "Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_4AP_1Tracer_M855A1_M856.et",
+      "guid": "1E2783A6429C4521",
+      "resource": "{1E2783A6429C4521}Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_4AP_1Tracer_M855A1_M856.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Authored magazine used by the URGI parent.",
+      "hierarchy": [
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_4AP_1Tracer_M855A1_M856.et",
+          "guid": "1E2783A6429C4521",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [
+            30
+          ],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "796764208DC01152",
+            "path": "Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_Base.et",
+            "resource": "{796764208DC01152}Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_Base.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_Base.et",
+          "guid": "796764208DC01152",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryMagazineComponent",
+            "WCS_MagazineAnimationLifecycleComponent",
+            "WCS_MagazineAnimationComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "A161F3B2FBC9388F",
+            "path": "Prefabs/Weapons/Magazines/556x45_PMAG_Window_30rnd/Magazine_556x45_PMAG_Window_30rnd_Base.et",
+            "resource": "{A161F3B2FBC9388F}Prefabs/Weapons/Magazines/556x45_PMAG_Window_30rnd/Magazine_556x45_PMAG_Window_30rnd_Base.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Magazines/556x45_PMAG_Window_30rnd/Magazine_556x45_PMAG_Window_30rnd_Base.et",
+          "guid": "A161F3B2FBC9388F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [
+            30
+          ],
+          "ammoConfiguration": [
+            "m_iRoundLoadingTime 575",
+            "m_iRoundExtractingTime 400"
+          ],
+          "parent": {
+            "guid": "F9E1A46E3ABA116F",
+            "path": "Prefabs/Weapons/Core/Magazine_Base.et",
+            "resource": "{F9E1A46E3ABA116F}Prefabs/Weapons/Core/Magazine_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Magazine_Base.et",
+          "guid": "F9E1A46E3ABA116F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "AICombatPropertiesComponent",
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent",
+            "SCR_SoundDataComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "796764208DC01152",
+          "path": "Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_Base.et",
+          "resource": "{796764208DC01152}Prefabs/Weapons/Magazines/556x45_PMAG_GEN3_M3_BLK_30rnd/Magazine_556x45_PMAG_GEN3_M3_BLK_30rnd_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "65CF7AE8574E06D2"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_ak12_mag",
+      "addonId": "65CF7AE8574E06D2",
+      "kind": "magazine",
+      "path": "Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_4AP_1Tracer_7N10_7T3.et",
+      "guid": "62DEC638B985B3FE",
+      "resource": "{62DEC638B985B3FE}Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_4AP_1Tracer_7N10_7T3.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Authored AK12 magazine; verify current rounds via native components, not filename.",
+      "hierarchy": [
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_4AP_1Tracer_7N10_7T3.et",
+          "guid": "62DEC638B985B3FE",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [
+            30
+          ],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "DBFD786FDBD7FCF1",
+            "path": "Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_Base.et",
+            "resource": "{DBFD786FDBD7FCF1}Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_Base.et"
+          }
+        },
+        {
+          "addonId": "65CF7AE8574E06D2",
+          "path": "Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_Base.et",
+          "guid": "DBFD786FDBD7FCF1",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [
+            30
+          ],
+          "ammoConfiguration": [
+            "m_iRoundLoadingTime 575",
+            "m_iRoundExtractingTime 400"
+          ],
+          "parent": {
+            "guid": "F9E1A46E3ABA116F",
+            "path": "Prefabs/Weapons/Core/Magazine_Base.et",
+            "resource": "{F9E1A46E3ABA116F}Prefabs/Weapons/Core/Magazine_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Magazine_Base.et",
+          "guid": "F9E1A46E3ABA116F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "AICombatPropertiesComponent",
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent",
+            "SCR_SoundDataComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "DBFD786FDBD7FCF1",
+          "path": "Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_Base.et",
+          "resource": "{DBFD786FDBD7FCF1}Prefabs/Weapons/Magazines/545x39_AK12_30rnd/Magazine_545x39_AK12_30rnd_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "65CF7AE8574E06D2"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "wcs_rhs_m4_mag",
+      "addonId": "65F929DF622BAD50",
+      "kind": "magazine",
+      "path": "Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_4AP_1Tracer_M855A1_M856.et",
+      "guid": "CB0AA6D263C663BC",
+      "resource": "{CB0AA6D263C663BC}Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_4AP_1Tracer_M855A1_M856.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "Authored loaded magazine template in M4 RCO variant.",
+      "hierarchy": [
+        {
+          "addonId": "65F929DF622BAD50",
+          "path": "Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_4AP_1Tracer_M855A1_M856.et",
+          "guid": "CB0AA6D263C663BC",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [
+            30
+          ],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "43D4504C355A3058",
+            "path": "Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_Base.et",
+            "resource": "{43D4504C355A3058}Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_Base.et"
+          }
+        },
+        {
+          "addonId": "65F929DF622BAD50",
+          "path": "Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_Base.et",
+          "guid": "43D4504C355A3058",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent",
+            "WCS_MagazineAnimationLifecycleComponent",
+            "WCS_MagazineAnimationComponent",
+            "ActionsManagerComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [
+            30
+          ],
+          "ammoConfiguration": [
+            "m_iRoundLoadingTime 575",
+            "m_iRoundExtractingTime 400"
+          ],
+          "parent": {
+            "guid": "F9E1A46E3ABA116F",
+            "path": "Prefabs/Weapons/Core/Magazine_Base.et",
+            "resource": "{F9E1A46E3ABA116F}Prefabs/Weapons/Core/Magazine_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Magazine_Base.et",
+          "guid": "F9E1A46E3ABA116F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "AICombatPropertiesComponent",
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent",
+            "SCR_SoundDataComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "43D4504C355A3058",
+          "path": "Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_Base.et",
+          "resource": "{43D4504C355A3058}Prefabs/Weapons/Magazines/556x45_RHS_PMAG_Windowed_FDE_30rnd/Magazine_556x45_PMAG_Windowed_FDE_30rnd_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "65F929DF622BAD50"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    },
+    {
+      "id": "rhs_m995_mag",
+      "addonId": "595F2BF2F44836FB",
+      "kind": "magazine",
+      "path": "Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M995.et",
+      "guid": "32FEAE3A26BBF05D",
+      "resource": "{32FEAE3A26BBF05D}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M995.et",
+      "archive": "data.pak",
+      "rdbVerified": true,
+      "nativeStatus": "not_executed_by_research_agent",
+      "note": "RHS MARSOC pouch ammunition.",
+      "hierarchy": [
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_M995.et",
+          "guid": "32FEAE3A26BBF05D",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [
+            30
+          ],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "11B9CC1FB4AEE740",
+            "path": "Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_Base.et",
+            "resource": "{11B9CC1FB4AEE740}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_Base.et"
+          }
+        },
+        {
+          "addonId": "595F2BF2F44836FB",
+          "path": "Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_Base.et",
+          "guid": "11B9CC1FB4AEE740",
+          "alsoProvidedByDeclaredDependencies": [
+            "58D0FB3206B6F859"
+          ],
+          "componentClasses": [
+            "InventoryMagazineComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": {
+            "guid": "F9E1A46E3ABA116F",
+            "path": "Prefabs/Weapons/Core/Magazine_Base.et",
+            "resource": "{F9E1A46E3ABA116F}Prefabs/Weapons/Core/Magazine_Base.et"
+          }
+        },
+        {
+          "addonId": "58D0FB3206B6F859",
+          "path": "Prefabs/Weapons/Core/Magazine_Base.et",
+          "guid": "F9E1A46E3ABA116F",
+          "alsoProvidedByDeclaredDependencies": [],
+          "componentClasses": [
+            "AICombatPropertiesComponent",
+            "InventoryMagazineComponent",
+            "SCR_MagazineComponent",
+            "SCR_SoundDataComponent",
+            "ActionsManagerComponent",
+            "RplComponent"
+          ],
+          "magazineTemplates": [],
+          "ammoMappingSlots": [],
+          "ammoConfiguration": [],
+          "parent": null
+        }
+      ],
+      "directReferences": [
+        {
+          "guid": "11B9CC1FB4AEE740",
+          "path": "Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_Base.et",
+          "resource": "{11B9CC1FB4AEE740}Prefabs/Weapons/Magazines/Magazine_556x45_STANAG_30rnd_Base.et",
+          "rdbVerified": true,
+          "providerAddonIds": [
+            "595F2BF2F44836FB",
+            "58D0FB3206B6F859"
+          ]
+        }
+      ],
+      "loadedAmmunitionStatus": "Authoring only: MagazineTemplate and AmmoMapping slot counts are recorded where present. Current round count, chamber occupancy and selected muzzle require native capture; none are asserted by filename or this offline inspection."
+    }
+  ],
+  "scriptObservations": [
+    {
+      "addonId": "595F2BF2F44836FB",
+      "path": "Scripts/Game/Inventory/RHS_M_InventoryStorageManagerComponent.c",
+      "archive": "data.pak",
+      "sha256": "66a0cd430514a2ce39d4dec990ec2d38115a881e11778c38f3e8182d7145b5d1",
+      "observation": "Overrides SCR_InventoryStorageManagerComponent.InsertItem and routes weapon-proxy, equipment-attachment and deposit purposes, explicit target slots and linked storage. Restoration must use the actual owning storage/slot and respect insertion failures; a generic bag insertion is not equivalent.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "595F2BF2F44836FB",
+      "path": "Scripts/Game/InventorySystem/RHS_ClothNodeStorageComponent.c",
+      "archive": "data.pak",
+      "sha256": "206d08e197b93b112e0c48adabcecbac0a311f38c2eaa3b0dea354eabc212dba",
+      "observation": "Clothing/pouches use LoadoutAreaType, compatible slot names and enabled slots. Added/removed callbacks and manager-change callbacks rebuild attachment state. Restore parent clothing before its pouch children; do not identify every nested storage as an ordinary deposit bag.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "595F2BF2F44836FB",
+      "path": "Scripts/Game/Components/Gadgets/RHS_EquipmentStorageComponent.c",
+      "archive": "data.pak",
+      "sha256": "5e5a9c381d28b265de42fcd3d6a5f446311100e55c0673ccfc405f5fa3d21387",
+      "observation": "Validates attached equipment and refreshes visual state immediately plus a deferred callqueue refresh. Native acceptance should wait for graph/visual callbacks to settle rather than comparing during the same insertion frame.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "595F2BF2F44836FB",
+      "path": "Scripts/Game/Components/Gadgets/RHS_WeaponHolsterComponent.c",
+      "archive": "data.pak",
+      "sha256": "259b6e77e4127bcb2ed9986602f2fa415aa4ad2de72177708da7594de9c7f707",
+      "observation": "Creates a cosmetic GenericEntity and applies the real weapon visual object, rather than spawning a weapon prefab. This visual child must not be counted as a second inventory weapon. Original weapon-slot and drawn/stowed events drive refreshes.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "6AAEEB19367529A1",
+      "path": "Scripts/Game/Components/WCS_Clothing_HolsterStorageComponent.c",
+      "archive": "data.pak",
+      "sha256": "da7d4d689009a4c43b5d6e5cdd7f504f10b6c8f617a2e46564243ac0c87d78f7",
+      "observation": "Cosmetic holster storage explicitly returns false for CanStoreItem, CanStoreResource and CanReplaceItem. It is not a place into which persistence should insert the handgun; persist the real character weapon-slot item.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "6AAEEB19367529A1",
+      "path": "Scripts/Game/InventorySystem/WCS_RHS_ClothNodeStorageComponent.c",
+      "archive": "data.pak",
+      "sha256": "0fc24cb9eecb3e5d708b6f4f78f01fd6054d08da72c4d2c9ede9e1fca3b23d07",
+      "observation": "Subclass changes clothing replacement behavior for slot compatibility. A failed replacement must remain a failure; silently relocating an item would lose the authored nested loadout structure.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "595F2BF2F44836FB",
+      "path": "Scripts/Game/Components/Weapons/MK153/RHS_MK153EmptyTube.c",
+      "archive": "data.pak",
+      "sha256": "aca0eefe6c0b2cbac9544d007e1249f75ca3c043a0b00856bd22e5840636636a",
+      "observation": "Spent tube is spawned as small debris. Preserve real launcher/magazine state, not every visual child/debris object.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "595F2BF2F44836FB",
+      "path": "Scripts/Game/Components/Weapons/MK153/RHS_MK153MagazineAnimationComponent.c",
+      "archive": "data.pak",
+      "sha256": "52a75df382b23e617af918fa43013ab8ea7cd1cb3e00f2425acda160ed66d17b",
+      "observation": "Custom magazine-animation component references Container_MK153_empty; ready launcher uses a separate spotting muzzle and rocket magazine configuration. Native capture should enumerate each actual BaseMuzzleComponent.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "65F929DF622BAD50",
+      "path": "Scripts/Game/UserActions/Inspection/WCS_FoldWeaponPartAction.c",
+      "archive": "data.pak",
+      "sha256": "618241128593b186e1038fbc774c73599b62226fd010f5eabc2177331801e485",
+      "observation": "Folding action persists its own normalized position through OnSaveActionData/OnLoadActionData and OnRplSave/OnRplLoad; signal application can be deferred. Existing generic equipment DTO records inventory/ammo/fuel, not these custom action blobs, so folding-state preservation is not established.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "3B8081D9CAD979D2",
+      "path": "Scripts/Game/Weapon/Sights/WCS_2DSightNightVisionComponent.c",
+      "archive": "data.pak",
+      "sha256": "f87cc7ea3bdd067df91001fb861182aff0915622521db829a0e4dd2895fc5103",
+      "observation": "Subclass manages night-vision/thermal effect ownership, worn-NVG changes and activation/deactivation. Restoring the optic item does not prove restoration of its active optical mode or NVG/thermal presentation.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "3B8081D9CAD979D2",
+      "path": "Scripts/Game/Weapon/Sights/WCS_2DSightsComponentV2.c",
+      "archive": "data.pak",
+      "sha256": "b5a2c1a3ff964404032b409cd761706001395c278350a1f924d8edb7b38749f1",
+      "observation": "Local controlled-character changes/destruction and deletion deactivate night vision. Native tests should include equipping/un-equipping a restored optic, not only prefab equality.",
+      "implementationCopied": false
+    },
+    {
+      "addonId": "68F006D910E7546F",
+      "path": "Scripts/Game/Components/Weapon/WCS_MagazineAnimationComponent.c",
+      "sha256": "decb1d0bedcb92ca54a92fc056f022c782318954c7d8557de6247fc8fb22b5af",
+      "status": "inspected_read_only",
+      "observation": "Reads BaseMagazineComponent.GetAmmoCount to update a depletion animation variable. No second authoritative magazine/chamber counter was found in this component."
+    },
+    {
+      "addonId": "68F006D910E7546F",
+      "path": "Scripts/Game/Components/Weapon/WCS_MagazineAnimationLifecycleComponent.c",
+      "sha256": "5625541ab6f2b663eca3bdb561109788ec09cf40ba585eff34fce160432617ad",
+      "status": "inspected_read_only",
+      "observation": "Manages animation activation according to magazine and weapon parent-slot changes. Inventory callbacks and default-loadout initialization must finish before visual checks."
+    },
+    {
+      "addonId": "68F006D910E7546F",
+      "path": "Scripts/Game/Components/Weapon/WCS_MagazineVisualComponent.c",
+      "sha256": "672a7affdff5fb88b15cd5fef4a3eb15b64d98bb1b4806e439e0be59bf0ec733",
+      "status": "inspected_read_only",
+      "observation": "Reads native magazine count, updates projectile meshes, observes OnAmmoCountChanged and parent-slot changes. Includes a held-magazine refresh because native SetAmmoCount during loose-magazine repacking does not raise that event. This visual component does not replace authoritative native ammunition storage."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "caseId": "rhs_marsoc_rifleman",
+      "kind": "character",
+      "requireAmmo": true,
+      "rounds": 7,
+      "note": "Use a friendly isolated first test, snapshot original full graph, reduce one actual magazine and chamber state, save, restart and compare. Number7 is a chosen test mutation, not a claimed prefab default."
+    },
+    {
+      "priority": 2,
+      "caseId": "wcs_civilian",
+      "kind": "character",
+      "requireAmmo": false,
+      "note": "Tests WCS clothing without hostile AI. Actual inherited/default loot must be measured after spawn and inventory initialization."
+    },
+    {
+      "priority": 3,
+      "caseId": "wcs_urgi",
+      "kind": "weapon_on_existing_friendly_character",
+      "requireAmmo": true,
+      "rounds": 11,
+      "note": "Install into a verified character weapon slot via native APIs. Check the EXPS3/G33 attachment graph and partially used PMAG."
+    },
+    {
+      "priority": 4,
+      "caseId": "wcs_rhs_m4_m203",
+      "kind": "weapon_on_existing_friendly_character",
+      "requireAmmo": true,
+      "note": "Check rifle magazine and underbarrel grenade muzzle separately; capture attachment graph and each muzzle state."
+    },
+    {
+      "priority": 5,
+      "caseId": "rhs_rf_rifleman",
+      "kind": "character",
+      "requireAmmo": true,
+      "note": "Run alone or in a separate isolated test world; do not let OPFOR combat change captured inventory unexpectedly."
+    },
+    {
+      "priority": 6,
+      "caseId": "wcs_rhs_vest_filbe",
+      "kind": "wearable_on_existing_friendly_character",
+      "requireAmmo": false,
+      "note": "Include removable nested pouches and stored magazines; compare storage-owner ancestry and concrete slot IDs."
+    }
+  ],
+  "externalReferences": [
+    {
+      "url": "https://reforger.armaplatform.com/workshop/68F006D910E7546F",
+      "title": "WCS_Weapon_Scripts",
+      "versionObserved": "9.0.3",
+      "gameVersionDeclared": "1.9.0.37",
+      "sizeDisplayed": "758.63 KB",
+      "modifiedDisplayed": "13.11.2026"
+    },
+    {
+      "url": "https://reforger.armaplatform.com/workshop/1337C0DE5DABBEEF",
+      "title": "RHS - Content Pack 01",
+      "versionObserved": "0.17.5281",
+      "gameVersionDeclared": "1.9.0.37",
+      "sizeDisplayed": "5.91 GB",
+      "modifiedDisplayed": "05.11.2026"
+    }
+  ],
+  "assetOnlyPacks": [
+    {
+      "addonId": "615806DC6C57AF02",
+      "entityPrefabs": 0,
+      "scripts": 0,
+      "meaning": "Models, animations, materials and textures used by WCS_Weapons; this package is not a faction-character catalog.",
+      "samples": [
+        {
+          "path": "Assets/Weapons/Magazines/1036x77/Magazine_7rnd_M200_Empty.xob",
+          "guid": "CF38D0DC66B69785",
+          "archive": "data.pak"
+        },
+        {
+          "path": "Assets/Weapons/Magazines/1036x77/Magazine_7rnd_M200_Full.xob",
+          "guid": "A3CAB8D164A29E63",
+          "archive": "data.pak"
+        }
+      ]
+    },
+    {
+      "addonId": "615818DA7C0343FD",
+      "entityPrefabs": 0,
+      "scripts": 0,
+      "meaning": "Models, animations, materials and textures used by WCS_Weapons; this package is not a faction-character catalog.",
+      "samples": [
+        {
+          "path": "Assets/Weapons/Magazines/9A91/Magazine_20rnd_9A91.xob",
+          "guid": "BE12005432C0B02B",
+          "archive": "data.pak"
+        },
+        {
+          "path": "Assets/Weapons/Magazines/AK12/Magazine_30rnd_AK12.xob",
+          "guid": "B3F1F3EB5FF00C99",
+          "archive": "data.pak"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No native spawn/capture/restore was run by this research task. Resource presence does not establish dependency completeness or runtime behavior.",
+    "Dependency presence refreshed after official installation of RHS Content Pack01, WCS Weapon Scripts and WCS M2A2. All third-party dependencies listed in this research document are now present. Native results and their narrower scope are recorded separately in MOD_PERSISTENCE_UPDATE_2026-11-15_RU.md.",
+    "WCS_NATO/RU contain no .et entities in the inspected PAK; do not manufacture character or weapon GUIDs for those asset packs.",
+    "Custom fold/optic/laser/bipod settings are outside generic inventory+ammo DTO evidence; whole-mod state fidelity is not claimed.",
+    "Authored AmmoMapping length is nominal configuration, not proof of loaded ammunition or chamber state after spawn."
+  ],
+  "wcsOnlyFixture": {
+    "kind": "character_with_weapon_replacement",
+    "prefab": "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et",
+    "weaponPrefab": "{9DBD06E8BB867A19}Prefabs/Weapons/Rifles/M4A1_URGI/Rifle_M4A1_URGI.et",
+    "requiredAddonId": "65CF7AE8574E06D2",
+    "rdbVerified": true,
+    "status": "native_fixture_owned_by_root_and_api_agent",
+    "note": "WCS_Weapons, WCS_NATO and WCS_RU contain no ready character prefabs. Equip the exact WCS weapon on this friendly vanilla character through native inventory APIs after its default loadout initializes; do not infer a nonexistent WCS soldier GUID."
+  },
+  "reflectionReferences": [
+    {
+      "url": "https://community.bistudio.com/wikidata/external-data/arma-reforger/EnfusionScriptAPIPublic/interfaceScriptModule.html",
+      "supports": "ScriptModule.Call(instance, method, async, out returnValue, up to nine parameters); synchronous calls return method output and a separate invocation success flag."
+    },
+    {
+      "url": "https://community.bistudio.com/wikidata/external-data/arma-reforger/EnfusionScriptAPIPublic/interfaceTypeName.html",
+      "supports": "GetVariableCount/GetVariableName/GetVariableValue enable read-only inspection of a Managed object without a compile-time mod type."
+    }
+  ],
+  "dependencyInventoryCheckedAt": "2026-11-15T03:08:48.899Z",
+  "nativeVerificationReport": "MOD_PERSISTENCE_UPDATE_2026-11-15_RU.md"
+}

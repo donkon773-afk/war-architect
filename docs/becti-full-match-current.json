@@ -1,0 +1,18 @@
+{
+  "createdAt": "2026-10-28T17:21:56.919Z",
+  "sourceOperation": "d350be1b-2437-4682-b812-b0baeb5a0145",
+  "campaignKey": "56f04792-48e0-4d29-b24c-482697d47b91",
+  "title": "BECTI Model Match 2026-10-28",
+  "world": "Takistan",
+  "modelTiers": {
+    "strategic": "gpt-6-luna (OpenAI API)",
+    "tactical": "gemini-3.8-flash-low (Antigravity)"
+  },
+  "mods": 94,
+  "persistence": true,
+  "pbo": "H:\\SteamLibrary\\steamapps\\common\\Arma 3\\MPMissions\\WarArchitect_BECTI_Takistan_1cc7d8ad5ac3_Run_81abe06a63e941dab0bc64cad869f9b1.Takistan.pbo",
+  "pboSha256": "67046633C171DB560F4BC9792AF80CC8706DA76803920D77AF69B56C07417DF7",
+  "sourceVerified": true,
+  "installationVerified": true,
+  "warningCount": 0
+}

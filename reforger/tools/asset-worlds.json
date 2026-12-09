@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-11-15",
+  "nativeWorldLoadStatus": "awaiting-root-native-check",
+  "controllerClass": "AW_CampaignController",
+  "controllerName": "AW2038_Manager",
+  "controllerFields": {"mapId": "string", "campaignEnabled": "bool"},
+  "baseSystemsConfig": "{8DDC2A311929D52F}Configs/Systems/GameMasterSystems.conf",
+  "maps": {
+    "everon": {
+      "addon": "addon",
+      "mission": "{AAF0382038100001}Missions/AW2038/AW_Everon.conf",
+      "world": "{AAF0382038200001}Worlds/FracturedFrontier/AW_Everon.ent",
+      "parent": "{BEF094A5F7F3211B}worlds/GameMaster/GM_Eden.ent",
+      "base": {"name": "Lamentin", "position": [1288.6, 37.46, 6022.37]},
+      "operations": [
+        {"name": "Villeneuf", "position": [2851.24, 86.67, 6345.23]},
+        {"name": "LeMoule", "position": [2660.47, 94.37, 5392.98]}
+      ],
+      "positionSource": "Installed BI worlds.pak: worlds/GameMaster/GM_Eden.ent, named root slot coordinates decoded from EBIN"
+    },
+    "arland": {
+      "addon": "addon",
+      "mission": "{AAF0382038100002}Missions/AW2038/AW_Arland.conf",
+      "world": "{AAF0382038200002}Worlds/FracturedFrontier/AW_Arland.ent",
+      "parent": "{77C41EA429B6AC35}worlds/GameMaster/GM_Arland.ent",
+      "base": {"name": "Slots_Harbor", "position": [1165.73, 1.13, 3322.01]},
+      "operations": [
+        {"name": "Slots_Airfield_Farm", "position": [2094.17, 53.8, 2940.27]},
+        {"name": "Slots_FiringRange", "position": [1214.72, 12.9, 1903.34]}
+      ],
+      "positionSource": "Installed BI worlds.pak: worlds/GameMaster/GM_Arland.ent, named root slot coordinates decoded from EBIN"
+    },
+    "kolguyev": {
+      "addon": "addon",
+      "mission": "{AAF0382038100003}Missions/AW2038/AW_Kolguyev.conf",
+      "world": "{AAF0382038200003}Worlds/FracturedFrontier/AW_Kolguyev.ent",
+      "parent": "{6228BD33933C8F81}worlds/GameMaster/GM_Cain.ent",
+      "base": {"name": "HQ_W", "position": [3661.57, 1.81, 7931.24]},
+      "operations": [
+        {"name": "Airfield_Tasks", "position": [2639.04, 24.22, 5419.94]},
+        {"name": "HQ_SW", "position": [4365.18, 55.19, 3220.19]}
+      ],
+      "positionSource": "Installed BI worlds001.pak: CTI_Campaign_Cain.ent HQ_W/HQ_SW roots; Coop_CombatOps_Cain.ent Airfield_Tasks world anchor"
+    },
+    "takistan": {
+      "addon": "takistan",
+      "mission": "{AAF0382038100004}Missions/AW2038/AW_Takistan.conf",
+      "world": "{AAF0382038200004}Worlds/FracturedFrontier/AW_Takistan.ent",
+      "parent": "{2D2F7B2E134D0C48}worlds/Takistan_Gamemaster/Takistan_Gamemaster.ent",
+      "base": {"name": "Chinari", "position": [1345.849, 424.782, 7780.194]},
+      "operations": [
+        {"name": "Mulladost", "position": [2029.35, 301.886, 7710.268]},
+        {"name": "Gospandi", "position": [3720.253, 180.72, 8559.773]}
+      ],
+      "positionSource": "Installed Takistan data.pak: worlds/Takistan/Takistan_Layers/Locations.layer plaintext named locations"
+    }
+  },
+  "placementContract": "Coordinates are authored zone anchors, not empty spawn guarantees. The authoritative runtime must project to terrain and find a collision-safe dry placement nearby. No random radius may cross water or steep/blocked terrain. Scene controller origin is unrelated to spawn position.",
+  "resourceContract": "AAF0382038-prefixed mission/world GUIDs are newly assigned resources owned by this project, not alleged external game GUIDs. Parent world and systems GUIDs were checked against installed RDB and actual MissionHeader content.",
+  "externalReferences": [
+    "https://community.bistudio.com/wiki/Arma_Reforger%3AScenario_Framework_Setup_Tutorial",
+    "https://community.bistudio.com/wiki/Arma_Reforger%3AWorld_Editor",
+    "https://github.com/BohemiaInteractive/Arma-Reforger-Samples",
+    "https://reforger.armaplatform.com/workshop/615EEBD9BDFEEE9B-Takistan"
+  ]
+}

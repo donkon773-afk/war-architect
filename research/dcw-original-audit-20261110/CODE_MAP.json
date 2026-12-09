@@ -1,0 +1,6279 @@
+{
+  "scope": "Lexical references to DCW_fnc symbols, including quoted actions; not a runtime or fully resolved dynamic call graph.",
+  "registeredCount": 146,
+  "definitions": {
+    "dcw_fnc_actioncamp": [
+      {
+        "symbol": "DCW_fnc_actionCamp",
+        "path": "DCW/functions/behavior/fn_actionCamp.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_addcivilianaction": [
+      {
+        "symbol": "DCW_fnc_addCivilianAction",
+        "path": "DCW/functions/behavior/fn_addCivilianAction.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_addtorch": [
+      {
+        "symbol": "DCW_fnc_addTorch",
+        "path": "DCW/functions/behavior/fn_addTorch.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_badguyloadout": [
+      {
+        "symbol": "DCW_fnc_badGuyLoadout",
+        "path": "DCW/functions/behavior/fn_badGuyLoadout.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_camp": [
+      {
+        "symbol": "DCW_fnc_camp",
+        "path": "DCW/functions/behavior/fn_camp.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_localchief": [
+      {
+        "symbol": "DCW_fnc_localChief",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_medic": [
+      {
+        "symbol": "DCW_fnc_medic",
+        "path": "DCW/functions/behavior/fn_medic.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_mortarbombing": [
+      {
+        "symbol": "DCW_fnc_mortarbombing",
+        "path": "DCW/functions/behavior/fn_mortarbombing.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_addactionfunctions": [
+      {
+        "symbol": "DCW_fnc_addActionFunctions",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_randomanimation": [
+      {
+        "symbol": "DCW_fnc_randomAnimation",
+        "path": "DCW/functions/behavior/fn_randomAnimation.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_shout": [
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/behavior/fn_shout.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_surrender": [
+      {
+        "symbol": "DCW_fnc_surrender",
+        "path": "DCW/functions/behavior/fn_surrender.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_updaterep": [
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_updateRep.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_camfollow": [
+      {
+        "symbol": "DCW_fnc_CamFollow",
+        "path": "DCW/functions/cutscene/fn_camFollow.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_compoundsecuredcutscene": [
+      {
+        "symbol": "DCW_fnc_CompoundSecuredCutScene",
+        "path": "DCW/functions/cutscene/fn_compoundSecuredCutScene.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_factionclasses": [
+      {
+        "symbol": "DCW_fnc_factionClasses",
+        "path": "DCW/functions/System/fn_FactionClasses.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_factiongetunits": [
+      {
+        "symbol": "DCW_fnc_factionGetUnits",
+        "path": "DCW/functions/System/fn_FactionGetUnits.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_factionlist": [
+      {
+        "symbol": "DCW_fnc_factionList",
+        "path": "DCW/functions/System/fn_FactionList.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_factiongetsupportunits": [
+      {
+        "symbol": "DCW_fnc_factionGetSupportUnits",
+        "path": "DCW/functions/System/fn_FactionGetSupportUnits.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getconfigvehicles": [
+      {
+        "symbol": "DCW_fnc_getConfigVehicles",
+        "path": "DCW/functions/System/fn_GetConfigVehicles.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getcompoundstatelabel": [
+      {
+        "symbol": "DCW_fnc_getCompoundStateLabel",
+        "path": "DCW/functions/System/fn_GetCompoundStateLabel.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getclusters": [
+      {
+        "symbol": "DCW_fnc_getClusters",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_isinmarker": [
+      {
+        "symbol": "DCW_fnc_isInMarker",
+        "path": "DCW/functions/System/fn_IsInMarker.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_findbuildings": [
+      {
+        "symbol": "DCW_fnc_findBuildings",
+        "path": "DCW/functions/System/fn_FindBuildings.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_addmarker": [
+      {
+        "symbol": "DCW_fnc_addMarker",
+        "path": "DCW/functions/System/fn_AddMarker.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_deletemarker": [
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/System/fn_DeleteMarker.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_findnearestmarker": [
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/System/fn_FindNearestMarker.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_cacheput": [
+      {
+        "symbol": "DCW_fnc_cachePut",
+        "path": "DCW/functions/System/fn_CachePut.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_showindicator": [
+      {
+        "symbol": "DCW_fnc_showIndicator",
+        "path": "DCW/functions/System/fn_ShowIndicator.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_talk": [
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Talk.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getvisibility": [
+      {
+        "symbol": "DCW_fnc_getVisibility",
+        "path": "DCW/functions/System/fn_GetVisibility.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_undercover": [
+      {
+        "symbol": "DCW_fnc_undercover",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_setcompoundstate": [
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/System/fn_setCompoundState.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_setcompoundsupport": [
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/System/fn_setCompoundSupport.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_surrendersystem": [
+      {
+        "symbol": "DCW_fnc_surrenderSystem",
+        "path": "DCW/functions/System/fn_SurrenderSystem.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_captured": [
+      {
+        "symbol": "DCW_fnc_captured",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getmarkerbyid": [
+      {
+        "symbol": "DCW_fnc_getMarkerById",
+        "path": "DCW/functions/System/fn_GetMarkerById.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_refreshmarkerstats": [
+      {
+        "symbol": "DCW_fnc_refreshMarkerStats",
+        "path": "DCW/functions/System/fn_RefreshMarkerStats.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_teleport": [
+      {
+        "symbol": "DCW_fnc_teleport",
+        "path": "DCW/functions/System/fn_Teleport.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_addaction": [
+      {
+        "symbol": "DCW_fnc_addAction",
+        "path": "DCW/functions/System/fn_AddAction.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_removeaction": [
+      {
+        "symbol": "DCW_fnc_removeAction",
+        "path": "DCW/functions/System/fn_RemoveAction.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_allplayers": [
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/System/fn_AllPlayers.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_fillclusters": [
+      {
+        "symbol": "DCW_fnc_fillClusters",
+        "path": "DCW/functions/System/fn_FillClusters.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_conversation": [
+      {
+        "symbol": "DCW_fnc_conversation",
+        "path": "DCW/functions/System/fn_Conversation.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_showsubtitle": [
+      {
+        "symbol": "DCW_fnc_showSubtitle",
+        "path": "DCW/functions/System/fn_showSubtitle.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_hidesubtitle": [
+      {
+        "symbol": "DCW_fnc_hideSubtitle",
+        "path": "DCW/functions/System/fn_hideSubtitle.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_respawn": [
+      {
+        "symbol": "DCW_fnc_respawn",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_respawndialog": [
+      {
+        "symbol": "DCW_fnc_respawnDialog",
+        "path": "DCW/functions/Spawn/fn_RespawnDialog.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnunits": [
+      {
+        "symbol": "DCW_fnc_spawnUnits",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnasenemy": [
+      {
+        "symbol": "DCW_fnc_spawnAsEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnAsEnemy.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnchaser": [
+      {
+        "symbol": "DCW_fnc_spawnchaser",
+        "path": "DCW/functions/Spawn/fn_SpawnChaser.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnoutpost": [
+      {
+        "symbol": "DCW_fnc_spawnoutpost",
+        "path": "DCW/functions/Spawn/fn_SpawnOutpost.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnmeetingpoint": [
+      {
+        "symbol": "DCW_fnc_spawnMeetingPoint",
+        "path": "DCW/functions/Spawn/fn_SpawnMeetingPoint.Sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawncivil": [
+      {
+        "symbol": "DCW_fnc_spawnCivil",
+        "path": "DCW/functions/Spawn/fn_SpawnCivil.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnenemy": [
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnEnemy.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnaircraft": [
+      {
+        "symbol": "DCW_fnc_spawnAircraft",
+        "path": "DCW/functions/Spawn/fn_SpawnAircraft.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnfriendlyoutpost": [
+      {
+        "symbol": "DCW_fnc_spawnFriendlyOutpost",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendlyOutpost.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnmortar": [
+      {
+        "symbol": "DCW_fnc_spawnMortar",
+        "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawncars": [
+      {
+        "symbol": "DCW_fnc_spawnCars",
+        "path": "DCW/functions/Spawn/fn_SpawnCars.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnmainobjective": [
+      {
+        "symbol": "DCW_fnc_spawnMainObjective",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnsecondaryobjective": [
+      {
+        "symbol": "DCW_fnc_spawnSecondaryObjective",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnconvoy": [
+      {
+        "symbol": "DCW_fnc_spawnConvoy",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnposition": [
+      {
+        "symbol": "DCW_fnc_spawnPosition",
+        "path": "DCW/functions/Spawn/fn_SpawnPosition.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawncrashsite": [
+      {
+        "symbol": "DCW_fnc_spawnCrashSite",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawndefendtask": [
+      {
+        "symbol": "DCW_fnc_spawnDefendTask",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnied": [
+      {
+        "symbol": "DCW_fnc_spawnIED",
+        "path": "DCW/functions/Spawn/fn_SpawnIED.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnfriendly": [
+      {
+        "symbol": "DCW_fnc_spawnFriendly",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendly.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawncrate": [
+      {
+        "symbol": "DCW_fnc_spawncrate",
+        "path": "DCW/functions/Spawn/fn_SpawnCrate.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnhumanitaryoutpost": [
+      {
+        "symbol": "DCW_fnc_spawnhumanitaryoutpost",
+        "path": "DCW/functions/Spawn/fn_SpawnHumanitaryOutpost.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnobjects": [
+      {
+        "symbol": "DCW_fnc_SpawnObjects",
+        "path": "DCW/functions/Spawn/fn_SpawnObjects.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnhumanitar": [
+      {
+        "symbol": "DCW_fnc_spawnhumanitar",
+        "path": "DCW/functions/Spawn/fn_SpawnHumanitar.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnsnipers": [
+      {
+        "symbol": "DCW_fnc_spawnSnipers",
+        "path": "DCW/functions/Spawn/fn_SpawnSnipers.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnsheep": [
+      {
+        "symbol": "DCW_fnc_spawnSheep",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnrandomenemies": [
+      {
+        "symbol": "DCW_fnc_spawnRandomEnemies",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnrandomcivilian": [
+      {
+        "symbol": "DCW_fnc_spawnRandomCivilian",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCivilian.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnrandomcar": [
+      {
+        "symbol": "DCW_fnc_spawnRandomCar",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnchopper": [
+      {
+        "symbol": "DCW_fnc_spawnChopper",
+        "path": "DCW/functions/Spawn/fn_SpawnChopper.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnloop": [
+      {
+        "symbol": "DCW_fnc_spawnLoop",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawntank": [
+      {
+        "symbol": "DCW_fnc_SpawnTank",
+        "path": "DCW/functions/Spawn/fn_SpawnTank.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_enemycompoundpatrol": [
+      {
+        "symbol": "DCW_fnc_enemyCompoundPatrol",
+        "path": "DCW/functions/Patrol/fn_enemyCompoundPatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_civiliancompoundpatrol": [
+      {
+        "symbol": "DCW_fnc_civilianCompoundPatrol",
+        "path": "DCW/functions/Patrol/fn_CivilianCompoundPatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_simplepatrol": [
+      {
+        "symbol": "DCW_fnc_simplePatrol",
+        "path": "DCW/functions/Patrol/fn_SimplePatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_largepatrol": [
+      {
+        "symbol": "DCW_fnc_largePatrol",
+        "path": "DCW/functions/Patrol/fn_largepatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_chase": [
+      {
+        "symbol": "DCW_fnc_chase",
+        "path": "DCW/functions/Patrol/fn_Chase.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_aircraftpatrol": [
+      {
+        "symbol": "DCW_fnc_aircraftPatrol",
+        "path": "DCW/functions/Patrol/fn_AircraftPatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_carpatrol": [
+      {
+        "symbol": "DCW_fnc_carPatrol",
+        "path": "DCW/functions/Patrol/fn_CarPatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_officerpatrol": [
+      {
+        "symbol": "DCW_fnc_officerPatrol",
+        "path": "DCW/functions/Patrol/fn_officerPatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_civilianpatrol": [
+      {
+        "symbol": "DCW_fnc_civilianPatrol",
+        "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_gotomeeting": [
+      {
+        "symbol": "DCW_fnc_gotomeeting",
+        "path": "DCW/functions/Patrol/fn_GoToMeeting.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_chopperpatrol": [
+      {
+        "symbol": "DCW_fnc_chopperpatrol",
+        "path": "DCW/functions/Patrol/fn_ChopperPatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_humanitarpatrol": [
+      {
+        "symbol": "DCW_fnc_humanitarPatrol",
+        "path": "DCW/functions/Patrol/fn_humanitarPatrol.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_patroldistributetohc": [
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/Patrol/fn_patrolDistributeToHC.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getintel": [
+      {
+        "symbol": "DCW_fnc_getIntel",
+        "path": "DCW/functions/Objective/fn_GetIntel.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_cache": [
+      {
+        "symbol": "DCW_fnc_cache",
+        "path": "DCW/functions/Objective/fn_Cache.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_hostage": [
+      {
+        "symbol": "DCW_fnc_hostage",
+        "path": "DCW/functions/Objective/fn_Hostage.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_success": [
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Objective/fn_Success.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_failed": [
+      {
+        "symbol": "DCW_fnc_failed",
+        "path": "DCW/functions/Objective/fn_Failed.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_createtask": [
+      {
+        "symbol": "DCW_fnc_createtask",
+        "path": "DCW/functions/Objective/fn_CreateTask.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_mainobjectiveintel": [
+      {
+        "symbol": "DCW_fnc_mainObjectiveIntel",
+        "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_compoundsecured": [
+      {
+        "symbol": "DCW_fnc_compoundSecured",
+        "path": "DCW/functions/Objective/fn_CompoundSecured.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_handlefirednear": [
+      {
+        "symbol": "DCW_fnc_HandleFiredNear",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_handledamaged": [
+      {
+        "symbol": "DCW_fnc_HandleDamaged",
+        "path": "DCW/functions/Handler/fn_HandleDamaged.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_handlekill": [
+      {
+        "symbol": "DCW_fnc_HandleKill",
+        "path": "DCW/functions/Handler/fn_Handlekill.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_handleattacked": [
+      {
+        "symbol": "DCW_fnc_HandleAttacked",
+        "path": "DCW/functions/Handler/fn_HandleAttacked.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_supportinit": [
+      {
+        "symbol": "DCW_fnc_SupportInit",
+        "path": "DCW/functions/Supportui/fn_SupportInit.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_addsupportui": [
+      {
+        "symbol": "DCW_fnc_addSupportUi",
+        "path": "DCW/functions/Supportui/fn_AddSupportUi.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_updatescore": [
+      {
+        "symbol": "DCW_fnc_UpdateScore",
+        "path": "DCW/functions/Supportui/fn_UpdateScore.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_afford": [
+      {
+        "symbol": "DCW_fnc_Afford",
+        "path": "DCW/functions/Supportui/fn_Afford.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_displaysupportuidialog": [
+      {
+        "symbol": "DCW_fnc_displaySupportUiDialog",
+        "path": "DCW/functions/Supportui/fn_DisplaySupportUiDialog.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_displayscore": [
+      {
+        "symbol": "DCW_fnc_DisplayScore",
+        "path": "DCW/functions/Supportui/fn_DisplayScore.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getcrateitems": [
+      {
+        "symbol": "DCW_fnc_GetCrateItems",
+        "path": "DCW/functions/Supportui/fn_GetCrateItems.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_buildingkit": [
+      {
+        "symbol": "DCW_fnc_BuildingKit",
+        "path": "DCW/functions/Supportui/fn_BuildingKit.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_triggersupport": [
+      {
+        "symbol": "DCW_fnc_TriggerSupport",
+        "path": "DCW/functions/Supportui/fn_TriggerSupport.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_vehiclelift": [
+      {
+        "symbol": "DCW_fnc_vehicleLift",
+        "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_medicalinit": [
+      {
+        "symbol": "DCW_fnc_medicalInit",
+        "path": "DCW/functions/Medical/fn_medicalInit.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnhelo": [
+      {
+        "symbol": "DCW_fnc_SpawnHelo",
+        "path": "DCW/functions/Medical/fn_spawnHelo.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnhelocrew": [
+      {
+        "symbol": "DCW_fnc_SpawnHeloCrew",
+        "path": "DCW/functions/Medical/fn_spawnHeloCrew.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnheloreplacement": [
+      {
+        "symbol": "DCW_fnc_SpawnHeloReplacement",
+        "path": "DCW/functions/Medical/fn_spawnHeloReplacement.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_handledamage": [
+      {
+        "symbol": "DCW_fnc_HandleDamage",
+        "path": "DCW/functions/Medical/fn_handleDamage.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_handlekilled": [
+      {
+        "symbol": "DCW_fnc_HandleKilled",
+        "path": "DCW/functions/Medical/fn_handleKilled.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_heal": [
+      {
+        "symbol": "DCW_fnc_heal",
+        "path": "DCW/functions/Medical/fn_heal.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_carry": [
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_chopperpath": [
+      {
+        "symbol": "DCW_fnc_chopperpath",
+        "path": "DCW/functions/Medical/fn_chopperpath.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_calculatetimetoheal": [
+      {
+        "symbol": "DCW_fnc_calculateTimeToHeal",
+        "path": "DCW/functions/Medical/fn_calculateTimeToHeal.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnhealequipement": [
+      {
+        "symbol": "DCW_fnc_spawnHealEquipement",
+        "path": "DCW/functions/Medical/fn_spawnHealEquipement.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_spawnobject": [
+      {
+        "symbol": "DCW_fnc_spawnObject",
+        "path": "DCW/functions/Medical/fn_spawnObject.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_dropinhelo": [
+      {
+        "symbol": "DCW_fnc_dropInHelo",
+        "path": "DCW/functions/Medical/fn_dropInHelo.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_help": [
+      {
+        "symbol": "DCW_fnc_help",
+        "path": "DCW/functions/Medical/fn_help.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_removefaks": [
+      {
+        "symbol": "DCW_fnc_removeFAKS",
+        "path": "DCW/functions/Medical/fn_removeFAKS.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_deletemedevac": [
+      {
+        "symbol": "DCW_fnc_deleteMedevac",
+        "path": "DCW/functions/Medical/fn_deleteMedevac.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_caller": [
+      {
+        "symbol": "DCW_fnc_caller",
+        "path": "DCW/functions/Medical/fn_caller.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_firstaid": [
+      {
+        "symbol": "DCW_fnc_FirstAid",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_injured": [
+      {
+        "symbol": "DCW_fnc_injured",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_removeactionheal": [
+      {
+        "symbol": "DCW_fnc_removeActionHeal",
+        "path": "DCW/functions/Medical/fn_removeActionHeal.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_addactionheal": [
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_resetstate": [
+      {
+        "symbol": "DCW_fnc_resetState",
+        "path": "DCW/functions/Medical/fn_resetState.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_resetstateai": [
+      {
+        "symbol": "DCW_fnc_resetStateAI",
+        "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_buildingdialog": [
+      {
+        "symbol": "DCW_fnc_buildingDialog",
+        "path": "DCW/functions/building/fn_buildingDialog.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_affordobject": [
+      {
+        "symbol": "DCW_fnc_affordObject",
+        "path": "DCW/functions/building/fn_affordObject.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_grabobject": [
+      {
+        "symbol": "DCW_fnc_grabObject",
+        "path": "DCW/functions/building/fn_grabObject.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_placeobject": [
+      {
+        "symbol": "DCW_fnc_placeObject",
+        "path": "DCW/functions/building/fn_placeObject.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_sellobject": [
+      {
+        "symbol": "DCW_fnc_sellObject",
+        "path": "DCW/functions/building/fn_sellObject.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_addactionobject": [
+      {
+        "symbol": "DCW_fnc_addActionObject",
+        "path": "DCW/functions/building/fn_addActionObject.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_recruitdialog": [
+      {
+        "symbol": "DCW_fnc_recruitDialog",
+        "path": "DCW/functions/building/fn_recruitDialog.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getunitcost": [
+      {
+        "symbol": "DCW_fnc_getUnitCost",
+        "path": "DCW/functions/building/fn_getUnitCost.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_affordrecruit": [
+      {
+        "symbol": "DCW_fnc_affordRecruit",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "kind": "CfgFunctions"
+      }
+    ],
+    "dcw_fnc_getvalue": [
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 12,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_getvaluechkbx": [
+      {
+        "symbol": "DCW_fnc_getValueChkBx",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 19,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_rendersideselect": [
+      {
+        "symbol": "DCW_fnc_rendersideselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 28,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_replaceallcutscenesoldiers": [
+      {
+        "symbol": "DCW_fnc_replaceAllCutsceneSoldiers",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 51,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_renderfactionselect": [
+      {
+        "symbol": "DCW_fnc_renderfactionselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 84,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_fillsupportparam": [
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 115,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_pointto": [
+      {
+        "symbol": "DCW_fnc_pointTo",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 124,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_save": [
+      {
+        "symbol": "DCW_fnc_save",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 131,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_saveandgotoloadoutdialog": [
+      {
+        "symbol": "DCW_fnc_saveAndGoToLoadoutDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 188,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_chooselocation": [
+      {
+        "symbol": "DCW_fnc_chooseLocation",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 200,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_openloadoutdialog": [
+      {
+        "symbol": "DCW_fnc_openLoadoutDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 236,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_saveandcloseconfigdialog": [
+      {
+        "symbol": "DCW_fnc_saveAndCloseConfigDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 243,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_displaychopper": [
+      {
+        "symbol": "DCW_fnc_displayChopper",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 277,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_switchunit": [
+      {
+        "symbol": "DCW_fnc_switchUnit",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 296,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_editloadout": [
+      {
+        "symbol": "DCW_fnc_editLoadout",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 320,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_switchfaction": [
+      {
+        "symbol": "DCW_fnc_switchFaction",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 344,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_displayunitname": [
+      {
+        "symbol": "DCW_fnc_displayUnitName",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 401,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_initcamera": [
+      {
+        "symbol": "DCW_fnc_initcamera",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 408,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_openconfigdialog": [
+      {
+        "symbol": "DCW_fnc_openConfigDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 417,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionjoinasteammember": [
+      {
+        "symbol": "DCW_fnc_addActionJoinAsTeamMember",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 14,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionjoinasadvisor": [
+      {
+        "symbol": "DCW_fnc_addActionJoinAsAdvisor",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 43,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionhandcuff": [
+      {
+        "symbol": "DCW_fnc_addActionHandCuff",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 80,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactioninstructor": [
+      {
+        "symbol": "DCW_fnc_addActionInstructor",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 125,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactiongiveusahand": [
+      {
+        "symbol": "DCW_fnc_addActionGiveUsAHand",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 146,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionliberate": [
+      {
+        "symbol": "DCW_fnc_addActionLiberate",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 195,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionlookinventory": [
+      {
+        "symbol": "DCW_fnc_addActionLookInventory",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 228,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionhalt": [
+      {
+        "symbol": "DCW_fnc_addActionHalt",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 249,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactiondidyousee": [
+      {
+        "symbol": "DCW_fnc_addActionDidYouSee",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 301,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionfeeling": [
+      {
+        "symbol": "DCW_fnc_addActionFeeling",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 363,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactiongetintel": [
+      {
+        "symbol": "DCW_fnc_addActionGetIntel",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 420,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionrally": [
+      {
+        "symbol": "DCW_fnc_addActionRally",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 493,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionsupportus": [
+      {
+        "symbol": "DCW_fnc_addActionSupportUs",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 554,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionrecruitguard": [
+      {
+        "symbol": "DCW_fnc_addActionRecruitGuard",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 574,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionsitonchair": [
+      {
+        "symbol": "DCW_fnc_addActionSitOnChair",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 592,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionfindchief": [
+      {
+        "symbol": "DCW_fnc_addActionFindChief",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 611,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionleavegroup": [
+      {
+        "symbol": "DCW_fnc_addActionLeaveGroup",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 639,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_addactionleave": [
+      {
+        "symbol": "DCW_fnc_addActionLeave",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 667,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_actionrest": [
+      {
+        "symbol": "DCW_fnc_actionRest",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 692,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_actioncorrupt": [
+      {
+        "symbol": "DCW_fnc_actionCorrupt",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 756,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_actiontorture": [
+      {
+        "symbol": "DCW_fnc_actionTorture",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 808,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_starttalking": [
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 904,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_endtalking": [
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 922,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_dropaction": [
+      {
+        "symbol": "DCW_fnc_dropAction",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 6,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_handlerespawnbase": [
+      {
+        "symbol": "DCW_fnc_handleRespawnBase",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 35,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_handlerespawnsingleplayer": [
+      {
+        "symbol": "DCW_fnc_handleRespawnSingleplayer",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 60,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_spawnofficer": [
+      {
+        "symbol": "DCW_fnc_spawnOfficer",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 15,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_ismilitary": [
+      {
+        "symbol": "DCW_fnc_isMilitary",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 29,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_getradiuslocation": [
+      {
+        "symbol": "DCW_fnc_getRadiusLocation",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 41,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_sendtohc": [
+      {
+        "symbol": "DCW_fnc_sendToHC",
+        "path": "DCW/headlessClient.sqf",
+        "line": 13,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_countunitinhc": [
+      {
+        "symbol": "DCW_fnc_countUnitInHC",
+        "path": "DCW/headlessClient.sqf",
+        "line": 24,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_dialog": [
+      {
+        "symbol": "DCW_fnc_dialog",
+        "path": "DCW/init.sqf",
+        "line": 25,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_missionsetup": [
+      {
+        "symbol": "DCW_fnc_missionSetup",
+        "path": "DCW/init.sqf",
+        "line": 26,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_loadoutsniper": [
+      {
+        "symbol": "DCW_fnc_loadoutSniper",
+        "path": "DCW/init.sqf",
+        "line": 32,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_loadoutspotter": [
+      {
+        "symbol": "DCW_fnc_loadoutSpotter",
+        "path": "DCW/init.sqf",
+        "line": 33,
+        "kind": "assignment"
+      }
+    ],
+    "dcw_fnc_intro": [
+      {
+        "symbol": "DCW_fnc_intro",
+        "path": "DCW/init.sqf",
+        "line": 56,
+        "kind": "assignment"
+      }
+    ]
+  },
+  "references": {
+    "dcw_fnc_dialog": [
+      {
+        "symbol": "DCW_fnc_dialog",
+        "path": "DCW/client.sqf",
+        "line": 81
+      },
+      {
+        "symbol": "DCW_fnc_dialog",
+        "path": "DCW/init.sqf",
+        "line": 25
+      }
+    ],
+    "dcw_fnc_intro": [
+      {
+        "symbol": "DCW_fnc_intro",
+        "path": "DCW/client.sqf",
+        "line": 110
+      },
+      {
+        "symbol": "DCW_fnc_intro",
+        "path": "DCW/init.sqf",
+        "line": 56
+      }
+    ],
+    "dcw_fnc_respawn": [
+      {
+        "symbol": "DCW_fnc_respawn",
+        "path": "DCW/client.sqf",
+        "line": 136
+      }
+    ],
+    "dcw_fnc_displayscore": [
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/client.sqf",
+        "line": 139
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 55
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 84
+      },
+      {
+        "symbol": "DCW_fnc_displayScore",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 6
+      },
+      {
+        "symbol": "DCW_fnc_displayScore",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 213
+      },
+      {
+        "symbol": "DCW_fnc_displayScore",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 229
+      },
+      {
+        "symbol": "DCW_fnc_displayScore",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 239
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/Supportui/fn_UpdateScore.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_displayScore",
+        "path": "DCW/functions/System/fn_setCompoundState.sqf",
+        "line": 124
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 27
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 82
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 97
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 117
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 129
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 147
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 156
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 178
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/server.sqf",
+        "line": 35
+      },
+      {
+        "symbol": "DCW_fnc_displayscore",
+        "path": "DCW/server.sqf",
+        "line": 48
+      }
+    ],
+    "dcw_fnc_success": [
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/client.sqf",
+        "line": 172
+      },
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Objective/fn_Cache.sqf",
+        "line": 50
+      },
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Objective/fn_Hostage.sqf",
+        "line": 97
+      },
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Objective/fn_Success.sqf",
+        "line": 23
+      },
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "line": 79
+      },
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+        "line": 42
+      },
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Spawn/fn_SpawnOutpost.sqf",
+        "line": 68
+      },
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Spawn/fn_SpawnSnipers.sqf",
+        "line": 50
+      },
+      {
+        "symbol": "DCW_fnc_success",
+        "path": "DCW/functions/Spawn/fn_SpawnTank.sqf",
+        "line": 61
+      }
+    ],
+    "dcw_fnc_getmarkerbyid": [
+      {
+        "symbol": "DCW_fnc_getMarkerById",
+        "path": "DCW/client.sqf",
+        "line": 226
+      },
+      {
+        "symbol": "DCW_fnc_getMarkerById",
+        "path": "DCW/functions/System/fn_setCompoundState.sqf",
+        "line": 6
+      },
+      {
+        "symbol": "DCW_fnc_getMarkerById",
+        "path": "DCW/functions/System/fn_setCompoundSupport.sqf",
+        "line": 3
+      }
+    ],
+    "dcw_fnc_getcompoundstatelabel": [
+      {
+        "symbol": "DCW_fnc_getCompoundStateLabel",
+        "path": "DCW/client.sqf",
+        "line": 239
+      },
+      {
+        "symbol": "DCW_fnc_getCompoundStateLabel",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 66
+      }
+    ],
+    "dcw_fnc_getconfigvehicles": [
+      {
+        "symbol": "DCW_fnc_getConfigVehicles",
+        "path": "DCW/config/config-default.sqf",
+        "line": 31
+      }
+    ],
+    "dcw_fnc_addactionsitonchair": [
+      {
+        "symbol": "DCW_fnc_addActionSitOnChair",
+        "path": "DCW/config/config-default.sqf",
+        "line": 118
+      },
+      {
+        "symbol": "DCW_fnc_addActionSitOnChair",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 592
+      },
+      {
+        "symbol": "DCW_fnc_addActionSitOnChair",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 605
+      }
+    ],
+    "dcw_fnc_spawncrate": [
+      {
+        "symbol": "DCW_fnc_spawnCrate",
+        "path": "DCW/config/config-default.sqf",
+        "line": 127
+      },
+      {
+        "symbol": "DCW_fnc_spawncrate",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendlyOutpost.sqf",
+        "line": 70
+      },
+      {
+        "symbol": "DCW_fnc_spawncrate",
+        "path": "DCW/functions/Supportui/fn_SupportInit.sqf",
+        "line": 75
+      },
+      {
+        "symbol": "DCW_fnc_spawnCrate",
+        "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+        "line": 35
+      },
+      {
+        "symbol": "DCW_fnc_spawncrate",
+        "path": "DCW/server.sqf",
+        "line": 283
+      },
+      {
+        "symbol": "DCW_fnc_spawncrate",
+        "path": "DCW/server.sqf",
+        "line": 319
+      },
+      {
+        "symbol": "DCW_fnc_spawncrate",
+        "path": "DCW/server.sqf",
+        "line": 325
+      }
+    ],
+    "dcw_fnc_actionrest": [
+      {
+        "symbol": "DCW_fnc_actionRest",
+        "path": "DCW/config/config-default.sqf",
+        "line": 131
+      },
+      {
+        "symbol": "DCW_fnc_actionrest",
+        "path": "DCW/functions/behavior/fn_actionCamp.sqf",
+        "line": 104
+      },
+      {
+        "symbol": "DCW_fnc_actionRest",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 692
+      },
+      {
+        "symbol": "DCW_fnc_actionRest",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 750
+      }
+    ],
+    "dcw_fnc_getvalue": [
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 12
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 57
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 133
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 137
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 141
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 156
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 159
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 162
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 165
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 168
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 172
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 176
+      },
+      {
+        "symbol": "DCW_fnc_getValue",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 282
+      }
+    ],
+    "dcw_fnc_getvaluechkbx": [
+      {
+        "symbol": "DCW_fnc_getValueChkBx",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 19
+      },
+      {
+        "symbol": "DCW_fnc_getValueChkBx",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 145
+      },
+      {
+        "symbol": "DCW_fnc_getValueChkBx",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 149
+      },
+      {
+        "symbol": "DCW_fnc_getValueChkBx",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 153
+      },
+      {
+        "symbol": "DCW_fnc_getValueChkBx",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 179
+      }
+    ],
+    "dcw_fnc_rendersideselect": [
+      {
+        "symbol": "DCW_fnc_rendersideselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_rendersideselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 524
+      },
+      {
+        "symbol": "DCW_fnc_rendersideselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 526
+      }
+    ],
+    "dcw_fnc_factionlist": [
+      {
+        "symbol": "DCW_fnc_factionlist",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 31
+      },
+      {
+        "symbol": "DCW_fnc_factionlist",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 88
+      }
+    ],
+    "dcw_fnc_renderfactionselect": [
+      {
+        "symbol": "DCW_fnc_renderfactionselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_renderfactionselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 84
+      },
+      {
+        "symbol": "DCW_fnc_renderfactionselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 528
+      },
+      {
+        "symbol": "DCW_fnc_renderfactionselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 530
+      },
+      {
+        "symbol": "DCW_fnc_renderfactionselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 533
+      },
+      {
+        "symbol": "DCW_fnc_renderfactionselect",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 536
+      }
+    ],
+    "dcw_fnc_replaceallcutscenesoldiers": [
+      {
+        "symbol": "DCW_fnc_replaceAllCutsceneSoldiers",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_replaceAllCutsceneSoldiers",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 388
+      }
+    ],
+    "dcw_fnc_fillsupportparam": [
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 115
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 44
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 50
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 63
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 66
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 75
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 77
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 79
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 80
+      },
+      {
+        "symbol": "DCW_fnc_fillSupportParam",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 81
+      }
+    ],
+    "dcw_fnc_pointto": [
+      {
+        "symbol": "DCW_fnc_pointTo",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 124
+      },
+      {
+        "symbol": "DCW_fnc_pointTo",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 317
+      },
+      {
+        "symbol": "DCW_fnc_pointTo",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 412
+      }
+    ],
+    "dcw_fnc_save": [
+      {
+        "symbol": "DCW_fnc_save",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 131
+      },
+      {
+        "symbol": "DCW_fnc_save",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 190
+      }
+    ],
+    "dcw_fnc_saveandgotoloadoutdialog": [
+      {
+        "symbol": "DCW_fnc_saveAndGoToLoadoutDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 188
+      },
+      {
+        "symbol": "DCW_fnc_saveAndGoToLoadoutDialog",
+        "path": "DCW/config/configDialog.hpp",
+        "line": 343
+      }
+    ],
+    "dcw_fnc_openloadoutdialog": [
+      {
+        "symbol": "DCW_fnc_openLoadoutDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 195
+      },
+      {
+        "symbol": "DCW_fnc_openLoadoutDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 236
+      },
+      {
+        "symbol": "DCW_fnc_openLoadoutDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 337
+      }
+    ],
+    "dcw_fnc_chooselocation": [
+      {
+        "symbol": "DCW_fnc_chooseLocation",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 200
+      },
+      {
+        "symbol": "DCW_fnc_chooseLocation",
+        "path": "DCW/config/configDialog.hpp",
+        "line": 354
+      }
+    ],
+    "dcw_fnc_displayunitname": [
+      {
+        "symbol": "DCW_fnc_displayUnitName",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 240
+      },
+      {
+        "symbol": "DCW_fnc_displayUnitName",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 314
+      },
+      {
+        "symbol": "DCW_fnc_displayUnitName",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 401
+      }
+    ],
+    "dcw_fnc_saveandcloseconfigdialog": [
+      {
+        "symbol": "DCW_fnc_saveAndCloseConfigDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 243
+      },
+      {
+        "symbol": "DCW_fnc_saveAndCloseConfigDialog",
+        "path": "DCW/config/loadoutDialog.hpp",
+        "line": 55
+      }
+    ],
+    "dcw_fnc_missionsetup": [
+      {
+        "symbol": "DCW_fnc_missionSetup",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 266
+      },
+      {
+        "symbol": "DCW_fnc_missionSetup",
+        "path": "DCW/init.sqf",
+        "line": 26
+      }
+    ],
+    "dcw_fnc_displaychopper": [
+      {
+        "symbol": "DCW_fnc_displayChopper",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 277
+      },
+      {
+        "symbol": "DCW_fnc_displayChopper",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 387
+      },
+      {
+        "symbol": "DCW_fnc_displayChopper",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 538
+      }
+    ],
+    "dcw_fnc_factiongetsupportunits": [
+      {
+        "symbol": "DCW_fnc_factionGetSupportUnits",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 282
+      },
+      {
+        "symbol": "DCW_fnc_factionGetSupportUnits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 75
+      },
+      {
+        "symbol": "DCW_fnc_factionGetSupportUnits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 77
+      },
+      {
+        "symbol": "DCW_fnc_factionGetSupportUnits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 79
+      },
+      {
+        "symbol": "DCW_fnc_factionGetSupportUnits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 80
+      },
+      {
+        "symbol": "DCW_fnc_factionGetSupportUnits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 81
+      },
+      {
+        "symbol": "DCW_fnc_factionGetSupportUnits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 94
+      }
+    ],
+    "dcw_fnc_switchunit": [
+      {
+        "symbol": "DCW_fnc_switchUnit",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 296
+      },
+      {
+        "symbol": "DCW_fnc_switchUnit",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 311
+      },
+      {
+        "symbol": "DCW_fnc_switchUnit",
+        "path": "DCW/config/loadoutDialog.hpp",
+        "line": 65
+      },
+      {
+        "symbol": "DCW_fnc_switchUnit",
+        "path": "DCW/config/loadoutDialog.hpp",
+        "line": 86
+      }
+    ],
+    "dcw_fnc_editloadout": [
+      {
+        "symbol": "DCW_fnc_editLoadout",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 320
+      },
+      {
+        "symbol": "DCW_fnc_editloadout",
+        "path": "DCW/config/loadoutDialog.hpp",
+        "line": 75
+      }
+    ],
+    "dcw_fnc_initcamera": [
+      {
+        "symbol": "DCW_fnc_initcamera",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 336
+      },
+      {
+        "symbol": "DCW_fnc_initcamera",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 408
+      },
+      {
+        "symbol": "DCW_fnc_initCamera",
+        "path": "DCW/config/config-dialog.sqf",
+        "line": 37
+      }
+    ],
+    "dcw_fnc_switchfaction": [
+      {
+        "symbol": "DCW_fnc_switchFaction",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 344
+      },
+      {
+        "symbol": "DCW_fnc_switchFaction",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 531
+      }
+    ],
+    "dcw_fnc_factiongetunits": [
+      {
+        "symbol": "DCW_fnc_factionGetUnits",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 360
+      },
+      {
+        "symbol": "DCW_fnc_factionGetUnits",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 361
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 44
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 47
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 48
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 50
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 63
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 66
+      },
+      {
+        "symbol": "DCW_fnc_factiongetunits",
+        "path": "DCW/config/MissionSetup.sqf",
+        "line": 70
+      }
+    ],
+    "dcw_fnc_openconfigdialog": [
+      {
+        "symbol": "DCW_fnc_openConfigDialog",
+        "path": "DCW/config/config-dialog-functions.sqf",
+        "line": 417
+      },
+      {
+        "symbol": "DCW_fnc_openConfigDialog",
+        "path": "DCW/config/config-dialog.sqf",
+        "line": 40
+      }
+    ],
+    "dcw_fnc_factionclasses": [
+      {
+        "symbol": "DCW_fnc_factionClasses",
+        "path": "DCW/config/legacy/config-rhs-malden.sqf",
+        "line": 20
+      },
+      {
+        "symbol": "DCW_fnc_factionClasses",
+        "path": "DCW/config/legacy/config-takistan.sqf",
+        "line": 20
+      }
+    ],
+    "dcw_fnc_allplayers": [
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/config/legacy/config-rhs-takistan.sqf",
+        "line": 5
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 365
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Medical/fn_spawnHelo.sqf",
+        "line": 22
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Objective/fn_FoundCommander.sqf",
+        "line": 70
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Patrol/fn_AircraftPatrol.sqf",
+        "line": 30
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Patrol/fn_CarPatrol.sqf",
+        "line": 27
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Patrol/fn_ChopperPatrol copy.sqf",
+        "line": 26
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Patrol/fn_ChopperPatrol.sqf",
+        "line": 26
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnAircraft.sqf",
+        "line": 26
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnChopper copy 2.sqf",
+        "line": 26
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnChopper copy.sqf",
+        "line": 26
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnChopper.sqf",
+        "line": 26
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 141
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 141
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 87
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 96
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 3
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 16
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+        "line": 58
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 33
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 92
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCivilian.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+        "line": 36
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 119
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 190
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 93
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 93
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/functions/System/fn_CachePut.sqf",
+        "line": 44
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/init.sqf",
+        "line": 65
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/server.sqf",
+        "line": 382
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/variables.sqf",
+        "line": 15
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/variables.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_allPlayers",
+        "path": "DCW/variables.sqf",
+        "line": 32
+      }
+    ],
+    "dcw_fnc_talk": [
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_actionCamp.sqf",
+        "line": 72
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_actionCamp.sqf",
+        "line": 95
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 26
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 27
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 63
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 136
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 137
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 138
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 139
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 140
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 141
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 154
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 163
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 201
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 234
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 259
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 262
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 264
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 284
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 315
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 321
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 327
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 339
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 350
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 352
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 408
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 466
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 498
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 534
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 544
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 546
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 561
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 563
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 565
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 566
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 577
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 585
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 586
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 630
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 632
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 646
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 647
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 674
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 695
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 722
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 760
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 765
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 795
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 798
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 817
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 890
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 894
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 39
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 41
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 69
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 70
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 71
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 83
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 84
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 106
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 107
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 108
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 110
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 126
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 127
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 128
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 130
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 148
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 149
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_medic.sqf",
+        "line": 32
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_medic.sqf",
+        "line": 33
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_medic.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_mortarbombing.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/behavior/fn_surrender.sqf",
+        "line": 41
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "line": 33
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "line": 34
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 77
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 31
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 33
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 68
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_chopperpath.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_chopperpath.sqf",
+        "line": 53
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_chopperpath.sqf",
+        "line": 84
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_chopperpath.sqf",
+        "line": 124
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_deleteMedevac.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_handleDamage.sqf",
+        "line": 42
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_handleKilled.sqf",
+        "line": 23
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 84
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_FoundCommander.sqf",
+        "line": 37
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_FoundCommander.sqf",
+        "line": 41
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_FoundCommander.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_FoundCommander.sqf",
+        "line": 49
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_FoundCommander.sqf",
+        "line": 53
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_GetIntel.sqf",
+        "line": 40
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_GetIntel.sqf",
+        "line": 55
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_GetIntel.sqf",
+        "line": 56
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_Hostage.sqf",
+        "line": 71
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_Hostage.sqf",
+        "line": 93
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_Hostage.sqf",
+        "line": 94
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+        "line": 21
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+        "line": 59
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+        "line": 63
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+        "line": 65
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Objective/fn_Success.sqf",
+        "line": 46
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnChaser.sqf",
+        "line": 34
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 42
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 134
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 144
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "line": 69
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "line": 71
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "line": 72
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "line": 73
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "line": 74
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "line": 75
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 25
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 85
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 94
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 169
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 81
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 93
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 94
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 93
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 130
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 189
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 197
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 198
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 77
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Supportui/fn_BuildingKit.sqf",
+        "line": 10
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Supportui/fn_BuildingKit.sqf",
+        "line": 14
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Supportui/fn_TriggerSupport.sqf",
+        "line": 33
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Supportui/fn_TriggerSupport.sqf",
+        "line": 42
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Supportui/fn_TriggerSupport.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Supportui/fn_TriggerSupport.sqf",
+        "line": 59
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+        "line": 63
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 131
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 132
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 133
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 172
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 228
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 230
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 20
+      },
+      {
+        "symbol": "DCW_fnc_talk",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 40
+      }
+    ],
+    "dcw_fnc_actioncamp": [
+      {
+        "symbol": "DCW_fnc_actioncamp",
+        "path": "DCW/functions/behavior/fn_actionCamp.sqf",
+        "line": 79
+      },
+      {
+        "symbol": "DCW_fnc_actionCamp",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 122
+      },
+      {
+        "symbol": "DCW_fnc_actionCamp",
+        "path": "DCW/functions/Medical/fn_resetState.sqf",
+        "line": 70
+      },
+      {
+        "symbol": "DCW_fnc_actionCamp",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 31
+      }
+    ],
+    "dcw_fnc_addactionjoinasteammember": [
+      {
+        "symbol": "DCW_fnc_addActionJoinAsTeamMember",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 14
+      },
+      {
+        "symbol": "DCW_fnc_addActionJoinAsTeamMember",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendly.sqf",
+        "line": 40
+      }
+    ],
+    "dcw_fnc_starttalking": [
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 17
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 46
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 135
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 152
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 200
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 252
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 305
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 367
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 424
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 497
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 558
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 616
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 642
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 670
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 759
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 812
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 904
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 31
+      },
+      {
+        "symbol": "DCW_fnc_startTalking",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 63
+      }
+    ],
+    "dcw_fnc_afford": [
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 18
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 153
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 498
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 561
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 577
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 760
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 71
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 107
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 128
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/behavior/fn_medic.sqf",
+        "line": 30
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/building/fn_affordObject.sqf",
+        "line": 23
+      },
+      {
+        "symbol": "DCW_fnc_afford",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "line": 20
+      }
+    ],
+    "dcw_fnc_endtalking": [
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 18
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 37
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 49
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 53
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 73
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 142
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 153
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 155
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 208
+      },
+      {
+        "symbol": "DCW_fnc_endtalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 268
+      },
+      {
+        "symbol": "DCW_fnc_endtalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 288
+      },
+      {
+        "symbol": "DCW_fnc_endtalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 322
+      },
+      {
+        "symbol": "DCW_fnc_endtalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 353
+      },
+      {
+        "symbol": "DCW_fnc_endtalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 409
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 481
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 498
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 529
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 561
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 567
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 634
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 663
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 687
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 760
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 803
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 899
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 910
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 922
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 40
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 69
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 70
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 71
+      },
+      {
+        "symbol": "DCW_fnc_endTalking",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 92
+      }
+    ],
+    "dcw_fnc_resetstateai": [
+      {
+        "symbol": "DCW_fnc_resetStateAI",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 35
+      },
+      {
+        "symbol": "DCW_fnc_resetStateAI",
+        "path": "DCW/functions/Medical/fn_medicalInit.sqf",
+        "line": 16
+      }
+    ],
+    "dcw_fnc_addactionjoinasadvisor": [
+      {
+        "symbol": "DCW_fnc_addActionJoinAsAdvisor",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 43
+      },
+      {
+        "symbol": "DCW_fnc_addActionJoinAsAdvisor",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendly.sqf",
+        "line": 39
+      }
+    ],
+    "dcw_fnc_addactionleavegroup": [
+      {
+        "symbol": "DCW_fnc_addActionLeaveGroup",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 74
+      },
+      {
+        "symbol": "DCW_fnc_addActionLeaveGroup",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 539
+      },
+      {
+        "symbol": "DCW_fnc_addActionLeaveGroup",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 639
+      }
+    ],
+    "dcw_fnc_addactionhandcuff": [
+      {
+        "symbol": "DCW_fnc_addActionHandCuff",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 80
+      },
+      {
+        "symbol": "DCW_fnc_addActionHandcuff",
+        "path": "DCW/functions/behavior/fn_addCivilianAction.sqf",
+        "line": 25
+      }
+    ],
+    "dcw_fnc_updaterep": [
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 92
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 215
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 235
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 239
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 265
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 351
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 368
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 469
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 540
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 549
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 564
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 643
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 671
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 794
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 799
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 816
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 891
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 895
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 84
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 91
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 93
+      },
+      {
+        "symbol": "DCW_fnc_updaterep",
+        "path": "DCW/functions/Handler/fn_Handlekill.sqf",
+        "line": 27
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/Objective/fn_Success.sqf",
+        "line": 52
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 76
+      },
+      {
+        "symbol": "DCW_fnc_updateRep",
+        "path": "DCW/server.sqf",
+        "line": 132
+      }
+    ],
+    "dcw_fnc_addactionliberate": [
+      {
+        "symbol": "DCW_fnc_addActionLiberate",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 115
+      },
+      {
+        "symbol": "DCW_fnc_addActionLiberate",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 195
+      },
+      {
+        "symbol": "DCW_fnc_addActionLiberate",
+        "path": "DCW/functions/behavior/fn_surrender.sqf",
+        "line": 35
+      }
+    ],
+    "dcw_fnc_addactionlookinventory": [
+      {
+        "symbol": "DCW_fnc_addActionLookInventory",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 116
+      },
+      {
+        "symbol": "DCW_fnc_addActionLookInventory",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 228
+      },
+      {
+        "symbol": "DCW_fnc_addActionLookInventory",
+        "path": "DCW/functions/behavior/fn_surrender.sqf",
+        "line": 36
+      }
+    ],
+    "dcw_fnc_addactioninstructor": [
+      {
+        "symbol": "DCW_fnc_addActionInstructor",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 125
+      },
+      {
+        "symbol": "DCW_fnc_addActionInstructor",
+        "path": "DCW/server.sqf",
+        "line": 296
+      }
+    ],
+    "dcw_fnc_addactiongiveusahand": [
+      {
+        "symbol": "DCW_fnc_addActionGiveUsAHand",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 146
+      },
+      {
+        "symbol": "DCW_fnc_addActionGiveUsAHand",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 169
+      },
+      {
+        "symbol": "DCW_fnc_addActionGiveUsAHand",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+        "line": 52
+      }
+    ],
+    "dcw_fnc_updatescore": [
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 236
+      },
+      {
+        "symbol": "DCW_fnc_updatescore",
+        "path": "DCW/functions/building/fn_sellObject.sqf",
+        "line": 4
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 65
+      },
+      {
+        "symbol": "DCW_fnc_updatescore",
+        "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+        "line": 69
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/Objective/fn_Success.sqf",
+        "line": 54
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 50
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 87
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 167
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/Supportui/fn_Afford.sqf",
+        "line": 26
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/Supportui/fn_TriggerSupport.sqf",
+        "line": 30
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+        "line": 49
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/server.sqf",
+        "line": 133
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/server.sqf",
+        "line": 139
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/server.sqf",
+        "line": 145
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/server.sqf",
+        "line": 155
+      },
+      {
+        "symbol": "DCW_fnc_updateScore",
+        "path": "DCW/server.sqf",
+        "line": 161
+      }
+    ],
+    "dcw_fnc_addactionhalt": [
+      {
+        "symbol": "DCW_fnc_addActionHalt",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 249
+      },
+      {
+        "symbol": "DCW_fnc_addActionHalt",
+        "path": "DCW/functions/behavior/fn_addCivilianAction.sqf",
+        "line": 23
+      }
+    ],
+    "dcw_fnc_addactiondidyousee": [
+      {
+        "symbol": "DCW_fnc_addActionDidYouSee",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 273
+      },
+      {
+        "symbol": "DCW_fnc_addActionDidYouSee",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 301
+      },
+      {
+        "symbol": "DCW_fnc_addActionDidYouSee",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 357
+      }
+    ],
+    "dcw_fnc_addactionfeeling": [
+      {
+        "symbol": "DCW_fnc_addActionFeeling",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 274
+      },
+      {
+        "symbol": "DCW_fnc_addActionFeeling",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 363
+      },
+      {
+        "symbol": "DCW_fnc_addActionFeeling",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 413
+      }
+    ],
+    "dcw_fnc_addactiongetintel": [
+      {
+        "symbol": "DCW_fnc_addActionGetIntel",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 275
+      },
+      {
+        "symbol": "DCW_fnc_addActionGetIntel",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 420
+      },
+      {
+        "symbol": "DCW_fnc_addActionGetIntel",
+        "path": "DCW/functions/behavior/fn_surrender.sqf",
+        "line": 37
+      }
+    ],
+    "dcw_fnc_addactionrally": [
+      {
+        "symbol": "DCW_fnc_addActionRally",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 276
+      },
+      {
+        "symbol": "DCW_fnc_addActionRally",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 493
+      }
+    ],
+    "dcw_fnc_addactionsupportus": [
+      {
+        "symbol": "DCW_fnc_addActionSupportUs",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 277
+      },
+      {
+        "symbol": "DCW_fnc_addActionSupportUs",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 554
+      }
+    ],
+    "dcw_fnc_addactionfindchief": [
+      {
+        "symbol": "DCW_fnc_addActionFindChief",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 279
+      },
+      {
+        "symbol": "DCW_fnc_addActionFindChief",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 611
+      }
+    ],
+    "dcw_fnc_addcivilianaction": [
+      {
+        "symbol": "DCW_fnc_addCivilianAction",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 296
+      },
+      {
+        "symbol": "DCW_fnc_addCivilianAction",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 83
+      },
+      {
+        "symbol": "DCW_fnc_addCivilianAction",
+        "path": "DCW/functions/Spawn/fn_SpawnCivil.sqf",
+        "line": 50
+      },
+      {
+        "symbol": "DCW_fnc_addCivilianAction",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 131
+      }
+    ],
+    "dcw_fnc_findnearestmarker": [
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 371
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 763
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 814
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 34
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 65
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 104
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 123
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 143
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/behavior/fn_updateRep.sqf",
+        "line": 31
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+        "line": 34
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/Patrol/fn_largepatrol.sqf",
+        "line": 35
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/Patrol/fn_officerPatrol.sqf",
+        "line": 43
+      },
+      {
+        "symbol": "DCW_fnc_findNearestMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 119
+      }
+    ],
+    "dcw_fnc_getintel": [
+      {
+        "symbol": "DCW_fnc_getIntel",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 468
+      },
+      {
+        "symbol": "DCW_fnc_getIntel",
+        "path": "DCW/functions/Handler/fn_Handlekill.sqf",
+        "line": 44
+      },
+      {
+        "symbol": "DCW_fnc_getIntel",
+        "path": "DCW/functions/Spawn/fn_SpawnOutpost.sqf",
+        "line": 60
+      }
+    ],
+    "dcw_fnc_badguyloadout": [
+      {
+        "symbol": "DCW_fnc_badGuyLoadOut",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 535
+      },
+      {
+        "symbol": "DCW_fnc_badGuyLoadout",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 165
+      },
+      {
+        "symbol": "DCW_fnc_badGuyLoadOut",
+        "path": "DCW/functions/Spawn/fn_SpawnAsEnemy.sqf",
+        "line": 54
+      },
+      {
+        "symbol": "DCW_fnc_badGuyLoadOut",
+        "path": "DCW/functions/Spawn/fn_SpawnAsEnemy.sqf",
+        "line": 56
+      },
+      {
+        "symbol": "DCW_fnc_badGuyLoadOut",
+        "path": "DCW/functions/Spawn/fn_SpawnAsEnemy.sqf",
+        "line": 59
+      },
+      {
+        "symbol": "DCW_fnc_badGuyLoadOut",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 130
+      }
+    ],
+    "dcw_fnc_addactionrecruitguard": [
+      {
+        "symbol": "DCW_fnc_addActionRecruitGuard",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 574
+      }
+    ],
+    "dcw_fnc_spawnfriendly": [
+      {
+        "symbol": "DCW_fnc_spawnFriendly",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 581
+      },
+      {
+        "symbol": "DCW_fnc_spawnFriendly",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_spawnfriendly",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendlyOutpost.sqf",
+        "line": 90
+      },
+      {
+        "symbol": "DCW_fnc_spawnFriendly",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_spawnfriendly",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 110
+      }
+    ],
+    "dcw_fnc_findbuildings": [
+      {
+        "symbol": "DCW_fnc_findBuildings",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 583
+      },
+      {
+        "symbol": "DCW_fnc_findBuildings",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "line": 31
+      },
+      {
+        "symbol": "DCW_fnc_findbuildings",
+        "path": "DCW/functions/Spawn/fn_SpawnAsEnemy.sqf",
+        "line": 41
+      },
+      {
+        "symbol": "DCW_fnc_findBuildings",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 54
+      },
+      {
+        "symbol": "DCW_fnc_findBuildings",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 95
+      }
+    ],
+    "dcw_fnc_simplepatrol": [
+      {
+        "symbol": "DCW_fnc_simplePatrol",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 584
+      },
+      {
+        "symbol": "DCW_fnc_simplePatrol",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "line": 32
+      },
+      {
+        "symbol": "DCW_fnc_simplePatrol",
+        "path": "DCW/functions/Patrol/fn_CivilianCompoundPatrol.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_simplePatrol",
+        "path": "DCW/functions/Patrol/fn_enemyCompoundPatrol.sqf",
+        "line": 24
+      },
+      {
+        "symbol": "DCW_fnc_simplepatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnOutpost.sqf",
+        "line": 48
+      },
+      {
+        "symbol": "DCW_fnc_simplePatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+        "line": 63
+      }
+    ],
+    "dcw_fnc_patroldistributetohc": [
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 584
+      },
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "line": 32
+      },
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/Spawn/fn_SpawnChaser.sqf",
+        "line": 38
+      },
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendlyOutpost.sqf",
+        "line": 95
+      },
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/Spawn/fn_SpawnHumanitaryOutpost.sqf",
+        "line": 86
+      },
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCivilian.sqf",
+        "line": 44
+      },
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+        "line": 63
+      },
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 65
+      },
+      {
+        "symbol": "DCW_fnc_patrolDistributeToHC",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 126
+      }
+    ],
+    "dcw_fnc_addactionleave": [
+      {
+        "symbol": "DCW_fnc_addActionLeave",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 667
+      },
+      {
+        "symbol": "DCW_fnc_addActionLeave",
+        "path": "DCW/functions/behavior/fn_addCivilianAction.sqf",
+        "line": 24
+      }
+    ],
+    "dcw_fnc_actioncorrupt": [
+      {
+        "symbol": "DCW_fnc_actionCorrupt",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 756
+      },
+      {
+        "symbol": "DCW_fnc_actionCorrupt",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 48
+      }
+    ],
+    "dcw_fnc_mainobjectiveintel": [
+      {
+        "symbol": "DCW_fnc_mainObjectiveIntel",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 796
+      },
+      {
+        "symbol": "DCW_fnc_mainObjectiveIntel",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 892
+      },
+      {
+        "symbol": "DCW_fnc_mainObjectiveIntel",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_mainObjectiveIntel",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 131
+      },
+      {
+        "symbol": "DCW_fnc_mainobjectiveIntel",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 231
+      }
+    ],
+    "dcw_fnc_actiontorture": [
+      {
+        "symbol": "DCW_fnc_actionTorture",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 808
+      },
+      {
+        "symbol": "DCW_fnc_actionTorture",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 47
+      }
+    ],
+    "dcw_fnc_shout": [
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 848
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+        "line": 861
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/behavior/fn_surrender.sqf",
+        "line": 38
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/Handler/fn_HandleDamaged.sqf",
+        "line": 35
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 34
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 84
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 138
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 150
+      },
+      {
+        "symbol": "DCW_fnc_shout",
+        "path": "DCW/functions/System/fn_SurrenderSystem.sqf",
+        "line": 34
+      }
+    ],
+    "dcw_fnc_compoundsecured": [
+      {
+        "symbol": "DCW_fnc_compoundSecured",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 87
+      }
+    ],
+    "dcw_fnc_vehiclelift": [
+      {
+        "symbol": "DCW_fnc_vehicleLift",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 112
+      },
+      {
+        "symbol": "DCW_fnc_vehicleLift",
+        "path": "DCW/functions/Supportui/fn_BuildingKit.sqf",
+        "line": 52
+      },
+      {
+        "symbol": "DCW_fnc_vehicleLift",
+        "path": "DCW/functions/Supportui/fn_SupportInit.sqf",
+        "line": 41
+      },
+      {
+        "symbol": "DCW_fnc_vehicleLift",
+        "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+        "line": 53
+      }
+    ],
+    "dcw_fnc_setcompoundsupport": [
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 113
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 132
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 171
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/behavior/fn_updateRep.sqf",
+        "line": 32
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/Objective/fn_CompoundSecured.sqf",
+        "line": 21
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/Patrol/fn_officerPatrol.sqf",
+        "line": 105
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/Patrol/fn_officerPatrol.sqf",
+        "line": 108
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 90
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 99
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundSupport",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 164
+      }
+    ],
+    "dcw_fnc_setcompoundstate": [
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 131
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/behavior/fn_localChief.sqf",
+        "line": 170
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/Objective/fn_CompoundSecured.sqf",
+        "line": 20
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/Patrol/fn_officerPatrol.sqf",
+        "line": 104
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/Patrol/fn_officerPatrol.sqf",
+        "line": 107
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 89
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 98
+      },
+      {
+        "symbol": "DCW_fnc_setCompoundState",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 163
+      }
+    ],
+    "dcw_fnc_affordobject": [
+      {
+        "symbol": "DCW_fnc_affordObject",
+        "path": "DCW/functions/building/buildingDialog.hpp",
+        "line": 48
+      }
+    ],
+    "dcw_fnc_sellobject": [
+      {
+        "symbol": "DCW_fnc_sellObject",
+        "path": "DCW/functions/building/fn_addActionObject.sqf",
+        "line": 17
+      }
+    ],
+    "dcw_fnc_grabobject": [
+      {
+        "symbol": "DCW_fnc_grabObject",
+        "path": "DCW/functions/building/fn_addActionObject.sqf",
+        "line": 23
+      },
+      {
+        "symbol": "DCW_fnc_grabObject",
+        "path": "DCW/functions/building/fn_affordObject.sqf",
+        "line": 35
+      }
+    ],
+    "dcw_fnc_getunitcost": [
+      {
+        "symbol": "DCW_fnc_getUnitCost",
+        "path": "DCW/functions/building/fn_affordRecruit.sqf",
+        "line": 18
+      },
+      {
+        "symbol": "DCW_fnc_getUnitCost",
+        "path": "DCW/functions/building/fn_recruitDialog.sqf",
+        "line": 9
+      },
+      {
+        "symbol": "DCW_fnc_getUnitCost",
+        "path": "DCW/functions/building/fn_recruitDialog.sqf",
+        "line": 19
+      }
+    ],
+    "dcw_fnc_placeobject": [
+      {
+        "symbol": "DCW_fnc_placeObject",
+        "path": "DCW/functions/building/fn_grabObject.sqf",
+        "line": 39
+      }
+    ],
+    "dcw_fnc_addactionobject": [
+      {
+        "symbol": "DCW_fnc_addActionObject",
+        "path": "DCW/functions/building/fn_placeObject.sqf",
+        "line": 21
+      }
+    ],
+    "dcw_fnc_affordrecruit": [
+      {
+        "symbol": "DCW_fnc_affordRecruit",
+        "path": "DCW/functions/building/recruitDialog.hpp",
+        "line": 37
+      }
+    ],
+    "dcw_fnc_surrender": [
+      {
+        "symbol": "DCW_fnc_surrender",
+        "path": "DCW/functions/Handler/fn_HandleAttacked.sqf",
+        "line": 28
+      }
+    ],
+    "dcw_fnc_addactionheal": [
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Handler/fn_HandleDamaged.sqf",
+        "line": 52
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 19
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 87
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 20
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 68
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 131
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 15
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_removeActionHeal.sqf",
+        "line": 2
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Medical/fn_removeActionHeal.sqf",
+        "line": 5
+      },
+      {
+        "symbol": "DCW_fnc_addActionHeal",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 118
+      }
+    ],
+    "dcw_fnc_spawnasenemy": [
+      {
+        "symbol": "DCW_fnc_spawnAsEnemy",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 32
+      }
+    ],
+    "dcw_fnc_handlefirednear": [
+      {
+        "symbol": "DCW_fnc_handleFiredNear",
+        "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+        "line": 87
+      },
+      {
+        "symbol": "DCW_fnc_handleFiredNear",
+        "path": "DCW/functions/Spawn/fn_SpawnCivil.sqf",
+        "line": 49
+      }
+    ],
+    "dcw_fnc_undercover": [
+      {
+        "symbol": "DCW_fnc_undercover",
+        "path": "DCW/functions/Handler/fn_Handlekill.sqf",
+        "line": 33
+      }
+    ],
+    "dcw_fnc_deletemarker": [
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Handler/fn_Handlekill.sqf",
+        "line": 52
+      },
+      {
+        "symbol": "DCW_fnc_deletemarker",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 192
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 142
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 103
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 103
+      },
+      {
+        "symbol": "DCW_fnc_deletemarker",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 196
+      },
+      {
+        "symbol": "DCW_fnc_deletemarker",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 259
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 261
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 79
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 169
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 86
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 89
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 97
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/System/fn_CachePut.sqf",
+        "line": 50
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/System/fn_CachePut.sqf",
+        "line": 56
+      },
+      {
+        "symbol": "DCW_fnc_deletemarker",
+        "path": "DCW/functions/System/fn_CachePut.sqf",
+        "line": 106
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/functions/System/fn_CachePut.sqf",
+        "line": 110
+      },
+      {
+        "symbol": "DCW_fnc_deleteMarker",
+        "path": "DCW/server.sqf",
+        "line": 367
+      }
+    ],
+    "dcw_fnc_carry": [
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 59
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 81
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 42
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 69
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 83
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 130
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 16
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_resetState.sqf",
+        "line": 18
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_resetState.sqf",
+        "line": 19
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+        "line": 18
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+        "line": 19
+      },
+      {
+        "symbol": "DCW_fnc_carry",
+        "path": "DCW/functions/System/fn_AddAction.sqf",
+        "line": 25
+      }
+    ],
+    "dcw_fnc_removeaction": [
+      {
+        "symbol": "DCW_fnc_removeAction",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_removeAction",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 59
+      },
+      {
+        "symbol": "DCW_fnc_removeAction",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 42
+      },
+      {
+        "symbol": "DCW_fnc_removeAction",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 83
+      },
+      {
+        "symbol": "DCW_fnc_removeAction",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_removeAction",
+        "path": "DCW/functions/Medical/fn_resetState.sqf",
+        "line": 18
+      },
+      {
+        "symbol": "DCW_fnc_removeAction",
+        "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+        "line": 18
+      }
+    ],
+    "dcw_fnc_spawnhealequipement": [
+      {
+        "symbol": "DCW_fnc_spawnHealEquipement",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 35
+      },
+      {
+        "symbol": "DCW_fnc_spawnHealEquipement",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 93
+      },
+      {
+        "symbol": "DCW_fnc_spawnHealEquipement",
+        "path": "DCW/functions/Medical/fn_heal.sqf",
+        "line": 64
+      }
+    ],
+    "dcw_fnc_removeactionheal": [
+      {
+        "symbol": "DCW_fnc_removeActionHeal",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 60
+      },
+      {
+        "symbol": "DCW_fnc_removeActionHeal",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 43
+      },
+      {
+        "symbol": "DCW_fnc_removeActionHeal",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 84
+      },
+      {
+        "symbol": "DCW_fnc_removeActionHeal",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_removeActionHeal",
+        "path": "DCW/functions/Medical/fn_resetState.sqf",
+        "line": 17
+      },
+      {
+        "symbol": "DCW_fnc_removeActionHeal",
+        "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+        "line": 17
+      }
+    ],
+    "dcw_fnc_addaction": [
+      {
+        "symbol": "DCW_fnc_addAction",
+        "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+        "line": 81
+      },
+      {
+        "symbol": "DCW_fnc_addAction",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 69
+      },
+      {
+        "symbol": "DCW_fnc_addAction",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 130
+      },
+      {
+        "symbol": "DCW_fnc_addAction",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 16
+      }
+    ],
+    "dcw_fnc_dropaction": [
+      {
+        "symbol": "DCW_fnc_dropAction",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 6
+      },
+      {
+        "symbol": "DCW_fnc_dropAction",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 44
+      },
+      {
+        "symbol": "DCW_fnc_dropAction",
+        "path": "DCW/functions/Medical/fn_carry.sqf",
+        "line": 60
+      }
+    ],
+    "dcw_fnc_spawnheloreplacement": [
+      {
+        "symbol": "DCW_fnc_spawnHeloReplacement",
+        "path": "DCW/functions/Medical/fn_chopperpath.sqf",
+        "line": 105
+      }
+    ],
+    "dcw_fnc_addsupportui": [
+      {
+        "symbol": "DCW_fnc_addSupportUi",
+        "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+        "line": 123
+      },
+      {
+        "symbol": "DCW_fnc_addSupportUi",
+        "path": "DCW/functions/Medical/fn_resetState.sqf",
+        "line": 71
+      },
+      {
+        "symbol": "DCW_fnc_addSupportUi",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 32
+      }
+    ],
+    "dcw_fnc_injured": [
+      {
+        "symbol": "DCW_fnc_injured",
+        "path": "DCW/functions/Medical/fn_handleDamage.sqf",
+        "line": 40
+      },
+      {
+        "symbol": "DCW_fnc_injured",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 74
+      },
+      {
+        "symbol": "DCW_fnc_injured",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 218
+      }
+    ],
+    "dcw_fnc_heal": [
+      {
+        "symbol": "DCW_fnc_heal",
+        "path": "DCW/functions/Medical/fn_heal.sqf",
+        "line": 30
+      },
+      {
+        "symbol": "DCW_fnc_heal",
+        "path": "DCW/functions/Medical/fn_heal.sqf",
+        "line": 38
+      },
+      {
+        "symbol": "DCW_fnc_heal",
+        "path": "DCW/functions/Medical/fn_help.sqf",
+        "line": 34
+      }
+    ],
+    "dcw_fnc_calculatetimetoheal": [
+      {
+        "symbol": "DCW_fnc_calculateTimeToHeal",
+        "path": "DCW/functions/Medical/fn_heal.sqf",
+        "line": 63
+      }
+    ],
+    "dcw_fnc_firstaid": [
+      {
+        "symbol": "DCW_fnc_firstAid",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 52
+      },
+      {
+        "symbol": "DCW_fnc_firstAid",
+        "path": "DCW/functions/Medical/fn_injured.sqf",
+        "line": 85
+      },
+      {
+        "symbol": "DCW_fnc_firstaid",
+        "path": "DCW/functions/Patrol/fn_humanitarPatrol.sqf",
+        "line": 29
+      }
+    ],
+    "dcw_fnc_teleport": [
+      {
+        "symbol": "DCW_fnc_teleport",
+        "path": "DCW/functions/Medical/fn_resetState.sqf",
+        "line": 75
+      }
+    ],
+    "dcw_fnc_handledamage": [
+      {
+        "symbol": "DCW_fnc_handleDamage",
+        "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_handleDamage",
+        "path": "DCW/functions/Medical/fn_spawnHeloReplacement.sqf",
+        "line": 42
+      }
+    ],
+    "dcw_fnc_handlekilled": [
+      {
+        "symbol": "DCW_fnc_handleKilled",
+        "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+        "line": 46
+      },
+      {
+        "symbol": "DCW_fnc_handleKilled",
+        "path": "DCW/functions/Medical/fn_spawnHeloReplacement.sqf",
+        "line": 43
+      }
+    ],
+    "dcw_fnc_help": [
+      {
+        "symbol": "DCW_fnc_help",
+        "path": "DCW/functions/Medical/fn_save.sqf",
+        "line": 33
+      }
+    ],
+    "dcw_fnc_spawnobject": [
+      {
+        "symbol": "DCW_fnc_spawnObject",
+        "path": "DCW/functions/Medical/fn_spawnHealEquipement.sqf",
+        "line": 32
+      },
+      {
+        "symbol": "DCW_fnc_spawnObject",
+        "path": "DCW/functions/Medical/fn_spawnHealEquipement.sqf",
+        "line": 39
+      },
+      {
+        "symbol": "DCW_fnc_spawnObject",
+        "path": "DCW/functions/Medical/fn_spawnHealEquipement.sqf",
+        "line": 48
+      },
+      {
+        "symbol": "DCW_fnc_spawnObject",
+        "path": "DCW/functions/Medical/fn_spawnHealEquipement.sqf",
+        "line": 61
+      }
+    ],
+    "dcw_fnc_addmarker": [
+      {
+        "symbol": "DCW_fnc_addMarker",
+        "path": "DCW/functions/Objective/fn_Cache.sqf",
+        "line": 43
+      },
+      {
+        "symbol": "DCW_fnc_addMarker",
+        "path": "DCW/functions/Objective/fn_Hostage.sqf",
+        "line": 66
+      },
+      {
+        "symbol": "DCW_fnc_addmarker",
+        "path": "DCW/functions/Spawn/fn_SpawnCivil.sqf",
+        "line": 42
+      },
+      {
+        "symbol": "DCW_fnc_addmarker",
+        "path": "DCW/functions/Spawn/fn_SpawnEnemy.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_addmarker",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendly.sqf",
+        "line": 36
+      },
+      {
+        "symbol": "DCW_fnc_addmarker",
+        "path": "DCW/functions/Spawn/fn_SpawnHumanitar.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_addMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnIED.sqf",
+        "line": 66
+      },
+      {
+        "symbol": "DCW_fnc_addMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+        "line": 49
+      },
+      {
+        "symbol": "DCW_fnc_addMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnObjects.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_addMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnOutpost.sqf",
+        "line": 37
+      },
+      {
+        "symbol": "DCW_fnc_addMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_addmarker",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 81
+      },
+      {
+        "symbol": "DCW_fnc_addmarker",
+        "path": "DCW/functions/Spawn/fn_SpawnSnipers.sqf",
+        "line": 34
+      }
+    ],
+    "dcw_fnc_failed": [
+      {
+        "symbol": "DCW_fnc_failed",
+        "path": "DCW/functions/Objective/fn_Cache.sqf",
+        "line": 52
+      },
+      {
+        "symbol": "DCW_fnc_failed",
+        "path": "DCW/functions/Objective/fn_Hostage.sqf",
+        "line": 72
+      },
+      {
+        "symbol": "DCW_fnc_failed",
+        "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+        "line": 44
+      },
+      {
+        "symbol": "DCW_fnc_failed",
+        "path": "DCW/functions/System/fn_CachePut.sqf",
+        "line": 60
+      }
+    ],
+    "dcw_fnc_spawnenemy": [
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Objective/fn_Cache.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Objective/fn_Hostage.sqf",
+        "line": 109
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnChaser.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 74
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 111
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+        "line": 64
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnOutpost.sqf",
+        "line": 44
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 47
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+        "line": 54
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 51
+      },
+      {
+        "symbol": "DCW_fnc_spawnEnemy",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 58
+      }
+    ],
+    "dcw_fnc_createtask": [
+      {
+        "symbol": "DCW_fnc_createtask",
+        "path": "DCW/functions/Objective/fn_GetIntel.sqf",
+        "line": 46
+      },
+      {
+        "symbol": "DCW_fnc_createTask",
+        "path": "DCW/functions/Objective/fn_Success.sqf",
+        "line": 35
+      },
+      {
+        "symbol": "DCW_fnc_createtask",
+        "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+        "line": 55
+      }
+    ],
+    "dcw_fnc_gotomeeting": [
+      {
+        "symbol": "DCW_fnc_gotomeeting",
+        "path": "DCW/functions/Patrol/fn_CivilianCompoundPatrol.sqf",
+        "line": 119
+      },
+      {
+        "symbol": "DCW_fnc_gotomeeting",
+        "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+        "line": 65
+      },
+      {
+        "symbol": "DCW_fnc_gotomeeting",
+        "path": "DCW/functions/Patrol/fn_enemyCompoundPatrol.sqf",
+        "line": 112
+      },
+      {
+        "symbol": "DCW_fnc_gotomeeting",
+        "path": "DCW/functions/Patrol/fn_largepatrol.sqf",
+        "line": 53
+      }
+    ],
+    "dcw_fnc_randomanimation": [
+      {
+        "symbol": "DCW_fnc_randomAnimation",
+        "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+        "line": 32
+      },
+      {
+        "symbol": "DCW_fnc_randomAnimation",
+        "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+        "line": 43
+      },
+      {
+        "symbol": "DCW_fnc_randomAnimation",
+        "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+        "line": 61
+      }
+    ],
+    "dcw_fnc_civiliancompoundpatrol": [
+      {
+        "symbol": "DCW_fnc_civilianCompoundPatrol",
+        "path": "DCW/functions/Patrol/fn_humanitarPatrol.sqf",
+        "line": 31
+      },
+      {
+        "symbol": "DCW_fnc_civilianCompoundPatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 126
+      }
+    ],
+    "dcw_fnc_sendtohc": [
+      {
+        "symbol": "DCW_fnc_sendToHC",
+        "path": "DCW/functions/Patrol/fn_patrolDistributeToHC.sqf",
+        "line": 23
+      },
+      {
+        "symbol": "DCW_fnc_sendToHC",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 46
+      },
+      {
+        "symbol": "DCW_fnc_sendToHC",
+        "path": "DCW/headlessClient.sqf",
+        "line": 13
+      }
+    ],
+    "dcw_fnc_chase": [
+      {
+        "symbol": "DCW_fnc_chase",
+        "path": "DCW/functions/Patrol/fn_SimplePatrol.sqf",
+        "line": 50
+      },
+      {
+        "symbol": "DCW_fnc_chase",
+        "path": "DCW/functions/Spawn/fn_SpawnChaser.sqf",
+        "line": 38
+      }
+    ],
+    "dcw_fnc_surrendersystem": [
+      {
+        "symbol": "DCW_fnc_surrenderSystem",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 23
+      }
+    ],
+    "dcw_fnc_handlerespawnbase": [
+      {
+        "symbol": "DCW_fnc_handleRespawnBase",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 35
+      },
+      {
+        "symbol": "DCW_fnc_handleRespawnBase",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 111
+      },
+      {
+        "symbol": "DCW_fnc_handleRespawnBase",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 170
+      },
+      {
+        "symbol": "DCW_fnc_handleRespawnBase",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 180
+      },
+      {
+        "symbol": "DCW_fnc_handleRespawnBase",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 234
+      }
+    ],
+    "dcw_fnc_resetstate": [
+      {
+        "symbol": "DCW_fnc_resetState",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 53
+      },
+      {
+        "symbol": "DCW_fnc_resetState",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 135
+      },
+      {
+        "symbol": "DCW_fnc_resetState",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 174
+      },
+      {
+        "symbol": "DCW_fnc_resetState",
+        "path": "DCW/server.sqf",
+        "line": 45
+      }
+    ],
+    "dcw_fnc_handlerespawnsingleplayer": [
+      {
+        "symbol": "DCW_fnc_handleRespawnSingleplayer",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 60
+      },
+      {
+        "symbol": "DCW_fnc_handleRespawnSinglePlayer",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 258
+      }
+    ],
+    "dcw_fnc_respawndialog": [
+      {
+        "symbol": "DCW_fnc_respawndialog",
+        "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+        "line": 94
+      }
+    ],
+    "dcw_fnc_aircraftpatrol": [
+      {
+        "symbol": "DCW_fnc_aircraftPatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnAircraft.sqf",
+        "line": 38
+      }
+    ],
+    "dcw_fnc_chopperpatrol": [
+      {
+        "symbol": "DCW_fnc_chopperpatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnChopper copy 2.sqf",
+        "line": 43
+      },
+      {
+        "symbol": "DCW_fnc_chopperpatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnChopper copy.sqf",
+        "line": 43
+      },
+      {
+        "symbol": "DCW_fnc_chopperpatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnChopper.sqf",
+        "line": 43
+      }
+    ],
+    "dcw_fnc_handlekill": [
+      {
+        "symbol": "DCW_fnc_handlekill",
+        "path": "DCW/functions/Spawn/fn_SpawnCivil.sqf",
+        "line": 34
+      },
+      {
+        "symbol": "DCW_fnc_handlekill",
+        "path": "DCW/functions/Spawn/fn_SpawnEnemy.sqf",
+        "line": 32
+      },
+      {
+        "symbol": "DCW_fnc_handlekill",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 62
+      }
+    ],
+    "dcw_fnc_handledamaged": [
+      {
+        "symbol": "DCW_fnc_handleDamaged",
+        "path": "DCW/functions/Spawn/fn_SpawnCivil.sqf",
+        "line": 35
+      }
+    ],
+    "dcw_fnc_spawnconvoy": [
+      {
+        "symbol": "DCW_fnc_spawnConvoy",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 99
+      },
+      {
+        "symbol": "DCW_fnc_spawnConvoy",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 135
+      },
+      {
+        "symbol": "DCW_fnc_spawnConvoy",
+        "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+        "line": 145
+      },
+      {
+        "symbol": "DCW_fnc_spawnConvoy",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 200
+      }
+    ],
+    "dcw_fnc_getcrateitems": [
+      {
+        "symbol": "DCW_fnc_getCrateItems",
+        "path": "DCW/functions/Spawn/fn_SpawnCrate.sqf",
+        "line": 17
+      }
+    ],
+    "dcw_fnc_addtorch": [
+      {
+        "symbol": "DCW_fnc_addTorch",
+        "path": "DCW/functions/Spawn/fn_SpawnEnemy.sqf",
+        "line": 31
+      },
+      {
+        "symbol": "DCW_fnc_addTorch",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 63
+      }
+    ],
+    "dcw_fnc_handleattacked": [
+      {
+        "symbol": "DCW_fnc_handleAttacked",
+        "path": "DCW/functions/Spawn/fn_SpawnEnemy.sqf",
+        "line": 33
+      }
+    ],
+    "dcw_fnc_spawnposition": [
+      {
+        "symbol": "DCW_fnc_spawnPosition",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendlyOutpost.sqf",
+        "line": 34
+      },
+      {
+        "symbol": "DCW_fnc_spawnPosition",
+        "path": "DCW/functions/Spawn/fn_SpawnHumanitaryOutpost.sqf",
+        "line": 30
+      },
+      {
+        "symbol": "DCW_fnc_spawnPosition",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 39
+      }
+    ],
+    "dcw_fnc_enemycompoundpatrol": [
+      {
+        "symbol": "DCW_fnc_enemyCompoundPatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnFriendlyOutpost.sqf",
+        "line": 95
+      },
+      {
+        "symbol": "DCW_fnc_enemyCompoundPatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 65
+      }
+    ],
+    "dcw_fnc_spawnhumanitar": [
+      {
+        "symbol": "DCW_fnc_spawnhumanitar",
+        "path": "DCW/functions/Spawn/fn_SpawnHumanitaryOutpost.sqf",
+        "line": 80
+      }
+    ],
+    "dcw_fnc_humanitarpatrol": [
+      {
+        "symbol": "DCW_fnc_humanitarPatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnHumanitaryOutpost.sqf",
+        "line": 86
+      }
+    ],
+    "dcw_fnc_showindicator": [
+      {
+        "symbol": "DCW_fnc_showIndicator",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 66
+      },
+      {
+        "symbol": "DCW_fnc_showIndicator",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 184
+      }
+    ],
+    "dcw_fnc_spawndefendtask": [
+      {
+        "symbol": "DCW_fnc_spawnDefendTask",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 72
+      }
+    ],
+    "dcw_fnc_spawncars": [
+      {
+        "symbol": "DCW_fnc_spawnCars",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 83
+      }
+    ],
+    "dcw_fnc_spawnunits": [
+      {
+        "symbol": "DCW_fnc_spawnUnits",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 86
+      }
+    ],
+    "dcw_fnc_spawnmeetingpoint": [
+      {
+        "symbol": "DCW_fnc_spawnMeetingPoint",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 89
+      }
+    ],
+    "dcw_fnc_spawnobjects": [
+      {
+        "symbol": "DCW_fnc_spawnobjects",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 92
+      }
+    ],
+    "dcw_fnc_spawnfriendlyoutpost": [
+      {
+        "symbol": "DCW_fnc_spawnFriendlyOutpost",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 96
+      },
+      {
+        "symbol": "DCW_fnc_spawnFriendlyOutpost",
+        "path": "DCW/functions/System/fn_setCompoundState.sqf",
+        "line": 69
+      }
+    ],
+    "dcw_fnc_spawnhumanitaryoutpost": [
+      {
+        "symbol": "DCW_fnc_spawnHumanitaryOutpost",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 103
+      }
+    ],
+    "dcw_fnc_spawnied": [
+      {
+        "symbol": "DCW_fnc_spawnIED",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 108
+      }
+    ],
+    "dcw_fnc_spawnsnipers": [
+      {
+        "symbol": "DCW_fnc_spawnSnipers",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 115
+      }
+    ],
+    "dcw_fnc_cache": [
+      {
+        "symbol": "DCW_fnc_cache",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 117
+      }
+    ],
+    "dcw_fnc_hostage": [
+      {
+        "symbol": "DCW_fnc_hostage",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 119
+      }
+    ],
+    "dcw_fnc_spawnmortar": [
+      {
+        "symbol": "DCW_fnc_spawnMortar",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 121
+      }
+    ],
+    "dcw_fnc_spawnoutpost": [
+      {
+        "symbol": "DCW_fnc_spawnOutpost",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 131
+      }
+    ],
+    "dcw_fnc_cacheput": [
+      {
+        "symbol": "DCW_fnc_cachePut",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 148
+      }
+    ],
+    "dcw_fnc_isinmarker": [
+      {
+        "symbol": "DCW_fnc_isInMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 155
+      },
+      {
+        "symbol": "DCW_fnc_isInMarker",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 157
+      }
+    ],
+    "dcw_fnc_getvisibility": [
+      {
+        "symbol": "DCW_fnc_getVisibility",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 215
+      },
+      {
+        "symbol": "DCW_fnc_getVisibility",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 198
+      },
+      {
+        "symbol": "DCW_fnc_getVisibility",
+        "path": "DCW/functions/System/fn_Captured.sqf",
+        "line": 199
+      },
+      {
+        "symbol": "DCW_fnc_getVisibility",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 75
+      },
+      {
+        "symbol": "DCW_fnc_getVisibility",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 98
+      },
+      {
+        "symbol": "DCW_fnc_getVisibility",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 133
+      },
+      {
+        "symbol": "DCW_fnc_getVisibility",
+        "path": "DCW/functions/System/fn_Undercover.sqf",
+        "line": 160
+      }
+    ],
+    "dcw_fnc_spawnchaser": [
+      {
+        "symbol": "DCW_fnc_spawnChaser",
+        "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+        "line": 226
+      }
+    ],
+    "dcw_fnc_spawnmainobjective": [
+      {
+        "symbol": "DCW_fnc_spawnMainObjective",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 82
+      },
+      {
+        "symbol": "DCW_fnc_spawnMainObjective",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 103
+      },
+      {
+        "symbol": "DCW_fnc_spawnMainObjective",
+        "path": "DCW/server.sqf",
+        "line": 341
+      }
+    ],
+    "dcw_fnc_foundcommander": [
+      {
+        "symbol": "DCW_fnc_foundCommander",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 133
+      }
+    ],
+    "dcw_fnc_mortarbombing": [
+      {
+        "symbol": "DCW_fnc_mortarbombing",
+        "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+        "line": 60
+      }
+    ],
+    "dcw_fnc_carpatrol": [
+      {
+        "symbol": "DCW_fnc_carPatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+        "line": 69
+      }
+    ],
+    "dcw_fnc_spawncivil": [
+      {
+        "symbol": "DCW_fnc_spawnCivil",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCivilian.sqf",
+        "line": 37
+      },
+      {
+        "symbol": "DCW_fnc_spawnCivil",
+        "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+        "line": 45
+      },
+      {
+        "symbol": "DCW_fnc_spawnCivil",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 94
+      },
+      {
+        "symbol": "DCW_fnc_spawnCivil",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 104
+      },
+      {
+        "symbol": "DCW_fnc_spawnCivil",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 113
+      }
+    ],
+    "dcw_fnc_civilianpatrol": [
+      {
+        "symbol": "DCW_fnc_civilianPatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnRandomCivilian.sqf",
+        "line": 44
+      }
+    ],
+    "dcw_fnc_spawnofficer": [
+      {
+        "symbol": "DCW_fnc_spawnOfficer",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 15
+      },
+      {
+        "symbol": "DCW_fnc_spawnOfficer",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 28
+      },
+      {
+        "symbol": "DCW_fnc_spawnOfficer",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 159
+      }
+    ],
+    "dcw_fnc_officerpatrol": [
+      {
+        "symbol": "DCW_fnc_officerPatrol",
+        "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+        "line": 58
+      }
+    ],
+    "dcw_fnc_loadoutsniper": [
+      {
+        "symbol": "DCW_fnc_loadoutSniper",
+        "path": "DCW/functions/Spawn/fn_SpawnSnipers.sqf",
+        "line": 41
+      },
+      {
+        "symbol": "DCW_fnc_loadoutSniper",
+        "path": "DCW/init.sqf",
+        "line": 32
+      }
+    ],
+    "dcw_fnc_loadoutspotter": [
+      {
+        "symbol": "DCW_fnc_loadoutSpotter",
+        "path": "DCW/functions/Spawn/fn_SpawnSnipers.sqf",
+        "line": 55
+      },
+      {
+        "symbol": "DCW_fnc_loadoutSpotter",
+        "path": "DCW/init.sqf",
+        "line": 33
+      }
+    ],
+    "dcw_fnc_localchief": [
+      {
+        "symbol": "DCW_fnc_localChief",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 95
+      }
+    ],
+    "dcw_fnc_medic": [
+      {
+        "symbol": "DCW_fnc_medic",
+        "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+        "line": 106
+      }
+    ],
+    "dcw_fnc_triggersupport": [
+      {
+        "symbol": "DCW_fnc_triggerSupport",
+        "path": "DCW/functions/Supportui/BuySupports.hpp",
+        "line": 41
+      },
+      {
+        "symbol": "DCW_fnc_triggerSupport",
+        "path": "DCW/functions/Supportui/BuySupports.hpp",
+        "line": 52
+      },
+      {
+        "symbol": "DCW_fnc_triggerSupport",
+        "path": "DCW/functions/Supportui/BuySupports.hpp",
+        "line": 62
+      },
+      {
+        "symbol": "DCW_fnc_triggerSupport",
+        "path": "DCW/functions/Supportui/BuySupports.hpp",
+        "line": 72
+      },
+      {
+        "symbol": "DCW_fnc_triggerSupport",
+        "path": "DCW/functions/Supportui/BuySupports.hpp",
+        "line": 83
+      },
+      {
+        "symbol": "DCW_fnc_triggerSupport",
+        "path": "DCW/functions/Supportui/BuySupports.hpp",
+        "line": 95
+      },
+      {
+        "symbol": "DCW_fnc_triggerSupport",
+        "path": "DCW/functions/Supportui/BuySupports.hpp",
+        "line": 107
+      }
+    ],
+    "dcw_fnc_displaysupportuidialog": [
+      {
+        "symbol": "DCW_fnc_displaySupportUiDialog",
+        "path": "DCW/functions/Supportui/fn_AddSupportUi.sqf",
+        "line": 24
+      }
+    ],
+    "dcw_fnc_recruitdialog": [
+      {
+        "symbol": "DCW_fnc_recruitDialog",
+        "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+        "line": 38
+      }
+    ],
+    "dcw_fnc_buildingdialog": [
+      {
+        "symbol": "DCW_fnc_buildingDialog",
+        "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+        "line": 39
+      }
+    ],
+    "dcw_fnc_tranportparadrop": [
+      {
+        "symbol": "DCW_fnc_tranportParadrop",
+        "path": "DCW/functions/Supportui/Notification.hpp",
+        "line": 16
+      }
+    ],
+    "dcw_fnc_buildingkit": [
+      {
+        "symbol": "DCW_fnc_buildingKit",
+        "path": "DCW/functions/Supportui/Notification.hpp",
+        "line": 26
+      }
+    ],
+    "dcw_fnc_showsubtitle": [
+      {
+        "symbol": "DCW_fnc_showSubtitle",
+        "path": "DCW/functions/System/fn_Conversation.sqf",
+        "line": 47
+      }
+    ],
+    "dcw_fnc_hidesubtitle": [
+      {
+        "symbol": "DCW_fnc_hideSubtitle",
+        "path": "DCW/functions/System/fn_Conversation.sqf",
+        "line": 53
+      }
+    ],
+    "dcw_fnc_ismilitary": [
+      {
+        "symbol": "DCW_fnc_isMilitary",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_isMilitary",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 62
+      }
+    ],
+    "dcw_fnc_getradiuslocation": [
+      {
+        "symbol": "DCW_fnc_getRadiusLocation",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 41
+      },
+      {
+        "symbol": "DCW_fnc_getRadiusLocation",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 73
+      },
+      {
+        "symbol": "DCW_fnc_getRadiusLocation",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 82
+      },
+      {
+        "symbol": "DCW_fnc_getRadiusLocation",
+        "path": "DCW/functions/System/fn_GetClusters.sqf",
+        "line": 100
+      }
+    ],
+    "dcw_fnc_compoundsecuredcutscene": [
+      {
+        "symbol": "DCW_fnc_compoundsecuredCutScene",
+        "path": "DCW/functions/System/fn_setCompoundState.sqf",
+        "line": 81
+      }
+    ],
+    "dcw_fnc_refreshmarkerstats": [
+      {
+        "symbol": "DCW_fnc_refreshMarkerStats",
+        "path": "DCW/functions/System/fn_setCompoundState.sqf",
+        "line": 123
+      },
+      {
+        "symbol": "DCW_fnc_refreshMarkerStats",
+        "path": "DCW/server.sqf",
+        "line": 342
+      }
+    ],
+    "dcw_fnc_captured": [
+      {
+        "symbol": "DCW_fnc_captured",
+        "path": "DCW/functions/System/fn_SurrenderSystem.sqf",
+        "line": 41
+      }
+    ],
+    "dcw_fnc_countunitinhc": [
+      {
+        "symbol": "DCW_fnc_countUnitInHC",
+        "path": "DCW/headlessClient.sqf",
+        "line": 17
+      },
+      {
+        "symbol": "DCW_fnc_countUnitInHC",
+        "path": "DCW/headlessClient.sqf",
+        "line": 24
+      },
+      {
+        "symbol": "DCW_fnc_countUnitInHC",
+        "path": "DCW/headlessClient.sqf",
+        "line": 58
+      }
+    ],
+    "dcw_fnc_addactionfunctions": [
+      {
+        "symbol": "DCW_fnc_addActionFunctions",
+        "path": "DCW/init.sqf",
+        "line": 29
+      }
+    ],
+    "dcw_fnc_camfollow": [
+      {
+        "symbol": "DCW_fnc_camfollow",
+        "path": "DCW/intro/intro.sqf",
+        "line": 58
+      },
+      {
+        "symbol": "DCW_fnc_camFollow",
+        "path": "DCW/intro/legacy/intro-rhs-takistan.sqf",
+        "line": 29
+      },
+      {
+        "symbol": "DCW_fnc_camFollow",
+        "path": "DCW/intro/legacy/intro-rhs-takistan.sqf",
+        "line": 30
+      },
+      {
+        "symbol": "DCW_fnc_camFollow",
+        "path": "DCW/intro/legacy/intro-rhs-takistan.sqf",
+        "line": 31
+      }
+    ],
+    "dcw_fnc_getclusters": [
+      {
+        "symbol": "DCW_fnc_getClusters",
+        "path": "DCW/server.sqf",
+        "line": 167
+      }
+    ],
+    "dcw_fnc_fillclusters": [
+      {
+        "symbol": "DCW_fnc_fillClusters",
+        "path": "DCW/server.sqf",
+        "line": 333
+      }
+    ],
+    "dcw_fnc_camp": [
+      {
+        "symbol": "DCW_fnc_camp",
+        "path": "DCW/server.sqf",
+        "line": 335
+      }
+    ],
+    "dcw_fnc_supportinit": [
+      {
+        "symbol": "DCW_fnc_supportInit",
+        "path": "DCW/server.sqf",
+        "line": 336
+      }
+    ],
+    "dcw_fnc_spawncrashsite": [
+      {
+        "symbol": "DCW_fnc_spawnCrashSite",
+        "path": "DCW/server.sqf",
+        "line": 339
+      }
+    ],
+    "dcw_fnc_spawnsecondaryobjective": [
+      {
+        "symbol": "DCW_fnc_spawnSecondaryObjective",
+        "path": "DCW/server.sqf",
+        "line": 340
+      }
+    ],
+    "dcw_fnc_spawnsheep": [
+      {
+        "symbol": "DCW_fnc_spawnSheep",
+        "path": "DCW/server.sqf",
+        "line": 343
+      }
+    ],
+    "dcw_fnc_spawnrandomenemies": [
+      {
+        "symbol": "DCW_fnc_spawnRandomEnemies",
+        "path": "DCW/server.sqf",
+        "line": 344
+      }
+    ],
+    "dcw_fnc_spawnrandomcar": [
+      {
+        "symbol": "DCW_fnc_spawnRandomCar",
+        "path": "DCW/server.sqf",
+        "line": 345
+      }
+    ],
+    "dcw_fnc_spawnrandomcivilian": [
+      {
+        "symbol": "DCW_fnc_spawnRandomCivilian",
+        "path": "DCW/server.sqf",
+        "line": 346
+      }
+    ],
+    "dcw_fnc_spawnchopper": [
+      {
+        "symbol": "DCW_fnc_spawnChopper",
+        "path": "DCW/server.sqf",
+        "line": 347
+      }
+    ],
+    "dcw_fnc_spawntank": [
+      {
+        "symbol": "DCW_fnc_spawnTank",
+        "path": "DCW/server.sqf",
+        "line": 348
+      }
+    ],
+    "dcw_fnc_spawnaircraft": [
+      {
+        "symbol": "DCW_fnc_spawnAircraft",
+        "path": "DCW/server.sqf",
+        "line": 349
+      }
+    ],
+    "dcw_fnc_medicalinit": [
+      {
+        "symbol": "DCW_fnc_medicalInit",
+        "path": "DCW/server.sqf",
+        "line": 353
+      }
+    ],
+    "dcw_fnc_spawnloop": [
+      {
+        "symbol": "DCW_fnc_spawnLoop",
+        "path": "DCW/server.sqf",
+        "line": 388
+      }
+    ]
+  },
+  "unresolvedReferences": {
+    "dcw_fnc_foundcommander": [
+      {
+        "symbol": "DCW_fnc_foundCommander",
+        "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+        "line": 133
+      }
+    ],
+    "dcw_fnc_tranportparadrop": [
+      {
+        "symbol": "DCW_fnc_tranportParadrop",
+        "path": "DCW/functions/Supportui/Notification.hpp",
+        "line": 16
+      }
+    ]
+  },
+  "unregisteredFunctionFiles": [
+    "DCW/functions/Medical/fn_abortMedevac.sqf",
+    "DCW/functions/Medical/fn_save.sqf",
+    "DCW/functions/Objective/fn_FoundCommander.sqf",
+    "DCW/functions/Patrol/fn_ChopperPatrol copy.sqf",
+    "DCW/functions/Spawn/fn_SpawnChopper copy 2.sqf",
+    "DCW/functions/Spawn/fn_SpawnChopper copy.sqf",
+    "DCW/functions/Supportui/fn_CrateLift.sqf",
+    "DCW/functions/System/fn_FindSafePos.sqf"
+  ],
+  "fileGroups": {
+    "(root)": 4,
+    "DCW": 6,
+    "DCW/composition": 11,
+    "DCW/composition/compound": 3,
+    "DCW/config": 9,
+    "DCW/config/legacy": 7,
+    "DCW/functions": 1,
+    "DCW/functions/Handler": 4,
+    "DCW/functions/Medical": 25,
+    "DCW/functions/Objective": 9,
+    "DCW/functions/Patrol": 14,
+    "DCW/functions/Spawn": 35,
+    "DCW/functions/Supportui": 15,
+    "DCW/functions/System": 32,
+    "DCW/functions/behavior": 13,
+    "DCW/functions/building": 11,
+    "DCW/functions/cutscene": 2,
+    "DCW/intro": 1,
+    "DCW/intro/legacy": 4,
+    "DCW/loadout": 4,
+    "DCW/voices": 1,
+    "DCW/voices/Civilian": 1,
+    "DCW/voices/LocalChief": 4,
+    "DCW/voices/Medical": 1,
+    "DCW/voices/Objective": 1,
+    "DCW/voices/Support": 4,
+    "images": 9,
+    "music": 2
+  }
+}

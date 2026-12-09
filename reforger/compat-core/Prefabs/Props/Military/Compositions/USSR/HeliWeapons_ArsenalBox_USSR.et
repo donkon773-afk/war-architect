@@ -1,0 +1,7 @@
+GameEntity : "{3781CD4BFB46E2E8}Prefabs/Props/Military/Misc/GroundCrew_01_Trolley/GroundCrew_01_Trolley_Grey_wHolders.et" {
+ ID "0000000000000001"
+ components {
+  SCR_ArsenalInventoryStorageManagerComponent "{AAF0382038700001}" {
+  }
+ }
+}

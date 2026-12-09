@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "reference-only",
+  "enabled": false,
+  "source": "War Architect BECTI generated operation",
+  "values": {
+    "genericPlaneSpawnVelocityMps": 180,
+    "genericPlaneSpawnAltitudeM": 1400,
+    "tu95SpawnAltitudeM": 2800,
+    "bectiSourceInitialVelocityMps": 75
+  },
+  "notes": [
+    "These are observed BECTI builder values, not Antistasi Ultimate settings.",
+    "Do not apply until AU aircraft spawn, pilot locality, flight profile and landing behavior are measured.",
+    "The BECTI builder patches Common_CreateVehicle.sqf; this extender must not patch that source or any Workshop PBO."
+  ]
+}

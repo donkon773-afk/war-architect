@@ -1,0 +1,9 @@
+{
+  "rootIds": ["595F2BF2F44836FB", "65F929DF622BAD50"],
+  "cases": [
+    {"id":"marsoc","prefab":"{1FA45046DA1FC409}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et","kind":"character","rounds":7,"requireAmmo":true,"requireFuel":false},
+    {"id":"marsoc_empty","prefab":"{1FA45046DA1FC409}Prefabs/Characters/Factions/BLUFOR/RHS_USAF/RHS_USAF_MARSOC/Character_RHS_USMC_MARSOC_Rifleman.et","kind":"character","rounds":0,"requireAmmo":true,"requireFuel":false},
+    {"id":"mi8_armed","prefab":"{80C975F8482DEE97}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_black.et","kind":"vehicle","rounds":9,"fuelFraction":0.31,"requireAmmo":true,"requireFuel":true},
+    {"id":"mi8_empty","prefab":"{80C975F8482DEE97}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_armed_black.et","kind":"vehicle","rounds":0,"fuelFraction":0,"requireAmmo":true,"requireFuel":true}
+  ]
+}

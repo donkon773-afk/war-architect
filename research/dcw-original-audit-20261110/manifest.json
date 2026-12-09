@@ -1,0 +1,1640 @@
+{
+  "pbo": "C:/Users/Admin/Documents/Arma 3/Saved/steam/Dynamic%20Civil%20War.Malden/Dynamic%20Civil%20War.Malden.pbo",
+  "pboSha256": "48dc39e17faac8fa252b5b001fa7ac1c651e9c96a471ea5a61cd93c33cf709d4",
+  "pboBytes": 11879938,
+  "mpPbo": "C:/Users/Admin/Documents/Arma 3/Saved/steamMPMission/Dynamic%20Civil%20War.malden/mission.pbo",
+  "mpSha256": "48dc39e17faac8fa252b5b001fa7ac1c651e9c96a471ea5a61cd93c33cf709d4",
+  "files": [
+    {
+      "path": "DCW/client.sqf",
+      "size": 12528,
+      "sha256": "0380efb8a46e40c9ee2a5e8ba2f2b3e274e2b5047c8e246a42b96c08f20e3a47",
+      "lines": 270,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/camp.sqf",
+      "size": 2248,
+      "sha256": "2147189496e91103bac6f675cf25cd322f77c90277c751eee32654e361a30b6c",
+      "lines": 38,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/camp1.sqf",
+      "size": 2241,
+      "sha256": "26b1c6d12c8e81c2d879292fdf6aec0c52dbc9842d5aad03a13765c13ed49891",
+      "lines": 50,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/camp2.sqf",
+      "size": 2549,
+      "sha256": "38008dba704c72197c2ca04df698f36c7a2b081b3e71edfc416a37c4366c751a",
+      "lines": 54,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/camp3.sqf",
+      "size": 3170,
+      "sha256": "ef6fde591b4269f8add1c716a6eddec0202a45fc27030951f6cf420e069179b9",
+      "lines": 61,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/camp4.sqf",
+      "size": 3231,
+      "sha256": "5c26b6c4366fdcbc7517f3d82f783086f6074d83b8ac984d821a834d5ec5e269",
+      "lines": 62,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/camp5.sqf",
+      "size": 1855,
+      "sha256": "3de48becbe7c6eaeb6747cdc6917c640bc795f3a9648195458db761fab7aaa14",
+      "lines": 44,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/captured.sqf",
+      "size": 2693,
+      "sha256": "29a2159ae0c3b38dacaff0794bf9fda4c5e65e1211675050b2d54d77342680e7",
+      "lines": 35,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/commander1.sqf",
+      "size": 1195,
+      "sha256": "15de45660cc233cee51356ce72079142a6aa178b3bf12fdc24bd9f0c59b48a62",
+      "lines": 22,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/commander2.sqf",
+      "size": 1605,
+      "sha256": "af649df5fc1a9fc9b83331abb7e900e657430e402b26134cfa50b1c551ba7070",
+      "lines": 27,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/compound/medical.sqf",
+      "size": 10150,
+      "sha256": "640de488cdd6badf692fcea5f3a607c85afdf115185e990c2f7ab3ca62a75f6e",
+      "lines": 106,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/compound/objects.sqf",
+      "size": 6542,
+      "sha256": "b81daff0e7dde2ff7eb18242a41cc2ae5e7604c80aaf3cc86f9447f3d1e62721",
+      "lines": 82,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/compound/turrets.sqf",
+      "size": 5188,
+      "sha256": "c7663ab0d6814ecf014644be757d8ce997c849b160d86e8f73ac6c336528e0b5",
+      "lines": 69,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/rest.sqf",
+      "size": 1285,
+      "sha256": "6f14077c6715a6c31e5e65b61ca0b02be192b956f7256612f0a35b749f61fd80",
+      "lines": 39,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/composition/startup-composition.sqf",
+      "size": 6384,
+      "sha256": "f9136aa5bf0bbed78bf56d12881f6f645772246c6b3bb52624f8625f7e4ec45c",
+      "lines": 71,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/ace-config.sqf",
+      "size": 405,
+      "sha256": "3d88f4bbd1869698d393a5242763855ff67f81728b1741eb992f77b4a0e2abca",
+      "lines": 25,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/config-default.sqf",
+      "size": 8231,
+      "sha256": "23ceb247fe640d4c5e09df172d2c7c695138e61db620b88a98c90897655f5b91",
+      "lines": 149,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/config-dialog-functions.sqf",
+      "size": 16370,
+      "sha256": "d01cb2790e641f42771edf741e81f781c03d96af06137bc4ae40858928f2fdcc",
+      "lines": 540,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/config-dialog.sqf",
+      "size": 1044,
+      "sha256": "bc00f7021ffbb5c5dd2eba286492ee86a01e0f7d5c10104ba41502b94a72fa32",
+      "lines": 41,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/configDialog.hpp",
+      "size": 11178,
+      "sha256": "68f5d09d293220d7a057cd0cc2fdf924986e62b371e4d2f8634d8b8ea071fd29",
+      "lines": 370,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-kunduz.sqf",
+      "size": 5247,
+      "sha256": "0ed76eb5ad1484b139a7bdb3431158cb07e39407edd876ace8cb5689667f31f7",
+      "lines": 67,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-lithium.sqf",
+      "size": 5207,
+      "sha256": "a965be0342ac5336ee8a266da08825d4dbf846062a3cd21a1d31fa358c5e6700",
+      "lines": 74,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-malden.sqf",
+      "size": 4520,
+      "sha256": "c8cc6da6242a8c44cbba098d265040513803b21b6db024144b66c928db6c0838",
+      "lines": 62,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-stratis.sqf",
+      "size": 4964,
+      "sha256": "ac0d6e3cfc2f2cb919c5770195b476181d615e264ca560c53edbc5b31bde4100",
+      "lines": 69,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/legacy/config-rhs-takistan.sqf",
+      "size": 5308,
+      "sha256": "64b18b74f9b0614ae3df60f4c440aa8526fac00178d3f92f9ff99e94ae6ab8d1",
+      "lines": 77,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/legacy/config-stratis.sqf",
+      "size": 4387,
+      "sha256": "03605bfd1b6caf989d15fa5f57d8e05cc2f384c4fc9a2785fc05b3fd00218b64",
+      "lines": 67,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/legacy/config-takistan.sqf",
+      "size": 4433,
+      "sha256": "a6b6158a1e792f6a785217e85abfa70b78c32f2a6154f23804c1781091857a5e",
+      "lines": 64,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/loadoutDialog.hpp",
+      "size": 3053,
+      "sha256": "0a33906476d2f8b07bdbe549ca86e6f82b73e01bbd49785466816e8db3bb09f9",
+      "lines": 100,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/missionParameters.hpp",
+      "size": 2355,
+      "sha256": "8c862a88c1716c3ec2020eb984fe3a4dcae9603f3f62f3258ada825051b04b41",
+      "lines": 54,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/MissionSetup.sqf",
+      "size": 4980,
+      "sha256": "132efd599f1926e749b905a7e1c7e7bb7c495b45c694a2e6386e77165a23db8f",
+      "lines": 109,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/config/respawn.hpp",
+      "size": 1465,
+      "sha256": "af34ede9efd75292bf0e6d173417d3c992673dde4357e4a71659733af3fdd3bd",
+      "lines": 58,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_actionCamp.sqf",
+      "size": 3666,
+      "sha256": "5fe5fdf7da32bee98ddaf309a125f999cc8220106e301b19871f0505755ec16d",
+      "lines": 106,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_addActionFunctions.sqf",
+      "size": 39834,
+      "sha256": "5fbcc7466073484a55e1897219efabbe3b88148be7a878a3a60814489fdc48b1",
+      "lines": 927,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_addCivilianAction.sqf",
+      "size": 374,
+      "sha256": "7b8a201d5bfe9e3cbf53c1d7e18ecddf66e9a81996fc47c646469a00d970a38c",
+      "lines": 27,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_addTorch.sqf",
+      "size": 473,
+      "sha256": "48812f28919aeb6797c5a9227e350d927a511a79df8bf4f8986bbd650fa3bf3f",
+      "lines": 28,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_badGuyLoadout.sqf",
+      "size": 2020,
+      "sha256": "4c1f35bdad92ffe0c1989a1cf8d85ed226bd807344c05c1f3db021ca1be20de7",
+      "lines": 90,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_camp.sqf",
+      "size": 802,
+      "sha256": "2a5089b4bdb9a27c896c5bb06c55aee224dc814dfe338df32a52f46c8a59cd81",
+      "lines": 37,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_localChief.sqf",
+      "size": 8495,
+      "sha256": "cfc9a11d469fa503daa71ee13c548edef7091c60c6344ca95c335156f594e89b",
+      "lines": 178,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_medic.sqf",
+      "size": 1413,
+      "sha256": "d69258d9fc69f9bc5a482569b1ca4448772e8301573a138df49ca8b9f404fbcb",
+      "lines": 54,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_mortarbombing.sqf",
+      "size": 1752,
+      "sha256": "dc51893a28e60526a040d9594fd28c43dda0b4b161385419c16977d801e876a5",
+      "lines": 54,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_randomAnimation.sqf",
+      "size": 1665,
+      "sha256": "829568ee0f86d385372238cd5904f6ad894f7394db64e698310b9a1bdf6ecf3f",
+      "lines": 67,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_shout.sqf",
+      "size": 416,
+      "sha256": "7a9b4b65f131fc8b25941dfcc42916a634b9556fbe825d3bae7e1f772130a589",
+      "lines": 21,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_surrender.sqf",
+      "size": 1144,
+      "sha256": "d685be8e2a4b2ed298cea2fb11b70b31a54c600568f5bd3c5ce66ff2f32bebc9",
+      "lines": 43,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/behavior/fn_updateRep.sqf",
+      "size": 710,
+      "sha256": "ee67dc1e33bb58a87ce7cb323ad666ce12eec76f33028bb6de2100db15627f84",
+      "lines": 32,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/buildingDialog.hpp",
+      "size": 1540,
+      "sha256": "4602960006478e88a940cc5c7ccd189f35a7c734bdee0d87409cb82098750d81",
+      "lines": 63,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_addActionObject.sqf",
+      "size": 1252,
+      "sha256": "25505f92c0371cb713c591c65e8d49ea8c4edd0b1ec66ffc21ffaeaa563d9e25",
+      "lines": 52,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_affordObject.sqf",
+      "size": 874,
+      "sha256": "9dd819dbeda71e7f1b8e254da431ca848151552ab5d9c827a219ef397f1a9c5d",
+      "lines": 35,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_affordRecruit.sqf",
+      "size": 1001,
+      "sha256": "63f326f8b55d3da772ebf499bc3a9b4bff39d45957d5979f873f886b85f8502a",
+      "lines": 34,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_buildingDialog.sqf",
+      "size": 766,
+      "sha256": "48cb7f7c68a2854112e15f75cca2f64850bf3e9be81bf0a019826039a7991ab0",
+      "lines": 21,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_getUnitCost.sqf",
+      "size": 162,
+      "sha256": "4aaec737b8b75de1331c9df9f862a981a907db17a36dc1f2a10317185da8c1bd",
+      "lines": 7,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_grabObject.sqf",
+      "size": 1450,
+      "sha256": "c9ddb086483233b6a05acb5059712c4543dcbe30081a712825aef9c4ff983105",
+      "lines": 52,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_placeObject.sqf",
+      "size": 906,
+      "sha256": "33b090475ba8ef432c08e4bf6fddcd9b7f02a510a88d73fb92919e37338d2c2f",
+      "lines": 31,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_recruitDialog.sqf",
+      "size": 808,
+      "sha256": "805ee8c5378e9b957adfd1ebbbb222a00d5bbe4bc5af2c8fac18e03ee185f586",
+      "lines": 21,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/fn_sellObject.sqf",
+      "size": 150,
+      "sha256": "687441c89c9c073f9d7b7439e0170f9250f5ea9031bde3f6c3fc6bf8a8fd89a5",
+      "lines": 5,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/building/recruitDialog.hpp",
+      "size": 1414,
+      "sha256": "cc09d3ada502ba5129091e3fece52394654cb6efbbb86c5257c7e0df17bd5fdd",
+      "lines": 52,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/CfgFunctions.hpp",
+      "size": 4936,
+      "sha256": "7d9e64e05e6dd25866af8cefc51b63a22f4428e6f7b14244ad5e256fc1f51002",
+      "lines": 211,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/cutscene/fn_camFollow.sqf",
+      "size": 849,
+      "sha256": "a0c06ed1fa26ad20f9450af9d1ce0a8617718400f210eb415290a566db7b447c",
+      "lines": 43,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/cutscene/fn_compoundSecuredCutScene.sqf",
+      "size": 1310,
+      "sha256": "d46d4c223faeee240b0f4191aab8c8429978ba08e04f6d9cd63550654dee52c3",
+      "lines": 63,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Handler/fn_HandleAttacked.sqf",
+      "size": 751,
+      "sha256": "ed098f13a5524be3f0ec8383bddf918c103ba36984d1a18431761c696ca96f1d",
+      "lines": 33,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Handler/fn_HandleDamaged.sqf",
+      "size": 1720,
+      "sha256": "17d6fb95b39560f0e2ee7b82ae21ddd8c8b4b97a136469d90bf6d2d5e4480d30",
+      "lines": 59,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Handler/fn_HandleFiredNear.sqf",
+      "size": 2913,
+      "sha256": "7074c13ac32349dc846a91643ccf4ee7dc153e03c2489b4004e08d56edf590d5",
+      "lines": 98,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Handler/fn_Handlekill.sqf",
+      "size": 1866,
+      "sha256": "eb06c5f66e848e9a83474b75e7940d8deee7bdc504cc9c634b5eefb233752ee1",
+      "lines": 55,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_abortMedevac.sqf",
+      "size": 247,
+      "sha256": "c92e1a41fb95b5bac859fc4ccfc757d2de37ae48af8bffe8fced750139c11723",
+      "lines": 21,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_addActionHeal.sqf",
+      "size": 3704,
+      "sha256": "24e920a1912a319b9e7fb19edc2e4c66323190e06b602cff287868cab5e1df11",
+      "lines": 89,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_calculateTimeToHeal.sqf",
+      "size": 291,
+      "sha256": "2a9f2a74497d6a59bdf67833a363738f9c01f9c54fb8b740e13652522d9da36b",
+      "lines": 26,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_caller.sqf",
+      "size": 802,
+      "sha256": "858464c7b5e05219b1c881e70c8cb19e95b00fa5002516c56e0529ed7c409fcc",
+      "lines": 38,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_carry.sqf",
+      "size": 2097,
+      "sha256": "e7e2102fd5ca85bb598a50806bc60c6a61535e983ea310026668af8c3a14ff46",
+      "lines": 72,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_chopperpath.sqf",
+      "size": 4555,
+      "sha256": "559b23c02dd83c71b1fda909294b41a521fa472a6073b6b284fb86ca922875d6",
+      "lines": 144,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_deleteMedevac.sqf",
+      "size": 472,
+      "sha256": "58126bceeb7c0fd7392b85d5985ea233d806e4849d241e7715df13fd33841def",
+      "lines": 31,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_dropInHelo.sqf",
+      "size": 574,
+      "sha256": "a59dec6aaa9e96102984c5a6e833c9d74c4645203de2b6d6c54e237ea9902111",
+      "lines": 40,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_FirstAid.sqf",
+      "size": 4631,
+      "sha256": "d5c2d496ba86407684cab019c9c73c024247be12e83547dc37e01317668d131b",
+      "lines": 153,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_handleDamage.sqf",
+      "size": 1957,
+      "sha256": "f60ebc3da334d1cd1de960814b7a67ef4129d7e37df3876d2def1a0530520a10",
+      "lines": 59,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_handleKilled.sqf",
+      "size": 383,
+      "sha256": "3498e788b3f03983c55b3ab8f7ad71e655f3a48f29465d6694cc00a69d360c92",
+      "lines": 25,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_heal.sqf",
+      "size": 2990,
+      "sha256": "21a34b7facb33aad9b79ec73d7052e4eb036ebd8de60c0c4dd45160da572026f",
+      "lines": 116,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_help.sqf",
+      "size": 905,
+      "sha256": "2dcb7bcfe1d3b50562e948a03114b3ca8ef3e4164bb456854c23ffcc30291194",
+      "lines": 42,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_injured.sqf",
+      "size": 3090,
+      "sha256": "95083cf7c06a586830b02e3925d1800dae08ecb1fef029445304d6a40e139eca",
+      "lines": 88,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_medicalInit.sqf",
+      "size": 3655,
+      "sha256": "d81991b8d6ff8b4c104e000b770c9410221a47ea9c9904849ebe3a571aeab367",
+      "lines": 133,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_removeActionHeal.sqf",
+      "size": 248,
+      "sha256": "4e9a38d8fa3981af5168b93a00524f977a5354a44b66b08488dcb308991b0cdd",
+      "lines": 7,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_removeFAKS.sqf",
+      "size": 794,
+      "sha256": "bd6b69b759c81c73fe6388720c7347a5f44de34f0a35c91fadeec30c9f9c3cb5",
+      "lines": 46,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_resetState.sqf",
+      "size": 2167,
+      "sha256": "c3242d86133472caaeb0838ecacb9a2fa6b4c8cda5d7277f7de3417fae33daa9",
+      "lines": 76,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_resetStateAI.sqf",
+      "size": 1605,
+      "sha256": "d5224025c1aebd58b4b74dfcd3b6736dbbd2404f0b0be0a5e3f6e44a0ff4c751",
+      "lines": 48,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_save.sqf",
+      "size": 1067,
+      "sha256": "3ee11d7bc75d7e8944ed4ccf698b2ddb29cea4297e5586ed40c482a4189174ee",
+      "lines": 54,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnHealEquipement.sqf",
+      "size": 1768,
+      "sha256": "6e462fd2c48c435ed35586ea50868ad037eb8a2f9c4d82d8fea5054a8b10dd2a",
+      "lines": 70,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnHelo.sqf",
+      "size": 982,
+      "sha256": "c9a70116a7111aad783c4ff40904c0b0834a5c41bb8ae9074fde4c82cf310953",
+      "lines": 37,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnHeloCrew.sqf",
+      "size": 754,
+      "sha256": "1c389480ca5b1d6d8dc944930080206e91dd5624e76270abf81dcee3f355146a",
+      "lines": 36,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnHeloReplacement.sqf",
+      "size": 1154,
+      "sha256": "0b464fc1d276e5163fea26bc442d0335299ee8f11f132026e9cda1050f640655",
+      "lines": 50,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Medical/fn_spawnObject.sqf",
+      "size": 414,
+      "sha256": "7c8696fc51a51266f393798a3542b0200ac10c52a9e5395a0660c0291fe154bd",
+      "lines": 26,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_Cache.sqf",
+      "size": 2217,
+      "sha256": "1cdd83e99ac435614530a88c45411ce29b8826875f3f877ef698c6eb8cecceb6",
+      "lines": 69,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_CompoundSecured.sqf",
+      "size": 375,
+      "sha256": "a195c63e101132e70812b0d8b966891cbd1ee6a4f1cf9b0057895281dba44e75",
+      "lines": 22,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_CreateTask.sqf",
+      "size": 5251,
+      "sha256": "ffc313127f0f2222708d85a7fa9619e4354905deb1b6ed6e584e91a2d9fc09a9",
+      "lines": 121,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_Failed.sqf",
+      "size": 939,
+      "sha256": "a392efdd1eb08c9999cc98fec941e8690fe0b03245d32e07c2d419f2448e1c11",
+      "lines": 35,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_FoundCommander.sqf",
+      "size": 3070,
+      "sha256": "13a026b0945e95b07947ad652db2bce783923f2ebe783617172100abcda4f3b4",
+      "lines": 74,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_GetIntel.sqf",
+      "size": 2012,
+      "sha256": "caee346e9221d07eb4563c42f086e7f51b34bce123f4427f49344f03fcc3f416",
+      "lines": 57,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_Hostage.sqf",
+      "size": 4482,
+      "sha256": "af2adeaf66e12f6d0dbe2b1494512043751f1c8c09f52bdcd837d58bec9b119b",
+      "lines": 119,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_MainObjectiveIntel.sqf",
+      "size": 2794,
+      "sha256": "16dccea62480c7c7a02de14257a9b1fdd7f19e99b3250e39278ecc95397bb918",
+      "lines": 77,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Objective/fn_Success.sqf",
+      "size": 2014,
+      "sha256": "9fb5a3e21908c68eb964204b7524dc559a3fdde5553b7008226cca00a273e58b",
+      "lines": 64,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_AircraftPatrol.sqf",
+      "size": 1294,
+      "sha256": "1fe2a2a9803c0ce5dfa583368f1b2aea23301a1e0d16683ab814614c363093b9",
+      "lines": 54,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_CarPatrol.sqf",
+      "size": 1058,
+      "sha256": "27f0cafcc871194c2d9b58325dba68b20f8cbff8593f6c1bd41035be88a65f8b",
+      "lines": 34,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_Chase.sqf",
+      "size": 1843,
+      "sha256": "f1df87f1d289a3daba978a3fd0cd6cd5874c8110d4693041e28f4ea76a6a993e",
+      "lines": 65,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_ChopperPatrol copy.sqf",
+      "size": 881,
+      "sha256": "3bc0053d008149b01ac4b80bf2a6b300f9a0ddcb8824fcbae246ff9f9689123b",
+      "lines": 38,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_ChopperPatrol.sqf",
+      "size": 881,
+      "sha256": "3bc0053d008149b01ac4b80bf2a6b300f9a0ddcb8824fcbae246ff9f9689123b",
+      "lines": 38,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_CivilianCompoundPatrol.sqf",
+      "size": 4342,
+      "sha256": "342c248db4e4c76a67f8b73f8bfb9818aa712a6d88155a26d286f8ef5f51d497",
+      "lines": 139,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_CivilianPatrol.sqf",
+      "size": 2416,
+      "sha256": "d344732a5a45897723030a8f33030c305dfb501df05f0edc557c39d7fbd0cd9a",
+      "lines": 69,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_enemyCompoundPatrol.sqf",
+      "size": 4187,
+      "sha256": "c87df4a841cf35d0242c3adec996269555314026600a45f8ae34d9b0c28d59d6",
+      "lines": 133,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_GoToMeeting.sqf",
+      "size": 3040,
+      "sha256": "b36e7c641984335019040ac0b678cf747fd47b467f5ae29ad9fd5a2cdc5689a4",
+      "lines": 108,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_humanitarPatrol.sqf",
+      "size": 847,
+      "sha256": "d59b4ed44b9d2914f237e25c73b7d72e5b5bfa4c19c33c35e9b3c1862510bca7",
+      "lines": 35,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_largepatrol.sqf",
+      "size": 1231,
+      "sha256": "6261b12cd9530c619ba14a870d3a8b7067f2dfa5bd7d3c0562cbf26a13affc00",
+      "lines": 56,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_officerPatrol.sqf",
+      "size": 3600,
+      "sha256": "11bc1a5995768ff83abc2942aaa2604885168b1fea3b7064b6c47f88324e2eca",
+      "lines": 132,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_patrolDistributeToHC.sqf",
+      "size": 433,
+      "sha256": "628b40aa2b995eec660ecc3547d0e9bbfc2b02b8125a69eab50b2eef6196adfa",
+      "lines": 25,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Patrol/fn_SimplePatrol.sqf",
+      "size": 1957,
+      "sha256": "6fe3f96a171ddcfe5a5875057f18359565a64827ca45c8d4d873bdd660d1f0e1",
+      "lines": 67,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_Respawn.sqf",
+      "size": 8168,
+      "sha256": "3a560250b7dfe7aacc72ed2a937b3fdd3788c5ab295bb1d2a356e95ddddea6db",
+      "lines": 277,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_RespawnDialog.sqf",
+      "size": 902,
+      "sha256": "351c235390aa258b08f019607604c5b05be35a280fa447a11299247806b2e8d7",
+      "lines": 33,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnAircraft.sqf",
+      "size": 1095,
+      "sha256": "33cc3bfbb3d003d5ea43c9007932b9c40cdc1fa73162ab8a4cbfc55e92cf4861",
+      "lines": 42,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnAsEnemy.sqf",
+      "size": 1732,
+      "sha256": "10d45a15c7e5b1a4ff3d4f1becd9dd121319b43adf39b1af05dcd79bd89dd104",
+      "lines": 67,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnCars.sqf",
+      "size": 1803,
+      "sha256": "50df19c0f41fc7657ba0060ea5d69741cef75392ba8b5f66c44fec0cf2f96bc8",
+      "lines": 73,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnChaser.sqf",
+      "size": 1248,
+      "sha256": "7bd4bfc8fff180a5689b7ccc913cdd98855b1fea979403bb426c81482d4824f6",
+      "lines": 40,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnChopper copy 2.sqf",
+      "size": 1221,
+      "sha256": "e3995f5eed909251241b759f5929f7685db217a64a0831f03ffb1b19e6dd7359",
+      "lines": 48,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnChopper copy.sqf",
+      "size": 1221,
+      "sha256": "e3995f5eed909251241b759f5929f7685db217a64a0831f03ffb1b19e6dd7359",
+      "lines": 48,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnChopper.sqf",
+      "size": 1221,
+      "sha256": "e3995f5eed909251241b759f5929f7685db217a64a0831f03ffb1b19e6dd7359",
+      "lines": 48,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnCivil.sqf",
+      "size": 1415,
+      "sha256": "d1d406cc7ec302a7d4c4e33e8059ed1e6aafdad39ce653d96ef42e69cb15dd5d",
+      "lines": 56,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnConvoy.sqf",
+      "size": 5051,
+      "sha256": "ff780337cae62025295c071793e5e4ddcd0965c65f826ede7958b4f6b324e688",
+      "lines": 146,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnCrashSite.sqf",
+      "size": 3543,
+      "sha256": "e8b8366b4a12f3a5a759af82c781e7f3757498754f0465833a8a61bfea51bf2a",
+      "lines": 100,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnCrate.sqf",
+      "size": 788,
+      "sha256": "f8d5b4368b00b93fc75990833df63e2918aa7c0280a2e9f2f9cdb6b81da78baa",
+      "lines": 27,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnDefendTask.sqf",
+      "size": 3266,
+      "sha256": "2740ba5b04716ca42ce8c7c634993a9fad6b68b1c76d545dd803fd90b110443b",
+      "lines": 107,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnEnemy.sqf",
+      "size": 754,
+      "sha256": "4f7b6c452395fd2ea1ef76a6e401c747048fc18474dfe312e047fc772e4c5a94",
+      "lines": 42,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnFriendly.sqf",
+      "size": 1206,
+      "sha256": "120067c3163618f66e841e0c94e451549914fe9bc3f299272d75e122bd9292c8",
+      "lines": 57,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnFriendlyOutpost.sqf",
+      "size": 2948,
+      "sha256": "eb152265410262d671ed65884b5bb1b0fef83a9553d2f0e8c04faf3b1ab0b056",
+      "lines": 100,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnHumanitar.sqf",
+      "size": 652,
+      "sha256": "1c3e266108f8e32d1c2de26136a8501e920ef499c3bf13e15d0c6bdf78b69de6",
+      "lines": 38,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnHumanitaryOutpost.sqf",
+      "size": 2598,
+      "sha256": "249d9387b4823ec0918036320e3f3c1e167a3da486a13dce4436e7d45f3681eb",
+      "lines": 89,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnIED.sqf",
+      "size": 2400,
+      "sha256": "e74d00eb48ee1f9b9d18c0d81158534cc706b4ae45630809a673ad7497b368be",
+      "lines": 89,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnLoop.sqf",
+      "size": 10068,
+      "sha256": "8792294d6bc0fca32bfa01a0ccfe60f499f6400d9652701dceb195ff4d72f900",
+      "lines": 273,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnMainObjective.sqf",
+      "size": 6228,
+      "sha256": "f8d19716f2f7be8636dca0927e4cccac92cadf5edfe24c4efdb9b27a69476748",
+      "lines": 171,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnMeetingPoint.Sqf",
+      "size": 810,
+      "sha256": "38314ab4558d3759da2d457a22f838539edcfaf045c23788b74be679ca5b53e4",
+      "lines": 36,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnMortar.sqf",
+      "size": 2766,
+      "sha256": "bf1a21e650f033949ca763f701f4de53932df85471629bf7b110c3e5bcdf1ddf",
+      "lines": 95,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnObjects.sqf",
+      "size": 2277,
+      "sha256": "489a0ba4e25718c1cdc70a9c2f1cbd00e1ea272b922bd5ba15574ee65ab64b86",
+      "lines": 70,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnOutpost.sqf",
+      "size": 2078,
+      "sha256": "63185308be4e95ca6f81bf7140741fa019756b3af53bcd244b1b208a30a96869",
+      "lines": 74,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnPosition.sqf",
+      "size": 841,
+      "sha256": "4cf266b9d1ec4f98c38ee01ac63ad5b288ca44e275dd6a5ce4b97ea2b1115505",
+      "lines": 39,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnRandomCar.sqf",
+      "size": 2811,
+      "sha256": "b5c7ad2a0b808a0b58d79863697ce8df96a73fb785d19f7b294ea03cc943a901",
+      "lines": 97,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnRandomCivilian.sqf",
+      "size": 1243,
+      "sha256": "aaf7c5a9ec5ece74f8aefb202a8b0b8dc29eafe892ff437c46a53860853df057",
+      "lines": 52,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnRandomEnemies.sqf",
+      "size": 1861,
+      "sha256": "b6e4bef73d4170823cc2b326bf1ec5a7cbd3c7074ec10e0c85b2ad7c9a42e69e",
+      "lines": 73,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnSecondaryObjective.sqf",
+      "size": 8439,
+      "sha256": "68a716fd280dc28e54e86814ecf60e0878fa989d05599b29428c0c774aa36245",
+      "lines": 201,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnSheep.sqf",
+      "size": 2815,
+      "sha256": "ea426ec40ea4b822c1ea3a50a6af82e5229975ee683bb71ea4ce40cd485f94bb",
+      "lines": 106,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnSnipers.sqf",
+      "size": 1778,
+      "sha256": "41d7fb59c43de699ee7b6307a36db83d73c7f0fa29cffe925d76f34cfbec6d6b",
+      "lines": 66,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnTank.sqf",
+      "size": 1894,
+      "sha256": "ec28f350363ce519c47f72630c32cd039bcb2d52efaa0a3e2f5dc437843cf203",
+      "lines": 69,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Spawn/fn_SpawnUnits.sqf",
+      "size": 4835,
+      "sha256": "a71dcd3d35f01f20f8c9e643d490c64f9db1f13d536b04ec024c39074caaf177",
+      "lines": 144,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/BuySupports.hpp",
+      "size": 4134,
+      "sha256": "fc45835a2cf2ffaa7e5eef076821f8372526e119c423f5e73222a2e73ae41fec",
+      "lines": 139,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/Defines.hpp",
+      "size": 32474,
+      "sha256": "8775d45d51095feeb50c061f3b0ee1421076790e9a6b9ec9906034cf0963fa6b",
+      "lines": 1987,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_AddSupportUi.sqf",
+      "size": 531,
+      "sha256": "f59b9d2970b7f0d98440e6cfdbd6dd2556f78a180c66fd4acd02ef28fc838d5f",
+      "lines": 26,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_Afford.sqf",
+      "size": 510,
+      "sha256": "5382fe7dac029e69cf3f888d73b93ab4f875cb18ddf3a254dbae1ca9ea882f12",
+      "lines": 28,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_BuildingKit.sqf",
+      "size": 1674,
+      "sha256": "9ba224dd0cc54e5f0df7b2134d79e9ede5e5842edb13f1f68d269849b0070789",
+      "lines": 56,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_CrateLift.sqf",
+      "size": 1670,
+      "sha256": "47f1a08d20b31adf06d1016f5af1677744273dc565b579230a0142bfad5d8eea",
+      "lines": 53,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_DisplayScore.sqf",
+      "size": 1413,
+      "sha256": "3f0fcc3ed256a149950d448309524f71d0332bb49ab86343414b7e00aa98c28d",
+      "lines": 39,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_DisplaySupportUiDialog.sqf",
+      "size": 266,
+      "sha256": "c53406355e555731e47bb4911ae3fd8e07018dd3aa6d26c6c1e86d0bf3d8f720",
+      "lines": 18,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_GetCrateItems.sqf",
+      "size": 11135,
+      "sha256": "87143ba052e2451d4a08cfeb8669ea8608cd22d675a776a25de0431a1e38455a",
+      "lines": 186,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_SupportInit.sqf",
+      "size": 3041,
+      "sha256": "ed91f00f2cecf1c10a57c095b57be2621e2dde1e713307f1a26283195d15ddbc",
+      "lines": 97,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_TriggerSupport.sqf",
+      "size": 2295,
+      "sha256": "cc33e4d7d8041b37b17148cb4d263201e9405b25beb16b7972be852c5e7e281b",
+      "lines": 78,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_UpdateScore.sqf",
+      "size": 647,
+      "sha256": "91218f94e05bede9b5a5569edd3c92c046300e0da6a9308c7ced921f51d84dc6",
+      "lines": 30,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/fn_VehicleLift.sqf",
+      "size": 3580,
+      "sha256": "168e2ca8bc7e5dff9d9a86aad0607df45fc170927794a9a9eb226aeb14a4b63b",
+      "lines": 88,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/Notification.hpp",
+      "size": 2830,
+      "sha256": "2f33e3efcec3127f7bedf0ca68f68ee9aa2d799dd4b867ddd596c16847defd3f",
+      "lines": 68,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/Supportui/StatusBar.hpp",
+      "size": 2038,
+      "sha256": "d6195f2c5ebb7237e0834c835951f4b818632cb66a9992762ee2e9176ba6124c",
+      "lines": 72,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_AddAction.sqf",
+      "size": 582,
+      "sha256": "6dca4c4a00c70ba99983cfbd9e59d1eaf77a6735a99188de0d4f7c83916abaf7",
+      "lines": 29,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_AddMarker.sqf",
+      "size": 601,
+      "sha256": "d29761f1fa69c864dba4846c338191c4eae43f20341af11f07195656c885b63c",
+      "lines": 36,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_AllPlayers.sqf",
+      "size": 41,
+      "sha256": "36448362a142d5a5f3b1ede29cc5c369820912fc718d7463e19e4f5c73820fb8",
+      "lines": 1,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_CachePut.sqf",
+      "size": 4948,
+      "sha256": "33294b8bf2e3e78ae8274195aae0de25c9d55c088075449adb98e4531e3e80c0",
+      "lines": 132,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_Captured.sqf",
+      "size": 7084,
+      "sha256": "9834fd1806036ebd5f44e3ae2a33e86d595221a1889bb93831d2c2b0aac5c971",
+      "lines": 235,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_Conversation.sqf",
+      "size": 1763,
+      "sha256": "68cf34073a56f17f9ffec174859a7c3f9af4be588967da8031a7e59c287a8e89",
+      "lines": 77,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_DeleteMarker.sqf",
+      "size": 314,
+      "sha256": "ff68a11979da9d9e47b530df0c53ca2fab5ac15cf0d3accc1d923391e3c08ea2",
+      "lines": 21,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_FactionClasses.sqf",
+      "size": 2572,
+      "sha256": "d0996ba6ea660b11e12ce5f6830639c3ca4a62f4dde8508e4d75ab82fdad5a53",
+      "lines": 99,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_FactionGetSupportUnits.sqf",
+      "size": 1078,
+      "sha256": "57f609205240d835590b7fec568b6bca9dd9a58e3196d39010e28203eacbc448",
+      "lines": 56,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_FactionGetUnits.sqf",
+      "size": 1213,
+      "sha256": "05bb4e60297dfc43d7d0cc72820a5cd6575a7cd8fca73667a0cd3f7c09b43b6d",
+      "lines": 68,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_FactionList.sqf",
+      "size": 608,
+      "sha256": "9cc2a6c7390422ebb6007ab5015799be9beed16be9b43420c3ec2b2bb3cf3ca9",
+      "lines": 33,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_FillClusters.sqf",
+      "size": 6636,
+      "sha256": "d716a9c665997d140a97fbcf4e17600b0e79a9e19401aee07db1142c9a3a46f9",
+      "lines": 215,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_FindBuildings.sqf",
+      "size": 1074,
+      "sha256": "0bc1f7bd3b80ea49b8112eb144d412c29da17da691f6957a626bb896849b0763",
+      "lines": 47,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_FindNearestMarker.sqf",
+      "size": 987,
+      "sha256": "27566212a232aeec3ee578dced661781dbe7c13098777c6a4993fe63d7d5e9af",
+      "lines": 41,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_FindSafePos.sqf",
+      "size": 34,
+      "sha256": "192a2713026a74acfe5e637e18245a668edb09b32c2cc60b12fbfc13d77259bc",
+      "lines": 2,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_GetClusters.sqf",
+      "size": 4974,
+      "sha256": "51d0a6806daa84f41ab708515625e1b314f4c8ca5a7ddef2e966e9f3dd41823d",
+      "lines": 157,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_GetCompoundStateLabel.sqf",
+      "size": 967,
+      "sha256": "ff2fb3f2fa88517bf6c27477435f1cdee41577e1852f17e17c3655ec387fac16",
+      "lines": 49,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_GetConfigVehicles.sqf",
+      "size": 585,
+      "sha256": "60f8df35bb529b71c5551f1d8dd055871aa7f1966fb4af7dbcc1dc486e26b126",
+      "lines": 31,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_GetMarkerById.sqf",
+      "size": 441,
+      "sha256": "052be1aa1bc190b9e2ea00f4da26c3b869091f9cea8846100f5b23c19f360091",
+      "lines": 15,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_GetVisibility.sqf",
+      "size": 720,
+      "sha256": "f0aa3e94ef1b349713e09b18c123d940150b271ab73852a9446bb1fbaa9416bf",
+      "lines": 20,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_hideSubtitle.sqf",
+      "size": 271,
+      "sha256": "d16a6326ec5b22eab6e995d5ded30e7da59b6bee6fce8e67ef05c77570dc19f5",
+      "lines": 12,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_IsInMarker.sqf",
+      "size": 1651,
+      "sha256": "7d7414e91ed2186e0882b293975df086a71b585b2444d297cc3433285840b65e",
+      "lines": 48,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_RefreshMarkerStats.sqf",
+      "size": 1211,
+      "sha256": "81f8d3e8e4b2d9f16afb9c4ed22400a87e66733520b33d64c1e71c964ced75f9",
+      "lines": 52,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_RemoveAction.sqf",
+      "size": 410,
+      "sha256": "b1567d0a974d134ed27819e2668d194a5f19dd1660e0585e7b95399301262e96",
+      "lines": 26,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_setCompoundState.sqf",
+      "size": 4108,
+      "sha256": "97068529a1a9959b4e61e2a82a4014d52a88b127dc2d516e34ff9c5965b6730f",
+      "lines": 127,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_setCompoundSupport.sqf",
+      "size": 824,
+      "sha256": "c94cccf075644720ef11387d6fb43ad749db7fdb6728e6d173c6e2e9a046b34e",
+      "lines": 32,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_ShowIndicator.sqf",
+      "size": 729,
+      "sha256": "1ad225e61a342fe98307bba6f96fa70644276d93d8aca1760b145470a12a0b34",
+      "lines": 31,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_showSubtitle.sqf",
+      "size": 1413,
+      "sha256": "4548fd318130bf6a1569dfb969657c36ee560f3fb43d906dbac6542209e0d96d",
+      "lines": 60,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_SurrenderSystem.sqf",
+      "size": 1112,
+      "sha256": "389bd5f3932d24df27fd70d086a56515511c62c96986071004387d01232ebbf0",
+      "lines": 55,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_Talk.sqf",
+      "size": 3301,
+      "sha256": "fb4f2aee57fef3d3f05bf00220abb6cfbd372a76d54fb5fae3b30d10a7526e52",
+      "lines": 127,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_Teleport.sqf",
+      "size": 1052,
+      "sha256": "f05d2538c1416b595d396661949d54d5d5f24452e0828786f5465ce09f53337a",
+      "lines": 48,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/functions/System/fn_Undercover.sqf",
+      "size": 6250,
+      "sha256": "ae55d7b10a8a8bb63e61e1da22b8ad6b46a3a40bc98a362acfe61f3ed182913d",
+      "lines": 184,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/headlessClient.sqf",
+      "size": 1500,
+      "sha256": "2eddb3851343de0a77b68add1597907c9b2069cdf99f1251fdc91a575f1eb060",
+      "lines": 64,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/includes.hpp",
+      "size": 3911,
+      "sha256": "b2affa073a5bfa61afcda159f682304ded1f090a3587a89b24d9d81c406862d2",
+      "lines": 79,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/init.sqf",
+      "size": 3171,
+      "sha256": "1eda218a86d9c1f9a3de02702005b0f1f51f7b5a9649d5da225bcf69e7a34186",
+      "lines": 74,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/intro/intro.sqf",
+      "size": 2254,
+      "sha256": "99d4dd5b180b5566e4b85a49b326dd20b4b14bfc039160b7586b678751337cba",
+      "lines": 85,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/intro/legacy/intro-rhs-kunduz.sqf",
+      "size": 4832,
+      "sha256": "9b3fd4f0325e422faa78977b24a165fcd940540c9985fef2654902927bbb69a9",
+      "lines": 182,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/intro/legacy/intro-rhs-stratis.sqf",
+      "size": 352,
+      "sha256": "37fc6ed1017f1464578001326356837409dce301a4145191e4bd3adb3f536109",
+      "lines": 17,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/intro/legacy/intro-rhs-takistan.sqf",
+      "size": 1097,
+      "sha256": "df5a5a85fce0f6e49ff0949fb270413119a88e4501fff77bbed88dc88328edce",
+      "lines": 41,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/intro/legacy/intro-stratis.sqf",
+      "size": 1680,
+      "sha256": "597d5bb98d13c2ae3dd0055437c930e97c5c61ee4c76e38a773fe44ee61c3923",
+      "lines": 51,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/loadout/loadout-commander.sqf",
+      "size": 1097,
+      "sha256": "c5fda708b6011d131dad70b7244e4de2160be2f90e5cfd17d4a98893010fd123",
+      "lines": 40,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/loadout/loadout-officer.sqf",
+      "size": 1008,
+      "sha256": "f65b7460e91d4cecc3ca5169d024e8adf245d03d309bd0f9b7ede8df1c925529",
+      "lines": 39,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/loadout/loadout-sniper.sqf",
+      "size": 1308,
+      "sha256": "e2a67432a3a8cec297f396a57b2b9bbfa6cbebdddc813a7f011d3755f12ba61c",
+      "lines": 44,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/loadout/loadout-spotter.sqf",
+      "size": 1381,
+      "sha256": "4b4b2600b764a20ec338af68583b1efa6fb95b2dfa46a0f1580dffc379eb2a16",
+      "lines": 45,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/server.sqf",
+      "size": 11805,
+      "sha256": "6d92c1d9795521297bd62c0bbfe2d0e42e2de691830c370247e929b06c3862d9",
+      "lines": 388,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/variables.sqf",
+      "size": 1972,
+      "sha256": "9c196a8e180c62fc5ab4bf492af4c749841c2c339ee55a407abc575654ac9b39",
+      "lines": 81,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/CfgSentences.hpp",
+      "size": 811,
+      "sha256": "9b5e9acad869de9cbf7743b5d67c7d660ecacc2d2bfd8b3927d19d4cbbe1456e",
+      "lines": 36,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/Civilian/CfgSentences.bikb",
+      "size": 280,
+      "sha256": "ce268abead10b3ff2da5f2ec5815a44fdbd074285a1437815cc7606450623e29",
+      "lines": 10,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/LocalChief/CfgSentences.bikb",
+      "size": 2853,
+      "sha256": "f46ee311a6fd20428ab12c776aa3b5a2ba23ab1447b561f28c9ac381beb1379c",
+      "lines": 24,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/LocalChief/didYouSee.lip",
+      "size": 3058,
+      "sha256": "79f54f4525127f1b95381ac6acc3b010a29616114dc57e2ebad87dd7d135d124",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/LocalChief/didYouSee.wav",
+      "size": 860888,
+      "sha256": "cdc980e46fb78c1d48bf41dbf33ea9001e403499a4de9f48ffaba78f32d4e741",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/LocalChief/didYouSee.wss",
+      "size": 860570,
+      "sha256": "93e57d80e56bd7b2cb0934874d0fa2c37d09b0660ae6c268876506cb4e6f641e",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/Medical/CfgSentences.bikb",
+      "size": 279,
+      "sha256": "79c0855351d452810e8be5e04a9bf2058e8f04b9da7cd14850f3110c34c7e122",
+      "lines": 10,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/Objective/CfgSentences.bikb",
+      "size": 279,
+      "sha256": "79c0855351d452810e8be5e04a9bf2058e8f04b9da7cd14850f3110c34c7e122",
+      "lines": 10,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/Support/CfgSentences.bikb",
+      "size": 275,
+      "sha256": "968d4f21b31966aa324973b658b73bbe0d1a5a5972697958bdea5bd9ab6a3ab2",
+      "lines": 10,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/Support/voice.lip",
+      "size": 3058,
+      "sha256": "79f54f4525127f1b95381ac6acc3b010a29616114dc57e2ebad87dd7d135d124",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/Support/voice.wav",
+      "size": 860888,
+      "sha256": "cdc980e46fb78c1d48bf41dbf33ea9001e403499a4de9f48ffaba78f32d4e741",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "DCW/voices/Support/voice.wss",
+      "size": 860570,
+      "sha256": "93e57d80e56bd7b2cb0934874d0fa2c37d09b0660ae6c268876506cb4e6f641e",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "description.ext",
+      "size": 27,
+      "sha256": "796df07dba14bb9cfa1ba9c03ac0a97feafe65fd995958f44c71cc8b74357b92",
+      "lines": 1,
+      "previous": "identical"
+    },
+    {
+      "path": "images/leutnant.jpg",
+      "size": 49195,
+      "sha256": "68a2b885489bfa53840a31d9d9de6e91a1867bf49aee0fbe8043516b7249fdfb",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "images/loadscreen.jpg",
+      "size": 232355,
+      "sha256": "5d32e75e7a21950ae1aa53d1953ac7b8efd698ca0db7478c151f205fc37e4f68",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "images/loadscreen.paa",
+      "size": 285790,
+      "sha256": "87254bffd3790c52e75d781e7e0faf1d695e702668833eef39371eca119648ec",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "images/loadscreen01.jpg",
+      "size": 265048,
+      "sha256": "8a4cda63841477726104845a85f8299cfb113972e1ae793fce0c2f229d6a4b78",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "images/loadscreen02.jpg",
+      "size": 264272,
+      "sha256": "fd2e0e58ecb03323f68e283353be0079cf1f28b57668474a703c34244457bedb",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "images/loadscreen2.jpg",
+      "size": 305347,
+      "sha256": "92946364cab0b1b4301b7aa88c42610862de5c5ee4d9fce6a2e976b274e5b0c0",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "images/officer.jpg",
+      "size": 49195,
+      "sha256": "68a2b885489bfa53840a31d9d9de6e91a1867bf49aee0fbe8043516b7249fdfb",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "images/presentation.jpg",
+      "size": 163316,
+      "sha256": "f61d0cbae59d1b79fe3d81ebe94907130fd558d36210ab694041f03fb8f8f513",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "images/target.jpg",
+      "size": 54914,
+      "sha256": "55f90c60299d0d38648825c9be5c478cc508e7cc0f458b6e0c92441f30dfe97d",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "init.sqf",
+      "size": 246,
+      "sha256": "627260194769a3a6c7de43d76c1ba94da187ce46b857fb49c2cb1c5fad0f86e3",
+      "lines": 14,
+      "previous": "identical"
+    },
+    {
+      "path": "mission.sqm",
+      "size": 46340,
+      "sha256": "f754e4ca5946b7d87d8c1fc74993566366d5a56b1a6df988aa16881b325fd719",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "music/axe.ogg",
+      "size": 1852336,
+      "sha256": "c549e3c0267b7398b51ea34a30967f38826a0621303bf266de1644e656191d4c",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "music/seal.ogg",
+      "size": 4115927,
+      "sha256": "98158f676ee317b6fb2ec3ff6693e7da10ba45a7064a79d420b5fe4dd5e5acbe",
+      "lines": null,
+      "previous": "identical"
+    },
+    {
+      "path": "stringtable.xml",
+      "size": 143282,
+      "sha256": "a47a3fb36281d31b46b4dbd0a6e8eb65f12d01c90adb6f5e25b79e058101a0b9",
+      "lines": 2329,
+      "previous": "identical"
+    }
+  ]
+}

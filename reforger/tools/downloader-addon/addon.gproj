@@ -1,0 +1,14 @@
+GameProject {
+ ID "AWTakistanDownloadHelper"
+ GUID "AAF0D03800000001"
+ TITLE "Takistan PC Download Helper - Temporary"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

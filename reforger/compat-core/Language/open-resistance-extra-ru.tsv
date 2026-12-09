@@ -1,0 +1,340 @@
+# Additional reviewed UI strings and native concatenation templates. No gameplay IDs or log keys.
+# Location type labels also originate from AROR_ELocationType via FormatEnumName at the UI seam.
+Accessories	Обвес
+Aircraft	Авиация
+All	Все
+Ammunition	Боеприпасы
+Armour	Бронетехника
+Armoured	Бронетехника
+Equipment	Оборудование
+Gear	Снаряжение
+Helicopters	Вертолёты
+Infantry	Пехота
+Other	Прочее
+Trucks	Грузовики
+Weapons	Оружие
+Unknown	Неизвестно
+None	Нет
+Income	Доход
+Readiness	Готовность
+Ready	Готов
+Arriving	Прибывает
+Occupier	Оккупационные силы
+Occupiers	Оккупационные силы
+Invader	Силы вторжения
+Invaders	Силы вторжения
+attacking	атакует
+defending	обороняет
+holding	удерживает позицию
+moving	перемещается
+themselves	себя
+Admin test	Проверка администратора
+> awaiting credentials	> ожидание данных доступа
+> clearance .................... DENIED	> допуск ....................... ОТКАЗАНО
+> clearance .................... RESISTANCE LEADER	> допуск ....................... КОМАНДИР СОПРОТИВЛЕНИЯ
+> clearance .................... RESISTANCE LEADER (HOST)	> допуск ....................... КОМАНДИР СОПРОТИВЛЕНИЯ (ХОСТ)
+> HICOMM 2.6 // resistance command network	> HICOMM 2.6 // командная сеть Сопротивления
+> locating relay node ......... EVR-01 [EVERON]	> поиск ретранслятора .......... EVR-01 [ЭВЕРОН]
+> negotiating uplink .......... AES-256 OK	> согласование связи .......... AES-256 ГОТОВО
+> network ...................... OFFLINE	> сеть ......................... НЕТ СОЕДИНЕНИЯ
+> only a Resistance Leader may log in. ask the host to delegate you.	> вход доступен только командиру Сопротивления. Попросите хоста назначить вас командиром.
+> routing via 9 relays ........ OK	> маршрут через 9 ретрансляторов ... ГОТОВО
+> secure channel established. welcome, %1.	> защищённый канал установлен. Добро пожаловать, %1.
+> verifying operator .......... %1	> проверка оператора ........... %1
+… +%1 more	… ещё %1
+%1 KM FROM HQ	%1 КМ ОТ ШТАБА
+RESISTANCE HQ	ШТАБ СОПРОТИВЛЕНИЯ
+CR %1    MP %2	СРЕДСТВА: %1    БОЙЦЫ: %2
+CURSOR %1	КУРСОР %1
+%1 (YOU)	%1 (ВЫ)
+%1 LOCAL	%1 МЕСТНОЕ ВРЕМЯ
+%1 MP	%1 бойцов
+%1 FUNDS	СРЕДСТВА: %1
+ADD %1	ДОБАВИТЬ %1
+%1 cannot change hands: its control is fixed.	Контроль над объектом «%1» закреплён и не может измениться.
+%1 is already held by %2.	Объект «%1» уже контролирует сторона «%2».
+%1 is now held by %2.	Объект «%1» теперь контролирует сторона «%2».
+%1 RETALIATION / Heavy response inbound from nearby bases	%1: ОТВЕТНЫЙ УДАР / С соседних баз выдвинулись тяжёлые силы
+%1 RETALIATION / Heavy response inbound from the coast	%1: ОТВЕТНЫЙ УДАР / С побережья выдвинулись тяжёлые силы
+%1 UNDER ASSAULT / Heavy reinforcements inbound from nearby bases	%1 ПОД АТАКОЙ / С соседних баз подходят тяжёлые подкрепления
+%1 UNDER ASSAULT / Heavy reinforcements inbound from the coast	%1 ПОД АТАКОЙ / С побережья подходят тяжёлые подкрепления
+%1 delivered	%1 доставлено
+Nothing matches "%1".	По запросу «%1» ничего не найдено.
+Nothing can be imported until the Resistance holds a seaport, heliport or airport. Capture one at its flag, then come back.	Заказ техники станет доступен, когда Сопротивление получит контроль над морским портом, вертолётной площадкой или аэропортом. Захватите такой объект у его флага и возвращайтесь.
+Nothing can be shipped in until the Resistance holds a seaport, heliport or airport. Capture one at its flag, then come back.	Поставки станут доступны, когда Сопротивление получит контроль над морским портом, вертолётной площадкой или аэропортом. Захватите такой объект у его флага и возвращайтесь.
+ACTIVE  ·  %1	АКТИВНО  ·  %1
+OBJ %1	ЦЕЛЬ %1
+Last saved %1  -  %2	Последнее сохранение: %1  —  %2
+NODE EVR-01   //   UPLINK AES-256   //   %1	УЗЕЛ EVR-01   //   КАНАЛ AES-256   //   %1
+%1 assaulting %2	%1 штурмует объект «%2»
+%1 in position at grid %2, standing by	%1 занял позицию в квадрате %2 и ожидает приказов
+moving to grid %1	движется в квадрат %1
+holding at grid %1	удерживает позицию в квадрате %1
+awaiting intelligence	ожидание разведданных
+from intercepted radio traffic	по данным радиоперехвата
+responses disabled	ответные операции отключены
+territorial advance active	идёт продвижение по территории
+Occupier: %1	Оккупационные силы: %1
+Invader: %1	Силы вторжения: %1
+Enemy standing down. %1	Противник снижает готовность. %1
+Pressure easing. %1	Давление ослабевает. %1
+REBINTEL // %1	РАЗВЕДКА // %1
++%1 funds, +%2 manpower. Your share: +%3	+%1 средств, +%2 бойцов. Ваша доля: +%3
++%1 funds, +%2 manpower	+%1 средств, +%2 бойцов
++%1 funds. Your share: +%2	+%1 средств. Ваша доля: +%2
+%1 (ammo %2) (hp %3%%)	%1 (боезапас: %2) (состояние: %3%%)
+%1 (ammo %2)	%1 (боезапас: %2)
+%1 (hp %2%%)	%1 (состояние: %2%%)
+POINTS   INFANTRY %1   LIGHT %2   APC / IFV %3   ARMOUR %4   AIRCRAFT %5   ASSIST %6 PERCENT	ОЧКИ   ПЕХОТА %1   ЛЁГКАЯ ТЕХНИКА %2   БТР / БМП %3   БРОНЕТЕХНИКА %4   АВИАЦИЯ %5   ПОМОЩЬ %6 ПРОЦЕНТОВ
+%1 queued for %2 (%3)	%1 назначено на объект «%2» (%3)
+%1 attack launched on %2 (%3)	%1: началась атака на объект «%2» (%3)
+%1 attack launched on %2 (%3); recently captured, so it cannot be retaken until its flip lock ends	%1: началась атака на объект «%2» (%3). Он захвачен недавно: сменить контроль можно только после завершения защитного периода
+Town	Посёлок
+TOWN	ПОСЁЛОК
+AIRPORT	АЭРОПОРТ
+City	Город
+CITY	ГОРОД
+Factory	Завод
+FACTORY	ЗАВОД
+Military Base	Военная база
+MILITARY BASE	ВОЕННАЯ БАЗА
+Port	Порт
+PORT	ПОРТ
+Resources	Ресурсный объект
+RESOURCES	РЕСУРСНЫЙ ОБЪЕКТ
+Outpost	Аванпост
+OUTPOST	АВАНПОСТ
+Support Corridor	Коридор поддержки
+SUPPORT CORRIDOR	КОРИДОР ПОДДЕРЖКИ
+HELIPORT	ВЕРТОЛЁТНАЯ ПЛОЩАДКА
++10% Invaders	+10% силы вторжения
++10% Occupiers	+10% оккупационные силы
++10% Resistance	+10% Сопротивление
++1000 Invaders	+1000 силам вторжения
++1000 Me	+1000 себе
++1000 Occupiers	+1000 оккупационным силам
++1000 Resistance	+1000 Сопротивлению
+Admin	Администратор
+Cancel	Отмена
+Close	Закрыть
+Economy	Экономика
+More	Ещё
+Next	Далее
+Previous	Назад
+Spawn	Создать
+Start	Начать
+Support	Поддержка
+Teleport	Телепортация
+Autosave - %1	Автосохранение — %1
+AUTOSAVE - %1	АВТОСОХРАНЕНИЕ — %1
+OPPOSITION: THE %1	ПРОТИВНИК: %1
+
+# MARS/admin-visible executor results. Translation is at the UI seam; native diagnostic logs are unchanged.
+%1 force profiles; the limit is 64	Профилей сил: %1; предел — 64
+%1 ground recipes; the limit is 64	Наземных составов сил: %1; предел — 64
+%1 queued Occupier capture response(s) take priority	В очереди приоритетных ответов оккупационных сил на захват: %1
+%1 response levels; the limit is 5	Уровней ответных действий: %1; предел — 5
+Air bucket currently unavailable or unaffordable	Авиация сейчас недоступна либо на неё недостаточно средств
+Air insertion lane fails clearance	Маршрут воздушной высадки не проходит проверку свободного пространства
+Air launch point stayed within sight of players	Не удалось найти точку вылета вне поля зрения игроков
+Air launch site lost or contested before construction	Стартовая площадка авиации потеряна или оспаривается до формирования сил
+Air package withdrew beyond all players; normal retention applies	Авиагруппа отошла от всех игроков; применяется обычное правило сохранения техники
+Air reserve expired without surviving elements	Время ожидания авиационного резерва истекло, уцелевших сил нет
+airborne in a non-joint recipe	Авиация включена в состав, не предусматривающий совместные действия
+Airborne package preparation/boarding timed out	Истекло время подготовки или посадки десанта
+Airborne response adapter is disabled	Модуль воздушного реагирования отключён
+aircraft or pilot lost	Летательный аппарат или пилот потерян
+Alternate LZ search timed out	Истекло время поиска запасной зоны высадки
+An airborne insertion lane fails target/player distance checks; adjust role launch origin	Маршрут высадки не соответствует дистанции до цели или игроков; измените точку вылета этой стороны
+Another airborne QRF is selecting landing sites	Другая группа быстрого реагирования уже выбирает зоны высадки
+assigned crew missing or dead	Назначенный член экипажа отсутствует или погиб
+assigned crew not settled in this vehicle	Назначенный член экипажа ещё не занял место в этой машине
+assigned passenger missing or dead	Назначенный пассажир отсутствует или погиб
+assigned passenger not settled in this vehicle	Назначенный пассажир ещё не занял место в этой машине
+At dismount point; waiting for usable passenger exits	Машина достигла точки высадки; ожидание доступных пассажирских выходов
+Attack withdrew without capturing its target	Атака прекращена без захвата цели
+attack-pass order unavailable	Приказ на боевой заход недоступен
+Availability provider returned no usable snapshot	Поставщик сведений о доступных силах не вернул пригодных данных
+Bounded tactical approach search exhausted; no reachable separated road point	Поиск подхода исчерпан: доступная отдельная точка на дороге не найдена
+Cannot create QRF tactical plan without target	Невозможно составить тактический план группы быстрого реагирования без цели
+capture grace: %1s left	Защита после захвата: осталось %1 с
+Commander manager unavailable	Система командиров недоступна
+Commander manager unavailable for ground recipe	Система командиров недоступна для наземного состава сил
+Committed airborne launch site lost or contested before construction	Закреплённая стартовая площадка авиации потеряна или оспаривается до формирования сил
+Committed ground launch site lost or contested before construction	Закреплённая наземная стартовая площадка потеряна или оспаривается до формирования сил
+Committed QRF funding retains its selected backend	Финансирование группы быстрого реагирования остаётся за выбранной системой
+compartment manager missing	Отсутствует компонент управления местами экипажа
+Configured infantry prefab is not an SCR_AIGroup	Заданный префаб пехоты не относится к SCR_AIGroup
+Configured waypoint prefab is not an AIWaypoint	Заданный префаб путевой точки не относится к AIWaypoint
+Crew and infantry placed directly into seats (no boarding pathfinding); waiting for all packages before issuing vehicle orders	Экипаж и пехота размещены на местах напрямую, без поиска пути посадки; ожидание готовности всех групп перед выдачей приказов технике
+Crew group cannot adopt the configured campaign faction	Группа экипажа не может принять заданную фракцию кампании
+Crew has no character in the role's faction presets	В наборах фракции этой стороны нет персонажа для экипажа
+departure order unavailable	Приказ на отход недоступен
+departure resumption after traffic yield unavailable	Невозможно возобновить отход после пропуска другого борта
+driver %1, unseated crew=%2 passengers=%3, accepted=%4 attempted=%5 queueResets=%6 busy=%7, occupied gunner seats=%8/%9	Водитель: %1; не заняли места: экипаж=%2, пассажиры=%3; принято=%4, попыток=%5, сбросов очереди=%6, занято=%7; места стрелков=%8/%9
+driver controlled by a player	Водителем управляет игрок
+driver missing controller or dead	У водителя отсутствует контроллер либо он погиб
+driver outside assigned crew	Водитель не входит в назначенный экипаж
+driver seat unavailable or empty	Место водителя недоступно или пусто
+empty ground recipe entry	Пустая запись наземного состава сил
+Enemy forces are moving on the position from more than one direction.	Противник наступает на позицию с нескольких направлений.
+Entire ground QRF recipe cannot fit remaining executor capacity	Полный наземный состав сил быстрого реагирования превышает оставшийся лимит
+Escort air insertion volume obstructed; adjust role launch origin	Пространство ввода авиационного сопровождения перекрыто; измените точку вылета этой стороны
+Escort insertion volume is obstructed	Пространство ввода сопровождения перекрыто
+Executor group/waypoint missing or launch position unsafe	Отсутствует группа или путевая точка либо место старта небезопасно
+Executor has no enemy commander or target	Для выполнения операции не задан командир противника или цель
+Executor resource could not be loaded	Не удалось загрузить ресурс выполнения операции
+Experimental airspace/LZ reserved by another QRF; one airborne operation at a time	Воздушное пространство или зона высадки заняты другой группой; одновременно допускается одна десантная операция
+Faction funds cannot cover full response collateral and deployment overhead	Средств фракции недостаточно на обеспечение полного состава сил и расходы на развёртывание
+faction roles unavailable	Роли фракций недоступны
+Feasible planning result; stock is not reserved and dispatch is not authorized	План выполним, но ресурсы ещё не зарезервированы и отправка не разрешена
+force profile '%1' is invalid or its ID is not unique	Профиль сил «%1» некорректен либо его ID не уникален
+formation order unavailable	Приказ на построение недоступен
+Full airborne response exceeds remaining aircraft capacity	Полный воздушный состав сил превышает оставшийся лимит летательных аппаратов
+Full airborne response exceeds remaining group capacity	Полный воздушный состав сил превышает оставшийся лимит групп
+Full airborne response exceeds remaining personnel capacity	Полный воздушный состав сил превышает оставшийся лимит личного состава
+garrison depleted	Гарнизон истощён
+ground origin	Наземная точка старта
+Ground QRF recipe missing, disabled, unsupported or faction-incompatible	Наземный состав сил быстрого реагирования отсутствует, отключён, не поддерживается или несовместим с фракцией
+Ground route unavailable or response cannot arrive before deadline	Наземный маршрут недоступен либо силы не успеют прибыть в установленный срок
+Ground-force crew group could not be created	Не удалось создать наземную группу экипажа
+Ground-force element eliminated	Наземная группа уничтожена
+Ground-force element wiped out or removed before delivery (vehicle destroyed, all members killed, or deleted)	Наземная группа потеряна до прибытия: техника уничтожена, все бойцы погибли либо объекты удалены
+Ground-force group faction mismatch	Фракция наземной группы не соответствует заданной
+Ground-force infantry group is invalid	Наземная пехотная группа некорректна
+Ground-force members exceed profile reservation	Численность наземной группы превышает резерв профиля
+Ground-force personnel faction mismatch	Фракция наземного личного состава не соответствует заданной
+Ground-force required infantry or crew eliminated	Необходимая пехота или экипаж наземной группы уничтожены
+Ground-force target or launch position invalid	Цель или стартовая позиция наземных сил некорректна
+Ground-force vehicle faction mismatch	Фракция наземной техники не соответствует заданной
+Ground-force vehicle resource failed	Ошибка ресурса наземной техники
+Ground-force waypoint resource failed	Ошибка ресурса путевой точки наземных сил
+Group prefab faction does not match commander role	Фракция префаба группы не соответствует стороне командира
+gunner seat %1 compartment identity mismatch	Место стрелка %1 не соответствует ожидаемому месту экипажа
+gunner seat %1 inaccessible, empty or occupant dead	Место стрелка %1 недоступно, пусто либо занимающий его боец погиб
+gunner seat %1 occupant outside assigned crew	Боец на месте стрелка %1 не входит в назначенный экипаж
+gunner seat %1 player-controlled or occupant not settled	Место стрелка %1 занято игроком либо боец ещё не завершил посадку
+Infantry group cannot adopt the configured campaign faction	Пехотная группа не может принять заданную фракцию кампании
+Infantry group has no member slots or exceeds executor member budget	В пехотной группе нет мест для бойцов либо превышен лимит численности
+invalid profile	Некорректный профиль
+Invalid readiness level, desired tier, location ceiling or arrival deadline	Некорректный уровень готовности, требуемый уровень сил, предел объекта или срок прибытия
+Investigating reported contact then patrolling assigned town sector; native AI handles combat	Проверка сообщённого контакта, затем патрулирование назначенного сектора города; бой ведёт штатный ИИ
+Joint airborne rally order unavailable	Приказ на сбор совместной авиагруппы недоступен
+Joint airborne rally timed out	Истекло время сбора совместной авиагруппы
+Joint lead wave exceeds live ground capacity	Первая волна совместной операции превышает лимит активных наземных сил
+Joint response coordination is disabled	Координация совместных ответных действий отключена
+Joint response requires enabled airborne and tactical execution	Для совместных ответных действий необходимо включить воздушное и тактическое выполнение
+Joint response requires the airborne adapter	Для совместных ответных действий необходим модуль авиации
+launch cooldown	Пауза между отправками сил
+Launch position is too close for profile dismount distance	Точка старта слишком близко для дистанции высадки, заданной в профиле
+launch safety/player clearance	Безопасность старта и дистанция до игроков
+Legacy infantry group budget is full	Лимит пехотных групп прежней системы исчерпан
+live ground package cap reached (%1 of %2 in the field)	Достигнут лимит активных наземных групп: %1 из %2
+Mechanized support waypoint could not be created	Не удалось создать путевую точку механизированной поддержки
+Missing selection context or availability; no resources assumed	Нет контекста выбора или данных о доступности; ресурсы не считаются доступными
+mount not requested, vehicle/crew missing, or player-controlled crew group	Посадка не запрошена, отсутствует машина или экипаж либо группой экипажа управляет игрок
+Mounted search ended; returning to deployment waypoint	Поиск с машины завершён; возвращение к путевой точке развёртывания
+Native passenger capacity or required crew exceeds the reserved full-load profile	Штатная вместимость пассажиров или необходимый экипаж превышают резерв полного состава
+No affordable, capacity-eligible ground recipe at or below the bound desired tier	Нет доступного по средствам и лимитам наземного состава сил требуемого или более низкого уровня
+no AI commander for role %1	Для стороны %1 нет ИИ-командира
+No air launch point is clear of players	Нет точки вылета на безопасном расстоянии от игроков
+No AIWorld in this scenario; add the terrain's AIWorld prefab before deploying AI	В сценарии нет AIWorld; перед развёртыванием ИИ добавьте префаб AIWorld этой карты
+No clear separated road launch near the selected QRF origin	Возле выбранной точки отправки нет свободного отдельного участка дороги
+No complete affordable ground recipe within permitted tiers	Нет полного наземного состава сил в пределах разрешённых уровней и бюджета
+no eligible ground recipe at tier %1 for %2 (readiness gates or recipe settings)	Нет допустимого наземного состава сил уровня %1 для %2: проверьте готовность и настройки состава
+No eligible response level: role=%1 faction=%2 candidates=%3 free groups=%4 members=%5 vehicles=%6; check enabled profiles, role/faction, weights and budgets	Нет допустимого уровня ответа: сторона=%1, фракция=%2, кандидатов=%3, свободных групп=%4, бойцов=%5, машин=%6; проверьте профили, фракции, веса и лимиты
+No military availability provider registered; no resources assumed	Поставщик данных о доступных военных силах не зарегистрирован; ресурсы не считаются доступными
+no operation executor on the game mode	В игровом режиме нет исполнителя операций
+no reachable road	Нет доступной дороги
+no Resistance-held military territory to attack	Нет военных объектов Сопротивления, доступных для атаки
+No safe friendly military origin remains for this capture response	Для ответа на этот захват больше нет безопасного дружественного военного объекта отправки
+No safe landing pad	Нет безопасной посадочной площадки
+no safe launch site for role %1 against %2	Нет безопасной точки старта для стороны %1 против %2
+no safe Occupier launch site	Нет безопасной точки старта оккупационных сил
+No safe owned military launch territory remains	Не осталось безопасных собственных военных объектов отправки
+No safe owned military origin remains for airborne dispatch	Не осталось безопасных собственных военных объектов для отправки авиации
+no seat manager	Нет компонента управления местами экипажа
+no site ready (%1 held): %2	Нет готового объекта; под контролем: %1. Причина: %2
+No surviving QRF elements or usable reserve	Нет уцелевших сил быстрого реагирования или пригодного резерва
+No unlocked affordable airborne package within the requested crackdown level	В пределах запрошенного уровня противодействия нет разблокированного и доступного по средствам авиационного состава
+No usable elements remain after reserve construction	После формирования резерва не осталось пригодных сил
+no usable launch base: owned=%1 playersNearOrUnsafe=%2 contested=%3 launchCooldown=%4 garrisonDepleted=%5 noRoad=%6	Нет подходящей базы отправки: своих=%1, рядом игроки или небезопасно=%2, оспариваются=%3, пауза отправки=%4, гарнизон истощён=%5, нет дороги=%6
+no vehicle or crew group	Нет машины или группы экипажа
+Operation execution is disabled; check server configuration/validation logs	Выполнение операций отключено; проверьте настройки сервера и журнал проверки
+Operation group was deleted	Группа операции удалена
+Operation infantry eliminated	Пехота операции уничтожена
+Operation vehicle destroyed before delivery or during armoured attack	Машина операции уничтожена до прибытия или во время бронетанковой атаки
+operations are not ready	Операции ещё не готовы
+operations or economy unavailable	Операции или экономика недоступны
+Passengers clear of vehicle; infantry moving to defended location	Пассажиры покинули машину; пехота движется к обороняемому объекту
+physical Invader operations are disabled in this scenario (m_bInvaderOperationsEnabled)	Физические операции сил вторжения отключены в сценарии (m_bInvaderOperationsEnabled)
+player-controlled infantry group	Пехотной группой управляет игрок
+QRF lead air wave exceeds live-aircraft limit; enable waves or raise configured limit	Первая воздушная волна превышает лимит активной авиации; включите волны или увеличьте лимит
+QRF lead wave exceeds live-ground limit; enable waves, reduce recipe or raise configured limit	Первая наземная волна превышает лимит активных сил; включите волны, уменьшите состав или увеличьте лимит
+Ready package could not receive deployment orders	Готовая группа не смогла получить приказы на развёртывание
+REAPER aircraft/personnel campaign faction mismatch	Фракция техники или личного состава REAPER не соответствует кампании
+REAPER direct landing order unavailable	Приказ REAPER на прямую посадку недоступен
+REAPER flight/landing/queue stage timed out	Истекло время этапа полёта, посадки или очереди REAPER
+REAPER infantry group faction changed	Фракция пехотной группы REAPER изменилась
+REAPER infantry group no longer exists; surviving aircraft/wrecks enter retention	Пехотная группа REAPER больше не существует; уцелевшая техника и обломки сохраняются по обычным правилам
+REAPER infantry/pilot group faction mismatch	Фракции пехоты или пилотов REAPER не совпадают
+REAPER QRF infantry eliminated	Пехота сил быстрого реагирования REAPER уничтожена
+REAPER QRF test configuration/commander/target unavailable	Недоступны тестовая конфигурация, командир или цель REAPER
+REAPER required aircraft lost before dispatch	Необходимый летательный аппарат REAPER потерян до отправки
+REAPER response level must be 1-5	Уровень ответных действий REAPER должен быть от 1 до 5
+REAPER response requires a valid airborne profile with zero or one escort	Для ответных действий REAPER требуется допустимый авиационный профиль с не более чем одной машиной сопровождения
+REAPER staged wave construction failed	Не удалось сформировать следующую волну REAPER
+recipe '%1' does not resolve at readiness %2: %3	Состав «%1» недоступен при готовности %2: %3
+recipe '%1' is defined twice for role %2	Состав «%1» задан дважды для стороны %2
+recipe '%1' is invalid (ID, faction, level 1-5, readiness range or 1-8 profile IDs)	Состав «%1» некорректен: проверьте ID, фракцию, уровень 1–5, диапазон готовности и 1–8 ID профилей
+recovery after capture QRF: %1s left	Восстановление после ответа на захват: осталось %1 с
+Resource origin is not an eligible friendly outpost	Источник ресурсов не является допустимым дружественным аванпостом
+response levels must be valid, 1-5 and unique	Уровни ответных действий должны быть уникальными числами от 1 до 5
+Response task ended; surviving packages returned, no ownership change implied	Ответная операция завершена; уцелевшие силы вернулись. Это не означает смену контроля
+resting after the last attack for another %1s	Пауза после последней атаки: ещё %1 с
+retry: %1s left	Повторная попытка через %1 с
+role %1 cannot fund a tier %2 attack on %3	Сторона %1 не может оплатить атаку уровня %2 на объект %3
+Selected MARS profile cannot fit remaining capacity	Выбранный профиль MARS превышает оставшийся лимит
+Selected Readiness does not unlock this airborne profile	Выбранная готовность не открывает этот авиационный профиль
+Selected/Workbench-forced response level is not eligible for this role and available capacity	Выбранный или принудительно заданный в Workbench уровень ответа недоступен этой стороне при текущих лимитах
+Server campaign/executor not ready for planning	Сервер кампании или исполнитель не готов к планированию
+Server origin check required	Требуется серверная проверка точки отправки
+Spawned group has no matching faction	Созданная группа не принадлежит нужной фракции
+Spawned infantry faction does not match commander role	Фракция созданной пехоты не соответствует стороне командира
+Spawning members: crew=%1 infantry=%2 crew complete=%3 infantry complete=%4	Создание бойцов: экипаж=%1, пехота=%2; экипаж готов=%3, пехота готова=%4
+Stale, malformed or faction-incompatible resource snapshot	Данные о ресурсах устарели, некорректны или несовместимы с фракцией
+Tactical QRF target unavailable	Тактическая цель сил быстрого реагирования недоступна
+Target captured through canonical territory rules	Цель захвачена по штатным правилам контроля территории
+Target is not a registered Invader-controlled location	Цель не является зарегистрированным объектом под контролем сил вторжения
+Target location is unavailable	Объект-цель недоступен
+target unavailable	Цель недоступна
+That army owns no eligible military launch territory	У этой армии нет подходящего военного объекта для отправки сил
+the scheduler refused an attack on %1 (another attack, interval or capacity)	Планировщик отклонил атаку на %1: другая атака, временной интервал или лимит
+traffic-yield order unavailable	Приказ пропустить другой борт недоступен
+Transport air insertion volume obstructed; adjust role launch origin	Пространство ввода транспортной авиации перекрыто; измените точку вылета этой стороны
+Transport holding order unavailable	Приказ транспортной авиации на ожидание недоступен
+Transport insertion volume is obstructed	Пространство ввода транспортной авиации перекрыто
+Unissued airborne package cancelled during withdrawal	Неотправленная авиагруппа отменена при отходе
+Unissued ground package cancelled during withdrawal	Неотправленная наземная группа отменена при отходе
+unlocks at readiness %1	Доступно при готовности %1
+Vehicle affiliation mismatch; other active packages continue	Фракция машины не соответствует заданной; остальные активные группы продолжают операцию
+Vehicle is not AI-drivable or crew/passenger seating failed	ИИ не может управлять машиной либо не удалось рассадить экипаж и пассажиров
+Vehicle orders active; travelling to dismount point	Техника выполняет приказы и движется к точке высадки
+Vehicle reached dismount point; passengers exiting	Техника достигла точки высадки; пассажиры выходят
+Waiting for actual driver, crew and passenger seat occupancy after direct placement	Ожидание фактического занятия мест водителем, экипажем и пассажирами после прямого размещения
+Waiting for an air launch point clear of players	Ожидание точки вылета на безопасном расстоянии от игроков
+waiting for attack %1 (role=%2 target=%3 state=%4) to end	Ожидание завершения атаки %1 (сторона=%2, цель=%3, состояние=%4)
+Waiting for engine-dormant groups to materialize	Ожидание появления групп, находящихся в спящем состоянии движка
+Waiting for verified transport/escort pilot and passenger occupancy	Ожидание подтверждения мест пилотов транспорта и сопровождения и пассажиров
+Workbench forced profile/level is absent from configuration	Принудительно выбранный в Workbench профиль или уровень отсутствует в настройках
+zero QRF weight	Нулевой вес выбора сил быстрого реагирования
+ENEMY ASSAULT / %1	НАСТУПЛЕНИЕ ПРОТИВНИКА / %1
+capture QRF %1 still deployed	Силы ответа на захват %1 ещё развёрнуты
+Occupier QRF %1 still responding	Силы быстрого реагирования оккупантов %1 ещё выполняют задачу
+%1; falling back to a ground QRF without spending airborne funds	%1; переход к наземным силам быстрого реагирования без расходования средств на авиацию
+Ground boarding timed out: %1	Истекло время посадки в наземную технику: %1
+No safe landing pad; %1	Нет безопасной посадочной площадки; %1
+No safe launch origin. %1	Нет безопасной точки старта. %1
+Replacement landing search exhausted; %1	Поиск запасной посадочной площадки исчерпан; %1
+Required composite element lost before dispatch: %1	Необходимая часть совместных сил потеряна до отправки: %1
+Selecting landing pads, near target first then bounded outer fallback: %1	Выбор площадок: сначала рядом с целью, затем в ограниченной внешней зоне: %1

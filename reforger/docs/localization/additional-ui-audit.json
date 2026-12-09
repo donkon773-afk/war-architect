@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "sourceAddonId": "6AA282336705EED2",
+  "sourceReadMode": "Read-only PAK; no package edits/extraction",
+  "counts": {
+    "prefabs": 54,
+    "worldFiles": 12,
+    "scripts": 261
+  },
+  "locationDisplayCount": 55,
+  "prefabFields": [
+    {
+      "file": "prefabs/compositions/locations/aror_defence_fortress_vostok.et",
+      "line": 5,
+      "field": "m_sName",
+      "text": "Fortress",
+      "coverage": "scoped-location-display"
+    },
+    {
+      "file": "prefabs/compositions/locations/aror_defence_militaryoutpost_coastalfortified.et",
+      "line": 5,
+      "field": "m_sName",
+      "text": "MilitaryOutpost CoastalFortified",
+      "coverage": "scoped-location-display"
+    },
+    {
+      "file": "prefabs/compositions/locations/aror_defence_militaryoutpost_compactfortified.et",
+      "line": 5,
+      "field": "m_sName",
+      "text": "MilitaryOutpost CompactFortified",
+      "coverage": "scoped-location-display"
+    },
+    {
+      "file": "prefabs/compositions/locations/aror_defence_militaryoutpost_fortified.et",
+      "line": 5,
+      "field": "m_sName",
+      "text": "Fortified Military Outpost",
+      "coverage": "scoped-location-display"
+    },
+    {
+      "file": "prefabs/compositions/locations/aror_defence_outpost_checkpointfortified.et",
+      "line": 5,
+      "field": "m_sName",
+      "text": "Outpost CheckpointFortified",
+      "coverage": "scoped-location-display"
+    },
+    {
+      "file": "prefabs/compositions/locations/aror_defence_outpost_compactfortified.et",
+      "line": 5,
+      "field": "m_sName",
+      "text": "Outpost CompactFortified",
+      "coverage": "scoped-location-display"
+    },
+    {
+      "file": "prefabs/compositions/locations/aror_defence_outpost_fortified.et",
+      "line": 5,
+      "field": "m_sName",
+      "text": "Fortified Outpost",
+      "coverage": "scoped-location-display"
+    },
+    {
+      "file": "prefabs/gamemodes/aror_gamemode_base.et",
+      "line": 111,
+      "field": "m_sName",
+      "text": "Rifle Squad",
+      "coverage": "exact-dictionary-and-HICOMM-seam"
+    },
+    {
+      "file": "prefabs/gamemodes/aror_gamemode_base.et",
+      "line": 125,
+      "field": "m_sName",
+      "text": "Fire Team",
+      "coverage": "exact-dictionary-and-HICOMM-seam"
+    },
+    {
+      "file": "prefabs/locations/aror_location_hq.et",
+      "line": 8,
+      "field": "m_sName",
+      "text": "Resistance HQ",
+      "coverage": "scoped-location-display"
+    },
+    {
+      "file": "prefabs/managers/aror_factionmanager.et",
+      "line": 9,
+      "field": "Name",
+      "text": "Resistance",
+      "coverage": "authored-same-GUID-resource-overlay"
+    },
+    {
+      "file": "prefabs/managers/aror_factionmanager.et",
+      "line": 23,
+      "field": "Name",
+      "text": "Occupiers",
+      "coverage": "authored-same-GUID-resource-overlay"
+    },
+    {
+      "file": "prefabs/managers/aror_factionmanager.et",
+      "line": 38,
+      "field": "Name",
+      "text": "Invaders",
+      "coverage": "authored-same-GUID-resource-overlay"
+    },
+    {
+      "file": "prefabs/managers/aror_factionmanager.et",
+      "line": 53,
+      "field": "Name",
+      "text": "Civilians",
+      "coverage": "authored-same-GUID-resource-overlay"
+    },
+    {
+      "file": "prefabs/props/locations/aror_prop_captureflag.et",
+      "line": 18,
+      "field": "Name",
+      "text": "Flag",
+      "coverage": "authored-same-GUID-resource-overlay"
+    },
+    {
+      "file": "prefabs/props/locations/aror_prop_captureflag.et",
+      "line": 33,
+      "field": "Name",
+      "text": "Recruit rifleman",
+      "coverage": "script-action-label-seam"
+    },
+    {
+      "file": "prefabs/props/locations/aror_prop_captureflag.et",
+      "line": 42,
+      "field": "Name",
+      "text": "Capture",
+      "coverage": "script-action-label-seam"
+    },
+    {
+      "file": "prefabs/props/locations/aror_prop_garage.et",
+      "line": 10,
+      "field": "Name",
+      "text": "Garage",
+      "coverage": "authored-same-GUID-resource-overlay"
+    },
+    {
+      "file": "prefabs/props/locations/aror_prop_garage.et",
+      "line": 25,
+      "field": "Name",
+      "text": "Retrieve vehicle",
+      "coverage": "script-action-label-seam"
+    },
+    {
+      "file": "prefabs/props/locations/aror_prop_garage.et",
+      "line": 27,
+      "field": "ActionTitle",
+      "text": "Open Garage",
+      "coverage": "authored-same-GUID-resource-overlay"
+    }
+  ],
+  "attributeDefaults": [
+    {
+      "file": "scripts/game/commanders/aror_invadercampaigncomponent.c",
+      "line": 8,
+      "value": "everon_ussr_support_corridor",
+      "field": "protected string m_sCorridorId;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/commanders/aror_invadercampaigncomponent.c",
+      "line": 10,
+      "value": "everon_fortress_vostok",
+      "field": "protected string m_sForwardBaseId;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/factions/aror_factionrolescomponent.c",
+      "line": 11,
+      "value": "AROR_RESISTANCE",
+      "field": "protected string m_sResistanceFactionKey;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/factions/aror_factionrolescomponent.c",
+      "line": 14,
+      "value": "AROR_OCCUPIERS",
+      "field": "protected string m_sOccupiersFactionKey;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/factions/aror_factionrolescomponent.c",
+      "line": 17,
+      "value": "AROR_INVADERS",
+      "field": "protected string m_sInvadersFactionKey;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/factions/aror_factionrolescomponent.c",
+      "line": 20,
+      "value": "AROR_CIVILIANS",
+      "field": "protected string m_sCiviliansFactionKey;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/factions/presets/aror_factionpresetscomponent.c",
+      "line": 21,
+      "value": "FIA",
+      "field": "protected string m_sDefaultResistance;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/factions/presets/aror_factionpresetscomponent.c",
+      "line": 24,
+      "value": "US_ARMY",
+      "field": "protected string m_sDefaultOccupiers;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/factions/presets/aror_factionpresetscomponent.c",
+      "line": 27,
+      "value": "USSR_ARMY",
+      "field": "protected string m_sDefaultInvaders;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/factions/presets/aror_factionpresetscomponent.c",
+      "line": 30,
+      "value": "EVERON_CIV",
+      "field": "protected string m_sDefaultCivilians;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/garrisons/aror_garrisonfaction.c",
+      "line": 17,
+      "value": "AROR_OCCUPIERS",
+      "field": "string m_sFactionKey;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/garrisons/aror_garrisonfaction.c",
+      "line": 19,
+      "value": "US",
+      "field": "string m_sAssetFactionKey;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/garrisons/aror_outpostsupplycomponent.c",
+      "line": 9,
+      "value": "Equipment",
+      "field": "protected string m_sCategory;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/highcommand/aror_highcommandcomponent.c",
+      "line": 22,
+      "value": "Resistance",
+      "field": "protected string m_sDefaultResistanceName;",
+      "coverage": "visible-default-dictionary-and-render-seam"
+    },
+    {
+      "file": "scripts/game/highcommand/aror_highcommandsquadtype.c",
+      "line": 6,
+      "value": "RFL",
+      "field": "string m_sCallsign;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/highcommand/aror_highcommandsquadtype.c",
+      "line": 9,
+      "value": "Rifle Squad",
+      "field": "string m_sName;",
+      "coverage": "visible-default-dictionary-and-render-seam"
+    },
+    {
+      "file": "scripts/game/notifications/aror_notificationmanagercomponent.c",
+      "line": 27,
+      "value": "Campaign update",
+      "field": "protected string m_sDefaultKicker;",
+      "coverage": "visible-default-dictionary-and-render-seam"
+    },
+    {
+      "file": "scripts/game/operations/aror_forceprofile.c",
+      "line": 17,
+      "value": "AROR_OCCUPIERS",
+      "field": "string m_sFactionKey;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/operations/aror_groundqrfrecipe.c",
+      "line": 18,
+      "value": "AROR_OCCUPIERS",
+      "field": "string m_sFactionKey;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/operations/aror_operationtestcomponent.c",
+      "line": 17,
+      "value": "everon_provins",
+      "field": "protected string m_sSmokeAttackTargetId;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/operations/aror_operationtestcomponent.c",
+      "line": 19,
+      "value": "resistance_hq",
+      "field": "protected string m_sSmokeDefendedTargetId;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/strongholds/aror_strongholdcomponent.c",
+      "line": 15,
+      "value": "invader_ground_l5",
+      "field": "protected string m_sRetaliationRecipeId;",
+      "coverage": "internal-ID-or-category-value"
+    },
+    {
+      "file": "scripts/game/strongholds/aror_strongholdcomponent.c",
+      "line": 18,
+      "value": "invader_ground_l5",
+      "field": "protected string m_sFinalDefenceRecipeId;",
+      "coverage": "internal-ID-or-category-value"
+    }
+  ],
+  "remainingKnownUntranslatedButtonsOrDescriptions": [],
+  "limits": [
+    "This supplements the script/conf/layout inventory, not every future addon or user-authored location.",
+    "English brand/model designations, player names and stable IDs are intentional identities.",
+    "Current112-row localization fixture and full storage integration passed native save/load;55 exact locations are source-covered with representative runtime checks.",
+    "A source/template link is not a native rendering assertion."
+  ]
+}

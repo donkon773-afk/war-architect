@@ -1,0 +1,7 @@
+[
+  {
+    "file": "missions\\Australia_CivilWar_2035.australia\\DCW\\functions\\Objective\\fn_Hostage.sqf",
+    "exit": 4294967295,
+    "output": "[ERR] [L94|C60|C:\\Users\\Admin\\Architect War\\missions\\Australia_CivilWar_2035.australia\\DCW\\functions\\Objective\\fn_Hostage.sqf]\tParse Error: syntax error, unexpected INVALID, expecting ] or \",\"\n"
+  }
+]

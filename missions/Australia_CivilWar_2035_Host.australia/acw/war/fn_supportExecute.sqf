@@ -1,0 +1,64 @@
+params ["_kind","_position","_origin","_cost","_rounds",["_request",createHashMap]];
+private _refund={
+ params["_reason"];
+ _request set["status","REFUNDED"];_request set["reason",_reason];
+ [0,0,_cost]call ACW_fnc_warChange;
+ if((ACW_war get "lastSupport")isEqualTo _request)then{ACW_war set["supportUntil",time+5];};
+ ["Поддержка отменена: "+_reason+". Ресурс возвращён.",true]call ACW_fnc_warLog;
+};
+if(_kind in["mortar","artillery","mlrs"])exitWith{
+ private _class=[0,_kind]call ACW_fnc_warAssetClass;
+ private _clear=[_origin,180,500,18]call ACW_fnc_safePos;
+ private _result=[0,_class,if(count _clear==3)then{_clear}else{_origin},[],0]call ACW_fnc_warSpawn;
+ private _gun=(_result select 0)param[0,objNull];
+ if(isNull _gun)exitWith{["не удалось развернуть огневое средство"]call _refund;};
+ _gun setDir(_gun getDir _position);_gun setVectorUp surfaceNormal getPosATL _gun;
+ (group gunner _gun)setCombatMode "YELLOW";
+ { _x disableAI "AUTOCOMBAT";_x disableAI "TARGET";_x disableAI "AUTOTARGET"; }forEach crew _gun;
+ sleep 2;
+ private _magazines=getArtilleryAmmo[_gun];
+ private _usable=_magazines select{_position inRangeOfArtillery[[_gun],_x]};
+ if(count _usable==0)exitWith{[_result select 0,_result select 1]call ACW_fnc_warCleanup;["выбранная система не достаёт до цели или не имеет боеприпасов"]call _refund;};
+ private _firedName=format["ACW_supportFired_%1",diag_tickTime];missionNamespace setVariable[_firedName,false];
+ _gun setVariable["ACW_supportFlag",_firedName];_gun setVariable["ACW_supportRecord",_request];_request set["status","DEPLOYED"];
+ _request set["class",_class];_request set["magazine",_usable select 0];_request set["origin",getPosATL _gun];_request set["target",_position];
+ _gun addEventHandler["Fired",{private _r=(_this select 0)getVariable["ACW_supportRecord",createHashMap];_r set["fired",(_r getOrDefault["fired",0])+1];_r set["status","FIRING"];missionNamespace setVariable[(_this select 0)getVariable["ACW_supportFlag","ACW_supportFired"],true];}];
+ _gun doArtilleryFire[_position,_usable select 0,_rounds];
+ private _deadline=time+90;private _retry=time+15;
+ waitUntil{sleep 1;if(time>=_retry && {alive _gun} && {!(missionNamespace getVariable[_firedName,false])})then{_gun doArtilleryFire[_position,_usable select 0,_rounds];_retry=time+15;};missionNamespace getVariable[_firedName,false] || {time>=_deadline} || {!alive _gun}};
+ diag_log format["[ACW][SUPPORT] %1 gunner=%2 canFire=%3",_request,alive gunner _gun,canFire _gun];
+ if(!(missionNamespace getVariable[_firedName,false]))then{["огневая задача не началась"]call _refund;}else{["Огневая задача выполняется реальной батареей.",true]call ACW_fnc_warLog;};
+ sleep 150;[_result select 0,_result select 1]call ACW_fnc_warCleanup;missionNamespace setVariable[_firedName,nil];
+};
+// Native Arma CAS module inspected locally: type 1 = missiles, type 3 = bombs.
+private _type=if(_kind=="bombs")then{3}else{1};
+private _weaponKind=if(_kind=="bombs")then{"bomblauncher"}else{"missilelauncher"};
+private _class=[0,"cas"]call ACW_fnc_warAssetClass;
+private _compatible={params["_class"];((_class call BIS_fnc_weaponsEntityType)findIf{toLower((_x call BIS_fnc_itemType)select 1)==_weaponKind})>=0};
+if(!([_class]call _compatible))then{
+ _class=switch SIDE_FRIENDLY do{case west:{"B_Plane_CAS_01_F"};case east:{"O_Plane_CAS_02_F"};default{"I_Plane_Fighter_03_CAS_F"}};
+};
+if(!isClass(configFile>>"CfgVehicles">>_class) || {!([_class]call _compatible)})exitWith{["нет самолёта с подходящим штатным вооружением"]call _refund;};
+private _group=createGroup[sideLogic,true];private _logic=_group createUnit["Logic",_position,[],0,"NONE"];
+_logic setVariable["vehicle",_class];_logic setVariable["type",_type];_logic setDir(_origin getDir _position);
+private _handle=[_logic,[],true]spawn BIS_fnc_moduleCAS;
+private _deadline=time+20;
+waitUntil{sleep 0.2;!isNull(_logic getVariable["plane",objNull]) || {scriptDone _handle} || {time>_deadline}};
+private _plane=_logic getVariable["plane",objNull];
+if(isNull _plane)exitWith{terminate _handle;deleteVehicle _logic;deleteGroup _group;["авиационный вылет не сформирован"]call _refund;};
+private _oldCrewGroups=[];{_oldCrewGroups pushBackUnique group _x;}forEach crew _plane;
+private _crewGroup=createGroup[SIDE_FRIENDLY,true];crew _plane joinSilent _crewGroup;
+_plane setVariable["ACW_supportRecord",_request];_request set["status","AIRBORNE"];
+_plane addEventHandler["Fired",{private _r=(_this select 0)getVariable["ACW_supportRecord",createHashMap];_r set["fired",(_r getOrDefault["fired",0])+1];_r set["status","FIRING"]; }];
+_plane addEventHandler["Killed",{private _r=(_this select 0)getVariable["ACW_supportRecord",createHashMap];_r set["status","LOST"]; }];
+[_plane,0,1.2]call ACW_fnc_warTrack;
+{[_x,0,0.08]call ACW_fnc_warTrack;}forEach crew _plane;
+[format["%1 выполняет заход. Оставшиеся средства ПВО могут сбить самолёт.",getText(configFile>>"CfgVehicles">>_class>>"displayName")],true]call ACW_fnc_warLog;
+private _end=time+240;
+waitUntil{sleep 2;scriptDone _handle || {time>_end}};
+if(!scriptDone _handle)then{terminate _handle;[[_plane]+crew _plane,[_crewGroup]]call ACW_fnc_warCleanup;};
+if(!isNull _logic)then{deleteVehicle _logic;};
+if(count units _group==0)then{deleteGroup _group;};
+
+if((_request getOrDefault["fired",0])==0 && {_request getOrDefault["status",""]!="LOST"})then{["самолёт не смог применить выбранное вооружение"]call _refund;};
+{if(!isNull _x && {count units _x==0})then{deleteGroup _x;};}forEach(_oldCrewGroups+[_crewGroup]);

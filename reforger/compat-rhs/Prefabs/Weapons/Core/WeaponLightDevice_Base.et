@@ -1,0 +1,90 @@
+GenericEntity : "{E31A09A668EC0E8B}Prefabs/Weapons/Core/Handguard_base.et" {
+ ID "557E85EEE1B603F1"
+ components {
+  Persistence "{AAF03822FA7E778B}" {
+  }
+  SignalsManagerComponent "{5EC286A59DE1DC17}" {
+  }
+  SoundComponent "{5EC286A5A7FF0A48}" {
+   Enabled 1
+   Filenames {
+    "{EA78DF48BA0DAB7E}Sounds/_SharedData/ButtonClicks/Button_Operation.acp"
+   }
+  }
+  BaseLightManagerComponent "{5EC286A5A0129F80}" {
+  }
+  InventoryItemComponent "{557E85EEE1B60313}" {
+   Enabled 1
+   Attributes SCR_ItemAttributeCollection "{557E85EEE1B60310}" {
+    ItemDisplayName UIInfo "{5EA2EE3095C6E254}" {
+     Name "NAME"
+     Description "DESCRIPTION"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5EA2EE3095C6E25A}" {
+     Weight 0.25
+     SizeSetupStrategy Manual
+     ItemDimensions 10 10 10
+     ItemVolume 250
+     DimensionScaler 1
+    }
+    CustomAttributes {
+     WeaponAttachmentAttributes "{557E85EEE1B60316}" {
+      AttachmentType AttachmentRIS1913Short "{5EA2EE3095C6E25C}" {
+      }
+     }
+     PreviewRenderAttributes "{557E85EEE1B60314}" {
+      CameraPreset Top
+      CameraDistanceToItem 0.2
+     }
+    }
+    m_Size SLOT_1x1
+    m_SlotType SLOT_ANY
+   }
+  }
+  MeshObject "{557E85EE39CED921}" {
+   Object "{0ED94E3E8AB1ABA8}Assets/Weapons/Attachments/Lasers/Laser_LTSU/rhs_LTSU.xob"
+  }
+  RHS_LightDevice "{5EC286A42465EF90}" {
+   m_sActionContextName "CharacterWeaponContext"
+   m_sToggleActionListenerName "RHS_LightDeviceToggle"
+   m_iAvailableLightTypes {
+   }
+   m_eSelectedLightType Head
+  }
+  RHS_SGC_RadialMenuComponent "{5EC286A42E515166}" {
+  }
+  RigidBody "{557E85EE3F17E453}" {
+   SimState None
+  }
+  SightsComponent "{5EA2EE306BCE0F12}" {
+   Enabled 0
+   SightsPosition PointInfo "{5EA2EE306BCE0F10}" {
+    Offset -0.0792 0.1287 -0.5062
+   }
+   SightsFOVInfo SightsFOVInfo "{5EA2EE306BCE0F16}" {
+   }
+  }
+  ActionsManagerComponent "{557E85EEE1B603FA}" {
+   Enabled 1
+   ActionContexts {
+    UserActionContext "{557E85EEE1B603E0}" {
+     Radius 0.05
+    }
+   }
+   additionalActions {
+    RHS_LightDevice_Toggle_Power_Action "{5EC286A468EA1BE0}" {
+     ParentContextList {
+      "user"
+     }
+     UIInfo UIInfo "{5DE8926CAB0B5A65}" {
+      Name "#RHS_Action_TurnON"
+     }
+     m_bIgnoreInRadial 0
+    }
+   }
+  }
+  RplComponent "{557E85EEE1B6031A}" {
+   "Parent Node From Parent Entity" 0
+  }
+ }
+}

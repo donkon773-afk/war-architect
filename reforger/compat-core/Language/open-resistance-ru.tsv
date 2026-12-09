@@ -1,0 +1,410 @@
+ABORT OPERATION	ОТМЕНИТЬ ОПЕРАЦИЮ
+ACCEPT OPERATION	ПРИНЯТЬ ОПЕРАЦИЮ
+Accepted operations are marked on every Resistance map.	Принятые операции отмечены на картах всех бойцов Сопротивления.
+Accepting marks the objective on every Resistance map.	После принятия цель появится на картах всех бойцов Сопротивления.
+Access denied	Доступ запрещён
+ACCESS DENIED	ДОСТУП ЗАПРЕЩЁН
+Access password	Пароль доступа
+ACCESSORIES	ОБВЕС
+ACTIVE	АКТИВНО
+ACTIVE OPS	ТЕКУЩИЕ ОПЕРАЦИИ
+ADD	ДОБАВИТЬ
+Add items from the list. They arrive in Resistance Storage.	Выберите предметы из списка. Заказ поступит на склад Сопротивления.
+AIRPORTS	АЭРОПОРТЫ
+Airport	Аэропорт
+Alert pop-ups	Всплывающие предупреждения
+ALL	ВСЕ
+ALL MINE	ВСЕ МОИ
+All on their defaults	Все настройки по умолчанию
+AMMUNITION	БОЕПРИПАСЫ
+AMOUNT	СУММА
+AREA	РАЙОН
+ARMIES	АРМИИ
+ARMIES AND CONTENT	АРМИИ И СНАРЯЖЕНИЕ
+ARMY	АРМИЯ
+AT HQ	В ШТАБЕ
+ATK	АТК
+ATTACK	АТАКОВАТЬ
+ATTACKING %1	АТАКА: %1
+AUTHENTICATE	ПОДТВЕРДИТЬ ДОСТУП
+AUTOSAVE	АВТОСОХРАНЕНИЕ
+AVAILABLE  %1  //  %2 MP	ДОСТУПНО  %1  //  %2 ЛИЧН. СОСТАВА
+Awaiting intelligence	Ожидание разведданных
+BACK	НАЗАД
+Back	Назад
+Bank	Банк
+BLACK MARKET	ЧЁРНЫЙ РЫНОК
+BM	РЫНОК
+BROWSE SAVES  >	ВЫБРАТЬ СОХРАНЕНИЕ  >
+BUY FACTION  %1	ЗАКАЗ ФРАКЦИИ  %1
+BUY PERSONAL  %1	ЛИЧНЫЙ ЗАКАЗ  %1
+CALLSIGN	ПОЗЫВНОЙ
+CAMPAIGN SETTINGS	НАСТРОЙКИ КАМПАНИИ
+CAMPAIGN SUMMARY	СВОДКА КАМПАНИИ
+CART	КОРЗИНА
+CART EMPTY	КОРЗИНА ПУСТА
+CATALOGUE / %1	КАТАЛОГ / %1
+Cell roster	Состав ячейки
+Choose a recipient	Выберите получателя
+Choose a response type and levels. The server validates the resulting force and launch territory.	Выберите тип и уровень ответной операции. Сервер проверит состав сил и район развёртывания.
+Choose the army each side fields and the content packs in play. Both are saved with the campaign.	Выберите армии сторон и наборы снаряжения. Эти настройки сохраняются вместе с кампанией.
+Choose the army for each side and the content packs in play, set up the campaign, name your resistance and place its HQ on the map.	Выберите армии и наборы снаряжения, настройте кампанию, назовите движение Сопротивления и разместите штаб на карте.
+CLEAR	ОЧИСТИТЬ
+CLEARANCE	ДОПУСК
+Click again to abort. The reward is lost; nothing else is.	Нажмите ещё раз для отмены. Вы потеряете только награду за операцию.
+CMDR %1	КОМАНДИР %1
+COMMAND	КОМАНДОВАНИЕ
+COMMANDER	КОМАНДИР
+COMPACT	КОМПАКТНО
+CONFIRM ABORT	ПОДТВЕРДИТЬ ОТМЕНУ
+CONFIRM DISMISS	ПОДТВЕРДИТЬ РОСПУСК
+CONTENT PACKS	НАБОРЫ СНАРЯЖЕНИЯ
+Continue a saved campaign on this map from where it was left.	Продолжите сохранённую кампанию на этой карте с места остановки.
+CRACKDOWN / %1	РЕЖИМ БЕЗОПАСНОСТИ / %1
+CURRENT BALANCE	ТЕКУЩИЙ БАЛАНС
+DEF	ОБР
+DEFAULT	ПО УМОЛЧАНИЮ
+DEFEND	ОБОРОНЯТЬ
+DEFENDING %1	ОБОРОНА: %1
+DELEGATE	НАЗНАЧИТЬ
+Delegate players to give them their own HICOMM command.	Назначайте командиров, чтобы они могли управлять своими отрядами.
+DISMISS	РАСПУСТИТЬ
+Encrypted uplink	Защищённая связь
+Enemy crackdown	Режим безопасности противника
+Enter a valid amount	Введите допустимую сумму
+Enter your access password	Введите пароль доступа
+EQUIPMENT	СНАРЯЖЕНИЕ
+Equipment available to this response	Снаряжение, доступное для этой операции
+ESTABLISH UPLINK	УСТАНОВИТЬ СВЯЗЬ
+ESTABLISHING CONNECTION...	УСТАНОВЛЕНИЕ СВЯЗИ…
+EVERON  -  CAMPAIGN SETUP	ЭВЕРОН — НАСТРОЙКА КАМПАНИИ
+EXECUTE	ВЫПОЛНИТЬ
+FACTION  LEADER ONLY	ФРАКЦИЯ: ТОЛЬКО КОМАНДИР
+FACTION  LOCKED	СРЕДСТВА ФРАКЦИИ НЕДОСТУПНЫ
+FACTION FUNDS	СРЕДСТВА ФРАКЦИИ
+FACTION  %1	ФРАКЦИЯ  %1
+FAILURE IF	УСЛОВИЕ ПРОВАЛА
+FIT	ВМЕСТИТЬ
+FLAG RECRUITS  %1 / %2	БОЙЦЫ У ФЛАГА  %1 / %2
+Force size and authored response tier	Численность сил и уровень ответной операции
+FORMING	ФОРМИРУЕТСЯ
+FORMING UP AT HQ	СБОР В ШТАБЕ
+FULL	ПОЛНЫЙ
+FUNDS	СРЕДСТВА
+GARAGE SLOTS FREE	МЕСТ В ГАРАЖЕ
+GEAR	ЭКИПИРОВКА
+GLOBAL RESISTANCE NETWORK  //  SECURE TERMINAL	СЕТЬ СОПРОТИВЛЕНИЯ  //  ЗАЩИЩЁННЫЙ ТЕРМИНАЛ
+GRID	КВАДРАТ
+GRID %1	КВАДРАТ %1
+Group %1	Группа %1
+HEADS-UP DISPLAY	ЭЛЕМЕНТЫ ИНТЕРФЕЙСА
+HELD BY %1	КОНТРОЛИРУЕТ: %1
+HELIPORTS	ВЕРТОЛЁТНЫЕ ПЛОЩАДКИ
+Heliport	Вертолётная площадка
+HICOMM	КОМАНДОВАНИЕ
+HIDE  ^	СВЕРНУТЬ  ^
+HOLD	УДЕРЖИВАТЬ
+Hold at least one seaport, heliport or airport to import.	Для поставок удерживайте хотя бы один порт, аэропорт или вертолётную площадку.
+Hold more seaports, heliports and airports to unlock heavier imports.	Захватывайте порты, аэропорты и вертолётные площадки, чтобы открыть поставки тяжёлой техники.
+HOLDING AT HQ	ОЖИДАНИЕ В ШТАБЕ
+HOST	ХОСТ
+How this campaign plays. Settings are saved with the campaign.	Правила игры. Настройки сохраняются вместе с кампанией.
+HQ	ШТАБ
+IMPORT	ЗАКАЗАТЬ
+IMPORT  %1	ЗАКАЗАТЬ  %1
+IMPORT FACILITIES	ОБЪЕКТЫ СНАБЖЕНИЯ
+IMPORT FACILITIES ON THIS MAP	ОБЪЕКТЫ СНАБЖЕНИЯ НА КАРТЕ
+IMPORTING...	ПОСТАВКА…
+IMPORTS	ПОСТАВКИ
+INCOMPATIBLE	НЕСОВМЕСТИМО
+Increase Readiness to unlock equipment, or select another response type.	Повысьте уровень готовности для доступа к технике или выберите другой тип операции.
+Insufficient funds	Недостаточно средств
+Intel expires in %1	Разведданные устареют через %1
+Intel feed	Разведсводка
+INVADERS	СИЛЫ ВТОРЖЕНИЯ
+Last saved %1	Последнее сохранение: %1
+LATENCY %1 MS   //   RELAYS 9 ONLINE	ЗАДЕРЖКА %1 МС   //   9 РЕТРАНСЛЯТОРОВ В СЕТИ
+LAUNCH AS ATTACK	НАЧАТЬ НАСТУПЛЕНИЕ
+LEADER	КОМАНДИР
+LMB  select squad / set target\nDRAG  box-select squads\nSHIFT  add to selection\nRMB location  attack / defend\nRMB ground  move there\nHOLD  stand by in place\nRMB DRAG / WASD  pan\nWHEEL / Q E  zoom\nHOVER  intel	ЛКМ: выбрать отряд / указать цель\nРАМКА: выбрать несколько отрядов\nSHIFT: добавить к выбору\nПКМ по объекту: атака / оборона\nПКМ по земле: перемещение\nУДЕРЖИВАТЬ: остаться на месте\nПКМ + движение / WASD: сдвиг карты\nКОЛЕСО / Q E: масштаб\nНАВЕДЕНИЕ: разведданные
+LOAD CAMPAIGN	ЗАГРУЗИТЬ КАМПАНИЮ
+LOCK	БЛОКИРОВКА
+LOCKED	НЕДОСТУПНО
+LOCKED / UNAVAILABLE	ЗАБЛОКИРОВАНО / НЕДОСТУПНО
+LOG IN	ВОЙТИ
+LOG OUT	ВЫЙТИ
+MANPOWER	ЛИЧНЫЙ СОСТАВ
+Marked on every Resistance map and in HICOMM.	Отмечено на картах Сопротивления и в штабе командования.
+MARKET	РЫНОК
+MARS	СИМУЛЯТОР
+MEN	БОЙЦОВ
+MILITARY RESPONSE SIMULATOR / FIELD TEST CONSOLE	СИМУЛЯТОР ОТВЕТНЫХ ОПЕРАЦИЙ / ПОЛЕВОЙ ПУЛЬТ
+MOVE	ПЕРЕМЕСТИТЬСЯ
+Move point. Left-click to change.	Точка перемещения. ЛКМ — изменить.
+MOVING TO GRID %1	ДВИЖЕНИЕ В КВАДРАТ %1
+NAME	НАЗВАНИЕ
+NAME OK	НАЗВАНИЕ ПРИНЯТО
+Name your resistance	Назовите движение Сопротивления
+NAME YOUR RESISTANCE	НАЗОВИТЕ ДВИЖЕНИЕ СОПРОТИВЛЕНИЯ
+NEEDS %1	ТРЕБУЕТСЯ %1
+NETWORK LOG	ЖУРНАЛ СЕТИ
+NEW CAMPAIGN	НОВАЯ КАМПАНИЯ
+NEW CAMPAIGN  -  STEP 1 OF 4	НОВАЯ КАМПАНИЯ — ШАГ 1 ИЗ 4
+NEW CAMPAIGN  -  STEP 2 OF 4	НОВАЯ КАМПАНИЯ — ШАГ 2 ИЗ 4
+NEW CAMPAIGN  -  STEP 3 OF 4	НОВАЯ КАМПАНИЯ — ШАГ 3 ИЗ 4
+NEXT	ДАЛЕЕ
+NEXT  >	ДАЛЕЕ  >
+Next, the map opens: click where the Resistance HQ should stand. It must be on land, outside every town and military site, on a clear 10 x 10 m pad.	Далее откроется карта. Укажите место для штаба Сопротивления: на суше, вне населённых пунктов и военных объектов, на свободном участке 10 × 10 м.
+NO ACCESS	НЕТ ДОСТУПА
+No army available for this side; the default is used.	Для этой стороны нет доступной армии. Используется вариант по умолчанию.
+NO CAMPAIGN SETTINGS YET	НАСТРОЙКИ КАМПАНИИ ПОКА ОТСУТСТВУЮТ
+No configured executor available	Нет доступного исполнителя операции
+No content packs are available.	Нет доступных наборов снаряжения.
+No enemy-held location there. Click closer to one, or choose MOVE.	Рядом нет вражеского объекта. Укажите точку ближе к нему или выберите перемещение.
+NO IMPORT FACILITIES HELD	НЕТ ОБЪЕКТОВ СНАБЖЕНИЯ ПОД КОНТРОЛЕМ
+No operations here. New intel arrives every few minutes.	Здесь пока нет операций. Разведданные поступают каждые несколько минут.
+No Rebel-owned territory available	Нет территории под контролем Сопротивления
+No Resistance-held location there. Click closer to one, or choose MOVE.	Рядом нет объекта Сопротивления. Укажите точку ближе к нему или выберите перемещение.
+No riflemen recruited. Walk up to an owned flag and choose Recruit rifleman.	Бойцы ещё не набраны. Подойдите к союзному флагу и выберите «Нанять стрелка».
+No saved campaigns on this map yet. Go back and start a new one.	Для этой карты нет сохранённых кампаний. Вернитесь назад и начните новую.
+No squad types are configured on AROR_HighCommandComponent.	В сценарии не настроены типы отрядов.
+No squads in the field.	На местности нет отрядов.
+No squads yet. Raise one in Unit Management.	Отрядов пока нет. Сформируйте их в разделе управления подразделениями.
+No traffic yet.	Сообщений пока нет.
+No vehicles in this category.	В этой категории нет техники.
+NONE	НЕТ
+None of the selected squads are under your command	Ни один из выбранных отрядов вам не подчиняется
+Nothing in this category.	В этой категории ничего нет.
+Nothing matches "%1"	По запросу «%1» ничего не найдено
+OBJECTIVE / %1	ЦЕЛЬ / %1
+OBJECTIVES	ЦЕЛИ
+OCCUPIERS	ОККУПАЦИОННЫЕ СИЛЫ
+OFF	ВЫКЛ.
+OFF BY DEFAULT	ПО УМОЛЧАНИЮ ВЫКЛ.
+OFFLINE	НЕТ СВЯЗИ
+OK	ОК
+ON	ВКЛ.
+ON BY DEFAULT	ПО УМОЛЧАНИЮ ВКЛ.
+Only a Resistance Leader can accept operations.	Принимать операции может только командир Сопротивления.
+OPEN	ОТКРЫТЬ
+OPEN RESISTANCE	ОТКРЫТОЕ СОПРОТИВЛЕНИЕ
+OPEN RESISTANCE  -  AN INSURGENCY CAMPAIGN	ОТКРЫТОЕ СОПРОТИВЛЕНИЕ — ПАРТИЗАНСКАЯ КАМПАНИЯ
+OPERATIVE	БОЕЦ
+OPPOSITION: %1	ПРОТИВНИК: %1
+OPS	ОПЕРАЦИИ
+OPS-%1  ·  %2	ОП-%1  ·  %2
+OPS-%1  ·  %2  ·  GRID %3	ОП-%1  ·  %2  ·  КВАДРАТ %3
+OPS-T4 FIELD TABLET	ПОЛЕВОЙ ПЛАНШЕТ OPS-T4
+ORDER	ПРИКАЗ
+ORDER OF BATTLE  +	БОЕВОЙ СОСТАВ  +
+ORDERS: Close the phone and use Reforger's squad command wheel. Aim at the ground for movement orders or a vehicle for Get in / Get out. Recruitment is free for now; riflemen last for this session.	ПРИКАЗЫ: закройте телефон и используйте круговое меню отряда. Укажите на землю для перемещения или на технику для посадки и высадки. Пока набор бесплатный; стрелки доступны до конца текущей сессии.
+OUTCOME ON SUCCESS	РЕЗУЛЬТАТ ПРИ УСПЕХЕ
+PAGE %1 OF %2	СТРАНИЦА %1 ИЗ %2
+PARTIAL	ЧАСТИЧНО
+PAY FROM	ОПЛАТИТЬ ИЗ
+Paying from personal funds. Only the Resistance Leader can spend faction funds.	Оплата из личных средств. Расходовать средства фракции может только командир Сопротивления.
+PERSONAL	ЛИЧНЫЕ СРЕДСТВА
+PERSONAL  LOCKED	ЛИЧНЫЕ СРЕДСТВА НЕДОСТУПНЫ
+PERSONAL  %1	ЛИЧНЫЕ СРЕДСТВА  %1
+Personnel budget %1 / equipment R%2 / requested intensity C%3 / resolved tier %4	Личный состав %1 / оснащение R%2 / запрошенная интенсивность C%3 / итоговый уровень %4
+Pick a point on the map to move to	Укажите точку перемещения на карте
+PLACE HQ  >	РАЗМЕСТИТЬ ШТАБ  >
+Place the Resistance HQ here?	Разместить штаб Сопротивления здесь?
+PLAYER	ИГРОК
+PREV	НАЗАД
+PREVIOUS	ПРЕДЫДУЩИЕ
+PURCHASE FAILED	ПОКУПКА НЕ УДАЛАСЬ
+PURCHASE SUCCESSFUL	ПОКУПКА ВЫПОЛНЕНА
+RAISE	СФОРМИРОВАТЬ
+READINESS / %1	ГОТОВНОСТЬ / %1
+REBINTEL	РАЗВЕДСВОДКА
+RECOMMENDED KIT	РЕКОМЕНДУЕМОЕ СНАРЯЖЕНИЕ
+Recruit your first rifleman at a Resistance-owned flag to start your squad.	Наймите первого стрелка у флага Сопротивления, чтобы создать отряд.
+REMAINING	ОСТАЛОСЬ
+RENAME SQUAD	ПЕРЕИМЕНОВАТЬ ОТРЯД
+Requesting saved campaigns from the server...	Запрашиваем сохранённые кампании с сервера…
+REQUIRED MOD NOT LOADED	НЕ ЗАГРУЖЕН НУЖНЫЙ МОД
+RESISTANCE	СОПРОТИВЛЕНИЕ
+Resistance	Сопротивление
+RESISTANCE  //  %1	СОПРОТИВЛЕНИЕ  //  %1
+Resistance Fund	Фонд Сопротивления
+RESISTANCE LEADER	КОМАНДИР СОПРОТИВЛЕНИЯ
+RESISTANCE LEADER (HOST)	КОМАНДИР СОПРОТИВЛЕНИЯ (ХОСТ)
+RESISTANCE NAME	НАЗВАНИЕ СОПРОТИВЛЕНИЯ
+RESISTANCE OPERATIONS NETWORK	СЕТЬ ОПЕРАЦИЙ СОПРОТИВЛЕНИЯ
+Response requested. Server admission and operation state appear below.	Запрос отправлен. Ниже отображаются решение сервера и состояние операции.
+RESTRICTED  ·  RESISTANCE CELLS ONLY  ·  SESSION LOGGED	ЗАКРЫТАЯ СЕТЬ  ·  ТОЛЬКО ДЛЯ СОПРОТИВЛЕНИЯ  ·  СЕАНС ЗАПИСЫВАЕТСЯ
+RESTRICTED UPLINK	ЗАКРЫТЫЙ КАНАЛ
+REVOKE	ОТОЗВАТЬ
+RI	РАЗВЕДКА
+Rifleman %1	Стрелок %1
+Right-click near a location to order now, or left-click to plan it.	ПКМ рядом с объектом — отдать приказ сразу; ЛКМ — спланировать его.
+Right-click to move there now, or left-click to plan it.	ПКМ — переместиться сразу; ЛКМ — спланировать движение.
+ROAD	ДОРОГА
+ROLE	РОЛЬ
+ROWS %1-%2 OF %3	СТРОКИ %1–%2 ИЗ %3
+Run by %1. Marked on every Resistance map.	Руководит: %1. Операция отмечена на всех картах Сопротивления.
+SAVE	СОХРАНИТЬ
+SEAPORTS	МОРСКИЕ ПОРТЫ
+Seaport	Морской порт
+Search all items	Поиск по всем предметам
+SEL	ВЫБРАНО
+Select recipient	Выберите получателя
+Server: %1	Сервер: %1
+SETTINGS	НАСТРОЙКИ
+Settings appear here as they are added. Continue to name your resistance.	Здесь появятся доступные настройки. Продолжите, чтобы назвать движение Сопротивления.
+shipped in	доставлено
+SHOW ALL  V	ПОКАЗАТЬ ВСЕ  V
+Show widget on HUD	Показывать виджет на экране
+SITES HELD	ОБЪЕКТОВ ПОД КОНТРОЛЕМ
+SITES HELD  %1 / %2	ОБЪЕКТОВ ПОД КОНТРОЛЕМ  %1 / %2
+SITUATION	ОБСТАНОВКА
+SMUGGLERS' NET	СЕТЬ КОНТРАБАНДИСТОВ
+SQ	ОТР
+SQUAD	ОТРЯД
+SQUAD MANAGER	УПРАВЛЕНИЕ ОТРЯДОМ
+Squad name	Название отряда
+SQUAD SIZE	ЧИСЛЕННОСТЬ ОТРЯДА
+SQUADS	ОТРЯДЫ
+Squads form up at the HQ. Cost: Resistance funds AND manpower.	Отряды собираются в штабе. Для формирования нужны средства Сопротивления и личный состав.
+SQUADS IN THE FIELD	ОТРЯДЫ НА МЕСТНОСТИ
+STANDING BY AT GRID %1	ОЖИДАНИЕ В КВАДРАТЕ %1
+Start a new insurgency or pick up a saved one. Only the server admin sees this screen.	Начните новое восстание или загрузите сохранённое. Этот экран доступен только администратору сервера.
+START SETUP  >	НАСТРОИТЬ КАМПАНИЮ  >
+STEP %1	ШАГ %1
+STRATEGIC COMMAND	УПРАВЛЕНИЕ ВОЙСКАМИ
+Strategic Command gives orders to your squads. Unit Management raises new squads with Resistance funds and manpower. Squads are refunded in full when the campaign ends.	В разделе управления войсками отдавайте приказы отрядам. В разделе подразделений формируйте новые отряды за средства и личный состав Сопротивления. При завершении кампании их стоимость возвращается полностью.
+SUMMON RESPONSE	ВЫЗВАТЬ ОПЕРАЦИЮ
+SYNCED	СИНХРОНИЗИРОВАНО
+Test app	Проверка
+TEST VALUES / campaign metrics stay unchanged	ТЕСТОВЫЕ ЗНАЧЕНИЯ / показатели кампании не меняются
+The host appoints Resistance Leaders.	Командиров Сопротивления назначает хост.
+The name your fighters go by. It also names the campaign in the save list and cannot be changed later.	Так будут называться ваши бойцы и кампания в списке сохранений. Позже изменить название нельзя.
+The operations network is offline.	Нет связи с сетью операций.
+The phone turned to landscape. Press Back to return, or Esc to close the phone.	Телефон повёрнут горизонтально. «Назад» — вернуться; Esc — закрыть телефон.
+The Resistance already runs %1 operations. Finish or abort one first.	Сопротивление уже выполняет %1 операций. Сначала завершите или отмените одну из них.
+This category has no settings.	В этой категории нет настроек.
+THREAT	УГРОЗА
+TIME LIMIT	ЛИМИТ ВРЕМЕНИ
+TO	ПОЛУЧАТЕЛЬ
+TOP LEFT	СЛЕВА ВВЕРХУ
+TOP RIGHT	СПРАВА ВВЕРХУ
+TOTAL	ИТОГО
+Transfer failed	Перевод не удался
+Turn on at least one content pack: nothing can be bought or fielded without one.	Включите хотя бы один набор снаряжения: без него недоступны покупки и развёртывание сил.
+UNASSIGNED	НЕ НАЗНАЧЕНО
+UNIT MANAGEMENT	ФОРМИРОВАНИЕ ОТРЯДОВ
+UNKNOWN	НЕИЗВЕСТНО
+Up to %1 characters: letters A-Z, digits 0-9 and single spaces.	До %1 символов: латинские буквы A–Z, цифры 0–9 и одиночные пробелы.
+UP TO +%1 MP	ДО +%1 ЛИЧН. СОСТАВА
+Up to 32 letters, digits and single spaces. Only the squad leader can rename or dismiss.	До 32 букв, цифр и одиночных пробелов. Переименовать или распустить отряд может только его командир.
+URGENT	СРОЧНО
+US / OCCUPIERS	США / ОККУПАЦИОННЫЕ СИЛЫ
+USE CAMPAIGN LEVELS	УРОВНИ ИЗ КАМПАНИИ
+USED IMPORTS	ПОСТАВКИ Б/У
+USSR / INVADERS	СССР / СИЛЫ ВТОРЖЕНИЯ
+VEHICLES	ТЕХНИКА
+VERIFYING...	ПРОВЕРКА…
+View only: a Resistance Leader accepts operations.	Только просмотр: операции принимает командир Сопротивления.
+VIEW ONLY: none of the selected squads are under your command.	ТОЛЬКО ПРОСМОТР: выбранные отряды вам не подчиняются.
+Waiting for intel. Operations appear here as the network reports them.	Ожидание разведданных. Операции появятся здесь по мере поступления донесений.
+Warning: turning off parts of a content pack can break things, e.g. an army whose vehicles or gear are no longer offered.	Отключение частей набора может нарушить сценарий: например, выбранная армия останется без нужной техники или снаряжения.
+WEAPONS	ОРУЖИЕ
+What can be bought and fielded, per content source. Expand a pack to turn off parts of it. Packs whose mods are not loaded are not listed.	Доступные покупки и силы по наборам снаряжения. Раскройте набор, чтобы отключить отдельные части. Наборы незагруженных модов не отображаются.
+x%1 IMPORTED	ДОСТАВЛЕНО: %1 ШТ.
+YOUR CLEARANCE	ВАШ ДОПУСК
+YOUR SQUADS	ВАШИ ОТРЯДЫ
+YOUR SQUADS  %1 / %2	ВАШИ ОТРЯДЫ  %1 / %2
+ZOOM %1X	МАСШТАБ %1×
+%1 KM	%1 КМ
+%1 MEN  //  CALLSIGN %2	%1 БОЙЦОВ  //  ПОЗЫВНОЙ %2
+%1 OPS	%1 ОПЕРАЦИЙ
+%1 SQUADS	%1 ОТРЯДОВ
+%1 saved campaigns on this map, latest first. Loading one picks up its latest save; show all to pick an older one.	Сохранённых кампаний на этой карте: %1. Сначала показаны новые. Загрузка продолжит последнее сохранение; раскройте список для выбора более раннего.
+%1   %2/%3 MEN	%1   %2/%3 БОЙЦОВ
+%1 ARMIES AVAILABLE	ДОСТУПНО АРМИЙ: %1
+%1 changed from their defaults	Изменено настроек: %1
+%1 ELEMENTS / %2 VEHICLES	%1 ПОДРАЗДЕЛЕНИЙ / %2 МАШИН
+%1 elements / %2 vehicles / %3 groups	%1 подразделений / %2 машин / %3 групп
+%1 FACILITIES	%1 ОБЪЕКТОВ
+%1 ITEMS	%1 ПРЕДМЕТОВ
+%1 line(s) removed: no longer available.	Удалено позиций: %1 — они больше недоступны.
+%1 min	%1 мин
+%1 MIN	%1 МИН
+%1 saves	Сохранений: %1
++%1 MP	+%1 ЛИЧН. СОСТАВА
+// CONTROLS	// УПРАВЛЕНИЕ
+// ORDER OF BATTLE	// БОЕВОЙ СОСТАВ
+// RAISE SQUADS	// ФОРМИРОВАНИЕ ОТРЯДОВ
+// RESISTANCE LEADERS	// КОМАНДИРЫ СОПРОТИВЛЕНИЯ
+// SECURE UPLINK	// ЗАЩИЩЁННАЯ СВЯЗЬ
+// THE RESISTANCE	// СОПРОТИВЛЕНИЕ
+CONTROLLED BY	ПОД КОНТРОЛЕМ
+POPULATION	НАСЕЛЕНИЕ
+SUPPORT	ПОДДЕРЖКА
+CRACKDOWN	РЕЖИМ БЕЗОПАСНОСТИ
+READINESS	ГОТОВНОСТЬ
+Combat readiness	Боевая готовность
+Crackdown	Режим безопасности
+CRACKDOWN INCREASED	РЕЖИМ БЕЗОПАСНОСТИ УЖЕСТОЧЁН
+CRACKDOWN EASED	РЕЖИМ БЕЗОПАСНОСТИ СМЯГЧЁН
+INTERCEPT · COMMAND NET	ПЕРЕХВАТ · СЕТЬ КОМАНДОВАНИЯ
+INTERCEPT · GARRISON ORDERS	ПЕРЕХВАТ · ПРИКАЗЫ ГАРНИЗОНАМ
+Garrisons only. QRFs are infantry on foot or by truck.	Только гарнизоны. Подкрепления прибывают пешком или на грузовиках.
+Motorised QRFs in light utility vehicles.	Подкрепления на лёгких автомобилях.
+Armed light vehicles join QRFs.	Подкрепления получают лёгкую вооружённую технику.
+Armoured cars and APCs join QRFs.	В составе подкреплений появляются бронеавтомобили и БТР.
+Helicopter insertions and gunship support.	Высадка с вертолётов и поддержка ударной авиации.
+Patrols on set routes. Slow response to attacks.	Патрули по установленным маршрутам. Медленная реакция на нападения.
+Roadblocks on main routes. Vehicles get searched.	Блокпосты на основных дорогах. Транспорт досматривают.
+Towns near rebel activity get raided.	Зачистки населённых пунктов рядом с активностью повстанцев.
+Bigger, faster QRFs. Civilian support drops after attacks.	Более сильные и быстрые подкрепления. После нападений поддержка жителей снижается.
+Curfew. Armed rebels engaged on sight. Every alert gets a QRF.	Комендантский час. По вооружённым повстанцам стреляют без предупреждения. На каждую тревогу высылают подкрепление.
+COMBAT READINESS RAISED	БОЕВАЯ ГОТОВНОСТЬ ПОВЫШЕНА
+READINESS LOWERED	ГОТОВНОСТЬ ПОНИЖЕНА
+READINESS RAISED	ГОТОВНОСТЬ ПОВЫШЕНА
+Peacetime	Мирное время
+Constant readiness	Постоянная готовность
+Increased readiness	Повышенная готовность
+Threat of war	Военная опасность
+Full readiness	Полная готовность
+Patrols	Патрулирование
+Checkpoints	Блокпосты
+Sweeps	Зачистки
+Punitive measures	Карательные меры
+Martial law	Военное положение
+How hard they react	Жёсткость ответных мер
+PATROLS	ПАТРУЛИРОВАНИЕ
+CHECKPOINTS	БЛОКПОСТЫ
+SWEEPS	ЗАЧИСТКИ
+REPRISALS	РЕПРЕССИИ
+MARTIAL LAW	ВОЕННОЕ ПОЛОЖЕНИЕ
+Routine presence	Обычное присутствие
+Roadblocks on main routes	Блокпосты на основных дорогах
+Raids on towns	Зачистки населённых пунктов
+Civilians punished	Репрессии против жителей
+Curfew	Комендантский час
+THREATCON	УРОВЕНЬ УГРОЗЫ
+Threat condition	Уровень угрозы
+THREATCON RAISED	УРОВЕНЬ УГРОЗЫ ПОВЫШЕН
+THREATCON LOWERED	УРОВЕНЬ УГРОЗЫ СНИЖЕН
+THREATCON NORMAL	ОБЫЧНАЯ ГОТОВНОСТЬ
+THREATCON ALPHA	ГОТОВНОСТЬ «АЛЬФА»
+THREATCON BRAVO	ГОТОВНОСТЬ «БРАВО»
+THREATCON CHARLIE	ГОТОВНОСТЬ «ЧАРЛИ»
+THREATCON DELTA	ГОТОВНОСТЬ «ДЕЛЬТА»
+General threat	Общая угроза
+Possible threat	Возможная угроза
+Increased threat	Повышенная угроза
+Attack likely	Нападение вероятно
+Attack imminent	Нападение неизбежно
+What they can bring	Какие силы могут задействовать
+PEACETIME	МИРНОЕ ВРЕМЯ
+CONSTANT	ПОСТОЯННАЯ
+INCREASED	ПОВЫШЕННАЯ
+THREAT OF WAR	ВОЕННАЯ ОПАСНОСТЬ
+Garrisons only	Только гарнизоны
+Motorised responses	Моторизованные подкрепления
+Armed vehicles	Вооружённая техника
+Armour deployed	Развёрнута бронетехника
+Air support	Поддержка с воздуха

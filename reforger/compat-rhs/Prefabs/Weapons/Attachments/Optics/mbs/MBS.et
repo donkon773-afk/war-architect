@@ -1,0 +1,468 @@
+GameEntity {
+ ID "6243320496EE3BBA"
+ components {
+  Persistence "{AAF038223D5B02B3}" {
+  }
+  SignalsManagerComponent "{62433204955A8FA2}" {
+  }
+  SoundComponent "{62433204955A8F98}" {
+   Enabled 1
+   Filenames {
+    "{EA78DF48BA0DAB7E}Sounds/_SharedData/ButtonClicks/Button_Operation.acp"
+   }
+  }
+  BaseLightManagerComponent "{5EC286A5A0129F80}" {
+   LightsEnabled 1
+   HighBeamTurnsOffHeadLights 0
+   LightSlots {
+    BaseLightSlot "{6242C1CE5365E1F8}" {
+     LightType Head
+     LightPositionInfo EntitySlotInfo x {
+      Offset -0.0198 0.021 0.0884
+     }
+     LightPrefab "{BC02D6EE235EC648}Prefabs/Weapons/Attachments/Lasers/anpeq16/ANPEQ16_Iluminator_LightEntity.et"
+    }
+    BaseLightSlot "{6242C1CE5365E1CF}" {
+     LightType Rear
+     LightPositionInfo EntitySlotInfo LightPosition {
+      Offset -0.032 0.0264 0.0885
+     }
+     LightPrefab "{648E645C23EC2BF3}Prefabs/Weapons/Attachments/Lasers/anpeq16/ANPEQ16_Laser_LightEntity.et"
+     LightRadiusOverride 440
+    }
+    BaseLightSlot "{6242C1CE5365E1C2}" {
+     LightType Brake
+     LightPositionInfo LoadoutSlotInfo c {
+      Offset -0.032 0.0153 0.0889
+     }
+     LightPrefab "{90A256F4E00AFBEF}Prefabs/Weapons/Attachments/Lasers/anpeq16/ANPEQ16_Laser_IR_LightEntity.et"
+     LightRadiusOverride 440
+    }
+    BaseLightSlot "{6242C1CE5365E1C7}" {
+     LightType HiBeam
+     LightPositionInfo EntitySlotInfo z {
+      Offset -0.0239 -0.0025 0.105
+     }
+     LightPrefab "{2E88D1861AB3F2E2}Prefabs/Weapons/Attachments/Lasers/anpeq16/ANPEQ16_Iluminator_IR_LightEntity.et"
+    }
+    BaseLightSlot "{6242C1CE5365E1D9}" {
+     LightType Dashboard
+     LightPositionInfo EntitySlotInfo solnik {
+      Offset -0.032 0.0153 0.0889
+     }
+     LightPrefab "{04D37D2BFD87A401}Prefabs/Weapons/Attachments/Lasers/anpeq16/ANPEQ16_Laser_IR_HP_LightEntity.et"
+     LightRadiusOverride 440
+    }
+    BaseLightSlot "{6242C1CE5365E1DF}" {
+     LightType Hazard
+     LightPositionInfo EntitySlotInfo CHUWDU {
+      Offset -0.0239 -0.0025 0.1047
+     }
+     LightPrefab "{51BD3CDB9E070694}Prefabs/Weapons/Attachments/Lasers/anpeq16/ANPEQ16_Iluminator_IR_HP_LightEntity.et"
+    }
+   }
+  }
+  InventoryItemComponent "{62433204955AD965}" {
+   Enabled 1
+   Attributes SCR_ItemAttributeCollection "{62433204955AD96C}" {
+    ItemDisplayName UIInfo "{62433204955AED4F}" {
+     Name "#RHS_Attachment_MBS_Name"
+     Description "#RHS_Attachment_MBS_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{62433204955AD9A3}" {
+     Weight 1.5
+     SizeSetupStrategy Size
+     ItemDimensions 15 5 9
+     ItemVolume 100
+     DimensionScaler 1
+    }
+    CustomAttributes {
+     WeaponAttachmentAttributes "{62433204955AD998}" {
+      AttachmentType AttachmentMBS "{62433204955AD99B}" {
+      }
+     }
+     PreviewRenderAttributes "{62433204955AD9C4}" {
+      CameraPreset Left
+      CameraDistanceToItem 0.2
+     }
+     SCR_WeaponAttachmentObstructionAttributes "{62B6FD82468B74AD}" {
+      AttachmentType AttachmentMBS "{62B6FD826DD9853E}" {
+      }
+      m_aObstructedAttachmentTypes {
+       AttachmentRIS1913 "{62B6FD826A591E0D}" {
+       }
+       AttachmentOpticsRIS1913 "{62B6FD8293DF9FDC}" {
+       }
+      }
+     }
+    }
+    CommonItemType "NONE"
+    m_Size SLOT_1x1
+    m_SlotType SLOT_ANY
+   }
+  }
+  MeshObject "{62433204955AC07F}" {
+   Object "{307FAE42163369E4}Assets/Weapons/Attachments/Optics/mbs/MBS.xob"
+   LODFactors {
+    0.1 0.08 0.05 0.001 0.0005
+   }
+  }
+  ParametricMaterialInstanceComponent "{62F104144E5C6125}" {
+   EmissiveMultiplier 0
+  }
+  RHS_2DSightNightVisionComponent "{6232A064354883AC}" {
+   m_sNVGGooglesHDRMatrial "{8BD60012E43F6806}Assets/Weapons/Attachments/Optics/pas13g/Data/Thermal_HDR_pas13g.emat"
+   m_sNVGGooglesFilmGrainMaterial "{81FEF02C98CA2E7A}Assets/Weapons/Attachments/Optics/infratech_1tws/data/Thermal_Effect_Screen_Themral.emat"
+   m_sImageMask "{453A073FB7DAAB87}UI/Imagesets/SingleMask_ca.edds"
+   m_fWidthOverride 1100
+   m_fHeightOverride 1100
+   m_aBlemSet {
+    "" ""
+   }
+   m_aGainLevels {
+    0.001 0.003 0.01 0.05 0.1 0.3 0.6 1 3 5 10 20 30 40 60 80 100
+   }
+   m_bUseThermal 1
+   m_bUseMask 0
+   m_eUseMask CUSTOM
+   m_bManualGainControl 1
+  }
+  RHS_2DSightsComponentV2 "{6232A06435488388}" {
+   SightsPosition PointInfo "{6232A066DDE0CF20}" {
+    PivotID "Scene_Root"
+    Offset -0.0398 0.0824 -0.2058
+   }
+   SightsRanges {
+    SightRangeInfo "{6232A06146122FA0}" {
+    }
+   }
+   SightsFOVInfo SCR_SightsZoomFOVInfo "{6232A066DAADA6A4}" {
+    m_fBaseZoom 3
+    m_fZoomMax 6
+    m_fStepZoomSize 3
+    m_fInterpolationSpeed 10
+   }
+   SightsPointFront PointInfo "{6232A0669742B5CC}" {
+    PivotID "Scene_Root"
+    Offset -0.0596 0.0616 0.0132
+    Angles 0 0 0
+   }
+   SightsPointRear PointInfo "{6232A06691FAE8E0}" {
+    PivotID "Scene_Root"
+    Offset -0.0405 0.0824 -0.2064
+    Angles 0 0 0
+   }
+   CameraRecoilAmount -1.2
+   SightsPriority 1
+   m_sReticleTexture "{56F9E68F9BAE6370}UI/layouts/Sights/empty_32.edds"
+   m_sReticleGlowTexture "{56F9E68F9BAE6370}UI/layouts/Sights/empty_32.edds"
+   m_cReticleTextureIllumination 0.246 0.698 0.202 1
+   m_fAnimationSpeedBlur 3
+   m_fRotationDampingSpeed 0
+   m_fMovementDampingSpeed 40
+   m_fVignetteMoveSpeed 60
+   m_fMotionBlurScale 10
+   m_eZeroingType EPZ_RETICLE_OFFSET
+   m_fReticleOffsetInterpSpeed 100
+   m_bShouldHideParentParentObject 1
+   m_bIsConfiguratedForRHSNVG 1
+   m_fObjectiveFov 30
+   m_fObjectiveScale 1.2
+   m_fReticleAngularSize 1
+   m_fReticlePortion 0.47
+   m_fReticleBaseZoom 4
+   m_fMagnification 3
+   m_sRHSLayoutOverlayResource "{ACCB2113BE93EBD4}UI/layouts/Sights/Optic_Widget_pas13g_smawmod2.layout"
+   m_bUseNVG 1
+   m_bUseReticleHook 1
+  }
+  RHS_ANPSQ23Component "{5EC286A42465EF90}" {
+   m_sToggleActionListenerName "RHS_LightDeviceToggle"
+   m_sCycleActionListenerName "RHS_LightDeviceCycle"
+   m_sHoldActionListenerName "RHS_LightDeviceHold"
+   m_sScreenLayout "{79D0AB8489499C29}UI/layouts/Attachments/psq23/psq23.layout"
+   m_iAvailableLightTypes {
+    Rear Brake HiBeam Dashboard Hazard
+   }
+   m_eSelectedLightType Head
+   m_RangeFinderPointInfo PointInfo "{62D949D7D7EEE1E9}" {
+    Offset -0.0343 0.0135 0.1033
+   }
+  }
+  RHS_SGC_RadialMenuComponent "{5EC286A42E515166}" {
+   m_sDisplayName "AN/PSQ-23"
+   m_aRadialPages {
+    RHS_RadialMenuCategory "{6242C1CE5365E120}" {
+     Name "Mode"
+     Description "Set device mode."
+     m_sId "RHS_ANPSQ23_Mode"
+     m_sDisplayName "Mode"
+    }
+    RHS_RadialMenuCategory "{6242C1CE5365E126}" {
+     Name "Pulse Frequency"
+     Description "Set frequency of the IR Illuminator pulse."
+     m_sId "RHS_ANPSQ23_Pulse"
+     m_sDisplayName "Pulse Frequency"
+    }
+   }
+  }
+  RigidBody "{62433204955A3512}" {
+   SimState None
+   ModelGeometry 1
+  }
+  ProcAnimComponent "{5EC286A5A53555D8}" {
+   Parameters {
+    ProcAnimParams "{6242C1CE5365E139}" {
+     ResourceName "{AAD3A48E6AE93CDC}Anims/proc/ANPSQ23.pap"
+     BoneNames {
+      "mode"
+     }
+     SimulationDistance 30
+    }
+   }
+  }
+  SightsComponent "{62433204955A348A}" {
+   Enabled 0
+   SightsPosition PointInfo "{62433204955A34B8}" {
+    Offset -0.0792 0.1287 -0.5062
+   }
+   SightsFOVInfo SightsFOVInfo "{62433204955A34B5}" {
+   }
+  }
+  ActionsManagerComponent "{557E85EEE1B603FA}" {
+   Enabled 1
+   ActionContexts {
+    UserActionContext "{557E85EEE1B603E0}" {
+     ContextName "user_knob"
+     Position PointInfo "{557E85EEE1B603EB}" {
+      PivotID "mode"
+      Offset 0 0 0
+     }
+     Radius 0.05
+    }
+   }
+   additionalActions {
+    SCR_EquipWeaponAttachment "{557E85EEE1B603E8}" {
+     ParentContextList {
+      "user_knob"
+     }
+    }
+    RHS_ANPSQ23_Fire_ButtonAction "{5EC286A468EA1BE0}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{5DE8926CAB0B5A65}" {
+      Name "Fire"
+      Description "Turns the device on instanteniously in the selected mode and turns it off straight away."
+     }
+     m_bIgnoreInRadial 0
+    }
+    SCR_PickUpItemAction "{6242C1CE5365E10A}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E108}" {
+      Name "#AR-Inventory_PickUp"
+     }
+    }
+    RHS_SlideAttachmentAction "{62995D4C00B5F0A1}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6262FEA758C5940D}" {
+      Name "#RHS-Action_Slide"
+     }
+     Duration -1
+     PerformPerFrame 1
+     m_fAdjustmentStep 0.01
+     m_bManualAdjustment 1
+     m_fBaseHalfLength 0.06
+    }
+    RHS_ANPSQ23_On_ButtonAction "{6242C1CE5365E10F}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E11B}" {
+      Name "#RHS_Action_TurnOn"
+      Description "Turns the device on. The AN/PEQ-16 turns off automatically after 5 minutes of continuous use."
+     }
+     "Sort Priority" 1
+     m_bIgnoreInRadial 0
+    }
+    RHS_ANPSQ23_Off_ButtonAction "{6242C1CE5365E118}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E11E}" {
+      Name "#RHS_Action_TurnOff"
+      Description ""
+     }
+     "Sort Priority" 1
+     m_bIgnoreInRadial 0
+    }
+    RHS_ANPEQ15_Mode_A_SwitchAction "{6242C1CE5365E348}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E337}" {
+      Name "#RHS_Action_ANPEQ16_Mode"
+      Description "Aim: visible light laser."
+     }
+     "Sort Priority" 4
+     m_sPageId "RHS_ANPSQ23_Mode"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "A"
+    }
+    RHS_ANPEQ15_Mode_O_SwitchAction "{6242C1CE5365E335}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E332}" {
+      Name "#RHS_Action_ANPEQ16_Mode"
+      Description "Off: device is in off mode and cannot be turned on or fired."
+     }
+     "Sort Priority" 5
+     m_sPageId "RHS_ANPSQ23_Mode"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "O"
+    }
+    RHS_ANPEQ15_Mode_AL_SwitchAction "{6242C1CE5365E325}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E323}" {
+      Name "#RHS_Action_ANPEQ16_Mode"
+      Description "Aim Low: low power IR laser."
+     }
+     "Sort Priority" 6
+     m_sPageId "RHS_ANPSQ23_Mode"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "AL"
+    }
+    RHS_ANPEQ15_Mode_DL_SwitchAction "{6242C1CE5365E321}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E32E}" {
+      Name "#RHS_Action_ANPEQ16_Mode"
+      Description "Dual Low: low power IR laser and IR illuminator."
+     }
+     "Sort Priority" 7
+     m_sPageId "RHS_ANPSQ23_Mode"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "DL"
+    }
+    RHS_ANPEQ15_Mode_AH_SwitchAction "{6242C1CE5365E32D}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E32A}" {
+      Name "#RHS_Action_ANPEQ16_Mode"
+      Description "Aim High: high power IR laser."
+     }
+     "Sort Priority" 8
+     "Inventory action" 1
+     m_sPageId "RHS_ANPSQ23_Mode"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "AH"
+    }
+    RHS_ANPEQ15_Mode_DH_SwitchAction "{6242C1CE5365E328}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E329}" {
+      Name "#RHS_Action_ANPEQ16_Mode"
+      Description "Dual High: high power IR laser and IR illuminator."
+     }
+     "Sort Priority" 9
+     "Inventory action" 1
+     m_sPageId "RHS_ANPSQ23_Mode"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "DH"
+    }
+    RHS_ANPEQ15_Pulse_0_SwitchAction "{6242C1CE5365E317}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E315}" {
+      Name "#RHS_Action_ANPEQ16_Pulse"
+      Description "IR illuminator continuously on."
+     }
+     "Sort Priority" 10
+     m_sPageId "RHS_ANPSQ23_Pulse"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "#RHS_Action_ANPEQ16_Pulse_0_ALT"
+     m_sAlternativePulseName "#RHS_Action_ANPEQ16_Pulse_0_ALT"
+    }
+    RHS_ANPEQ15_Pulse_1_SwitchAction "{6242C1CE5365E313}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E310}" {
+      Name "#RHS_Action_ANPEQ16_Pulse"
+      Description "Flash IR illuminator 1 time per second."
+     }
+     "Sort Priority" 11
+     m_sPageId "RHS_ANPSQ23_Pulse"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "1 Hz"
+    }
+    RHS_ANPEQ15_Pulse_4_SwitchAction "{6242C1CE5365E31E}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E31F}" {
+      Name "#RHS_Action_ANPEQ16_Pulse"
+      Description "Flash IR illuminator 4 times per second."
+     }
+     "Sort Priority" 12
+     m_sPageId "RHS_ANPSQ23_Pulse"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "4 Hz"
+    }
+    RHS_ANPEQ15_Pulse_8_SwitchAction "{6242C1CE5365E31D}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E31A}" {
+      Name "#RHS_Action_ANPEQ16_Pulse"
+      Description "Flash IR illuminator 8 times per second."
+     }
+     "Sort Priority" 13
+     m_sPageId "RHS_ANPSQ23_Pulse"
+     m_bIgnoreInRadial 0
+     m_sRadialLabelOverride "8 Hz"
+    }
+    RHS_ANPEQ15_SpotAngleChange "{6242C1CE5365E319}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{6242C1CE5365E306}" {
+      Name "#RHS_Action_ANPEQ16_SpotlightAngle"
+     }
+     Duration -1
+     PerformPerFrame 1
+     "Sort Priority" 14
+     m_fAdjustmentStep 1
+    }
+    SCR_AttachementAction "{62995D4F14707542}" {
+     ParentContextList {
+      "user_knob"
+     }
+     UIInfo UIInfo "{5CD1561C65FDFB70}" {
+      Name "#AR-UserAction_Detach"
+     }
+     Duration 2
+    }
+   }
+  }
+  RplComponent "{6243320495599D51}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+  Hierarchy "{6243320495599D5D}" {
+  }
+ }
+ Flags 0x400003 0
+ coords 613.53 51 2353.93
+}

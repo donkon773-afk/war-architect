@@ -1,0 +1,29 @@
+{
+  "name": "war-architect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "War Architect for Arma 3: scenario editor, faction presets, tactical AI, logistics and the optional NeroAI LLM module.",
+  "type": "commonjs",
+  "scripts": {
+    "sync:arma3": "node tools/sync-arma3-install.js",
+    "build:mig31k": "node tools/build-mig31k-addon.js",
+    "test": "node --test tests/a3ue-ai-accepted-intent-ledger.test.js tests/a3ue-ai-request-contact-evidence.test.js tests/a3ue-intent-fire-ledger-integration.test.js tests/a3ue-artillery-observer.test.js tests/a3ue-fire-server-snapshot-provider.test.js tests/a3ue-fire-snapshot-contract.test.js tests/a3ue-bridge.test.js tests/a3ue-bridge-config.test.js tests/a3ue-isolated-evidence-collector.test.js tests/a3ue-isolated-mp-launcher.test.js tests/a3ue-localhost-test-launcher.test.js tests/a3ue-tactical-contact-producer.test.js tests/a3ue-adr-contract-consistency.test.js tests/warlords-dual.test.js tests/protocol.test.js tests/bridge.test.js tests/sqf-transport.test.js tests/lambs-templates.test.js tests/roads-air-boarding.test.js tests/purchase-infantry.test.js tests/side-memory.test.js tests/vision.test.js tests/runtime-ownership.test.js tests/antistasi-air-dry-run.test.js tests/antistasi-radar-pair-observer.test.js tests/a3ue-extender-contract.test.js tests/a3ue-candidate-verifier.test.js tests/antistasi-isolated-session-defaults.test.js tests/antistasi-isolated-session-dry-run.test.js tests/antistasi-session-ui.test.js tests/antistasi-session-manifest.test.js tests/antistasi-evidence-bundle.test.js tests/a3ue-world-catalog.test.js tests/antistasi-campaign-catalog.test.js tests/antistasi-campaign-source-catalog.test.js tests/antistasi-campaign-package.test.js tests/antistasi-campaign-package-api.test.js tests/antistasi-campaign-package-ui.test.js tests/antistasi-campaign-runtime.test.js tests/antistasi-campaign-publisher.test.js tests/antistasi-mission-preset.test.js tests/antistasi-mission-preset-publisher-api.test.js tests/antistasi-mission-preset-ui.test.js tests/antistasi-a3ue-preview.test.js tests/antistasi-launch-preflight.test.js tests/a3ue-stage8-source-capability-contract.test.js tests/a3ue-setup-importer.test.js tests/a3ue-aircraft-class-observer.test.js tests/a3ue-physical-defence-observation.test.js tests/a3ue-compatibility-assessment.test.js control-center/antistasi-plan-save-race.test.js control-center/antistasi-plan-marker-export.test.js control-center/antistasi-plan-import.test.js control-center/antistasi-world-compatibility.test.js tests/a3ue-faction-aircraft-observation.test.js tests/a3ue-artillery-inventory.test.js control-center/antistasi-scenario-document.test.js control-center/antistasi-scenario-document-routes.test.js control-center/antistasi-scenario-document-ui.test.js control-center/antistasi-scenario-document-ui-flow.test.js control-center/antistasi-map-mod-lock.test.js control-center/antistasi-launch-path.test.js control-center/antistasi-launch-gate.test.js",
+    "start:a3ue-bridge": "node bridge/start-a3ue.js",
+    "test:mobility": "node --test tests/mobility.test.js",
+    "test:combat": "node --test tests/combat.test.js",
+    "test:frontline": "node --test tests/frontline.test.js",
+    "test:logistics": "node --test tests/logistics.test.js",
+    "test:tactical": "node --test tests/tactical-ai.test.js",
+    "test:legacy": "node --test tests/*.test.js",
+    "test:static": "node tests/static-sqf.test.js",
+    "bridge:debug": "node bridge/server.js --debug",
+    "verify:pbo": "node tools/verify-pbo.js",
+    "bench:llm": "node tools/benchmark-local-llm.js",
+    "test:control": "node --test tests/a3ue-ai-accepted-intent-ledger.test.js tests/a3ue-intent-fire-ledger-integration.test.js control-center/core.test.js tests/control-options.test.js tests/control-launch.test.js tests/panel-connection.test.js tests/designer-ui.test.js tests/color-themes.test.js tests/control-editor-regressions.test.js tests/side-setups.test.js tests/three-side-startup.test.js tests/cq-interface.test.js tests/antistasi-isolated-session-defaults.test.js tests/antistasi-isolated-session-dry-run.test.js tests/antistasi-session-ui.test.js tests/antistasi-session-manifest.test.js tests/antistasi-evidence-bundle.test.js tests/a3ue-candidate-verifier.test.js tests/a3ue-artillery-observer.test.js tests/a3ue-localhost-test-launcher.test.js tests/antistasi-campaign-catalog.test.js tests/antistasi-campaign-source-catalog.test.js tests/antistasi-campaign-package.test.js tests/antistasi-campaign-package-api.test.js tests/antistasi-campaign-package-ui.test.js tests/antistasi-campaign-runtime.test.js tests/antistasi-campaign-publisher.test.js tests/antistasi-mission-preset.test.js tests/antistasi-mission-preset-publisher-api.test.js tests/antistasi-mission-preset-ui.test.js tests/antistasi-a3ue-preview.test.js tests/antistasi-launch-preflight.test.js tests/a3ue-stage8-source-capability-contract.test.js control-center/antistasi-scenario-document.test.js control-center/antistasi-scenario-document-routes.test.js control-center/antistasi-scenario-document-ui.test.js control-center/antistasi-scenario-document-ui-flow.test.js control-center/antistasi-map-mod-lock.test.js control-center/antistasi-launch-path.test.js control-center/antistasi-launch-gate.test.js tests/jevluna-integration.test.js tests/awx-control-center.test.js tests/awx-addon.test.js",
+    "test:cq": "node --test tests/cq-interface.test.js",
+    "test:operations": "node --test tests/operations.test.js tests/ground-operations.test.js tests/campaign-operations.test.js tests/campaign-equipment.test.js tests/air-defense-network.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

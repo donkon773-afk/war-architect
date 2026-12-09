@@ -1,0 +1,253 @@
+GenericEntity {
+ ID "5E0EA895F7ADA8CC"
+ components {
+  Persistence "{AAF0382038720101}" {
+  }
+  SignalsManagerComponent "{5E0EA8958D4FC0BE}" {
+  }
+  SoundComponent "{5E0EA8958D4FC15B}" {
+   Filenames {
+    "{5409F2998421DA59}Sounds/Items/Equipment/Radios/Items_Radio_Inspection_Actions.acp"
+   }
+  }
+  InventoryItemComponent "{5E0EA8958D4FC1FF}" {
+   Attributes SCR_ItemAttributeCollection "{5E0EA8958D4FC1F9}" {
+    ItemDisplayName UIInfo "{5E0EA8958D4FC121}" {
+     Name "#RHS-Item_DAGR_Name"
+     Description "#RHS-Item_DAGR_Description"
+     Icon ""
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{5E0EA8958D4FC133}" {
+     Weight 0.5
+     SizeSetupStrategy Manual
+     ItemDimensions 10 10 10
+     ItemVolume 450
+    }
+    ItemAnimationAttributes ItemAnimationAttributes "{5E0EA8958D4FC1D3}" {
+     AnimationAttachments {
+      AnimationAttachmentInfo "{5E0EA8958D4FC1CD}" {
+       AnimGraph "{2D74908D1FB0BCEA}Assets/Items/Equipment/Navigation/DAGR/workspace/GPS_DAGR.agr"
+       AnimInstance "{97254108E8F985C4}Assets/Items/Equipment/Navigation/DAGR/workspace/GPS_DAGR_player.asi"
+       BindingName "Gadget"
+      }
+     }
+     AllowInspection 1
+    }
+    CustomAttributes {
+     CharacterModifierAttributes "{5E0EA8958D4FC1DF}" {
+      ADSSpeedLimit 1
+      TurnLimit 90
+      Supress1hShooting 0
+     }
+     PreviewRenderAttributes "{5E0EA8958D4FC1F1}" {
+      CameraOrbitAngles 0 0 0
+      CameraDistanceToItem 0.4
+      CameraOffset 0.01 0.062 0
+      ItemRenderRotation -135 15 180
+      FOV 20
+     }
+     SCR_SelectionMenuPreviewAttributes "{5E0EA8958D4FC1FB}" {
+      m_fCustomFov 25
+      m_fIconSizeXMultiplier 1.25
+     }
+    }
+    CommonItemType "NONE"
+    m_Size SLOT_1x1
+    m_SlotType SLOT_GADGETS_STORAGE
+   }
+  }
+  MeshObject "{5E0EA8958D4FC18F}" {
+   Object "{A0D1274D5D1AB13C}Assets/Items/Equipment/Navigation/DAGR/dagr.xob"
+   LODFactors {
+    0.1 1 1 1 1
+   }
+  }
+  RHS_DAGRTouchScreenGadgetComponent "{5E189BD0CFE3563E}" {
+   m_eAnimVariable ANPRC152
+   m_aImages {
+    RHS_GPSImage "{6E7A000000000001}" {
+     m_sName "EVERON"
+     m_sTexture "{07FC05544D9D40AF}UI/Textures/GPSMaps/EveronMapRastr.edds"
+    }
+    RHS_GPSImage "{6E7A000000000002}" {
+     m_sName "ARLAND"
+     m_sTexture "{8C7A62CD45D98238}UI/Textures/GPSMaps/ArlandMapRastr.edds"
+    }
+    RHS_GPSImage "{6E7A000000000003}" {
+     m_sName "KOLGUYEV"
+     m_sTexture "{B0F424E612A35B6E}UI/Textures/GPSMaps/KolguyevMapRastr.edds"
+    }
+   }
+  }
+  RHS_GPSMarkerContainerComponent "{629AB9FF2E32A6CE}" {
+  }
+  RHS_GadgetTouchScreenComponent "{628B6BF7356FFA2A}" {
+   m_sScreenLayout "{2C9A9686E1156249}UI/layouts/GPS/DAGR/DAGRTouchScreen.layout"
+   m_bPowered 1
+  }
+  RHS_TouchScreenDataComponent "{62AEF799D17E1489}" {
+   m_CustomPointInfo RHS_CustomCameraPointInfo "{62AEF799E102C8D2}" {
+    Offset 0 0.1463 0.0239
+    Angles -90 0 0
+    m_fCameraFoV 0
+    m_fRotationAngle 0
+    m_bShowCursor 1
+   }
+   m_vScreenWorldRotate -90 0 90
+   m_vScreenWorldSize 1 0.074 0.066
+   m_vScreenWorldOffset 0 -0.027 0
+   m_vScreenSize 320 320 1
+   m_vScreenOffset 0 320 0
+  }
+  RigidBody "{5E0EA8958D4FC199}" {
+   Mass 0.5
+   CenterOfMass 0 0.1 0
+   ModelGeometry 1
+  }
+  ActionsManagerComponent "{5E0EA8958D4F87F2}" {
+   ActionContexts {
+    UserActionContext "{5E0EA8958D4FFE53}" {
+     ContextName "default"
+     Position PointInfo "{5E0EA8958D4FFE4D}" {
+      Offset 0.0684 0 -0.0322
+     }
+     Radius 0.2
+    }
+    UserActionContext "{5E0EA8958D4FFE61}" {
+     ContextName "pwr_quit"
+     Position PointInfo "{5E0EA8958D4FFE63}" {
+      PivotID "pwr_quit"
+     }
+     Radius 0.1
+    }
+    UserActionContext "{5E0EA8958D4FFE6F}" {
+     ContextName "pos_page"
+     Position PointInfo "{5E0EA8958D4FFE68}" {
+      PivotID "pos_page"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4FFE7A}" {
+     ContextName "menu"
+     Position PointInfo "{5E0EA8958D4FFE7B}" {
+      PivotID "menu"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4FFE00}" {
+     ContextName "wp_enter"
+     Position PointInfo "{5E0EA8958D4FFE01}" {
+      PivotID "wp_enter"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4F86E8}" {
+     ContextName "f1_in"
+     Position PointInfo "{5E0EA8958D4FFE08}" {
+      PivotID "f1_in"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4F86F5}" {
+     ContextName "f2_out"
+     Position PointInfo "{5E0EA8958D4F86F6}" {
+      PivotID "f2_out"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4F86C2}" {
+     ContextName "f3_status"
+     Position PointInfo "{5E0EA8958D4F86C3}" {
+      PivotID "f3_status"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4F86C8}" {
+     ContextName "arrow_up"
+     Position PointInfo "{5E0EA8958D4F86C9}" {
+      PivotID "arrow_up"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4F86D5}" {
+     ContextName "arrow_down"
+     Position PointInfo "{5E0EA8958D4F86D6}" {
+      PivotID "arrow_down"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4F8623}" {
+     ContextName "arrow_left"
+     Position PointInfo "{5E0EA8958D4F86DD}" {
+      PivotID "arrow_left"
+     }
+     Radius 0.01
+    }
+    UserActionContext "{5E0EA8958D4F863B}" {
+     ContextName "arrow_right"
+     Position PointInfo "{5E0EA8958D4F8634}" {
+      PivotID "arrow_right"
+     }
+     Radius 0.01
+    }
+   }
+   additionalActions {
+    SCR_PickUpItemAction "{5E0EA8958D4F8613}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5E0EA8958D4F860C}" {
+      Name "#AR-Inventory_PickUp"
+     }
+    }
+    SCR_EquipGadgetAction "{5E0EA8958D4F861D}" {
+     ParentContextList {
+      "default"
+     }
+     UIInfo UIInfo "{5E0EA8958D4F861E}" {
+      Name "#AR-Inventory_Equip"
+     }
+    }
+    RHS_VehicleTouchScreenAction "{628B7B5BD5628065}" {
+     UIInfo UIInfo "{628B662C9877C1B1}" {
+      Name "#RHS-VehicleScreen_Look"
+     }
+     m_CustomPointInfo RHS_CustomCameraPointInfo "{628B293999D8C5E6}" {
+      Offset 0 0.1463 0.0239
+      Angles -90 0 0
+      m_fCameraFoV 0
+      m_fRotationAngle 0
+      m_bShowCursor 1
+      m_bInstantMoveCamera 1
+     }
+     m_vScreenWorldRotate -90 0 90
+     m_vScreenWorldSize 1 0.074 0.066
+     m_vScreenWorldOffset 0 -0.027 0
+     m_vScreenSize 320 320 1
+     m_vScreenOffset 0 320 0
+    }
+    RHS_VehicleScreenPowerAction "{628B7B5BDB23D631}" {
+     UIInfo UIInfo "{604F44ACC41418F4}" {
+      Name "#RHS-VehicleScreen_Power"
+     }
+     VisibilityRange 0.95
+     Duration 0.5
+     CanAggregate 1
+     "Sort Priority" 1
+     m_bLoopAction 0
+     m_fLoopActionHoldDuration 0.3
+    }
+   }
+  }
+  BaseItemAnimationComponent "{628C0475C8F42B1F}" {
+   AnimGraph "{2D74908D1FB0BCEA}Assets/Items/Equipment/Navigation/DAGR/workspace/GPS_DAGR.agr"
+   AnimInstance "{97254108E8F985C4}Assets/Items/Equipment/Navigation/DAGR/workspace/GPS_DAGR_player.asi"
+   StartNode "MasterControlGadget"
+  }
+  RplComponent "{5E0EA8958D4F87F4}" {
+   "Rpl State Override" Runtime
+   "Parent Node From Parent Entity" 0
+  }
+ }
+ coords 119.563 1 84.224
+}

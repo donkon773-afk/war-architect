@@ -1,0 +1,3 @@
+# Physical defence inventory
+
+`[marker, side] call WA_A3UE_Air_fnc_queryPhysicalDefenceAssets` returns detached rows for currently observed, server-owned and live radar/SAM objects at an active A3U location. Rows contain object ID, class, role, damage, `canFire` and live crew count. The observer is bounded and its cache can be incomplete, stale or local to another owner: an empty result does not prove an asset was destroyed or absent. `canFire` is an engine property and is not proof of a valid detection, track, ammunition, operating radar link or successful engagement. This is read-only, requires an explicit server-local caller, and has no current UI consumer. Engine and headless-client behaviour remain unverified.

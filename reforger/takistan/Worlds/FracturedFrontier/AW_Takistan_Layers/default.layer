@@ -1,0 +1,5 @@
+AW_CampaignController AW2038_Manager {
+ coords 0 0 0
+ mapId "takistan"
+ campaignEnabled 1
+}

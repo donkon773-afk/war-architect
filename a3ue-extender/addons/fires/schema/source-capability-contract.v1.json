@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "source-audit-only",
+  "target": {
+    "workshopId": "3020755032",
+    "sourceVersion": "12.0.3",
+    "sourceCommit": "ac1d1a2"
+  },
+  "runtimeVerified": false,
+  "executionEnabled": false,
+  "capabilities": {
+    "artillery": {
+      "status": "native-active-interface-found",
+      "executionEnabled": false,
+      "sourceReferences": [
+        "A3A/addons/core/functions/Supports/fn_requestArtillery.sqf",
+        "A3A/addons/core/functions/Supports/fn_SUP_artillery.sqf",
+        "A3A/addons/patcom/functions/Artillery/fn_artilleryFireMission.sqf"
+      ],
+      "boundary": "These are mission-owned active request/fire flows; the extender may not treat them as read-only probes or call them from a planner."
+    },
+    "cruiseMissiles": {
+      "status": "native-active-interface-found",
+      "executionEnabled": false,
+      "sourceReferences": [
+        "A3A/addons/core/functions/Supports/fn_SUP_cruiseMissile.sqf",
+        "A3A/addons/core/functions/Supports/fn_SUP_cruiseMissileRoutine.sqf"
+      ],
+      "boundary": "A3U has a native mission-owned cruise-missile support lifecycle. Its existence does not prove a generic extender callback or the availability of War Architect profile ammo classes in the installed modset; do not call or copy the active support sequence from the dry-run planner."
+    },
+    "ballisticMissiles": {
+      "status": "a3u-support-type-unconfirmed",
+      "executionEnabled": false,
+      "sourceReferences": [],
+      "boundary": "No A3U ballistic support type was confirmed in the inspected source checkout. External mod ammo/controller references do not establish A3U support or launcher availability."
+    },
+    "aircraft": {
+      "status": "native-template-and-active-lifecycle-found",
+      "executionEnabled": false,
+      "sourceReferences": [
+        "A3A/addons/core/functions/CREATE/fn_createAIAirplane.sqf",
+        "A3A/addons/events/Events.hpp"
+      ],
+      "boundary": "A3U aircraft pools and creation lifecycle are faction-dependent. createAIAirplane is mutating and is not an extender spawn API; AIVehInit is local and does not provide a global sortie/launch feed."
+    },
+    "radarAndSam": {
+      "status": "native-template-and-active-lifecycle-found",
+      "executionEnabled": false,
+      "sourceReferences": [
+        "A3A/addons/core/Templates/Templates/3CBBAF/3CB_AI_BAF_Tropical.sqf",
+        "A3A/addons/core/Templates/Templates/3CBF/3CBF_AI_CDF.sqf",
+        "A3A/addons/core/functions/CREATE/fn_createAIAirplane.sqf",
+        "A3A/addons/events/Events.hpp"
+      ],
+      "boundary": "vehicleRadar/vehicleSam values vary by faction template. No trusted owner-aware, global live radar/SAM snapshot producer is established; native target assignment and firing remain A3U-owned."
+    }
+  },
+  "activationRequirements": [
+    "Match the installed Workshop package to the pinned source and selected faction/modset.",
+    "Resolve and verify platform, weapon, ammunition, controller, and owner/locality in Arma config/runtime.",
+    "Implement a passive owner-aware snapshot producer and prove freshness/provenance without changing native mission state.",
+    "Specify a separate server-authoritative execution broker with human override, deduplication, resource reservation, safety, logging, and rollback.",
+    "Run isolated Arma acceptance and balance scenarios before enabling any family."
+  ]
+}

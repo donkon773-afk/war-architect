@@ -1,0 +1,618 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>War Architect — Штурм и оборона</title><link rel="stylesheet" href="/operations.css"><style>.template-link{display:inline-block;padding:9px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}.ground-badge{display:inline-block;margin-left:8px;font-size:12px;padding:3px 8px;border-radius:12px;background:#31466b;color:#e1ecff}.fleet{height:330px}.capability{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.capability span{padding:3px 10px;background:#173e38;border:1px solid #2b695b;border-radius:20px;font-size:12px;color:#a7ead6}.town-select{max-width:100%}#groundSummary{margin-bottom:5px}</style>
+<!-- military-ui:start -->
+<style>
+/* War Architect — «штабной чертёж». Общий слой оформления для всех документов
+   панели: центр запуска, редактор карты, сетапы и три конструктора операций.
+   Встраивается в HTML блоком military-ui (tools/sync-workspace-ui.js).
+   Эмблема: control-center/war-architect-emblem.svg (здесь — data URI). */
+
+/* ── 1. Токены ─────────────────────────────────────────────────────────── */
+/* Тема страницы («Цвет страницы») задаёт пять базовых цветов; всё остальное
+   выводится из них через color-mix. Скрипт тем ставит html[data-theme] и
+   inline-переменные; значения ниже перекрывают их с !important, чтобы каждая
+   тема имела выверенную палитру. «Синяя» — основной штабной чертёж. */
+:root{
+ --bg:#0a0f15!important;--card:#101922!important;--border:#223244!important;--accent:#46c8dc!important;--muted:#8d9db0!important;
+ --text:#e3e9ef!important;--on-accent:#03161b!important;color-scheme:dark!important;
+ --success-bg:#0f2a22!important;--success-text:#6fdcaa!important;--pending-bg:#2d2412!important;--pending-text:#f3c66b!important;--error-text:#ff8f86!important;
+ --wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%2346c8dc' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%2346c8dc' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%2346c8dc' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%2346c8dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E");
+}
+:root[data-theme=green]{--bg:#101913!important;--card:#19291e!important;--border:#36513c!important;--accent:#91d3a5!important;--muted:#a6bcac!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%2391d3a5' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%2391d3a5' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%2391d3a5' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%2391d3a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+:root[data-theme=purple]{--bg:#17121e!important;--card:#251c32!important;--border:#49355e!important;--accent:#c6a1f2!important;--muted:#b6a8c6!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%23c6a1f2' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%23c6a1f2' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%23c6a1f2' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%23c6a1f2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+:root[data-theme=amber]{--bg:#1b1710!important;--card:#2b2418!important;--border:#53462e!important;--accent:#edc479!important;--muted:#c5b69b!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%23edc479' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%23edc479' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%23edc479' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%23edc479' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+:root[data-theme=red]{--bg:#1c1214!important;--card:#2d1c20!important;--border:#58353c!important;--accent:#efa2a9!important;--muted:#c5a8ae!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%23efa2a9' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%23efa2a9' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%23efa2a9' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%23efa2a9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+:root[data-theme=graphite]{--bg:#121416!important;--card:#202326!important;--border:#42474c!important;--accent:#b5c0cc!important;--muted:#abb4bc!important;--text:#edf1f5!important;--on-accent:#101820!important;--wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%23b5c0cc' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%23b5c0cc' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%23b5c0cc' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%23b5c0cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E")}
+/* Производные токены — общие для всех тем. */
+:root{
+ --input:color-mix(in srgb,var(--bg) 80%,#000)!important;--hover:color-mix(in srgb,var(--card) 86%,var(--accent))!important;
+ --accent-hover:color-mix(in srgb,var(--accent) 72%,#fff)!important;--bar:color-mix(in srgb,var(--bg) 94%,transparent)!important;
+ --line:var(--border)!important;--green:#45c27c!important;--blue:#6f9dff!important;--red:#f26a62!important;
+ --wa-ink:color-mix(in srgb,var(--bg) 60%,#000);--wa-panel-2:color-mix(in srgb,var(--card) 55%,var(--bg));
+ --wa-line-strong:color-mix(in srgb,var(--border) 70%,var(--accent));--wa-row:color-mix(in srgb,var(--border) 50%,var(--card));
+ --wa-text-2:color-mix(in srgb,var(--text) 80%,var(--muted));--wa-placeholder:color-mix(in srgb,var(--muted) 62%,var(--bg));
+ --wa-grid:color-mix(in srgb,var(--accent) 4%,transparent);--wa-grid-major:color-mix(in srgb,var(--accent) 8%,transparent);
+ --wa-accent-soft:color-mix(in srgb,var(--accent) 11%,transparent);--wa-accent-line:color-mix(in srgb,var(--accent) 35%,transparent);
+ --wa-hi:#ffffff;--wa-shadow:0 1px 0 #ffffff07 inset,0 10px 28px -12px #000c;
+ --wa-west:#6f9dff;--wa-east:#f26a62;--wa-indep:#45c27c;
+ --wa-ok:#45c27c;--wa-warn:#f3b94d;--wa-danger:#f05a52;
+ --wa-font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+ --wa-display:Bahnschrift,"DIN Alternate","Arial Narrow","Segoe UI",sans-serif;
+ --wa-mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;
+ --wa-r:3px;--wa-r-lg:4px;--wa-s1:4px;--wa-s2:8px;--wa-s3:12px;--wa-s4:16px;--wa-s5:24px;
+}
+/* Светлая тема: бумажный лист вместо ночного планшета. */
+:root[data-theme=light]{
+ --bg:#f2f4f6!important;--card:#ffffff!important;--border:#ced5dd!important;--accent:#35577c!important;--muted:#596979!important;
+ --text:#202a35!important;--on-accent:#ffffff!important;color-scheme:light!important;
+ --input:#f8fafb!important;--hover:#e6ecf2!important;--accent-hover:#456d96!important;--bar:#ffffffed!important;
+ --success-bg:#deefe4!important;--success-text:#216340!important;--pending-bg:#fff0ce!important;--pending-text:#765115!important;--error-text:#a33032!important;
+ --wa-ink:#e9edf1;--wa-panel-2:#f6f8fa;--wa-line-strong:#9fb0c2;--wa-row:#e4e9ee;--wa-text-2:#2f3b48;--wa-placeholder:#8a97a5;
+ --wa-grid:#35577c0a;--wa-grid-major:#35577c14;--wa-shadow:0 1px 2px #1b2a3a14,0 8px 22px -14px #1b2a3a40;
+ --wa-west:#2f62d0;--wa-east:#c23a33;--wa-indep:#23824f;--wa-ok:#23824f;--wa-warn:#a86b00;--wa-danger:#c23a33;
+ --wa-emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ctitle%3EWar Architect%3C/title%3E%3Cpath d='M32 3 57 17.5v29L32 61 7 46.5v-29Z' fill='%230b141c' stroke='%2335577c' stroke-width='2'/%3E%3Cpath d='M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z' stroke='%2335577c' stroke-opacity='.35'/%3E%3Cpath d='M32 3v4M57 17.5l-3.4 2M7 17.5l3.4 2M32 61v-4' stroke='%2335577c' stroke-width='1.5'/%3E%3Cpath d='M32 17 19 47M32 17l13 30' stroke='%23e3e9ef' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23.5 37h4l2-3 4 6 2-3h5' stroke='%2335577c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4.2' fill='%230b141c' stroke='%23e3e9ef' stroke-width='2.4'/%3E%3Ccircle cx='19' cy='48' r='3.4' fill='%235b8fff'/%3E%3Ccircle cx='45' cy='48' r='3.4' fill='%23f05a52'/%3E%3C/svg%3E");
+}
+
+/* ── 2. Основа: лист чертежа с координатной сеткой ─────────────────────── */
+html{background:var(--bg)}
+body{background-color:var(--bg)!important;background-image:radial-gradient(120% 60% at 50% -12%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 62%),linear-gradient(var(--wa-grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--wa-grid-major) 1px,transparent 1px),linear-gradient(var(--wa-grid) 1px,transparent 1px),linear-gradient(90deg,var(--wa-grid) 1px,transparent 1px)!important;background-size:100% 100%,96px 96px,96px 96px,24px 24px,24px 24px!important;background-attachment:fixed!important;color:var(--text);font-family:var(--wa-font);font-size:14px;letter-spacing:.1px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,legend,summary,button,.eyebrow{font-family:var(--wa-display)}
+h1,h2,h3,h4{color:var(--text);font-weight:600}h2{letter-spacing:.05em}h3{letter-spacing:.03em}
+p,label,footer,.small{color:var(--muted)}
+a{color:var(--accent)!important;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--accent-hover)!important}
+code,kbd,samp,pre,.mono{font-family:var(--wa-mono)}
+::selection{background:color-mix(in srgb,var(--accent) 33%,transparent);color:var(--text)}
+*{scrollbar-width:thin;scrollbar-color:var(--wa-line-strong) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--wa-line-strong);border:2px solid transparent;background-clip:padding-box;border-radius:6px}::-webkit-scrollbar-thumb:hover{background-color:var(--muted)}
+[hidden]{display:none!important}
+
+/* ── 3. Элементы управления ────────────────────────────────────────────── */
+button,input,select,textarea{background:var(--input)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r)!important;min-height:36px}
+button{background:linear-gradient(#ffffff09,#ffffff00) var(--wa-panel-2)!important;font-weight:500;letter-spacing:.03em;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s}
+button:hover:not(:disabled){background:var(--hover)!important;border-color:var(--wa-line-strong)!important}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{padding:8px 11px;box-shadow:inset 0 1px 3px #0007}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:var(--accent)!important;box-shadow:inset 0 1px 3px #0007,0 0 0 3px var(--wa-accent-soft)!important}
+input[type=number],input[type=time]{font-family:var(--wa-mono);font-size:13px}
+::placeholder{color:var(--wa-placeholder);opacity:1}
+option,optgroup{background:var(--card);color:var(--text)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);min-height:0!important;width:17px!important;height:17px!important;box-shadow:none;flex:none}
+input[type=range]{accent-color:var(--accent);box-shadow:none!important;border:0!important;background:transparent!important}
+label{line-height:1.55}.check{gap:10px}.check input{margin-right:3px}
+/* Основное действие — сигнальный бирюзовый «карандаш» штабиста. */
+button.primary,.primary,.editor-link{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important;font-weight:600;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent),0 8px 20px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+button.primary:hover:not(:disabled),.primary:hover,.editor-link:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important;color:var(--on-accent)!important}
+button.danger{color:var(--error-text)!important;border-color:#f05a5266!important}
+button.danger:hover:not(:disabled){background:#f05a521f!important;border-color:var(--wa-danger)!important}
+.editor-link{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:9px 16px;border:1px solid;border-radius:var(--wa-r)!important;text-decoration:none;font:600 14px var(--wa-display);letter-spacing:.03em}
+.template-link{display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border:1px solid var(--wa-line-strong)!important;border-radius:var(--wa-r)!important;background:var(--wa-panel-2)!important;color:var(--text)!important;text-decoration:none;font:500 13px var(--wa-display);letter-spacing:.03em}
+.template-link:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+details>summary{cursor:pointer;list-style:none;font-weight:600;letter-spacing:.03em}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";display:inline-block;width:0;height:0;margin:0 9px 1px 1px;border-left:6px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .12s;vertical-align:middle}
+details[open]>summary::before{transform:rotate(90deg)}
+fieldset{border:1px solid var(--border);border-radius:var(--wa-r-lg)}
+legend{font:600 11px var(--wa-mono);text-transform:uppercase;letter-spacing:.16em;color:var(--accent);padding:0 8px}
+
+/* ── 4. Шапка — штамп чертежа с эмблемой ───────────────────────────────── */
+header{background:var(--card)!important;background-image:none!important;border-bottom:1px solid var(--border)}
+header h1{font-family:var(--wa-display);font-weight:600;font-size:23px;letter-spacing:.09em;text-transform:uppercase;line-height:1.2}
+header h1 span{color:var(--accent)!important}header h1 span::before{content:"// ";color:var(--wa-line-strong)}
+.eyebrow{color:var(--accent)!important;font:600 11px var(--wa-mono);letter-spacing:.22em;text-transform:uppercase}
+.eyebrow::before{content:"";display:inline-block;width:18px;height:2px;margin:0 9px 3px 0;background:currentColor;vertical-align:middle}
+.back{color:var(--accent)!important;font:600 13px var(--wa-display);letter-spacing:.04em;text-decoration:none}
+/* Блок названия (центр запуска, сетапы): эмблема слева от заголовка. */
+body>main>header>div:first-child:not(.eyebrow),body>header>div:first-child:not(.eyebrow){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
+body>main>header>div:first-child:not(.eyebrow)::before,body>header>div:first-child:not(.eyebrow)::before{content:"";grid-row:1/span 3;width:52px;height:52px;background:var(--wa-emblem) center/contain no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 25%,transparent))}
+body>main>header>div:first-child:not(.eyebrow)>*,body>header>div:first-child:not(.eyebrow)>*{grid-column:2;margin-top:0}
+/* Конструкторы операций: эмблема в левом поле шапки. */
+body>header:has(>.eyebrow){position:relative;padding-left:100px!important}
+body>header:has(>.eyebrow)::before{content:"";position:absolute;left:26px;top:20px;width:56px;height:56px;background:var(--wa-emblem) center/contain no-repeat;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 25%,transparent))}
+/* Редактор карты: малая эмблема перед названием. */
+header>.back+strong::before,header>strong:first-child::before{content:"";display:inline-block;width:22px;height:22px;margin:0 9px 0 4px;vertical-align:-5px;background:var(--wa-emblem) center/contain no-repeat}
+header>.back+strong,header>strong:first-child{font:600 15px var(--wa-display);letter-spacing:.08em;text-transform:uppercase}
+.header-tools .tag,.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--wa-line-strong)!important;border-radius:2px!important;background:var(--wa-ink);color:var(--accent)!important;font:600 11px var(--wa-mono);letter-spacing:.14em;white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.header-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.theme-control{display:flex;flex-direction:column;gap:3px;margin:0;color:var(--muted);font:600 10px var(--wa-mono);letter-spacing:.14em;text-transform:uppercase}
+.theme-control select{width:150px;min-height:32px;padding:5px 9px;font:500 13px var(--wa-font);letter-spacing:0;text-transform:none}
+.editor-status .theme-control{flex-direction:row;align-items:center;gap:8px}
+.workspace-shell>main>header{position:relative;padding:16px 20px;margin-bottom:14px;border:1px solid var(--border);border-top:2px solid var(--accent);border-radius:var(--wa-r-lg);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 45%),var(--card)!important;box-shadow:var(--wa-shadow)}
+.workspace-shell>main>header p{margin:4px 0 0;font:12px var(--wa-mono);letter-spacing:.06em;color:var(--muted)}
+.workspace-shell>main>header #openSetups{display:none}
+
+/* ── 5. Навигация: вкладки, разделы, шаги ──────────────────────────────── */
+.app-tabs{counter-reset:wa-tab;display:flex;gap:2px;padding:4px;margin-bottom:14px;background:var(--wa-ink)!important;border:1px solid var(--border);border-radius:var(--wa-r-lg);position:sticky;top:0;z-index:8}
+.app-tabs button{counter-increment:wa-tab;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 12px;background:transparent!important;border:1px solid transparent!important;border-radius:var(--wa-r)!important;color:var(--muted)!important;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.app-tabs button::before{content:counter(wa-tab,decimal-leading-zero);padding:1px 4px;border:1px solid var(--border);border-radius:2px;color:var(--wa-placeholder);font:500 10px var(--wa-mono);letter-spacing:0}
+.app-tabs button:hover:not(:disabled){color:var(--text)!important;background:var(--hover)!important}
+.app-tabs button[aria-selected=true]{background:linear-gradient(color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent) 3%,transparent))!important;border-color:var(--wa-accent-line)!important;color:var(--text)!important;box-shadow:inset 0 -2px var(--accent)!important}
+.app-tabs button[aria-selected=true]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px!important;padding:4px!important;background:var(--wa-ink)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r-lg)}
+.tabs button{background:transparent!important;border-color:transparent!important;color:var(--muted)!important;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.tabs button:hover:not(:disabled){color:var(--text)!important;background:var(--hover)!important}
+.tabs button[aria-selected=true]{background:linear-gradient(color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent) 3%,transparent))!important;border-color:var(--wa-accent-line)!important;color:var(--text)!important;box-shadow:inset 0 -2px var(--accent)}
+.setup-nav{counter-reset:wa-step;gap:2px;top:64px;padding:4px;background:var(--wa-ink);border:1px solid var(--border);border-radius:var(--wa-r-lg)}
+.setup-nav button{counter-increment:wa-step;display:grid!important;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;padding:10px!important;text-align:left;background:transparent!important;border:1px solid transparent!important;border-radius:var(--wa-r)!important}
+.setup-nav button::before{content:counter(wa-step,decimal-leading-zero);grid-row:1/span 2;padding:3px 0;border:1px solid var(--border);border-radius:2px;color:var(--muted);font:500 11px var(--wa-mono);text-align:center}
+.setup-nav button>*{grid-column:2}.setup-nav button strong{color:var(--text);font-weight:600;letter-spacing:.03em}.setup-nav button span{color:var(--muted)}
+.setup-nav button:hover:not(:disabled){background:var(--hover)!important}
+.setup-nav button[aria-current=page]{background:var(--hover)!important;border-color:var(--border)!important;box-shadow:inset 2px 0 var(--accent)}
+.setup-nav button[aria-current=page]::before{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.editor-tabs button[aria-selected=true],.map-controls button.active,#points button.current,.workspace-operations button.active,.workspace-operations .node-list button[aria-pressed=true],.setup-card[aria-current=true]{background:linear-gradient(color-mix(in srgb,var(--accent) 14%,transparent),color-mix(in srgb,var(--accent) 4%,transparent))!important;border-color:var(--accent)!important;color:var(--text)!important}
+
+/* ── 6. Панели и карточки — листы с метками совмещения ─────────────────── */
+.card,.param-group,.preset-create,.preset-card,.mission-card,.editing-box,.saved article,.library,.editor,.workspace-setups .library,.workspace-setups .editor{background:linear-gradient(var(--accent),var(--accent)) left top/12px 1px no-repeat,linear-gradient(var(--accent),var(--accent)) left top/1px 12px no-repeat,linear-gradient(var(--wa-line-strong),var(--wa-line-strong)) right bottom/12px 1px no-repeat,linear-gradient(var(--wa-line-strong),var(--wa-line-strong)) right bottom/1px 12px no-repeat,linear-gradient(180deg,#ffffff05,#ffffff00 140px),var(--card)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r-lg)!important;box-shadow:var(--wa-shadow)}
+.card>h2:first-child,.card>h2:first-of-type,.editor h2,.library>h2{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.card>h2:first-child::before,.card>h2:first-of-type::before,.editor h2::before,.library>h2::before{content:"";flex:none;width:7px;height:7px;border:2px solid var(--accent);transform:rotate(45deg)}
+.param-group>summary{padding-bottom:10px;border-bottom:1px solid var(--border)}
+.param-group h3,.card h3{font-size:14px;letter-spacing:.06em}
+.node{border-color:var(--border)!important}
+.node>strong{font:600 13px var(--wa-display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.preset-card.chosen{border-color:var(--accent)!important;box-shadow:inset 0 2px var(--accent),var(--wa-shadow)}
+.preset-card h3{font-family:var(--wa-display);letter-spacing:.03em}
+.setup-card{background:var(--wa-panel-2)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r)!important}
+.setup-card strong{font-family:var(--wa-display);letter-spacing:.03em}
+/* Оперативная сводка запуска. */
+.launch-summary{position:relative;padding:16px 20px;background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent 55%),var(--card)!important;border:1px solid var(--border)!important;border-left:3px solid var(--accent)!important;border-radius:var(--wa-r-lg)!important;box-shadow:var(--wa-shadow)}
+.launch-summary h2{font-size:19px;letter-spacing:.04em}
+.summary-facts{max-width:50%;padding-left:16px;border-left:1px dashed var(--wa-line-strong);font:12px/1.6 var(--wa-mono);color:var(--muted)}
+.ai-switch{border:1px solid var(--border)!important;border-radius:var(--wa-r-lg)!important;background:var(--wa-ink)}
+.ai-switch .check{padding:9px 12px;border:1px solid var(--border);border-radius:var(--wa-r);background:var(--wa-panel-2);cursor:pointer}
+.ai-switch .check:has(input:checked){border-color:var(--accent);background:var(--wa-accent-soft);box-shadow:inset 3px 0 var(--accent)}
+iframe{color-scheme:dark}
+
+/* ── 7. Статусы, бейджи, сообщения ─────────────────────────────────────── */
+.save-status,.badge,.pill,.capability span,.ground-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid transparent;border-radius:2px!important;font:600 11px var(--wa-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.save-status{background:var(--success-bg)!important;color:var(--success-text)!important;border-color:#45c27c55}
+.save-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.save-status.pending{background:var(--pending-bg)!important;color:var(--pending-text)!important;border-color:#f3b94d55}
+.pill,.badge,.capability span,.ground-badge,.workspace-operations .pill,.workspace-operations .capability span,.workspace-operations .ground-badge{background:var(--wa-accent-soft)!important;border-color:var(--wa-accent-line)!important;color:var(--wa-text-2)!important}
+.ok,.verified,.tag.ok{color:var(--success-text)!important}
+.bad,.danger:not(button),.error{color:var(--error-text)!important}
+.unsaved{color:var(--pending-text)!important}
+.blue,.workspace-operations .blue{color:var(--wa-west)!important}.red,.workspace-operations .red{color:var(--wa-east)!important}
+.message,.workspace>#status,.counts,.workspace-setups #counts,.workspace-operations #status{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 60%),var(--wa-panel-2)!important;border:1px solid var(--border)!important;border-left:3px solid var(--accent)!important;border-radius:var(--wa-r)!important;color:var(--wa-text-2)}
+.message{padding:9px 14px;max-height:90px;overflow:auto;font-size:13px}
+.counts,#counts{font:12px/1.6 var(--wa-mono)}
+.editor-status{background:var(--wa-ink)!important;border-bottom:1px solid var(--border);font-family:var(--wa-mono)}
+.editor-status #status{color:var(--success-text)}
+.save-banner{border-left:3px solid var(--wa-warn);background:var(--pending-bg);color:var(--pending-text)}
+.status{font:12px/1.5 var(--wa-mono)}
+.preview,.workspace-operations .preview{background:var(--wa-panel-2)!important;border-left:3px solid var(--accent)!important;color:var(--text)}
+.summary,.workspace-operations .summary{color:var(--wa-text-2)!important;font-family:var(--wa-display);letter-spacing:.02em}
+.help-trigger{display:inline-flex;justify-content:center;align-items:center;flex:none;width:18px;min-height:18px!important;padding:0!important;margin-left:7px;border:1px solid var(--wa-line-strong)!important;border-radius:50%!important;background:transparent!important;color:var(--accent)!important;font:600 11px/16px var(--wa-mono);vertical-align:middle}
+.help-trigger:hover,.help-trigger:focus-visible{background:var(--wa-accent-soft)!important;border-color:var(--accent)!important}
+.context-help-inline{display:block;grid-column:1/-1;flex-basis:100%;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--wa-accent-soft);color:var(--wa-text-2);font-size:13px;font-weight:400;line-height:1.5;white-space:normal;overflow-wrap:anywhere;cursor:default}
+label:has(>.context-help-inline:not([hidden])){flex-wrap:wrap}
+label .help-trigger{float:none}.context-note{font-size:12px;color:var(--muted);padding:10px 0;line-height:1.5}
+
+/* ── 8. Таблицы, списки, журналы ───────────────────────────────────────── */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:8px 10px;text-align:left;background:var(--wa-ink);border-bottom:1px solid var(--wa-line-strong);color:var(--muted);font:600 11px var(--wa-mono);letter-spacing:.12em;text-transform:uppercase}
+td{padding:8px 10px;border-bottom:1px solid var(--wa-row)}tbody tr:hover td{background:var(--hover)}
+.armyAssets,.fleet,.asset-list,.library-list,.equipment-list,.workspace-operations .fleet,.workspace-operations .equipment-list,.workspace-setups .list{background:var(--wa-ink)!important;border:1px solid var(--border)!important;border-radius:var(--wa-r)!important}
+.asset-row,.fleet label,.equipment-row,.workspace-operations .fleet label,.workspace-operations .equipment-row{border-bottom-color:var(--wa-row)!important}
+.asset-row:hover,.fleet label:hover,.equipment-row:hover,.workspace-setups .item:hover,.workspace-operations .fleet label:hover{background:var(--hover)!important}
+.asset-row small,.fleet small,.equipment-row small,.workspace-operations .equipment-row small{color:var(--muted)!important;font-family:var(--wa-mono);font-size:11px}
+.workspace-setups .item,.workspace-setups .editing-box,.workspace-setups .filterbar{background:var(--wa-panel-2)!important;border-color:var(--border)!important}
+pre,#bridgeJournal,#engineJournal{margin:8px 0 14px;padding:12px 14px;background:repeating-linear-gradient(180deg,transparent 0 18px,#ffffff03 18px 37px),var(--wa-ink)!important;border:1px solid var(--border);border-left:2px solid var(--accent);border-radius:var(--wa-r);color:var(--wa-text-2);font:12px/1.55 var(--wa-mono);tab-size:2}
+#engineJournal{border-left-color:var(--wa-warn)}
+
+/* ── 9. Нижняя командная строка ────────────────────────────────────────── */
+.workspace-shell>.bar,.workspace-setups .footer,.workspace-operations .savebar,.footer,.savebar,.bar{border-color:var(--border)!important}
+.workspace-shell>.bar,.workspace-setups .footer,.workspace-operations .savebar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 5%,transparent),transparent 40%),var(--bar)!important;border-top:1px solid var(--wa-accent-line)!important;box-shadow:0 -10px 30px -12px #000c!important;backdrop-filter:blur(8px)}
+.workspace-shell>.bar{display:grid!important;grid-template-columns:1fr auto auto;gap:8px 14px;padding:12px 26px 10px;z-index:12;position:static!important}
+.workspace-shell>.bar>#launchState{font-family:var(--wa-display);letter-spacing:.03em;color:var(--text)}
+.workspace-shell>.bar>#settingHelp{grid-column:1/-1;display:block;min-height:34px;max-height:54px;overflow:auto;color:var(--muted);border-top:1px dashed var(--border);padding-top:7px;font-size:12px;line-height:1.4}
+.workspace-operations .operations-help,.workspace-setups .setups-help{display:block;border-top:1px dashed var(--border);padding-top:6px;min-height:30px;font-size:12px;color:var(--muted)}
+.workspace-operations .operations-help{max-width:1444px;margin:8px auto 0}
+.workspace-setups .footer{flex-wrap:wrap}.workspace-setups .setups-help{flex-basis:100%}
+
+/* ── 10. Оболочка центра и встроенные окна (раскладка) ─────────────────── */
+body>main{max-width:1560px;padding:20px 26px 150px}
+.workspace-shell{height:100dvh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.workspace-shell>main{height:100%;min-height:0;overflow:auto;padding-bottom:24px!important;width:100%}
+.workspace-shell[data-workspace-tab=setups],.workspace-shell[data-workspace-tab=operations],.workspace-shell[data-workspace-tab=missions]{grid-template-rows:minmax(0,1fr)}
+body[data-workspace-tab=maps]>main,body[data-workspace-tab=setups]>main,body[data-workspace-tab=operations]>main{max-width:none;padding:16px 20px 130px}
+body[data-workspace-tab=maps] #message:empty{display:none}
+body[data-workspace-tab=setups]>.bar,body[data-workspace-tab=operations]>.bar,.workspace-shell[data-workspace-tab=missions]>.bar{display:none!important}
+#designerFrame,#setupsFrame,#operationsFrame{display:block;width:100%;height:calc(100dvh - 280px);min-height:560px;border:1px solid var(--border);border-radius:var(--wa-r-lg);background:var(--bg);box-shadow:var(--wa-shadow)}
+.workspace-shell #designerFrame{height:calc(100dvh - 340px);min-height:430px}
+.workspace-shell[data-workspace-tab=maps]>main{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);overflow:hidden;padding-top:10px!important;padding-bottom:10px!important}
+.workspace-shell[data-workspace-tab=maps]>main>header{min-height:44px;margin-bottom:8px;padding:8px 16px}
+.workspace-shell[data-workspace-tab=maps]>main>header p{display:none}
+.workspace-shell[data-workspace-tab=maps] .app-tabs{position:static;margin-bottom:6px}
+.workspace-shell[data-workspace-tab=maps] .app-tabs button{min-height:36px;padding-top:6px;padding-bottom:6px}
+.workspace-shell[data-workspace-tab=maps] #message{margin:4px 0 6px}
+.workspace-shell[data-workspace-tab=maps] #mapPresetsPanel{display:flex;flex-direction:column;min-height:0}
+.workspace-shell[data-workspace-tab=maps] #designerFrame{height:100%;min-height:0;flex:1}
+.workspace-shell[data-workspace-tab=maps] .designer-intro{font-size:12px;margin:0;padding:6px 0}
+.workspace-shell.map-focus>main>header,.workspace-shell.map-focus #message{display:none!important}
+.workspace-shell.map-focus[data-workspace-tab=maps]>main{grid-template-rows:auto minmax(0,1fr)}
+.map-focus-toggle{font-size:12px;padding:5px 10px;min-height:30px;flex:none}
+#mapPresetsPanel .designer-intro{padding:4px 0 8px;font-size:13px}
+.workspace-shell[data-workspace-tab=setups]>main,.workspace-shell[data-workspace-tab=operations]>main{display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;padding-bottom:12px!important}
+.workspace-shell #setupsPanel,.workspace-shell #operationsPanel{display:flex;flex-direction:column;min-height:0}
+.workspace-shell #setupsFrame,.workspace-shell #operationsFrame{flex:1;height:100%!important;min-height:0}
+.workspace-shell[data-workspace-tab=setups] #message,.workspace-shell[data-workspace-tab=operations] #message,.workspace-shell[data-workspace-tab=missions] #message{display:none!important}
+.workspace-shell[data-workspace-tab=operations]>main>header,.workspace-shell[data-workspace-tab=setups]>main>header{padding:8px 16px;margin-bottom:10px}
+.workspace-shell[data-workspace-tab=operations]>main>header h1,.workspace-shell[data-workspace-tab=setups]>main>header h1{font-size:19px}
+.workspace-shell[data-workspace-tab=operations]>main>header p,.workspace-shell[data-workspace-tab=setups]>main>header p{display:none}
+.workspace-shell[data-workspace-tab=maps]>main>header>div:first-child::before,.workspace-shell[data-workspace-tab=operations]>main>header>div:first-child::before,.workspace-shell[data-workspace-tab=setups]>main>header>div:first-child::before{width:34px;height:34px}
+.setup-nav{max-height:calc(100vh - 110px);overflow:auto}
+.scenario-host>section{display:block!important}.scenario-host .tab-panel{border:0!important;padding:0!important}
+.scenario-host:empty{display:none!important}.scenario-host h3{margin-top:0}.scenario-host label{max-width:720px;margin-top:5px}
+.scenario-host input:not([type=checkbox]),.scenario-host select,.scenario-host textarea{width:100%}
+.scenario-host{padding:20px!important}
+#designScenarioHost .tab-panel,#designResourcesHost .tab-panel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+#designResourcesHost h3{grid-column:1/-1;margin-bottom:0}
+.designed-scenario #mapArmyNotice,.designed-scenario #designerEntry,.designed-scenario [data-scenario-duplicate]{display:none!important}
+.ai-switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;padding:12px!important}
+@media(max-width:1200px){.ai-switch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ai-switch .check{margin:4px 0!important;font-size:13px;align-items:center}
+.ai-switch #vanillaLambsRow{grid-column:1/-1;font-size:12px}
+
+/* ── 11. Редактор карты ────────────────────────────────────────────────── */
+.workspace-editor{height:100dvh;overflow:hidden;display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr)!important}
+.workspace-editor>header{padding:7px 12px;gap:8px;margin:0;min-height:46px}
+.workspace-editor header>strong{font-size:15px;margin-right:auto}
+.workspace-editor #world,.workspace-editor #save,.workspace-editor #openSetups,.workspace-editor #useOpenPreset,.workspace-editor .theme-control{display:none!important}
+.workspace-editor .editor-status{padding:6px 12px;min-height:32px;font-size:12px;gap:10px}
+.workspace-editor .editor-status #summary{margin-left:auto;white-space:nowrap}
+.workspace-editor .save-banner{margin:0;padding:3px 8px;font-size:12px;max-width:60%;max-height:46px;overflow:auto}
+.workspace-editor>.map-controls{position:static!important;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:none;gap:4px;margin:0;padding:7px 10px;border-radius:0;backdrop-filter:none;border:solid var(--border);border-width:1px 0;align-items:center}
+.workspace-editor>.map-controls button{flex:none;white-space:nowrap;padding:7px 10px;font-size:12px;min-height:32px}
+.workspace-editor>main{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(280px,27vw,360px)!important;height:100%;min-height:0;padding:0;max-width:none}
+.workspace-editor aside{padding:10px 14px;min-height:0;border-left:1px solid var(--border)}
+.workspace-editor .editor-tabs{display:flex;gap:2px;position:sticky;top:-10px;z-index:3;padding:6px 0}
+.workspace-editor .editor-tabs button{flex:1;min-width:0;padding:6px 5px;font-size:12px;line-height:1.25;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+.workspace-editor .editor-tabs button[hidden]{display:none!important}
+.workspace-editor .map-hint{display:none}.workspace-editor #quality{display:none}
+.workspace-editor #map{cursor:grab}.workspace-editor #map:active{cursor:grabbing}
+.workspace-editor #helpBox{display:none}.workspace-editor #points{max-height:36vh;overflow:auto}
+.workspace-editor #panel-points>p:first-child{font-size:12px;line-height:1.5}
+.workspace-editor #garrison{border-top:1px solid var(--border);padding-top:6px}
+.workspace-editor.inspector-collapsed>main{grid-template-columns:1fr!important}.workspace-editor.inspector-collapsed aside{display:none}
+aside{background:var(--card)!important;border-color:var(--border)!important}
+.editor-tabs{background:var(--card)!important;border-color:var(--border)!important}
+.editor-tabs button{background:transparent!important;color:var(--muted)!important;font-size:12px;letter-spacing:.03em}
+.editor-tabs button:hover:not(:disabled){color:var(--text)!important;background:var(--hover)!important}
+.editor-tabs button[aria-selected=true]{box-shadow:inset 0 -2px var(--accent)}
+.map-controls{background:var(--wa-ink)!important}
+.map-controls button{background:color-mix(in srgb,var(--wa-ink) 92%,transparent)!important;font-size:12px}
+#viewport{background:var(--wa-ink)!important}
+#selectionInfo{background:var(--wa-panel-2)!important;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--wa-r)!important}
+#quality,#mapCoordinates,.map-legend{background:color-mix(in srgb,var(--wa-ink) 90%,transparent)!important;border:1px solid var(--border)!important;border-radius:2px!important;color:var(--text)!important;font:11px/1.5 var(--wa-mono)!important;backdrop-filter:blur(6px)}
+.workspace-editor #mapCoordinates{bottom:12px;left:12px;padding:3px 8px}
+.workspace-editor .map-legend{bottom:12px;right:12px;padding:5px 8px;gap:9px}
+
+/* ── 12. Сетапы сторон ─────────────────────────────────────────────────── */
+.workspace-setups>.top{padding:10px 18px}.workspace-setups>.top .back{display:none}
+.workspace-setups main{padding-bottom:100px}
+.workspace-setups .footer{box-shadow:none}
+
+/* ── 13. Конструкторы операций ─────────────────────────────────────────── */
+.workspace-operations{--line:var(--border);--blue:var(--wa-west);--red:var(--wa-east)}
+.workspace-operations>header{padding:16px 24px;border-bottom:1px solid var(--border);border-top:2px solid var(--accent);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 45%),var(--card)!important}
+.workspace-operations>header h1{margin:6px 0 4px}
+.workspace-operations>header p{font-size:13px;margin:4px 0 8px}
+.workspace-operations>header .actions{gap:8px;margin-top:6px}
+.workspace-operations .capability{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.workspace-operations>main{padding:18px 24px 80px;max-width:1560px}
+.workspace-operations .savebar{padding:12px 24px;margin:20px -24px -80px}
+.workspace-operations .tabs,.workspace-operations .bar{gap:8px}
+.workspace-operations .saved article{border-top:2px solid var(--wa-line-strong)!important}
+.workspace-operations #map,#map:is(canvas){background:var(--wa-ink)!important;border:1px solid var(--border);border-radius:var(--wa-r)!important}
+.operations-embedded>header{padding:10px 16px 10px 62px!important}
+.operations-embedded>header::before{left:14px!important;top:12px!important;width:36px!important;height:36px!important}
+.operations-embedded>header h1{font-size:19px;margin:4px 0 6px}
+.operations-embedded>header>p,.operations-embedded>header .capability{display:none}
+.operations-embedded>header .eyebrow{font-size:10px}.operations-embedded>header .bar{margin:0}
+.operations-embedded .template-link{font-size:12px;padding:5px 9px!important;min-height:28px}
+.operations-embedded>main{padding:12px 16px 30px!important}
+.operations-embedded .tabs{margin-bottom:14px;padding:4px}
+.operations-embedded .tabs button{font-size:12px;min-height:32px;padding:6px 10px}
+.operations-embedded .savebar{margin:16px -16px -30px!important;padding:8px 12px!important}
+.operations-embedded .savebar .actions{padding:0;gap:6px}
+.operations-embedded .savebar button{font-size:12px;min-height:32px}
+.operations-embedded #status{padding:8px 12px;margin-bottom:12px}
+.operations-embedded .bar{margin-bottom:12px}.operations-embedded .operations-help{min-height:24px}
+
+/* ── 13a. Смежный штаб MACS ───────────────────────────────────────── */
+.workspace-shell[data-workspace-tab=jevluna]{grid-template-rows:minmax(0,1fr)}
+.workspace-shell[data-workspace-tab=jevluna]>.bar,.workspace-shell[data-workspace-tab=jevluna] #message{display:none!important}
+.workspace-shell[data-workspace-tab=jevluna]>main{display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;max-width:none;padding:16px 20px 12px!important}
+.workspace-shell[data-workspace-tab=jevluna]>main>header{padding:8px 16px;margin-bottom:10px}
+.workspace-shell[data-workspace-tab=jevluna]>main>header h1{font-size:19px}
+.workspace-shell[data-workspace-tab=jevluna]>main>header p{display:none}
+.workspace-shell[data-workspace-tab=jevluna]>main>header>div:first-child::before{width:34px;height:34px}
+#jevlunaPanel{display:flex;flex-direction:column;gap:10px;min-height:0}
+.jevluna-bar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,var(--wa-accent-soft),transparent 55%),var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--wa-r-lg);box-shadow:var(--wa-shadow)}
+.jevluna-bar .actions{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.jevluna-title{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.jevluna-title .eyebrow{flex-basis:100%}
+.jevluna-title strong{font:600 17px var(--wa-display);letter-spacing:.1em;text-transform:uppercase}
+.jevluna-state{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid var(--border);border-radius:2px;background:var(--wa-ink);color:var(--muted);font:600 11px var(--wa-mono);letter-spacing:.1em;text-transform:uppercase}
+.jevluna-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.jevluna-state[data-state=online]{color:var(--success-text);border-color:color-mix(in srgb,var(--wa-ok) 45%,transparent);background:var(--success-bg)}
+.jevluna-state[data-state=online]::before{box-shadow:0 0 8px currentColor}
+.jevluna-state[data-state=pending]{color:var(--pending-text);border-color:color-mix(in srgb,var(--wa-warn) 45%,transparent);background:var(--pending-bg)}
+.jevluna-state[data-state=other]{color:var(--error-text);border-color:color-mix(in srgb,var(--wa-danger) 45%,transparent)}
+.jevluna-note{margin:0;padding:0 2px;font-size:12px;line-height:1.5}
+#jevlunaFrame{flex:1;width:100%;min-height:0;border:1px solid var(--border);border-radius:var(--wa-r-lg);background:var(--wa-ink);box-shadow:var(--wa-shadow);display:block}
+#jevlunaFrame[hidden]{display:none!important}
+#jevlunaPanel:has(#jevlunaFrame[hidden])::after{content:"Центр MACS не открыт";flex:1;min-height:220px;display:flex;align-items:center;justify-content:center;padding:120px 16px 0;text-align:center;border:1px dashed var(--wa-line-strong);border-radius:var(--wa-r-lg);background:var(--wa-emblem) center calc(50% - 30px)/72px no-repeat,repeating-linear-gradient(135deg,transparent 0 14px,var(--wa-accent-soft) 14px 15px),var(--wa-ink);color:var(--muted);font:600 12px var(--wa-mono);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+
+/* Переключатель «Командование: MACS» в редакторах операций. */
+.jevluna-toggle{display:flex!important;gap:10px;align-items:flex-start!important;margin:14px 0!important;padding:10px 12px;border:1px solid var(--border);border-left:3px solid var(--wa-line-strong);border-radius:var(--wa-r);background:var(--wa-panel-2);cursor:pointer;font-size:13px;line-height:1.5;color:var(--muted)}
+.jevluna-toggle input{margin-top:3px}
+.jevluna-toggle b{font-family:var(--wa-display);letter-spacing:.03em;color:var(--text)}
+.jevluna-toggle:has(input:checked){border-left-color:var(--accent);background:linear-gradient(90deg,var(--wa-accent-soft),transparent 70%),var(--wa-panel-2)}
+
+/* ── 14. Библиотека миссий и DevMode ───────────────────────────────────── */
+.mission-brief{position:relative;display:flex;justify-content:space-between;gap:20px;padding:20px 24px;margin:14px 0;background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%),var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--wa-r-lg);box-shadow:var(--wa-shadow)}
+.mission-brief h2{font-size:26px;margin:8px 0;letter-spacing:.04em}.mission-brief p{margin:0;max-width:700px}
+.brief-code{align-self:start;padding:8px 10px;border:1px solid var(--wa-line-strong);background:var(--wa-ink);color:var(--accent);font:11px var(--wa-mono);letter-spacing:.14em;white-space:nowrap}
+.mission-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.mission-modes button{display:flex;flex-direction:column;align-items:start;gap:8px;min-width:0;padding:13px 14px!important;text-align:left;border-top:2px solid var(--wa-line-strong)!important}
+.mission-modes button small{color:var(--accent);font:10px var(--wa-mono);letter-spacing:.16em}
+.mission-modes strong{font-size:16px;font-weight:600;letter-spacing:.03em}
+.mission-modes span{font-size:12px;line-height:1.5;color:var(--muted);font-family:var(--wa-font);letter-spacing:0}
+.mission-modes button[aria-pressed=true]{background:linear-gradient(color-mix(in srgb,var(--accent) 14%,transparent),color-mix(in srgb,var(--accent) 4%,transparent))!important;border-color:var(--accent)!important}
+.mission-library{padding:24px}.mission-library-head{display:flex;justify-content:space-between;align-items:center;gap:16px}.mission-library-head h2{margin:8px 0 12px}
+.mission-search{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;max-width:900px}
+.mission-search label{display:block}.mission-search input,.mission-search select{display:block;width:100%;margin-top:6px}.mission-search .help-trigger{display:inline-flex;margin-top:0}
+.mission-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.mission-card{display:flex;flex-direction:column;align-items:start;gap:8px;min-width:0;padding:18px 20px;border-top:2px solid var(--wa-line-strong)!important}
+.mission-card:hover{border-color:var(--wa-line-strong)!important;border-top-color:var(--accent)!important}
+.mission-card small{color:var(--accent);font:10px var(--wa-mono);letter-spacing:.14em}
+.mission-card h3{font-size:18px;line-height:1.4;margin:3px 0;overflow-wrap:anywhere}
+.mission-card p{font-size:12px;line-height:1.5;margin:0}.mission-card .mission-world{color:var(--wa-text-2);font-family:var(--wa-mono)}
+.mission-card button{margin-top:auto;padding-top:9px}.mission-card button:first-of-type{margin-top:15px}
+#missionCount,#missionLibraryStatus{font-size:12px;color:var(--muted);line-height:1.5;font-family:var(--wa-mono)}#missionLibraryStatus{margin:20px 0 0}
+.devmode-panel{max-width:1100px;margin:18px auto}.devmode-features{display:grid;gap:12px;margin:18px 0}
+.devmode-feature{display:flex;align-items:start;gap:14px;padding:16px 18px;border:1px solid var(--border);border-left:3px solid var(--wa-warn);background:var(--wa-panel-2);border-radius:var(--wa-r-lg);cursor:pointer}
+.devmode-feature:has(input:checked){background:linear-gradient(90deg,#f3b94d14,transparent 60%),var(--wa-panel-2)}
+.devmode-feature input{margin:4px 0;width:20px;height:20px;flex:none}.devmode-feature>span{display:grid;gap:8px}.devmode-feature strong{color:var(--text);font-family:var(--wa-display);letter-spacing:.03em}
+.devmode-feature small{color:var(--wa-warn);font:11px var(--wa-mono);text-transform:uppercase;letter-spacing:.12em}
+.devmode-feature:has(input:disabled){opacity:.65}.devmode-note{border-top:1px solid var(--border);padding-top:16px}#devModeStatus{min-height:28px;color:var(--accent);font-family:var(--wa-mono)}
+
+/* ── 15. Адаптивность ──────────────────────────────────────────────────── */
+@media(max-width:1100px){.app-tabs{overflow-x:auto}.app-tabs button{flex:none}.mission-modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){body>main{padding:16px 16px 160px}.setup-workspace{grid-template-columns:170px minmax(0,1fr)}.summary-facts{max-width:100%;padding-left:0;border-left:0}#designScenarioHost .tab-panel,#designResourcesHost .tab-panel{grid-template-columns:1fr}.workspace-editor>main{grid-template-columns:minmax(0,1fr) 290px!important}}
+@media(max-width:700px){
+ .setup-workspace{grid-template-columns:1fr}.setup-nav{position:static;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.setup-nav button{padding:8px!important;grid-template-columns:26px minmax(0,1fr)}
+ .workspace-shell>.bar{padding:10px 12px;grid-template-columns:1fr 1fr}.workspace-shell>.bar>#launchState{grid-column:1/-1}
+ header .header-tools .tag{display:none}.workspace-shell>main>header{flex-wrap:wrap}
+ .workspace-shell>main>header{padding:12px 14px}
+ header h1{font-size:19px;letter-spacing:.06em}
+ body>main>header>div:first-child:not(.eyebrow)::before,body>header>div:first-child:not(.eyebrow)::before{width:40px;height:40px}
+ body>header:has(>.eyebrow){padding-left:70px!important}body>header:has(>.eyebrow)::before{left:14px;top:16px;width:42px;height:42px}
+ .ai-switch{grid-template-columns:1fr}
+ .workspace-shell #designerFrame{height:calc(100dvh - 330px);min-height:620px}
+ .workspace-shell[data-workspace-tab=maps]>main{overflow:auto}.workspace-shell[data-workspace-tab=maps] #designerFrame{min-height:620px}
+ .workspace-shell[data-workspace-tab=jevluna]>main{overflow:auto;padding:12px 12px 12px!important}#jevlunaFrame{flex:none;height:720px}
+ .workspace-editor>main{grid-template-columns:1fr!important;grid-template-rows:minmax(240px,55%) 1fr}.workspace-editor aside{border-left:0;border-top:1px solid var(--border)}.workspace-editor .map-legend{max-width:60%}
+ .mission-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mission-search{grid-template-columns:1fr}.mission-library{padding:16px}.mission-brief{padding:18px}.mission-brief h2{font-size:22px}.brief-code{display:none}.mission-library-head{flex-wrap:wrap}.mission-list{grid-template-columns:1fr}
+ .workspace-operations>header{padding:14px 16px}.workspace-operations>main{padding:14px 14px 80px}.workspace-operations .savebar{margin:20px -14px -80px;padding:10px 14px}
+ .card>h2:first-child,.card>h2:first-of-type{font-size:14px}
+}
+@media(max-width:480px){
+ .app-tabs button{padding:6px 10px;font-size:12px;letter-spacing:.04em}.app-tabs button::before{display:none}
+ .setup-nav{grid-template-columns:1fr}
+ .mission-modes{grid-template-columns:1fr}
+ .workspace-shell>.bar{grid-template-columns:1fr 1fr;gap:6px 8px;padding:8px 10px}.workspace-shell>.bar button{width:100%;min-height:34px;padding:6px 8px;font-size:12px}
+ .workspace-shell>.bar>#launchState{font-size:12px}.workspace-shell>.bar>#settingHelp{min-height:0;max-height:36px;padding-top:4px;font-size:11px}
+ .workspace-operations .row{grid-template-columns:1fr}
+ .tabs{flex-wrap:nowrap;overflow-x:auto}.tabs button{flex:none;white-space:nowrap}
+ .card,.scenario-host{padding:14px!important}
+ .launch-summary{padding:14px}
+ body>header:has(>.eyebrow){padding-left:16px!important;padding-top:58px!important}body>header:has(>.eyebrow)::before{top:12px;width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){button,details>summary::before{transition:none}button:active:not(:disabled){transform:none}}
+
+</style>
+<!-- military-ui:end -->
+<!-- motion-ui:start -->
+<style>
+/* motion-ui (02.11.2026): modern motion layer over military.css for every page of the centre.
+ * Embedded as the <!-- motion-ui --> block right after <!-- military-ui -->; colours come from the theme
+ * tokens, so all seven colour themes keep working. Respects prefers-reduced-motion. */
+:root{--wa-ease:cubic-bezier(.2,.8,.2,1);--wa-glow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 8px 28px color-mix(in srgb,var(--accent) 22%,transparent)}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(1200px 600px at 10% -10%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),radial-gradient(900px 500px at 110% 10%,color-mix(in srgb,var(--wa-west,#6f9dff) 7%,transparent),transparent 60%)}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-track{background:transparent}
+button,select,input,textarea,a{transition:background-color .18s,border-color .18s,box-shadow .2s,color .18s,transform .12s var(--wa-ease)}
+button:not(:disabled):hover{box-shadow:var(--wa-glow)}
+button:not(:disabled):active{transform:translateY(1px) scale(.98)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--accent),0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+[role=tab]{position:relative;transition:color .2s,background-color .2s}
+[role=tab]::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .28s var(--wa-ease)}
+[role=tab][aria-selected=true]::after,[role=tab]:hover::after{transform:scaleX(1)}
+.bar{backdrop-filter:blur(12px) saturate(1.25)}
+label.check,.row,.asset-row,.mods-row{transition:background-color .15s,transform .15s var(--wa-ease)}
+label.check:hover,.asset-row:hover{background:var(--hover)}
+details>summary{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+ [role=tabpanel]:not([hidden]){animation:waRise .36s var(--wa-ease) both}
+ .card:not(:has(iframe)){transition:transform .22s var(--wa-ease),box-shadow .22s,border-color .22s}
+ .card:not(:has(iframe)):hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+ details[open]>summary~*{animation:waFade .28s ease both}
+ button.primary,#launch{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;animation:waShine 5s linear infinite}
+ header [class*=emblem],header h1::before{animation:waBreath 4s ease-in-out infinite}
+ .mission-library .card,.preset-card{animation:waRise .4s var(--wa-ease) both}
+ .mission-library .card:nth-child(2n){animation-delay:.04s}.mission-library .card:nth-child(3n){animation-delay:.08s}
+}
+@keyframes waRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes waFade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes waShine{from{background-position:130% 0}to{background-position:-130% 0}}
+@keyframes waBreath{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}}
+.wa-fold{margin-top:16px;border:1px solid var(--border);border-radius:var(--wa-r-lg,14px);background:var(--card);padding:10px 14px}
+.wa-fold>summary{font-weight:600;font-family:var(--wa-display);font-size:16px;padding:4px 0}
+</style>
+<!-- motion-ui:end --></head><body>
+<header><div class="eyebrow">WAR ARCHITECT · НАЗЕМНЫЕ СЦЕНАРИИ</div><h1>Штурм и оборона</h1><p>Выберите атакующих, соберите отряды и обозначьте цель. Сохранённый сценарий можно повторно открыть и собрать для Arma.</p><div class="actions"><a class="template-link" href="/operations">Воздушное сражение ↗</a><a class="template-link" href="/campaign">Кампания и снабжение ↗</a><a href="http://127.0.0.1:18775/" target="_blank" rel="noopener">Control Center ↗</a></div><div class="capability"><span>Zeus во всех ролях</span><span>ACE + CBA</span><span>Ограниченные резервы</span></div></header>
+<main class="workspace"><div class="bar"><div class="summary" id="summary">Загрузка…</div><div class="actions"><button id="newOperation">Новый штурм</button><button id="copyOperation">Сохранить копию</button></div></div><div id="status" role="status" aria-live="polite">Подключение к редактору…</div>
+<nav class="tabs" aria-label="Разделы наземного сценария"><button data-tab="main" aria-selected="true">Сценарий</button><button data-tab="forces" aria-selected="false">Отряды и резервы</button><button data-tab="map" aria-selected="false">Цель и карта</button><button data-tab="saved" aria-selected="false">Библиотека сценариев</button></nav>
+<section data-page="main"><div class="grid"><div class="card"><h2>Задача и роль игрока</h2><label class="field">Название<input id="title" maxlength="100"></label><label class="field">Карта<select id="world"></select></label><div class="row"><label class="field">Атакующая сторона<select id="attackerSide"><option value="WEST">Синие</option><option value="EAST">Красные</option></select></label><label class="field">Сторона игрока<select id="playerSide"><option value="WEST">Синие</option><option value="EAST">Красные</option></select></label><label class="field">Роль игрока<select id="playerRole"><option value="commander">Командир отряда</option><option value="observer">Наблюдатель / Zeus</option></select></label><label class="field">Слотов игроков и ботов на сторону<input id="playerSlots" type="number" min="1" max="20"></label></div><label class="check jevluna-toggle"><input id="jevLuna" type="checkbox"><span><b>Командование: MACS.</b> Стратег Luna и тактик Jev ведут ИИ-группы обеих сторон через мосты MACS вместо встроенного ИИ операции. При запуске центр MACS сам ставит свои моды и поднимает мосты.</span></label><p class="small">В лобби свободные слоты можно заполнить ботами. Бот получает отряд и выполняет штурм или оборону. Командир получает свободный отряд своей стороны и управляет им штатными командами Arma. Наблюдатель может следить за боем и открыть Zeus. Доступ к Zeus есть и у командиров.</p></div>
+<div class="card"><h2>Захват и условия победы</h2><div class="row"><label class="field">Длительность, минут<input id="duration" type="number" min="5" max="120"></label><label class="field">Накопить захват, секунд<input id="captureSeconds" type="number" min="30" max="600" step="15"></label><label class="field">Подкрепления, интервал в секундах<input id="reinforcementDelay" type="number" min="15" max="180"></label><label class="field">Начало, час<input id="hour" type="number" min="0" max="23"></label><label class="field">Облачность, 0–0,8<input id="overcast" type="number" min="0" max="0.8" step="0.05"></label><label class="field">Радиус захвата, м<input id="zoneRadius" type="number" min="100" max="600" step="50"></label></div><p class="small">Захват идёт, пока в районе есть атакующие и нет защитников. Встреча сторон останавливает счётчик. Когда атакующие уходят, накопленное время уменьшается. Защитники побеждают по времени либо после исчерпания атакующей стороны.</p><h3>Начальная конфигурация</h3><div class="actions"><button data-preset="small">Небольшой бой</button><button data-preset="assault">Штурм позиции</button><button data-preset="large">Крупный бой</button></div><p class="small">Пресет меняет численность и резервы в черновике; выбранная пехота сохраняется. Эти правила используют AI Arma без модели.</p></div></div></section>
+<section data-page="forces" hidden><div class="grid" id="fleets"></div></section>
+<section data-page="map" hidden><div class="grid"><div class="card"><h2>Район штурма</h2><div class="actions map-tools"><label>Поставить на карте <select id="mapTarget"><option value="zone">Цель штурма</option><option value="WEST">Вход синих</option><option value="EAST">Вход красных</option></select></label><button id="focusArea">К цели</button><button id="resetView">Вся карта</button></div><canvas id="map" width="1000" height="1000" aria-label="Карта наземной операции"></canvas><p class="small">Клик — перенести точку. Колесо — масштаб. Перетаскивание — перемещение карты.</p></div><div class="card"><h2>Расположение цели и сторон</h2><label class="field">Перенести бой к населённому пункту<select id="town" class="town-select"></select></label><button id="useTown">Разместить цель и точки входа</button><div id="coordinates" style="margin-top:18px"></div><p class="small">Выбирайте сушу. Точки подкреплений должны быть вне района захвата и минимум в 1,5 км друг от друга. Защитники начинают у цели; последующие отряды приходят со своей точки входа. Безопасные места появления проверяются в Arma.</p></div></div></section>
+<section data-page="saved" hidden><div class="bar"><h2>Воздушные и наземные сценарии</h2><input id="savedSearch" placeholder="Название или карта" aria-label="Поиск сценария"></div><div id="savedList" class="saved"></div></section>
+<footer>В этой версии — пехотный штурм и оборона. Проверка сборки сверяет файлы; фактическое движение, захват, медицинские функции ACE и Zeus проверяются в Arma. Добавленные через Zeus сторонние отряды не пополняют штатный резерв операции и не учитываются в её захвате.</footer>
+<div class="savebar"><div class="actions"><button id="save" class="primary">Сохранить сценарий</button><button id="build">Собрать PBO</button><button id="install">Добавить миссию в Arma</button><button id="launch">Запустить Arma</button><span id="saveState" class="small">Черновик</span></div></div></main><script>const API_SESSION="__SESSION_TOKEN__";const OPERATIONS_FEATURES="__OPERATIONS_FEATURES__";if(OPERATIONS_FEATURES!=="campaign-shop-becti-v7"&&["18786","18787","18788","18789","18790","18791"].includes(location.port))location.replace("http://127.0.0.1:18792"+location.pathname+location.search);</script><script src="/ground-operations-ui.js"></script><script src="/operation-mods-ui.js"></script><!-- context-help:start -->
+<script>
+/* Click opens an inline explanation; hover/focus also update the status strip. */
+const NeroHelp=(()=>{
+  let output=null,sequence=0;
+  function show(text){if(output)output(text||'Наведите на знак ? или выберите настройку — подсказка появится здесь.');}
+  function bind(doc,texts={},sink){
+    if(sink)output=sink;
+    else if(doc.getElementById('settingHelp'))output=text=>doc.getElementById('settingHelp').textContent=text;
+    function annotate(){
+      for(const label of doc.querySelectorAll('label')){
+        if(label.dataset.helpBound)continue;
+        const field=label.htmlFor?doc.getElementById(label.htmlFor):label.querySelector('input,select,textarea');
+        if(!field?.id || field.type==='search')continue;
+        label.dataset.helpBound='1';
+        const id=field.dataset.editorId||field.id;
+        const caption=label.cloneNode(true);for(const el of caption.querySelectorAll('input,select,textarea,button,.context-help-inline'))el.remove();
+        const title=caption.textContent.trim().replace(/\s+/g,' ')||field.getAttribute('aria-label')||id;
+        const help=texts[id]||field.dataset.help||field.getAttribute('title')||('«'+title+'». Изменения применятся после сохранения сценария.');
+        field.dataset.help=help;field.removeAttribute('title');
+        const button=doc.createElement('button');button.type='button';button.className='help-trigger';button.textContent='?';
+        button.setAttribute('aria-label','Подсказка: '+title);button.dataset.help=help;
+        const panel=doc.createElement('span');panel.className='context-help-inline';panel.id='context-help-'+(++sequence);panel.hidden=true;panel.setAttribute('role','note');
+        button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');
+        button.onclick=e=>{e.preventDefault();e.stopPropagation();const open=panel.hidden;
+          for(const other of doc.querySelectorAll('.context-help-inline'))other.hidden=true;
+          for(const other of doc.querySelectorAll('.help-trigger[aria-expanded="true"]'))other.setAttribute('aria-expanded','false');
+          panel.textContent=button.dataset.help;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));show(button.dataset.help);
+          if(open)panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+        };
+        panel.onclick=e=>{e.preventDefault();e.stopPropagation();};
+        if(field.parentElement===label&&!['checkbox','radio'].includes(field.type))label.insertBefore(button,field);else label.append(button);
+        label.append(panel);
+      }
+      for(const el of doc.querySelectorAll('button[title],input[title],select[title]')){el.dataset.help=el.getAttribute('title');el.removeAttribute('title');}
+      for(const [id,text] of Object.entries(texts)){
+        const el=doc.getElementById(id)||doc.getElementById('editor-'+id);if(!el)continue;el.dataset.help=text;
+        const label=el.closest('label')||doc.querySelector('label[for="'+el.id+'"]');const trigger=label?.querySelector('.help-trigger');if(trigger)trigger.dataset.help=text;
+      }
+    }
+    annotate();
+    if(!doc.documentElement.dataset.helpListening){
+      doc.documentElement.dataset.helpListening='1';
+      doc.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const panel of doc.querySelectorAll('.context-help-inline'))panel.hidden=true;for(const trigger of doc.querySelectorAll('.help-trigger[aria-expanded="true"]'))trigger.setAttribute('aria-expanded','false');});
+      for(const name of ['focusin','pointerover'])doc.addEventListener(name,e=>{const el=e.target.closest?.('[data-help]');if(el)show(el.dataset.help);});
+      let queued=false;
+      new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;annotate();});}).observe(doc.body,{childList:true,subtree:true});
+    }
+    show();
+  }
+  return {bind,show};
+})();
+
+</script>
+<!-- context-help:end -->
+<!-- workspace-module:start -->
+<script>
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.NeroModPolicy=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ // Shared display/build policy; requirements are mandatory and cannot be disabled by extraMods.
+ function requirements(design,mods){
+  const campaign=['frontlineCampaign','becti'].includes(design.type),realistic=campaign&&design.devMode?.realisticMissiles;
+  const rules=[
+   {key:'ace',label:'ACE',name:'@ace',patch:'ace_main',files:['ace_main.pbo',...(campaign?['ace_missileguidance.pbo','ace_missile_sam.pbo']:[])],reason:campaign?'Механики ACE, наведение ракет и Patriot':'Механики ACE'},
+   {key:'cba',label:'CBA A3',name:'@CBA_A3',patch:'cba_main',files:['cba_main.pbo'],reason:'Зависимость ACE и обработчиков модов'}
+  ];
+  if(campaign)rules.push(
+   {key:'fp5',label:'FP-5 Flamingo',name:'@FP-5 -Flamingo-',patch:'kba_fp5_flamingo',files:['kba_fp5_flamingo.pbo'],reason:'Физическая ракета и модель радиолокационной цели'},
+   {key:'rhsafrf',label:'RHS AFRF',name:'@RHSAFRF',patch:'rhs_c_airweapons',files:['rhs_c_airweapons.pbo'],reason:'Вооружение RHS и совместимость NeroAI Strategic'}
+  );
+  if(realistic)rules.push(
+   {key:'tt',label:'Blastcore Murr Edition (TT Version)',name:'@Blastcore Murr Edition(TT Version)',patch:'TT_added_bombs',files:['TT_added_bombs.pbo'],reason:'Х-47М2, Х-101/555, JASSM, «Калибр» и «Оникс»'},
+   {key:'rhsusaf',label:'RHS USAF',name:'@RHSUSAF',files:['rhsusf_c_heavyweapons.pbo'],reason:'ATACMS и его кассетные боеприпасы'},
+   {key:'fmc',label:'FMC PACK',name:'@FMC PACK',files:['OFP_ATACMS.pbo'],reason:'ATACMS M57 и пусковая M270'},
+   {key:'3cb',label:'3CB Factions',name:'@3CB Factions',files:['uk3cb_factions_vehicles_scud.pbo'],reason:'Scud и его пусковые'}
+  );
+  if(design.type==='becti'){
+   rules.push({key:'rhsgref',label:'RHS GREF',name:'@RHSGREF',files:['rhsgref_main.pbo'],reason:'Нейтральные гарнизоны исходной BECTI'});
+   if(!realistic)rules.push({key:'rhsusaf',label:'RHS USAF',name:'@RHSUSAF',files:['rhsusf_main.pbo'],reason:'Штатные вспомогательные системы BECTI'});
+   if(design.devMode?.neroAIBecti)rules.push({key:'inidbi2',label:'INIDBI2',name:'@INIDBI2 - Official extension',patch:'inidbi2',files:['inidbi2.pbo'],reason:'Обмен NeroAI BECTI с мостом LLM'});
+  }
+  const rows=rules.map(r=>{const m=mods.find(m=>(m.label||m.name).toLowerCase()===r.name.toLowerCase())||mods.find(m=>r.patch&&(m.patches||[]).some(p=>p.toLowerCase()===r.patch.toLowerCase()));return {...r,id:m?.id||m?.path||null,installed:!!m};});
+  if(campaign)rows.push(
+   {key:'strategic',label:'NeroAI Strategic',generated:true,reason:'Совместимость спецоружия; собирается автоматически'},
+   {key:'ad',label:'NeroAI AirDefense',generated:true,reason:'РЛС, сетевое наведение и режим Patriot; собирается автоматически'}
+  );
+  if(realistic)rows.push({key:'missiles',label:'NeroAI Missile Profiles',generated:true,reason:'Полёт Х-47М2 и ракетные профили; собирается автоматически'});
+  return rows;
+ }
+ return {requirements};
+});
+
+(() => {
+  document.body.classList.add('workspace-operations');
+  if(new URLSearchParams(location.search).get('embedded')==='1')document.body.classList.add('operations-embedded');
+  window.addEventListener('message',e=>{
+    if(e.source!==window.parent||!/^http:\/\/127\.0\.0\.1:[0-9]+$/.test(e.origin)||e.data?.type!=='nero-workspace-state-request')return;
+    window.parent.postMessage({source:'nero-operation-state',requestId:e.data.requestId,dirty:typeof dirty!=='undefined'&&dirty,busy:(typeof busy!=='undefined'&&busy)||(typeof saving!=='undefined'&&saving)},e.origin);
+  });
+  for(const link of document.querySelectorAll('a')){
+    link.removeAttribute('target');link.textContent=link.textContent.replace(/\s*↗/g,'');
+    const url=new URL(link.href,location.href);
+    if(window.parent!==window&&url.hostname==='127.0.0.1'&&Number(url.port)>=18775&&Number(url.port)<=18785)link.remove();
+  }
+  const becti=document.createElement('a');becti.href='/becti'+(window.parent!==window?'?embedded=1':'');becti.textContent='BECTI';becti.className='button';(document.querySelector('nav')||document.querySelector('header')).append(becti);
+  const build=document.getElementById('build');if(build)build.hidden=true;
+  const install=document.getElementById('install');if(install)install.textContent='Сохранить и добавить в Arma';
+  const launch=document.getElementById('launch');if(launch)launch.textContent='Сохранить и запустить Arma';
+  const savebar=document.querySelector('.savebar');
+  if(savebar){const hint=document.createElement('output');hint.id='settingHelp';hint.className='operations-help';hint.setAttribute('aria-live','polite');savebar.append(hint);}
+  NeroHelp.bind(document,{
+    title:'Название операции в библиотеке и в списке миссий Arma.',
+    world:'Территория операции. Координаты баз и секторов относятся к выбранной карте.',
+    save:'Сохранить операцию без запуска игры. Черновик можно продолжить позже.',
+    install:'Одна команда сохранит черновик, соберёт и проверит PBO, затем добавит миссию в Arma.',
+    launch:'Одна команда сохранит черновик, подготовит миссию и запустит Arma.',
+    playerSide:'Сторона игрока при старте операции.',
+    playerRole:'Выберите участие в бою или наблюдение через Зевса.'
+  });
+  window.addEventListener('keydown',e=>{if(!e.defaultPrevented&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();document.getElementById('save')?.click();}});
+})();
+
+</script>
+<!-- workspace-module:end -->
+<script src="/required-mods-workspace.js"></script>
+<!-- theme-sync:start -->
+<script>
+/* Page colour ("Цвет страницы") shared by every window of the centre. Pages
+ * with their own picker keep setColorTheme; the others follow localStorage, and
+ * Operations frames on another port receive the choice from their parent. */
+(() => {
+  const key='neroai-color-theme', names=['blue','green','purple','amber','red','graphite','light'], root=document.documentElement;
+  const own=typeof setColorTheme==='function';
+  function broadcast(){for(const frame of document.querySelectorAll('iframe')){try{frame.contentWindow?.postMessage({type:'nero-color-theme',name:root.dataset.theme||'blue'},'*');}catch{}}}
+  function apply(name,persist){
+    if(!names.includes(name))name='blue';
+    if(own)setColorTheme(name,persist);
+    else{root.dataset.theme=name;root.style.colorScheme=name==='light'?'light':'dark';if(persist){try{localStorage.setItem(key,name);}catch{}}}
+    broadcast();
+  }
+  if(own){document.getElementById('themeSelect')?.addEventListener('change',broadcast);addEventListener('storage',e=>{if(e.key===key)broadcast();});}
+  else{let saved=null;try{saved=localStorage.getItem(key);}catch{}apply(saved||'blue',false);addEventListener('storage',e=>{if(e.key===key)apply(e.newValue||'blue',false);});}
+  addEventListener('message',e=>{
+    if(parent===window||e.source!==parent||e.data?.type!=='nero-color-theme'||!/^http:\/\/127\.0\.0\.1:\d+$/.test(e.origin))return;
+    if(names.includes(e.data.name)&&e.data.name!==root.dataset.theme)apply(e.data.name,true);
+  });
+  document.addEventListener('load',e=>{if(e.target?.tagName==='IFRAME')broadcast();},true);
+})();
+
+</script>
+<!-- theme-sync:end -->
+</body></html>

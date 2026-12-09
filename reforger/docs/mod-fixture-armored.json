@@ -1,0 +1,12 @@
+{
+  "rootIds": ["5D1880C4AD410C14", "5B02128D896F7DE8", "5E524E4FEECCA92B", "63120AE07E6C0966", "684CE0507D2F8AD2", "64900A5A31F5DCB5"],
+  "cases": [
+    {"id":"m1a1","prefab":"{E80B119CFDF50ABE}Prefabs/Vehicles/Tracked/M1A1/M1A1_Olive.et","kind":"vehicle","rounds":3,"fuelFraction":0.37,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"stryker_crows_javelin","prefab":"{91325B8E3EE8E4DD}Prefabs/Vehicles/Wheeled/Stryker/M1126/CROWS/Javelin/Stryker_CROWS_Javelin.et","kind":"vehicle","rounds":0,"fuelFraction":0,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"bmp1","prefab":"{6307F39383D2EEB9}Prefabs/Vehicles/Tracked/BMP1/BMP1_Green.et","kind":"vehicle","rounds":7,"fuelFraction":0.23,"requireAmmo":true,"requireFuel":true},
+    {"id":"m2a2","prefab":"{24223D0679CDD612}Prefabs/Vehicles/Tracked/M2A2/M2A2_OD.et","kind":"vehicle","rounds":3,"fuelFraction":0.41,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"kba105","prefab":"{09B071FCB865C208}Prefabs/Vehicles/Wheeled/BTR70/BTR70_KBA105_Green.et","kind":"vehicle","rounds":3,"fuelFraction":0.19,"requireAmmo":true,"requireFuel":true,"requireSmoke":true},
+    {"id":"mrzr_integer_fuel","prefab":"{497CF28714CD35CB}Prefabs/Vehicles/Wheeled/MRZR/M2HB/MRZR_D4_M2HB_Olive.et","kind":"vehicle","rounds":1,"fuelFraction":0.5,"requireAmmo":true,"requireFuel":true},
+    {"id":"stryker_smoke_partial","prefab":"{91325B8E3EE8E4DD}Prefabs/Vehicles/Wheeled/Stryker/M1126/CROWS/Javelin/Stryker_CROWS_Javelin.et","kind":"vehicle","rounds":2,"fuelFraction":0.43,"requireAmmo":true,"requireFuel":true,"requireSmoke":true}
+  ]
+}

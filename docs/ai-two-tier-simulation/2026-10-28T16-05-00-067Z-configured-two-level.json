@@ -1,0 +1,129 @@
+{
+  "createdAt": "2026-10-28T16:05:00.066Z",
+  "mode": "two-level BECTI simulation; config-driven; no Arma command dispatched",
+  "strategic": {
+    "model": "gpt-6-luna",
+    "provider": "OpenAI API",
+    "elapsedMs": 15027,
+    "summary": "Take reachable Town1 next while preserving the new Town2 front; favor artillery and a deliberate missile strike on the D30, with more InfantryAT available against the tank.",
+    "directives": [
+      [
+        "PRIORITY_TOWN",
+        "Town1",
+        3,
+        "",
+        0,
+        600
+      ],
+      [
+        "ROLE_MIX",
+        "",
+        0,
+        "InfantryAT",
+        20,
+        600
+      ],
+      [
+        "MISSILE_STRIKE",
+        "2:12",
+        0,
+        "",
+        0,
+        300
+      ]
+    ],
+    "raw": {
+      "version": 2,
+      "summary": "Take reachable Town1 next while preserving the new Town2 front; favor artillery and a deliberate missile strike on the D30, with more InfantryAT available against the tank.",
+      "directives": [
+        {
+          "type": "PRIORITY_TOWN",
+          "target": "Town1",
+          "weight": 3,
+          "role": "",
+          "share": 0,
+          "ttl": 600
+        },
+        {
+          "type": "ROLE_MIX",
+          "target": "",
+          "weight": 0,
+          "role": "InfantryAT",
+          "share": 20,
+          "ttl": 600
+        },
+        {
+          "type": "MISSILE_STRIKE",
+          "target": "2:12",
+          "weight": 0,
+          "role": "",
+          "share": 0,
+          "ttl": 300
+        }
+      ]
+    }
+  },
+  "tactical": {
+    "model": "gemini-3.8-flash-low",
+    "provider": "Antigravity CLI",
+    "effort": "low",
+    "elapsedMs": 18338,
+    "summary": "Nominate artillery fire on the stationary enemy tank threat and reinforce anti-air capabilities against incoming hostile aircraft.",
+    "directives": [
+      [
+        "FIRE_SUPPORT",
+        "2:11",
+        0,
+        "",
+        0,
+        180
+      ],
+      [
+        "ROLE_MIX",
+        "",
+        0,
+        "InfantryAA",
+        20,
+        300
+      ]
+    ],
+    "raw": {
+      "version": 2,
+      "summary": "Nominate artillery fire on the stationary enemy tank threat and reinforce anti-air capabilities against incoming hostile aircraft.",
+      "directives": [
+        {
+          "type": "FIRE_SUPPORT",
+          "target": "2:11",
+          "weight": 0,
+          "role": "",
+          "share": 0,
+          "ttl": 180
+        },
+        {
+          "type": "ROLE_MIX",
+          "target": "",
+          "weight": 0,
+          "role": "InfantryAA",
+          "share": 20,
+          "ttl": 300
+        }
+      ]
+    }
+  },
+  "sequentialTotalMs": 33365,
+  "localModel": {
+    "loaded": false,
+    "called": false
+  },
+  "validation": {
+    "strategic": true,
+    "tactical": true,
+    "liveStrategicDirectiveGuardApplied": true,
+    "acceptedTacticalDirectives": 2
+  },
+  "configuration": {
+    "openCodeProfilesRemoved": true,
+    "urgentTierRemoved": true,
+    "antigravityMediumLevel": "gemini-3.8-flash-low"
+  }
+}

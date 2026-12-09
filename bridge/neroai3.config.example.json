@@ -1,0 +1,130 @@
+{
+  "lmStudio": {
+    "baseUrl": "http://127.0.0.1:1234/v1",
+    "model": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+    "fallbackModel": "qwen/qwen3-vl-4b",
+    "apiKey": "lm-studio",
+    "timeoutMs": 85000,
+    "temperature": 0.35,
+    "maxTokens": 4096,
+    "reasoningEffort": "none",
+    "structuredOutput": true,
+    "sides": {
+      "ALLIED": {
+        "label": "Local LM Studio endpoint",
+        "baseUrl": "http://127.0.0.1:1234/v1",
+        "model": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+        "apiKey": "lm-studio"
+      },
+      "ENEMY": {
+        "label": "Second LM Studio endpoint",
+        "baseUrl": "http://127.0.0.1:1235/v1",
+        "model": "qwen3.5-9b-uncensored-hauhaucs-aggressive-mlx",
+        "apiKey": "sk-lm-YOUR_TOKEN"
+      }
+    }
+  },
+  "transport": {
+    "iniFolder": "C:/SteamLibrary/steamapps/workshop/content/107410/1768992669/db",
+    "outboxDb": "NeroWL_out",
+    "inboxDb": "NeroWL_in",
+    "pollMs": 300,
+    "maxPending": 2
+  },
+  "limits": {
+    "maxSnapshotChars": 12000,
+    "maxPlayerCommandChars": 400,
+    "maxSpeechChars": 700,
+    "maxActions": 5,
+    "minAutonomousMoveMeters": 35,
+    "conversationTurns": 6
+  },
+  "autonomy": {
+    "planIntervalSeconds": 30,
+    "maxParallelPlans": 2,
+    "intergroupEnabled": true,
+    "intergroupMaxHops": 1,
+    "intergroupMaxConcurrent": 1,
+    "intergroupPairCooldown": 30
+  },
+  "becti": {
+    "_comment": "Used only by bridge/becti-server.js (NeroAI BECTI). Models: lmStudio by default; sides.WEST / sides.EAST override model, baseUrl, apiKey and settings per side.",
+    "outboxDb": "NeroBECTI_out",
+    "inboxDb": "NeroBECTI_in",
+    "lm": {
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-6-luna",
+      "apiKey": "sk-YOUR_OPENAI_KEY",
+      "maxTokens": 2048,
+      "reasoningEffort": "low",
+      "structuredOutput": true,
+      "timeoutMs": 85000
+    },
+    "tiers": {
+      "_comment": "Two-tier mode. strategic: a strong model, asked every few minutes and when a town changes hands. tactical: a fast model, asked often. If one model fails the other does the same task (fallback). Remove this block for single-tier mode.",
+      "everySeconds": 300,
+      "triggers": ["TOWN_LOST", "TOWN_CAPTURED"],
+      "fallback": true,
+      "urgent": {
+        "_comment": "Fast profile for urgent tactical work (heavy losses, a new threat, a moving enemy near our town). OpenCode free models answer only through the OpenCode client; the bridge runs it isolated (private home, no tools). cli is found automatically.",
+        "triggers": [
+          "HEAVY_LOSSES",
+          "NEW_THREAT"
+        ],
+        "alerts": [
+          "ENEMY_NEAR_TOWN"
+        ],
+        "lm": [
+          {
+            "provider": "opencode",
+            "model": "deepseek-v4.1-flash-free",
+            "timeoutMs": 30000
+          },
+          {
+            "provider": "opencode",
+            "model": "glm-5.3-flash-free",
+            "timeoutMs": 30000
+          }
+        ]
+      },
+      "strategic": { "lm": { "baseUrl": "https://api.openai.com/v1", "model": "gpt-6-luna", "apiKey": "sk-YOUR_OPENAI_KEY", "maxTokens": 2048, "reasoningEffort": "low", "timeoutMs": 85000 } },
+      "tactical": { "lm": { "baseUrl": "http://100.113.124.125:47832/v1", "model": "iq3_s", "apiKey": "none", "reasoningEffort": "", "maxTokens": 1024, "timeoutMs": 90000, "extraBody": { "chat_template_kwargs": { "enable_thinking": false } } } }
+    },
+    "settings": {
+      "aggression": "balanced",
+      "support": { "artillery": true, "air": true, "missiles": true },
+      "lossAlertShare": 0.25,
+      "lossAlertMinimum": 4,
+      "approachDistance": 2500,
+      "contactAgeLimit": 120,
+      "doctrine": {
+        "common": "Hold the towns near our base before pushing; keep at least one anti-air squad when enemy aircraft are seen.",
+        "WEST": "",
+        "EAST": ""
+      }
+    },
+    "sides": {
+      "WEST": { "settings": { "aggression": "balanced" } },
+      "EAST": { "settings": { "aggression": "aggressive", "support": { "missiles": false } } }
+    }
+  },
+  "vision": {
+    "enabled": false,
+    "baseUrl": "http://127.0.0.1:1234/v1",
+    "model": "qwen/qwen3-vl-4b",
+    "apiKey": "lm-studio",
+    "capturePath": "C:/Users/Admin/Documents/Arma 3/Screenshots/NeroAI_vision.png",
+    "preparedPath": "logs/vision-frame.jpg",
+    "pollMs": 1000,
+    "minIntervalMs": 45000,
+    "timeoutMs": 60000,
+    "maxTokens": 700,
+    "maxImageBytes": 4194304,
+    "maxObservations": 12,
+    "maxEvidenceChars": 160,
+    "minConfidence": 0.65,
+    "jpegWidth": 960,
+    "jpegHeight": 540,
+    "jpegQuality": 62
+  }
+}

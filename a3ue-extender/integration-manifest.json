@@ -1,0 +1,436 @@
+{
+  "manifestVersion": 1,
+  "project": "War Architect A3UE extender integration",
+  "target": {
+    "name": "Antistasi Ultimate",
+    "workshopId": "3020755032",
+    "installedFingerprintVerified": true,
+    "referenceSource": "Installed Workshop fingerprint captured 2026-10-28; complete available source-payload comparison against clean AU v12.0.3 tag at ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90. See docs/INSTALLED-WORKSHOP-FINGERPRINT-2026-10-28.md. R9 extender config loading and startup registration are verified in a separate isolated mod line; active Workshop signature trust and campaign gameplay remain unverified.",
+    "installedPackage": {
+      "metadataVerified": true,
+      "publishedId": "3020755032",
+      "pboCountHashed": 14,
+      "sourceComparison": "All 14 installed PBO payloads compared against clean AU v12.0.3: 3,335/3,336 comparable source paths outside module-root config.cpp files match; one nested config_fixes/3CBF/config.cpp differs only by packaging-only BIS_AddonInfo include; one source-only main_menu/data/buttons/Main_Menu_Buttons.psd is absent. All 14 module config.cpp files match after normalization. Signature/runtime unverified.",
+      "fingerprintDocument": "docs/INSTALLED-WORKSHOP-FINGERPRINT-2026-10-28.md"
+    }
+  },
+  "integrationStatus": "source-and-candidate-package-verified; current R43 built with HEMTT 1.23.1; verifier-passed 4/4 PBOs and source inputs; not installed into normal Arma mod directory and not loaded; no runtime/gameplay acceptance; operator acceptance pending",
+  "blockedReasons": [
+    "R37/R40/R41/R42 are older candidates; R43 is the current separate candidate and is source-input verified. R43 is not installed into the normal Arma mod directory and is not loaded. Runtime and mission acceptance remain with the operator.",
+    "Default settings keep AI model proposals and native counterattack dispatch OFF. The code contains an opt-in path: with both CBA settings enabled and the external bridge responding, one validated strategic counterattack can be handed to the A3U-native scheduler; this has no Arma runtime acceptance. Fire/artillery/aircraft/radar-air-defence/missile planners have no execution path and remain dry-run/fail-closed.",
+    "Radar work observes bounded native datalink overlap only; it does not attribute track source or extend radar/PVO range.",
+    "Map NavGrid is explicit authoring input; terrain-derived passability and in-game navigation remain unverified.",
+    "Workshop signature trust, selected production mod line, setup import and native A3U acknowledgement are not accepted for R43."
+  ],
+  "rootLoader": {
+    "present": false,
+    "created": false,
+    "required": false,
+    "reason": "Each separately built PBO has its own CfgPatches and CfgFunctions; HEMTT packaged the four modules without a root config."
+  },
+  "loadOrderPolicy": {
+    "externalDependenciesFirst": true,
+    "crossModuleOrder": "AI, fires, and air have no source-evidenced order dependency with one another. Integration declares requiredAddons on A3UE_ai and WA_A3UE_Fires, so both must load before it if the patch names remain unchanged.",
+    "staticMap": "Per-world generated addon requires A3A_maps and A3A_core; build only for a selected supported world."
+  },
+  "modules": [
+    {
+      "id": "maps",
+      "source": "addons/maps",
+      "artifactKind": "Node.js schema, validator, exporter and Control Center preview; not an Arma addon",
+      "schema": "1.0.0",
+      "generatedPatchClass": "A3UE_Maps_<world>",
+      "generatedRequiredAddons": [
+        "A3A_maps",
+        "A3A_core"
+      ],
+      "generatedCfgFunctions": null,
+      "generatedNavGridPathPattern": "\\x\\wa_a3ue\\addons\\maps\\<world>\\navGrid.sqf",
+      "prefix": {
+        "value": "x\\wa_a3ue\\addons\\maps",
+        "status": "R43 candidate built and source-input verified; not installed and not loaded in Arma; operator acceptance pending",
+        "evidence": "Current package is R43. Historical R33/R34 startup captures do not establish R43 runtime behavior; no R43 engine session has run."
+      },
+      "capabilityStatus": "Control Center preview accepts explicit bounded NavGrid input, validates reciprocal graph edges and exports only verified world graph data; marker notes stay in draft metadata. Terrain-derived passability, terrain rendering and navigation behavior remain unverified.",
+      "catalog": {
+        "path": "addons/maps/catalog/antistasi-ultimate-v12.0.3-worlds.json",
+        "schemaVersion": 1,
+        "targetVersion": "12.0.3",
+        "registeredWorldCount": 67,
+        "evidenceMode": "scan-evidence-only",
+        "runtimeCfgWorldsVerified": false,
+        "terrainWrpVerified": false,
+        "activeModlineVerified": false,
+        "launchabilityVerified": false,
+        "sha256": "5E6080EEAB7598BDC747E344FB95467829156D0EFB819732892DC0244A941E95",
+        "scanReportPath": "addons/maps/catalog/local-pbo-scan-2026-10-28.json",
+        "scanReportSha256": "CB00626F12200B4C6D9C2AB02B5E5575668663A2DA12F10EC6AF3E94B2E96521",
+        "worldsWithMissingFromLocalPboScan": 21,
+        "uniqueMissingMissionPatchIds": 69,
+        "historicalAggregateReproduced": false,
+        "historicalAggregateNote": "Earlier 46/67 worlds and 124 IDs could not be reproduced from retained per-world evidence; current exact scan scope is documented in the pinned scan report."
+      },
+      "campaignCatalog": {
+        "path": "addons/maps/catalog/antistasi-ultimate-v12.0.3-campaign.json",
+        "schemaVersion": 1,
+        "targetVersion": "12.0.3",
+        "evidenceMode": "source-only",
+        "factionTemplateCount": 324,
+        "selectableParamCount": 135,
+        "blockedAmbiguousParamCount": 3,
+        "sha256": "421650A904877D7F85EF3D20337FDAAB27BEE210D416C50C9419C86DF1D6CA4D",
+        "runtimeFactionEligibilityVerified": false,
+        "activeServerPatchSetVerified": false,
+        "parameterRegistrationVerified": false,
+        "runtimeAvailability": "unknown"
+      }
+    },
+    {
+      "id": "ai",
+      "source": "addons/ai",
+      "artifactKind": "SQF addon scaffold",
+      "patchClass": "A3UE_ai",
+      "requiredAddons": [
+        "A3A_core",
+        "A3A_events",
+        "cba_settings"
+      ],
+      "cfgFunctions": {
+        "tag": "A3UE",
+        "file": "\\x\\wa_a3ue\\addons\\ai\\functions",
+        "classes": [
+          "aiRuntimeInit",
+          "aiValidateIntent",
+          "aiAcceptIntent",
+          "aiGetAcceptedIntent",
+          "aiAcceptBridgeResponse",
+          "aiPollBridgeResponses",
+          "aiQueueBridgeRequest",
+          "aiBuildStrategicSnapshot",
+          "aiDispatchCounterAttack",
+          "aiReconcileCounterAttackDispatch",
+          "aiRunCounterAttack",
+          "aiCounterAttackAck",
+          "aiRollbackCounterAttack",
+          "aiTrimCounterAttackHistory",
+          "aiTrimCounterAttackRunnerLedger",
+          "aiRequestTacticalContacts",
+          "aiCollectTacticalContacts",
+          "aiAcceptTacticalContacts",
+          "aiBuildTacticalSnapshot",
+          "aiScheduleTacticalContacts"
+        ]
+      },
+      "prefix": {
+        "value": "x\\wa_a3ue\\addons\\ai",
+        "status": "R43 candidate built and source-input verified; not installed and not loaded in Arma; operator acceptance pending",
+        "evidence": "Current package is R43. Historical R33/R34 startup captures do not establish R43 runtime behavior; no R43 engine session has run."
+      },
+      "capabilityStatus": "The server-side AI proposal route defaults off. The only opt-in AI execution path is one validated strategic counterattack through the A3U-native scheduler when both CBA settings and the external model bridge are enabled; no live acceptance exists. R43 startup logs the actual proposal and dispatch settings; the separate fire planner stays DRY_RUN_ONLY. Server-to-HC remote execution, upstream Functions mode=2 policy, A3U scheduler behavior and campaign behavior remain unverified."
+    },
+    {
+      "id": "fires",
+      "source": "addons/fires",
+      "artifactKind": "SQF addon scaffold",
+      "patchClass": "WA_A3UE_Fires",
+      "requiredAddons": [
+        "A3A_core",
+        "A3A_events",
+        "A3A_ultimate"
+      ],
+      "cfgFunctions": {
+        "tag": "WA_A3UE_Fires",
+        "file": "\\x\\wa_a3ue\\addons\\fires\\functions",
+        "classes": [
+          "buildServerSnapshot",
+          "registerArtilleryObserver",
+          "inspectArtilleryCandidates",
+          "summarizeArtilleryAmmo",
+          "planFireTask",
+          "validateFireTask",
+          "validateNoFireZoneSnapshot"
+        ]
+      },
+      "prefix": {
+        "value": "x\\wa_a3ue\\addons\\fires",
+        "status": "R43 candidate built and source-input verified; not installed and not loaded in Arma; operator acceptance pending",
+        "evidence": "Current package is R43. Historical R33/R34 startup captures do not establish R43 runtime behavior; no R43 engine session has run."
+      },
+      "capabilityStatus": "Typed fire-task plan/validation remains dry-run only. The read-only server snapshot provider exposes accepted bounded contact observations with UNKNOWN positionFrame and recomputed freshness, plus a momentary A3U defence-resource observation. It deliberately leaves targetRecords, assets, friendlies, noFireZones, and recentFireLog empty, sets noFireZonesComplete=false and PARTIAL_FAIL_CLOSED, and never authorizes dispatch. CfgFunctions postInit registers a server/HC passive ArtilleryShellFired observer; it logs at most 128 locally owned A3U-marked artillery shots per machine and changes no A3U handlers, ammunition, resources, or orders. Engine observation remains unverified; no requestId correlation, target acknowledgement, active dispatch, atomic reservation, or projectile execution is implemented. The provider contract is covered by SQF-VM/source tests but is not an engine-validated source."
+    },
+    {
+      "id": "integration",
+      "source": "addons/integration",
+      "artifactKind": "SQF dry-run adapter scaffold",
+      "patchClass": "WA_A3UE_Integration",
+      "requiredAddons": [
+        "A3A_core",
+        "A3A_events",
+        "A3A_gui",
+        "A3UE_ai",
+        "WA_A3UE_Fires"
+      ],
+      "cfgFunctions": {
+        "tag": "WA_A3UE_Integration",
+        "file": "\\x\\wa_a3ue\\addons\\integration\\functions",
+        "classes": [
+          "planIntentFireDryRun",
+          "planAcceptedIntentFireDryRun"
+        ]
+      },
+      "prefix": {
+        "value": "x\\wa_a3ue\\addons\\integration",
+        "status": "R43 candidate built and source-input verified; not installed and not loaded in Arma; operator acceptance pending",
+        "evidence": "Current package is R43. Historical R33/R34 startup captures do not establish R43 runtime behavior; no R43 engine session has run."
+      },
+      "capabilityStatus": "The direct API validates an AI intent, maps allowlisted artillery/cruise/ballistic requests to the fires planner, cross-checks trusted target snapshots, and returns dry-run plans only. The accepted-intent API loads intent and original context from the server-owned AI ledger by request ID before calling that planner. Both are dry-run only; no A3U dispatch, fire, spawn, mutation, or atomic reservation."
+    },
+    {
+      "id": "air",
+      "source": "addons/air",
+      "artifactKind": "SQF addon scaffold plus candidate JSON profiles",
+      "patchClass": "WA_A3UE_Air",
+      "requiredAddons": [
+        "A3A_core",
+        "A3A_events",
+        "A3A_ultimate"
+      ],
+      "cfgFunctions": {
+        "tag": "WA_A3UE_Air",
+        "file": "\\x\\wa_a3ue\\addons\\air\\functions",
+        "classes": [
+          "buildRadarCoverageObservation",
+          "checkRadarCoverageSampleRate",
+          "getMissileProfile",
+          "getRadarTemplateClasses",
+          "extractFactionAircraft",
+          "inspectAircraftClasses",
+          "inspectFactionAircraft",
+          "onAIVehicleInit",
+          "onRadarPairAIVehInit",
+          "onRadarPairLocationSpawned",
+          "planEnemyLongRangeSortie",
+          "pruneRadarCoverageSampleTicks",
+          "queryRadarCoverageObservation",
+          "queryPhysicalDefenceAssets",
+          "reconcileRadarPairs",
+          "resolveRadarTemplateRole",
+          "registerAIVehicleInitAdapter",
+          "registerRadarPairObserver",
+          "sampleRadarPairSensors",
+          "shouldLogSensorSummary",
+          "summarizeSensorContactRows",
+          "validateLinkedRadarDryRun"
+        ]
+      },
+      "prefix": {
+        "value": "x\\wa_a3ue\\addons\\air",
+        "status": "R43 candidate built and source-input verified; not installed and not loaded in Arma; operator acceptance pending",
+        "evidence": "Current package is R43. Historical R33/R34 startup captures do not establish R43 runtime behavior; no R43 engine session has run."
+      },
+      "capabilityStatus": "CfgFunctions postInit registers server/HC passive observers for AIVehInit aircraft records and A3U radar/SAM pair lifecycle. The radar observer caches at most 512 locally initialized faction-template vehicleRadar/vehicleSam candidates per machine, reconciles them every four seconds with live locality and active Milbase/Airport markers, and retains at most 256 observed object records; records and candidates are cleaned on despawn/locality loss. For up to eight due pairs per pass, it locally samples getSensorTargets no more often than every 20 seconds per pair, keeps bounded count/overlap summaries, and rate-limits changed distance samples to one log per pair per 60 seconds, at most 64 per pair and 512 total. The last logged summary is stored separately from the latest sample, so a change suppressed by cooldown is emitted once eligible even if it remains stable; transient sampling errors preserve the last successful summary with its sample tick. Duplicate netIds are reduced to the minimum validated distance per reporting asset while original bounded diagnostic rows are preserved. This remains read-only diagnostic scaffolding; no engine sample has been collected, overlap does not prove a particular radar was the source, and it does not increase effective air-defense radius or issue AI/weapon orders. Radar and sortie predicates remain dry-run only; profile JSON is not parsed/applied; no flight, missile, radar detection, or SAM behavior is accepted. R22 hardens telemetry retention; it has no runtime sample yet."
+    }
+  ],
+  "availablePackagingTools": {
+    "containerPacker": {
+      "path": "tools/pack-pbo.ps1",
+      "interface": "-SourceDir <directory> -OutputDir <directory> -OutputPbo <name> -Prefix <pbo-prefix>",
+      "limitations": [
+        "Recursively packs files and writes a PBO prefix header.",
+        "Does not establish A3UE project structure or dependencies.",
+        "No config.cpp preprocessing/binarization behavior is provided or verified here.",
+        "Copies every source file, including $PBOPREFIX$ if source tree is passed directly.",
+        "May call DSSignFile when DCO-GPT-2.1.0.biprivatekey exists in OutputDir and DSSignFile is on PATH; confirm signing policy before using."
+      ],
+      "releaseBuildReady": false
+    },
+    "sourcePackageVerifier": {
+      "path": "tools/verify-pbo.js",
+      "interface": "node tools/verify-pbo.js <pbo-path> <source-root> <expected-prefix>",
+      "checks": [
+        "PBO trailer checksum",
+        "prefix property",
+        "source/package file manifest and contents"
+      ],
+      "doesNotProve": [
+        "Arma config acceptance",
+        "CfgFunctions resolution",
+        "A3UE runtime compatibility",
+        "gameplay behavior"
+      ]
+    },
+    "toolchain": {
+      "selected": "HEMTT 1.23.1 official Windows release, SHA-256 fe9acb4d61d0acc497c74bb63833db0adb77498f83692661ad2ec8a831773ceb",
+      "hemttProjectPresent": true,
+      "armaAddonBuilderProjectPresent": false,
+      "buildEntryPoint": "tools/build-a3ue-extender.ps1 (stages only the four Arma addon modules; maps remains Node.js authoring tooling)",
+      "nextDecision": "R33 is built, source-verified and loaded in ordinary Arma local-host and loopback dedicated/HC sessions. Continue owner-local contact request/response and mission feature interaction checks, then verify the Control Center publisher-to-importer handshake; retain DRY_RUN_ONLY and no-fire execution gates."
+    }
+  },
+  "candidateBuild": {
+    "activeRuntimeStatus": "not-loaded",
+    "files": {
+      "wa_a3ue_ai.pbo": {
+        "sha256": "016959CAF35CAE02AF56D47EB3ED27251FBAFC94A754C7E95A190E2F3A82EE7A",
+        "bytes": 306955
+      },
+      "wa_a3ue_air.pbo": {
+        "sha256": "A4685788424765537070663C8A6F4401EA4B6C0FF71D3997EF6D9BC2B7ADDBE2",
+        "bytes": 225970
+      },
+      "wa_a3ue_fires.pbo": {
+        "sha256": "85500BABD90E6B705AA0B1494F1CD0E53C0544D2F8F1651E6A89120AD629081A",
+        "bytes": 124013
+      },
+      "wa_a3ue_integration.pbo": {
+        "sha256": "FCE95D72CEBE9A635F80ABA5963C5A0771F86C1758B71C4EF7336DB1BE536771",
+        "bytes": 96542
+      }
+    },
+    "sourceComparisonReport": "docs/CANDIDATE-PREFLIGHT-2026-10-30-runtime-diagnostics-r43.json",
+    "preflightSha256": "815fbd39a0d77e40b8044de424b51a949e3b4316c16d354d8feab0d5f3f56c76",
+    "sourceInputManifest": "dist/a3ue-extender-candidate-2026-10-30-runtime-diagnostics-r43/source-input-manifest.json",
+    "tool": "HEMTT 1.23.1",
+    "runtimeStatusBuildId": "r43",
+    "date": "2026-10-30",
+    "buildOutput": "dist/a3ue-extender-candidate-2026-10-30-runtime-diagnostics-r43",
+    "pboCount": 4,
+    "sourceInputCount": 72,
+    "sourceByteIdentity": "72/72 raw addon source inputs byte-identical. Four addon config.cpp files were Rapified into config.bin by HEMTT; verifier does not perform a decompiled config equivalence check. SQFC and PBO structure verified.",
+    "reproducibleBuild": "Not independently repeated for R43.",
+    "verification": "R43 built and source-input verified as a separate candidate; not installed into the normal Arma mod directory and not loaded. Runtime/gameplay acceptance remains reserved for operator.",
+    "sourceComparison": "HEMTT check/build passed; candidate verifier confirms 4/4 PBOs, exact allowlisted contents, current source-input manifest and 72/72 byte-identical raw source inputs. HEMTT Rapified all four config.cpp files; no config.bin decompilation comparison was performed.",
+    "configBinaryComparison": "HEMTT reports Rapified 4 addon configs; config.bin is structurally present in each PBO, but exact config.cpp-to-config.bin semantic/decompiled comparison was not performed."
+  },
+  "engineEvidence": {
+    "capturedAt": "2026-10-29",
+    "client": {
+      "version": "2.22.0.154089",
+      "sha256": "3046AD023CFFAFDF48E1ACFF4898CA0463295287EFA3635665860C4A9683B8BC"
+    },
+    "dedicatedServer": {
+      "version": "2.22.0.154089",
+      "sha256": "CAF71796D975E1E4411BF083D0F236E77C6E5726834B7321DBC0592478F5D82D"
+    },
+    "runtimeLoadTest": "R33 is loaded in ordinary Steam local-host campaign PID 49968 and separate loopback dedicated Antistasi_Altis server PID 51440. Dedicated server and HC PID 49032 (owner 4) completed CBA PostInit; R33 server/HC observers registered. This confirms addon startup on both roles. No owner-local tactical contact request/acceptance or gameplay action has been tested.",
+    "rptCaptured": true,
+    "isolatedSessionEvidence": "Latest R33 player live progress snapshot: runtime-evidence/2026-10-29-r33-hc-contact-ownership/player-combat-live-progress-130218.rpt. This ordinary local-host campaign uses a fresh Temp profile and database, not OS/network isolation; the RPT was captured before game exit.",
+    "followUp": "A separate test-only contact probe PBO is built and verified at runtime-evidence/2026-10-29-r33-hc-contact-ownership/runtime-probe-mod/addons/wa_a3ue_runtime_probe.pbo; it selects existing groups only and neither creates units nor transfers ownership. Load this PBO alongside R33 in a disposable Antistasi session after A3U server initialization. The existing dedicated R33 test has no player, campaign, or campaign-spawned groups, so it cannot yet exercise either owner route.",
+    "nextDecision": "R33 startup/PostInit is verified on ordinary local host, dedicated server, and HC owner 4. The separately verified contact probe is not yet loaded in Arma. The next acceptance gate is a disposable campaign session that runs the probe after A3U initialization; require nonce-bound `probe_pass` for owner 2 and, when an HC-owned group exists, owner 4. Keep model proposals disabled, counterattack dispatch OFF, and DRY_RUN_ONLY. Then continue radar, artillery/air, missile, and setup-import runtime checks.",
+    "knownRuntimeFindings": [
+      "R17 and R22 server RPTs report mission dependency A3_Characters_F unresolved. The installed characters_f.pbo exists and HEMTT extraction confirms its config source declares class A3_Characters_F; effective runtime configFile CfgPatches visibility/load resolution remains unproven.",
+      "R17, R22, and R33 loopback dedicated-server RPTs report undefined _leader in Arma HC script A3/modules_f/HC/data/scripts/hc.sqf line 71 during HC initialization. Reproduced in R33 without an A3UE stack frame; attribution remains unconfirmed and it does not prevent CBA PostInit.",
+      "A3U Altis RPTs report bad population-count data for Agios Dionysios, Agios Konstantinos, Agios Petros, and Agia Triada. The installed A3U maps.pbo mapInfo.hpp matches pinned source and all four mapInfo population keys match Altis CfgWorlds class IDs; fn_getCityData contains a configName fallback, so the runtime lookup failure remains unexplained and unattributed to the extender.",
+      "R17 and R22 server RPTs report outp_4_vehicle marker length 8.40207 m where A3U requires 10 m; source marker half-size b=4.201035. Verify scene clearance before changing A3U source.",
+      "R22 first isolated launch aborted on wildcard UDP binds; external TCP egress is recorded separately and is not the endpoint validator failure condition.",
+      "In the live R33 player RPT at 12:53:23, A3U_fnc_blackMarketVehiclePrice emitted 62 invalid vehicle price rows across ten class names during arsenal use. The current evidence identifies the A3U function but does not establish a relation to the extender."
+    ],
+    "runtimeEnvironmentAvailability": "Rechecked 2026-10-29: HypervisorPresent=false; Containers-DisposableClientVM, Microsoft-Hyper-V-All, and HypervisorPlatform are Disabled; VirtualMachinePlatform is DisabledWithPayloadRemoved. No VMware, VirtualBox, or QEMU CLI was found. WSL executable exists but no hypervisor is active; it is not evidence of a suitable isolated Arma runtime.",
+    "currentR32Snapshot": {
+      "clientPid": 25984,
+      "rptPath": "runtime-evidence/2026-10-29-r32-ordinary-campaign-live-progress/player-live-progress.rpt",
+      "rptBytes": 136588,
+      "rptSha256": "3aefeae4a8c3d60027dbe441f1f4df00b3194ac8eaa51df19e6845ec3d231d80",
+      "preflightPath": "runtime-evidence/2026-10-29-r32-ordinary-new-campaign-live-snapshot/candidate-preflight.json",
+      "important": "Live point-in-time RPT; Arma remained running at capture. Final RPT pending.",
+      "status": "running-at-capture",
+      "sessionId": "420e4d078f6a43c3a6ff3f6efba06ea6",
+      "world": "Altis",
+      "candidatePath": "dist/a3ue-extender-candidate-2026-10-29-setup-package-r32",
+      "capturedAtLocal": "2026-10-29T12:04:10.297348+02:00",
+      "mission": "Antistasi_Altis",
+      "sourceSessionManifestPath": "runtime-evidence/2026-10-29-r32-ordinary-new-campaign-live-snapshot/session-at-capture.json",
+      "campaignSaveName": "awa-r32-test",
+      "preflightSha256": "99d5bc1c8447f1f1a1f3311c816ce8d1a384bf4b095f64af96d33842796accf8",
+      "runtimeName": "awa-r32-test",
+      "hasHeadlessClient": false,
+      "testLogPath": "runtime-evidence/2026-10-29-r32-ordinary-campaign-live-progress/full-npm-test.log",
+      "testLogSha256": "c92d8cef368f5e917c77a1cc1efb034e356618e3947a2558eb142aefb18ed25e"
+    },
+    "fullNpmTest": {
+      "tests": 225,
+      "passed": 220,
+      "failed": 3,
+      "skipped": 2,
+      "status": "failed",
+      "failures": [
+        "purchase-infantry.test.js x2: absent Warlords native SQF fixtures",
+        "warlords-dual.test.js: gpt-oss reasoning token-room assertion mismatch"
+      ]
+    },
+    "currentR33Snapshot": {
+      "clientPid": 49968,
+      "rptPath": "runtime-evidence/2026-10-29-r33-hc-contact-ownership/player-live-progress.rpt",
+      "rptBytes": 136022,
+      "rptSha256": "c2dea46fb2311f5310a637ae7e57f7c85d6217dc45bb3e32d7966da865743d95",
+      "important": "Live point-in-time RPT after HC connection attempts; ordinary Steam local-host Antistasi_Altis campaign remained running. Startup/PostInit passed; host rejected the HC, and no feature behavior was accepted.",
+      "status": "running-at-capture",
+      "sessionId": "0b1f11d4439c4abca0687b6d1d7b9ec8",
+      "world": "Altis",
+      "candidatePath": "dist/a3ue-extender-candidate-2026-10-29-hc-contact-ownership-r33",
+      "capturedAtLocal": "2026-10-29T12:39:11+02:00",
+      "mission": "Antistasi_Altis",
+      "sourceSessionManifestPath": "C:\\Users\\Admin\\AppData\\Local\\Temp\\WA_A3UE_localhost_0b1f11d4439c4abca0687b6d1d7b9ec8\\session.json",
+      "campaignSaveName": "wwa-r33-hc-contact-testwa-r33-hc-contact-testwa-r33-hc-contact-test",
+      "hasHeadlessClient": false,
+      "proposalEnabled": false,
+      "executionMode": "DRY_RUN_ONLY",
+      "counterattackDispatch": "OFF",
+      "a3ueErrorSearch": "No A3UE expression/undefined-variable error in captured RPT; no feature behavior events observed.",
+      "hcConnectionStatus": "not accepted: local host rejected unauthorized HC from 127.0.0.1; direct client attempt also got invalid Steam ticket"
+    },
+    "currentPlayerLiveSnapshot": {
+      "clientPid": 49968,
+      "rptPath": "runtime-evidence/2026-10-29-r33-hc-contact-ownership/player-combat-live-progress-130218.rpt",
+      "metadataPath": "runtime-evidence/2026-10-29-r33-hc-contact-ownership/player-combat-live-progress-130218.json",
+      "combatReviewPath": "runtime-evidence/2026-10-29-r33-hc-contact-ownership/COMBAT-AI-LOG-REVIEW.md",
+      "rptBytes": 193018,
+      "rptSha256": "5fbbdcffbe41192b94d56b1fa31f623e990ba48ca704acd801b8774dec06bca0",
+      "capturedAtLocal": "2026-10-29T13:02:18+02:00",
+      "status": "running-at-capture; ordinary Steam local-host session remained under user control",
+      "mode": "ordinary Steam local-host; no password; fresh temporary profile and INIDBI2 database",
+      "mission": "Antistasi_Altis",
+      "world": "Altis",
+      "proposalEnabled": false,
+      "executionMode": "DRY_RUN_ONLY",
+      "counterattackDispatch": "OFF",
+      "observations": [
+        "A3UE proposal setting is disabled, counterattack dispatch is OFF, and execution remains DRY_RUN_ONLY at initialization lines 1127-1135.",
+        "No A3UE model response, accepted intent, tactical-contact batch, or command-dispatch marker appears through the capture.",
+        "Native A3U scheduler logs show city patrol, outpost, and control-point spawning; performance records show up to 29 UnitsAwareOfEnemies and 6 GroupsCombatBehaviour.",
+        "A3A_fnc_callForSupportInfantry aborts several support calls because squads have no radiomen.",
+        "Player death/respawn logged at 13:01:22/13:01:37; the damage row does not establish an enemy attacker.",
+        "See combatReviewPath for the independent agent review and line-level findings."
+      ]
+    },
+    "currentR33DedicatedSnapshot": {
+      "sessionId": "59acde1a8c0a4d3abae2be313b46b390",
+      "serverPid": 51440,
+      "hcPid": 49032,
+      "hcOwnerId": 4,
+      "mission": "Antistasi_Altis",
+      "world": "Altis",
+      "mode": "loopback dedicated server plus headless client; fresh temp profiles and INIDBI2 DB",
+      "serverRPT": "runtime-evidence/2026-10-29-r33-hc-contact-ownership/dedicated-server-live-progress.rpt",
+      "serverBytes": 76493,
+      "serverSha256": "22259423715b086016274b07f76448c08e060c4a9caf4d685498cdbe6341ea0b",
+      "hcRPT": "runtime-evidence/2026-10-29-r33-hc-contact-ownership/dedicated-headless-client-live-progress.rpt",
+      "hcBytes": 66511,
+      "hcSha256": "26cbec5dd5cbd71faa7ec1fa3459200780d9808953397a4fc14569f03248db70",
+      "serverPostInit": true,
+      "hcPostInit": true,
+      "hcObserverOwner4": true,
+      "campaignStarted": false,
+      "modelProposals": false,
+      "counterattackDispatch": "OFF",
+      "executionMode": "DRY_RUN_ONLY",
+      "capturedAtLocal": "2026-10-29T12:43:07.7252425+02:00",
+      "knownErrors": [
+        "Server RPT reports undefined _leader in A3/modules_f/HC/data/scripts/hc.sqf line 71 during HC initialization; attribution uncertain.",
+        "A3U reports four Altis city population errors.",
+        "A3U reports outp_4_vehicle marker shorter than required."
+      ],
+      "status": "dedicated server and HC CBA PostInit verified; HC owner 4 and observers registered; group-level contact path pending"
+    }
+  }
+}

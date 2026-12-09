@@ -1,0 +1,2026 @@
+{
+ "source": "@Australia FIXED (Workshop 3353444531) addons/australia.pbo config.cpp CfgWorlds >> australia >> Names",
+ "worldName": "australia",
+ "description": "Australia v5.09",
+ "mapSize": 40960,
+ "centerPosition": [
+  20480,
+  20480
+ ],
+ "extractedAt": "2026-10-31",
+ "locations": [
+  {
+   "class": "NT",
+   "name": "NORTHERN TERRITORY",
+   "type": "NameCityCapital",
+   "position": [
+    19968,
+    29119
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "qld",
+   "name": "QUEENSLAND",
+   "type": "NameCityCapital",
+   "position": [
+    31795,
+    22274
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "nsw",
+   "name": "NEW SOUTH WALES",
+   "type": "NameCityCapital",
+   "position": [
+    36404,
+    15413
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "vic",
+   "name": "VICTORIA",
+   "type": "NameCityCapital",
+   "position": [
+    31445,
+    11550
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "sa",
+   "name": "SOUTH AUSTRALIA",
+   "type": "NameCityCapital",
+   "position": [
+    23574,
+    17611
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "Melbourne",
+   "name": "Melbourne",
+   "type": "NameCityCapital",
+   "position": [
+    31096,
+    10425
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "alice",
+   "name": "Alice Springs",
+   "type": "NameCityCapital",
+   "position": [
+    22068,
+    25733
+   ],
+   "radiusA": 300.0,
+   "radiusB": 300.0
+  },
+  {
+   "class": "Adelaide",
+   "name": "Adelaide",
+   "type": "NameCityCapital",
+   "position": [
+    24998,
+    12799
+   ],
+   "radiusA": 300.0,
+   "radiusB": 300.0
+  },
+  {
+   "class": "Perth",
+   "name": "Perth",
+   "type": "NameCityCapital",
+   "position": [
+    5445,
+    18695
+   ],
+   "radiusA": 300.0,
+   "radiusB": 300.0
+  },
+  {
+   "class": "darwin",
+   "name": "Darwin",
+   "type": "NameCityCapital",
+   "position": [
+    16792,
+    33699
+   ],
+   "radiusA": 300.0,
+   "radiusB": 300.0
+  },
+  {
+   "class": "Brisbane",
+   "name": "Brisbane",
+   "type": "NameCityCapital",
+   "position": [
+    37954,
+    19933
+   ],
+   "radiusA": 300.0,
+   "radiusB": 300.0
+  },
+  {
+   "class": "sydney",
+   "name": "Sydney",
+   "type": "NameCityCapital",
+   "position": [
+    36573,
+    12935
+   ],
+   "radiusA": 300.0,
+   "radiusB": 300.0
+  },
+  {
+   "class": "van_dieman",
+   "name": "Van Dieman Gulf",
+   "type": "Namemarine",
+   "position": [
+    19063,
+    35606
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "port_darwin",
+   "name": "Port Darwin",
+   "type": "Namemarine",
+   "position": [
+    15520,
+    32691
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "dundee_beach",
+   "name": "Dundee Beach",
+   "type": "Namemarine",
+   "position": [
+    10101,
+    29805
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "Gas_river",
+   "name": "Gascoyne River",
+   "type": "Namemarine",
+   "position": [
+    2456,
+    22910
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "Timor_Sea",
+   "name": "Timor Sea",
+   "type": "Namemarine",
+   "position": [
+    7015,
+    37150
+   ],
+   "radiusA": 400.0,
+   "radiusB": 400.0
+  },
+  {
+   "class": "swan_river",
+   "name": "Swan River",
+   "type": "Namemarine",
+   "position": [
+    5012,
+    17421
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "geo_bay",
+   "name": "Geographe Bay",
+   "type": "Namemarine",
+   "position": [
+    3689,
+    13356
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "aus_bight",
+   "name": "Great Australian Bight",
+   "type": "Namemarine",
+   "position": [
+    15467,
+    11892
+   ],
+   "radiusA": 500.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "Carpenteria",
+   "name": "Gulf of Carpentaria",
+   "type": "Namemarine",
+   "position": [
+    25870,
+    33936
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "Coral_sea",
+   "name": "Coral Sea",
+   "type": "Namemarine",
+   "position": [
+    39071,
+    31053
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "charlotte_bay",
+   "name": "Princess Charlotte Bay",
+   "type": "Namemarine",
+   "position": [
+    30414,
+    33382
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "boston_bay",
+   "name": "Boston Bay",
+   "type": "Namemarine",
+   "position": [
+    21036,
+    12613
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "spencer_gulf",
+   "name": "Spencer Gulf",
+   "type": "Namemarine",
+   "position": [
+    22049,
+    13218
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "investigator_strait",
+   "name": "Investigator Strait",
+   "type": "Namemarine",
+   "position": [
+    22649,
+    11546
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "gulf_stvincent",
+   "name": "Gulf St Vincent",
+   "type": "Namemarine",
+   "position": [
+    23988,
+    12501
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "lake_alex",
+   "name": "Lake Alexandrina",
+   "type": "Namemarine",
+   "position": [
+    25492,
+    11373
+   ],
+   "radiusA": 80.0,
+   "radiusB": 80.0
+  },
+  {
+   "class": "port_phillip",
+   "name": "Port Phillip Bay",
+   "type": "Namemarine",
+   "position": [
+    30742,
+    9280
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "bass_strait",
+   "name": "Bass Strait",
+   "type": "Namemarine",
+   "position": [
+    30047,
+    7517
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "arafura_sea",
+   "name": "Arafura Sea",
+   "type": "Namemarine",
+   "position": [
+    23394,
+    39407
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "tiwi_island",
+   "name": "Tiwi Island",
+   "type": "Namecity",
+   "position": [
+    17961,
+    36400
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "rottnest_island",
+   "name": "Rottnest Island",
+   "type": "Namecity",
+   "position": [
+    2445,
+    16153
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "garden_island",
+   "name": "Garden Island",
+   "type": "Namecity",
+   "position": [
+    3333,
+    15441
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "cape_peron",
+   "name": "Cape Peron",
+   "type": "Namecity",
+   "position": [
+    3739,
+    14857
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "Nullabor_Plains",
+   "name": "Nullabor Plains",
+   "type": "Namelocal",
+   "position": [
+    15495,
+    16138
+   ],
+   "radiusA": 150.0,
+   "radiusB": 150.0
+  },
+  {
+   "class": "leonara",
+   "name": "Leonara",
+   "type": "Namelocal",
+   "position": [
+    9596,
+    21421
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "West_australia",
+   "name": "WEST AUSTRALIA",
+   "type": "NameCityCapital",
+   "position": [
+    9496,
+    24709
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "pinegap",
+   "name": "Pine Gap",
+   "type": "NameCity",
+   "position": [
+    19764,
+    24355
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "saltlake",
+   "name": "Salt Lake",
+   "type": "Namelocal",
+   "position": [
+    16245,
+    23250
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "groote_Eylandt",
+   "name": "Groote Eylandt",
+   "type": "Namecity",
+   "position": [
+    23649,
+    33015
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "Toowoomba",
+   "name": "Toowoomba",
+   "type": "Namecity",
+   "position": [
+    30955,
+    19997
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "moreton_island",
+   "name": "Moreton Island",
+   "type": "Namecity",
+   "position": [
+    39359,
+    22096
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "cairns",
+   "name": "Cairns",
+   "type": "Namecity",
+   "position": [
+    32101,
+    29843
+   ],
+   "radiusA": 150.0,
+   "radiusB": 150.0
+  },
+  {
+   "class": "Cape_Melville",
+   "name": "Cape Melville",
+   "type": "Namecity",
+   "position": [
+    30767,
+    32797
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "Lake_Eyre",
+   "name": "Lake Eyre",
+   "type": "Namelocal",
+   "position": [
+    23349,
+    22141
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "Kangaroo_island",
+   "name": "Kangaroo Island",
+   "type": "Namecity",
+   "position": [
+    22742,
+    10794
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "Broken_hill",
+   "name": "Broken Hill",
+   "type": "Namecity",
+   "position": [
+    27548,
+    16972
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "Tailem_bend",
+   "name": "Tailem bend",
+   "type": "Namecity",
+   "position": [
+    26184,
+    11077
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "King_island",
+   "name": "King Island",
+   "type": "Namecity",
+   "position": [
+    30413,
+    6132
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "flinders_island",
+   "name": "Flinders Island",
+   "type": "Namecity",
+   "position": [
+    34269,
+    5779
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "Tasmania",
+   "name": "TASMANIA",
+   "type": "NameCityCapital",
+   "position": [
+    32948,
+    3675
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "phillip_island",
+   "name": "Phillip Island",
+   "type": "Namecity",
+   "position": [
+    31544,
+    8264
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "mount_isa",
+   "name": "Mount Isa",
+   "type": "Namecity",
+   "position": [
+    26741,
+    28045
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "stuart_hwy",
+   "name": "Stuart Hwy",
+   "type": "Namevillage",
+   "position": [
+    22142,
+    21799
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "hill01",
+   "name": "Mount Baw Baw",
+   "type": "mymountainicon",
+   "position": [
+    33310,
+    8484
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "broadleaf01",
+   "name": "",
+   "type": "VegetationBroadleaf",
+   "position": [
+    29490,
+    13935
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "fir01",
+   "name": "",
+   "type": "Vegetationfir",
+   "position": [
+    32995,
+    15034
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "fir02",
+   "name": "",
+   "type": "Vegetationfir",
+   "position": [
+    36602,
+    21965
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "Tullamarine_airport",
+   "name": "",
+   "type": "myairportgreen",
+   "position": [
+    30672,
+    11961
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "perth_airport",
+   "name": "",
+   "type": "myairportgreen",
+   "position": [
+    6896,
+    18165
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "brisbane_airport",
+   "name": "",
+   "type": "myairportgreen",
+   "position": [
+    37948,
+    20432
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "sydney_airport",
+   "name": "",
+   "type": "myairportgreen",
+   "position": [
+    35411,
+    12218
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "darwin_airport",
+   "name": "",
+   "type": "myairportgreen",
+   "position": [
+    16749,
+    33878
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "tassie_airport",
+   "name": "",
+   "type": "myairportblue",
+   "position": [
+    32207,
+    2737
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "adelaide_airport",
+   "name": "",
+   "type": "myairportgreen",
+   "position": [
+    24714,
+    13780
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "Alice_airport",
+   "name": "",
+   "type": "myairportgreen",
+   "position": [
+    22366,
+    24797
+   ],
+   "radiusA": 200.0,
+   "radiusB": 200.0
+  },
+  {
+   "class": "cairns_airport",
+   "name": "",
+   "type": "myairportblue",
+   "position": [
+    31595,
+    31029
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "ShipWreck",
+   "name": "HMVS Cerberus",
+   "type": "myshipwreck",
+   "position": [
+    30906,
+    8921
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck1",
+   "name": "Trawler",
+   "type": "myshipwreck",
+   "position": [
+    10129,
+    29840
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck2",
+   "name": "Florence D",
+   "type": "myshipwreck",
+   "position": [
+    16253,
+    36794
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck3",
+   "name": "",
+   "type": "myshipwreck",
+   "position": [
+    30369,
+    34835
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck4",
+   "name": "",
+   "type": "myshipwreck",
+   "position": [
+    32793,
+    28536
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "Weipa",
+   "name": "Weipa",
+   "type": "Namecity",
+   "position": [
+    28533,
+    35202
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "Eden",
+   "name": "Eden",
+   "type": "Namecity",
+   "position": [
+    35455,
+    8515
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "port_lincoln",
+   "name": "Port Lincoln",
+   "type": "Namecity",
+   "position": [
+    20885,
+    12877
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "Lumber_yard1",
+   "name": "Lumber Yard",
+   "type": "Namelocal",
+   "position": [
+    33027,
+    14123
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "bathurst",
+   "name": "Bathurst",
+   "type": "Namecity",
+   "position": [
+    33886,
+    13318
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "sydneypolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    36430,
+    13063
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "sydneyhospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    36295,
+    12752
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "darwinhospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    16622,
+    33569
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "tasmaniapolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    33133,
+    4001
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "melbournepolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    31007,
+    10721
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "melbournehospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    31180,
+    10221
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "adelaidepolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    25147,
+    12847
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "adelaidehospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    25369,
+    12695
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "perthhospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    5593,
+    18328
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "perthpolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    5621,
+    18613
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "darwinpolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    15871,
+    33292
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "palm01",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    30411,
+    31452
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm02",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    29064,
+    33338
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm03",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    29091,
+    35588
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm04",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    32961,
+    27159
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm05",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    28005,
+    30362
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm06",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    25396,
+    30055
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm07",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    23611,
+    31756
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm08",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    23683,
+    32681
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm09",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    23736,
+    33277
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm10",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    22804,
+    34889
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm11",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    21580,
+    35190
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "palm12",
+   "name": "",
+   "type": "Vegetationpalm",
+   "position": [
+    19914,
+    35621
+   ],
+   "radiusA": 134.6,
+   "radiusB": 152.28
+  },
+  {
+   "class": "melbournepolice01",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    31047,
+    10728
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "alicepolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    22295,
+    25561
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "brisbanepolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    38143,
+    20188
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "cairnspolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    32103,
+    29920
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "alicehospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    22081,
+    25420
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "tasshospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    33761,
+    3415
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "brishospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    38100,
+    20075
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "aliceprison",
+   "name": "",
+   "type": "myprisonicon",
+   "position": [
+    22232,
+    25548
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "sydneyprison",
+   "name": "",
+   "type": "myprisonicon",
+   "position": [
+    36370,
+    13055
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "brisbaneprison",
+   "name": "",
+   "type": "myprisonicon",
+   "position": [
+    38211,
+    20182
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "hill02",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    34341,
+    9163
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill03",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    34699,
+    9560
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill04",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    34559,
+    9399
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill05",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    35240,
+    10439
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill06",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    36421,
+    14163
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill07",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    34780,
+    16680
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill08",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    15420,
+    17342
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill09",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    10337,
+    19942
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill10",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    13456,
+    21599
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill11",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    20961,
+    33920
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill12",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    9317,
+    13783
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill13",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    30922,
+    28644
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill14",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    32518,
+    24799
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill15",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    34534,
+    22001
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill16",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    37817,
+    17204
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill17",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    37859,
+    16880
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "hill18",
+   "name": "",
+   "type": "mymountainicon",
+   "position": [
+    9319,
+    13781
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "ShipWreck5",
+   "name": "",
+   "type": "myshipwreck",
+   "position": [
+    26822,
+    36505
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck6",
+   "name": "",
+   "type": "myshipwreck",
+   "position": [
+    29425,
+    37155
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck7",
+   "name": "",
+   "type": "myshipwreck",
+   "position": [
+    39389,
+    11343
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck8",
+   "name": "",
+   "type": "myshipwreck",
+   "position": [
+    21521,
+    12419
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck9",
+   "name": "",
+   "type": "myshipwreck",
+   "position": [
+    1351,
+    20704
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "ShipWreck10",
+   "name": "",
+   "type": "myshipwreck",
+   "position": [
+    2483,
+    22856
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "brokenpolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    27585,
+    17042
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "toowpolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    31011,
+    19988
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "quarry",
+   "name": "Quarry",
+   "type": "Namelocal",
+   "position": [
+    31642,
+    16358
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "willcania",
+   "name": "Willcania",
+   "type": "Namecity",
+   "position": [
+    31302,
+    16764
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "army_base1",
+   "name": "Army Base",
+   "type": "Namevillage",
+   "position": [
+    33762,
+    15651
+   ],
+   "radiusA": 50.0,
+   "radiusB": 50.0
+  },
+  {
+   "class": "outpost",
+   "name": "Outpost",
+   "type": "Namelocal",
+   "position": [
+    29008,
+    36648
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "outpost1",
+   "name": "Outpost",
+   "type": "Namelocal",
+   "position": [
+    23442,
+    35148
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "willare",
+   "name": "Willare",
+   "type": "Namelocal",
+   "position": [
+    12808,
+    27778
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "airstrip",
+   "name": "Airstrip",
+   "type": "myairstripblack",
+   "position": [
+    26518,
+    18300
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "airstrip1",
+   "name": "Airstrip",
+   "type": "myairstripblack",
+   "position": [
+    27115,
+    28294
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "powerstation1",
+   "name": "Powerstation",
+   "type": "Namelocal",
+   "position": [
+    34866,
+    11737
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "Lumber_yard2",
+   "name": "Lumber Yard",
+   "type": "Namelocal",
+   "position": [
+    37967,
+    21702
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "abandoned_camp",
+   "name": "Abandoned Camp",
+   "type": "Namelocal",
+   "position": [
+    21237,
+    28643
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "abandoned_camp1",
+   "name": "Abandoned Camp",
+   "type": "Namelocal",
+   "position": [
+    10492,
+    27387
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "winery",
+   "name": "",
+   "type": "vegetationvineyard",
+   "position": [
+    33337,
+    17572
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "hobart",
+   "name": "Hobart",
+   "type": "NameCityCapital",
+   "position": [
+    33716,
+    3419
+   ],
+   "radiusA": 500.0,
+   "radiusB": 500.0
+  },
+  {
+   "class": "Launceston",
+   "name": "Launceston",
+   "type": "Namecity",
+   "position": [
+    33135,
+    4076
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "smithton",
+   "name": "Smithton",
+   "type": "Namecity",
+   "position": [
+    31754,
+    4920
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "perthprison",
+   "name": "",
+   "type": "myprisonicon",
+   "position": [
+    5561,
+    18562
+   ],
+   "radiusA": 30.0,
+   "radiusB": 30.0
+  },
+  {
+   "class": "factory1",
+   "name": "Factory",
+   "type": "myindustrialicon",
+   "position": [
+    24793,
+    16042
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "factory2",
+   "name": "Factory",
+   "type": "myindustrialicon",
+   "position": [
+    30561,
+    8568
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "support_base",
+   "name": "Support Base",
+   "type": "Namelocal",
+   "position": [
+    31692,
+    25036
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "SuperMaxicon",
+   "name": "",
+   "type": "myprisonicon",
+   "position": [
+    30000,
+    17447
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "tassiedocks",
+   "name": "Docks",
+   "type": "Namelocal",
+   "position": [
+    31109,
+    5296
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "SuperMaxtext",
+   "name": "SuperMax",
+   "type": "Namelocal",
+   "position": [
+    30000,
+    17447
+   ],
+   "radiusA": 7.0,
+   "radiusB": 7.0
+  },
+  {
+   "class": "rockhampton",
+   "name": "Rockhampton",
+   "type": "Namecity",
+   "position": [
+    34946,
+    26147
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "Coober",
+   "name": "Coober Pedy",
+   "type": "Namecity",
+   "position": [
+    22300,
+    19289
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "willpolice",
+   "name": "",
+   "type": "myauscopshopicon",
+   "position": [
+    31391,
+    16897
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "willhospital",
+   "name": "",
+   "type": "myhospitalicon",
+   "position": [
+    31475,
+    16901
+   ],
+   "radiusA": 10.0,
+   "radiusB": 10.0
+  },
+  {
+   "class": "spuds_roadhouse",
+   "name": "Spuds Roadhouse",
+   "type": "Namelocal",
+   "position": [
+    5550,
+    19318
+   ],
+   "radiusA": 4.0,
+   "radiusB": 4.0
+  },
+  {
+   "class": "Mil",
+   "name": "Mildura",
+   "type": "Namecity",
+   "position": [
+    27619,
+    12139
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "rockarea1",
+   "name": "RockArea",
+   "type": "rockarea",
+   "position": [
+    26380,
+    13303
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "rockarea2",
+   "name": "RockArea",
+   "type": "rockarea",
+   "position": [
+    26401,
+    12617
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "viewpoint1",
+   "name": "Viewpoint",
+   "type": "viewpoint",
+   "position": [
+    38688,
+    16932
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "airstrip2",
+   "name": "Airstrip",
+   "type": "myairstripblack",
+   "position": [
+    8639,
+    26519
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "airstrip3",
+   "name": "Airstrip",
+   "type": "myairstripblack",
+   "position": [
+    18021,
+    21922
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "airstrip4",
+   "name": "Airstrip",
+   "type": "myairstripblack",
+   "position": [
+    35414,
+    8759
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "airstrip5",
+   "name": "Airstrip",
+   "type": "myairstripblack",
+   "position": [
+    29951,
+    27117
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "airstrip6",
+   "name": "Airstrip",
+   "type": "myairstripblack",
+   "position": [
+    20364,
+    28781
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "oilrig1",
+   "name": "Oil Rig",
+   "type": "myoilrigicon",
+   "position": [
+    35430,
+    6630
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "oilrig2",
+   "name": "Oil Rig",
+   "type": "myoilrigicon",
+   "position": [
+    38376,
+    29387
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "oilrig3",
+   "name": "Oil Rig",
+   "type": "myoilrigicon",
+   "position": [
+    25695,
+    33821
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "oilrig4",
+   "name": "Oil Rig",
+   "type": "myoilrigicon",
+   "position": [
+    10016,
+    32835
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "oilrig5",
+   "name": "Oil Rig",
+   "type": "myoilrigicon",
+   "position": [
+    2924,
+    39050
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "oilrig6",
+   "name": "Oil Rig",
+   "type": "myoilrigicon",
+   "position": [
+    10325,
+    8743
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "oilrig7",
+   "name": "Oil Rig",
+   "type": "myoilrigicon",
+   "position": [
+    27325,
+    5498
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "bustop1",
+   "name": "",
+   "type": "mybustopicon",
+   "position": [
+    36530,
+    13026
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "bustop2",
+   "name": "",
+   "type": "mybustopicon",
+   "position": [
+    36793,
+    12954
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  },
+  {
+   "class": "bustop3",
+   "name": "",
+   "type": "mybustopicon",
+   "position": [
+    30943,
+    10696
+   ],
+   "radiusA": 100.0,
+   "radiusB": 100.0
+  }
+ ]
+}

@@ -1,0 +1,2850 @@
+{
+  "root": {
+    "version": 53,
+    "addons": [
+      "A3_Characters_F",
+      "A3_Weapons_F_Mark_LongRangeRifles_DMR_06",
+      "A3_Weapons_F_Mark_Acc",
+      "A3_Weapons_F",
+      "A3_Weapons_F_Pistols_ACPC2",
+      "A3_Weapons_F_Acc",
+      "A3_Drones_F_Weapons_F_Gamma_Items",
+      "A3_Characters_F_Heads",
+      "A3_Characters_F_Orange_Facewear",
+      "A3_Weapons_F_Items",
+      "A3_Characters_F_Exp_Vests",
+      "A3_Weapons_F_Explosives",
+      "A3_Weapons_F_Orange",
+      "A3_Weapons_F_Mark_LongRangeRifles_DMR_03",
+      "A3_Weapons_F_Pistols_P07",
+      "A3_Weapons_F_Mark",
+      "A3_Characters_F_Mark",
+      "A3_Weapons_F_Exp_Rifles_SPAR_01",
+      "A3_Weapons_F_Exp",
+      "A3_Weapons_F_Tank_Launchers_MRAWS",
+      "A3_Weapons_F_Tank",
+      "A3_Weapons_F_Pistols_Pistol_Heavy_01",
+      "A3_Characters_F_Patrol",
+      "A3_Characters_F_Orange",
+      "A3_Supplies_F_Exp_Ammoboxes",
+      "A3_Structures_F_Civ_Camping",
+      "A3_Structures_F_Heli_Items_Food",
+      "A3_Structures_F_Items_Electronics",
+      "A3_Structures_F_EPA_Items_Medical",
+      "A3_Props_F_Orange_Humanitarian_Supplies",
+      "A3_Structures_F_EPB_Items_Military",
+      "A3_Structures_F_EPA_Items_Food",
+      "A3_Props_F_Exp_A_Military_Equipment",
+      "A3_Props_F_Exp_Military_Camps",
+      "A3_Props_F_Enoch_Military_Camps",
+      "A3_Structures_F_Heli_Items_Electronics",
+      "A3_Structures_F_EPB_Civ_Camping",
+      "A3_Structures_F_Items_Vessels",
+      "A3_Characters_F_Tank",
+      "A3_Supplies_F_Heli_CargoNets",
+      "A3_Structures_F_Mil_Shelters",
+      "A3_Modules_F",
+      "A3_Structures_F_Mil_Fortification",
+      "A3_Props_F_Orange_Humanitarian_Camps",
+      "A3_Structures_F_Items_Food",
+      "A3_Ui_F"
+    ],
+    "randomSeed": 3441557
+  },
+  "meta": [
+    {
+      "path": "/ScenarioData",
+      "values": {
+        "author": "Bidass",
+        "overviewText": "Your primary objective is to locate and kill the enemy commander. You'll have to prevent the insurgency to spread across the country. The sector is full of insurgents and you'll have to make your way through all types of danger : IED, mortars, convoy, enemy patrol, disguised civilian... Keep the civilian on your side because they can become hostiles.",
+        "overViewPicture": "images\\loadscreen.jpg",
+        "onLoadMission": "Your primary objective is to locate and kill the enemy commander. ",
+        "loadScreen": "images\\loadscreen.jpg",
+        "showMap": 0,
+        "respawn": 3,
+        "respawnDelay": 15.000000953674316,
+        "keysLimit": 1
+      }
+    },
+    {
+      "path": "/ScenarioData/Header",
+      "values": {
+        "gameType": "Coop",
+        "maxPlayers": 10
+      }
+    },
+    {
+      "path": "/Mission/Intel",
+      "values": {
+        "briefingName": "Dynamic Civil War",
+        "overviewText": "Investigate the randomly generated compounds to locate and kill the insurgent commander.",
+        "resistanceWest": 0,
+        "timeOfChanges": 1800.000244140625,
+        "startWeather": 0.30000001192092896,
+        "startWind": 0.10000000149011612,
+        "startWaves": 0.10000000149011612,
+        "forecastWeather": 0.30000001192092896,
+        "forecastWind": 0.10000000149011612,
+        "forecastWaves": 0.10000000149011612,
+        "forecastLightnings": 0.10000000149011612,
+        "year": 2035,
+        "month": 6,
+        "day": 24,
+        "hour": 12,
+        "minute": 0,
+        "startFogDecay": 0.014000000432133675,
+        "forecastFogDecay": 0.014000000432133675
+      }
+    }
+  ],
+  "counts": {
+    "Group": 3,
+    "B_Story_Protagonist_F": 1,
+    "B_CTRG_soldier_M_medic_F": 1,
+    "B_Recon_Sharpshooter_F": 1,
+    "B_recon_F": 1,
+    "B_Patrol_Soldier_M_F": 1,
+    "B_recon_TL_F": 1,
+    "B_recon_medic_F": 1,
+    "B_soldier_mine_F": 1,
+    "Box_Syndicate_Ammo_F": 2,
+    "Land_Sleeping_bag_folded_F": 3,
+    "Land_Ground_sheet_khaki_F": 5,
+    "Land_Sleeping_bag_brown_folded_F": 1,
+    "Land_Tableware_01_stackOfNapkins_F": 1,
+    "Land_SatellitePhone_F": 1,
+    "Land_WaterPurificationTablets_F": 1,
+    "Land_PaperBox_01_small_destroyed_brown_F": 1,
+    "Land_Ammobox_rounds_F": 7,
+    "Land_BottlePlastic_V2_F": 4,
+    "Land_WaterBottle_01_full_F": 1,
+    "Land_VitaminBottle_F": 1,
+    "Land_MobilePhone_smart_F": 1,
+    "Land_PortableLongRangeRadio_F": 1,
+    "Land_Tablet_02_F": 1,
+    "Land_SatelliteAntenna_01_F": 1,
+    "Land_GamingSet_01_powerSupply_F": 1,
+    "Land_Laptop_F": 1,
+    "Land_Magazine_rifle_F": 2,
+    "Land_Camping_Light_F": 1,
+    "Land_CampingTable_F": 2,
+    "Land_PaperBox_01_small_open_brown_F": 1,
+    "Land_PaperBox_01_small_closed_brown_F": 2,
+    "Land_Portable_generator_F": 1,
+    "Land_CanisterFuel_F": 2,
+    "B_Soldier_F": 1,
+    "B_soldier_LAT2_F": 1,
+    "Land_CampingChair_V2_F": 4,
+    "CargoNet_01_box_F": 2,
+    "CamoNet_BLUFOR_open_F": 1,
+    "ModuleHideTerrainObjects_F": 9,
+    "Land_PaperBox_01_small_closed_brown_food_F": 1,
+    "Land_Orange_01_F": 1,
+    "Land_Tableware_01_cup_F": 1,
+    "Land_Canteen_F": 1,
+    "Land_BakedBeans_F": 3,
+    "Land_TripodScreen_01_large_F": 1,
+    "Land_TripodScreen_01_dual_v2_F": 1,
+    "Land_HBarrier_3_F": 10,
+    "Land_HBarrier_1_F": 17,
+    "Land_IntravenStand_01_1bag_F": 1,
+    "Land_Tableware_01_napkin_F": 1,
+    "Land_Can_V3_F": 1,
+    "Item_acc_flashlight": 1,
+    "Item_bipod_01_F_blk": 1,
+    "Item_optic_Holosight": 1,
+    "Item_optic_Yorris": 1,
+    "Item_optic_LRPS": 1,
+    "Item_muzzle_snds_M": 1,
+    "Weapon_hgun_ACPC2_F": 1,
+    "ellipse": 1,
+    "HeadlessClient_F": 3
+  },
+  "entities": [
+    {
+      "path": "/Mission/Entities/Item0",
+      "dataType": "Group",
+      "side": "West",
+      "id": 0,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item0/Entities/Item0",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 7,
+      "id": 1,
+      "type": "B_Story_Protagonist_F",
+      "attributes": {
+        "skill": 1,
+        "rank": "CAPTAIN",
+        "name": "player_1",
+        "description": "Team leader",
+        "isPlayer": 1,
+        "isPlayable": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "face",
+              "expression": "_this setface _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": ""
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0.9900000095367432
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item0/Entities/Item1",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 5,
+      "id": 2,
+      "type": "B_CTRG_soldier_M_medic_F",
+      "attributes": {
+        "skill": 1,
+        "rank": "SERGEANT",
+        "description": "Marksman",
+        "isPlayable": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 1
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 1.0099999904632568
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item0/Entities/Item2",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 5,
+      "id": 6,
+      "type": "B_Recon_Sharpshooter_F",
+      "attributes": {
+        "skill": 1,
+        "rank": "CORPORAL",
+        "description": "Grenadier",
+        "isPlayable": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "speaker",
+              "expression": "_this setspeaker _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "Male03ENG"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0.9900000095367432
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item0/Entities/Item3",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 5,
+      "id": 7,
+      "type": "B_recon_F",
+      "attributes": {
+        "skill": 1,
+        "rank": "LIEUTENANT",
+        "description": "Scout",
+        "isPlayable": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "speaker",
+              "expression": "_this setspeaker _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "Male06ENG"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 1.0199999809265137
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item0/Entities/Item4",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 5,
+      "id": 706,
+      "type": "B_Patrol_Soldier_M_F",
+      "attributes": {
+        "skill": 1,
+        "description": "sniper",
+        "isPlayable": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "speaker",
+              "expression": "_this setspeaker _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "Male03ENG"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0.9900000095367432
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item0/Entities/Item5",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 5,
+      "id": 707,
+      "type": "B_recon_TL_F",
+      "attributes": {
+        "skill": 1,
+        "init": "this enableSimulationGlobal false;",
+        "description": "Operator",
+        "isPlayable": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "speaker",
+              "expression": "_this setspeaker _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "Male10ENG"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 1.0299999713897705
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item0/Entities/Item6",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 5,
+      "id": 708,
+      "type": "B_recon_medic_F",
+      "attributes": {
+        "skill": 1,
+        "description": "Medic",
+        "isPlayable": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "speaker",
+              "expression": "_this setspeaker _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "Male04ENG"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 1.0099999904632568
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item0/Entities/Item7",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 4,
+      "id": 718,
+      "type": "B_soldier_mine_F",
+      "attributes": {
+        "skill": 1,
+        "description": "Mine specialist",
+        "isPlayable": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "speaker",
+              "expression": "_this setspeaker _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "Male11ENG"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0.9599999785423279
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item1",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 22,
+      "type": "Box_Syndicate_Ammo_F",
+      "attributes": {
+        "name": "ammoBox"
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 1
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "ammoBox",
+              "expression": "[_this,_value] call bis_fnc_initAmmoBox;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "[[[[],[]],[[],[]],[[],[]],[[],[]]],false]"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item2",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 23,
+      "type": "Land_Sleeping_bag_folded_F",
+      "atlOffset": 0.2350778579711914,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item3",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 24,
+      "type": "Land_Sleeping_bag_folded_F",
+      "atlOffset": 0.2348461151123047,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item4",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 25,
+      "type": "Land_Ground_sheet_khaki_F",
+      "atlOffset": 0.2318124771118164,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item5",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 26,
+      "type": "Land_Ground_sheet_khaki_F",
+      "atlOffset": 0.23554611206054688,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item6",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 27,
+      "type": "Land_Sleeping_bag_folded_F",
+      "atlOffset": 0.2673349380493164,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item7",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 28,
+      "type": "Land_Sleeping_bag_brown_folded_F",
+      "atlOffset": 0.0000019073486328125,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item8",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 29,
+      "type": "Land_Tableware_01_stackOfNapkins_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item9",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 30,
+      "type": "Land_SatellitePhone_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item10",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 32,
+      "type": "Land_WaterPurificationTablets_F",
+      "atlOffset": 0.00000286102294921875,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item11",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 33,
+      "type": "Land_PaperBox_01_small_destroyed_brown_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item12",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 34,
+      "type": "Land_Ammobox_rounds_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item13",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 35,
+      "type": "Land_Ammobox_rounds_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item14",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 36,
+      "type": "Land_Ground_sheet_khaki_F",
+      "atlOffset": 0.026940345764160156,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item15",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 37,
+      "type": "Land_Ground_sheet_khaki_F",
+      "atlOffset": 0.026940345764160156,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item16",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 38,
+      "type": "Land_Ground_sheet_khaki_F",
+      "atlOffset": 0.026940345764160156,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item17",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 39,
+      "type": "Land_BottlePlastic_V2_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item18",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 40,
+      "type": "Land_BottlePlastic_V2_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item19",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 41,
+      "type": "Land_WaterBottle_01_full_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item20",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 42,
+      "type": "Land_VitaminBottle_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item21",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 43,
+      "type": "Land_MobilePhone_smart_F",
+      "atlOffset": 0.005883216857910156,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item22",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 44,
+      "type": "Land_PortableLongRangeRadio_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item23",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 45,
+      "type": "Land_Tablet_02_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item24",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 46,
+      "type": "Land_SatelliteAntenna_01_F",
+      "atlOffset": 0.006535530090332031,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item25",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 47,
+      "type": "Land_GamingSet_01_powerSupply_F",
+      "atlOffset": 0.05102348327636719,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item26",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 48,
+      "type": "Land_Laptop_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item27",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 52,
+      "type": "Land_Magazine_rifle_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item28",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 53,
+      "type": "Land_Magazine_rifle_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item29",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 59,
+      "type": "Box_Syndicate_Ammo_F",
+      "attributes": {
+        "name": "ammoBox_1"
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 1
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "ammoBox",
+              "expression": "[_this,_value] call bis_fnc_initAmmoBox;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "[[[[],[]],[[],[]],[[],[]],[[],[]]],false]"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item30",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 72,
+      "type": "Land_Camping_Light_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item31",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 73,
+      "type": "Land_CampingTable_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item32",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 75,
+      "type": "Land_PaperBox_01_small_open_brown_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item33",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 77,
+      "type": "Land_PaperBox_01_small_closed_brown_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item34",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 78,
+      "type": "Land_PaperBox_01_small_closed_brown_F",
+      "atlOffset": 0.41173553466796875,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item35",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 79,
+      "type": "Land_Ammobox_rounds_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item36",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 82,
+      "type": "Land_Portable_generator_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item37",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 83,
+      "type": "Land_CanisterFuel_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item38",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 84,
+      "type": "Land_CanisterFuel_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item39",
+      "dataType": "Group",
+      "side": "West",
+      "id": 91,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item39/Entities/Item0",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 7,
+      "id": 92,
+      "type": "B_Soldier_F",
+      "attributes": {
+        "init": "call{[this, \"SIT\", \"FULL\"] call BIS_fnc_ambientAnim;}",
+        "name": "DCW_cutscene_soldier_2"
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "speaker",
+              "expression": "_this setspeaker _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "Male03ENG"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0.9700000286102295
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item40",
+      "dataType": "Group",
+      "side": "West",
+      "id": 93,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item40/Entities/Item0",
+      "dataType": "Object",
+      "side": "West",
+      "flags": 6,
+      "id": 101,
+      "type": "B_soldier_LAT2_F",
+      "attributes": {
+        "init": "call{[this, \"WATCH\", \"FULL\"] call BIS_fnc_ambientAnim;}",
+        "name": "DCW_cutscene_soldier_3"
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "speaker",
+              "expression": "_this setspeaker _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": "Male03ENG"
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "STRING"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "pitch",
+              "expression": "_this setpitch _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0.9700000286102295
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item41",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 95,
+      "type": "Land_CampingChair_V2_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item42",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 96,
+      "type": "Land_CampingChair_V2_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item43",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 97,
+      "type": "Land_CampingChair_V2_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item44",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 98,
+      "type": "Land_CampingChair_V2_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item45",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 99,
+      "type": "CargoNet_01_box_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item46",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 100,
+      "type": "CargoNet_01_box_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item47",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 104,
+      "type": "CamoNet_BLUFOR_open_F",
+      "atlOffset": -0.04516887664794922,
+      "attributes": {
+        "disableSimulation": 1
+      },
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 1
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "allowDamage",
+              "expression": "_this allowdamage _value;"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item48",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 105,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.00000286102294921875,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item49",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 106,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.00000286102294921875,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item50",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 107,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.00000286102294921875,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item51",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 108,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.00000286102294921875,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item52",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 109,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.00000286102294921875,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item53",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 110,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.00000286102294921875,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item54",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 112,
+      "type": "Land_PaperBox_01_small_closed_brown_food_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item55",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 113,
+      "type": "Land_Orange_01_F",
+      "atlOffset": 0.4157752990722656,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item56",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 114,
+      "type": "Land_Tableware_01_cup_F",
+      "atlOffset": 0.39938831329345703,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item57",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 115,
+      "type": "Land_Canteen_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item58",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 116,
+      "type": "Land_BakedBeans_F",
+      "atlOffset": 0.020999908447265625,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item59",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 117,
+      "type": "Land_BakedBeans_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item60",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 118,
+      "type": "Land_BottlePlastic_V2_F",
+      "atlOffset": 1.2692947387695312,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item61",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 120,
+      "type": "Land_CampingTable_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item62",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 121,
+      "type": "Land_Ammobox_rounds_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item63",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 122,
+      "type": "Land_Ammobox_rounds_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item64",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 123,
+      "type": "Land_Ammobox_rounds_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item65",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 124,
+      "type": "Land_Ammobox_rounds_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item66",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 130,
+      "type": "Land_TripodScreen_01_large_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item67",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 131,
+      "type": "Land_TripodScreen_01_dual_v2_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item68",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 135,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item69",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 136,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item70",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 137,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item71",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 138,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item72",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 139,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item73",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 140,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item74",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 141,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item75",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 142,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item76",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 143,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item77",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 144,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item78",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 145,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item79",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 146,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item80",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 147,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.00000286102294921875,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item81",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 148,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item82",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 149,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item83",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 150,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item84",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 151,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item85",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 152,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item86",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 153,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item87",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 154,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item88",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 155,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.5355310440063477,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item89",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 156,
+      "type": "Land_HBarrier_3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item90",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 157,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item91",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 158,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item92",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 159,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item93",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 160,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item94",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 161,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item95",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 163,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item96",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 164,
+      "type": "Land_HBarrier_1_F",
+      "atlOffset": -9.5367431640625e-7,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item97",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 226,
+      "type": "Land_IntravenStand_01_1bag_F",
+      "atlOffset": -0.0022687911987304688,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item98",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 298,
+      "type": "Land_BottlePlastic_V2_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item99",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 299,
+      "type": "Land_Tableware_01_napkin_F",
+      "atlOffset": 0.8155975341796875,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item100",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 300,
+      "type": "Land_Can_V3_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item101",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 302,
+      "type": "Land_BakedBeans_F",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item102",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 304,
+      "type": "Item_acc_flashlight",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item103",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 305,
+      "type": "Item_bipod_01_F_blk",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item104",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 306,
+      "type": "Item_optic_Holosight",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item105",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 307,
+      "type": "Item_optic_Yorris",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item106",
+      "dataType": "Object",
+      "side": "Empty",
+      "flags": 4,
+      "id": 308,
+      "type": "Item_optic_LRPS",
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item107",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 309,
+      "type": "Item_muzzle_snds_M",
+      "atlOffset": 0.4444093704223633,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item108",
+      "dataType": "Object",
+      "side": "Empty",
+      "id": 312,
+      "type": "Weapon_hgun_ACPC2_F",
+      "atlOffset": 0.8155965805053711,
+      "attributes": {}
+    },
+    {
+      "path": "/Mission/Entities/Item109",
+      "dataType": "Logic",
+      "areaSize": [
+        5,
+        -1,
+        5
+      ],
+      "flags": 1,
+      "id": 354,
+      "type": "ModuleHideTerrainObjects_F",
+      "atlOffset": 0.00000286102294921875,
+      "custom": {
+        "parent": "",
+        "values": {
+          "nAttributes": 2
+        },
+        "classes": {
+          "Attribute0": {
+            "parent": "",
+            "values": {
+              "property": "#filter",
+              "expression": "_this setVariable [\"#filter\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 15
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "SCALAR"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Attribute1": {
+            "parent": "",
+            "values": {
+              "property": "#hideLocally",
+              "expression": "_this setVariable [\"#hideLocally\",_value]"
+            },
+            "classes": {
+              "Value": {
+                "parent": "",
+                "values": {},
+                "classes": {
+                  "data": {
+                    "parent": "",
+                    "values": {
+                      "value": 0
+                    },
+                    "classes": {
+                      "type": {
+                        "parent": "",
+                        "values": {
+                          "type": [
+                            "BOOL"
+                          ]
+                        },
+                        "classes": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "/Mission/Entities/Item110",
+      "dataType": "Marker",
+      "position": [
+        6859.89111328125,
+        11.61299991607666,
+        2715.263916015625
+      ],
+      "name": "marker_base",
+      "markerType": "ELLIPSE",
+      "type": "ellipse",
+      "colorName": "ColorGreen",
+      "alpha": 0.6863774061203003,
+      "fillName": "Border",
+      "a": 600,
+      "b": 600,
+      "drawBorder": 1,
+      "id": 709,
+      "atlOffset": -1.3943309783935547
+    },
+    {
+      "path": "/Mission/Entities/Item111",
+      "dataType": "Logic",
+      "name": "HC1",
+      "isPlayable": 1,
+      "id": 710,
+      "type": "HeadlessClient_F"
+    },
+    {
+      "path": "/Mission/Entities/Item112",
+      "dataType": "Logic",
+      "name": "HC2",
+      "isPlayable": 1,
+      "id": 714,
+      "type": "HeadlessClient_F"
+    },
+    {
+      "path": "/Mission/Entities/Item113",
+      "dataType": "Logic",
+      "name": "HC3",
+      "isPlayable": 1,
+      "id": 715,
+      "type": "HeadlessClient_F",
+      "atlOffset": 9.5367431640625e-7
+    }
+  ]
+}

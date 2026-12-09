@@ -1,0 +1,70 @@
+GenericEntity : "{DE23870B9AC01426}Prefabs/Weapons/Core/RHS_Bipod_base.et" {
+ ID "557E85EEE1B603F1"
+ components {
+  Persistence "{AAF0382221734F9F}" {
+  }
+  SignalsManagerComponent "{5EB2A00947B3B71C}" {
+  }
+  InventoryItemComponent "{557E85EEE1B60313}" {
+   Enabled 1
+   Attributes SCR_ItemAttributeCollection "{557E85EEE1B60310}" {
+    ItemDisplayName UIInfo "{5EB2A009394063DB}" {
+     Name "#RHS_Attachment_lt706HarrisBipod_Name"
+     Description "#RHS_Attachment_lt706HarrisBipod_Description"
+    }
+    ItemPhysAttributes ItemPhysicalAttributes "{631F581197762747}" {
+     Weight 0.25
+     SizeSetupStrategy Manual
+     ItemDimensions 5 5 5
+     ItemVolume 250
+    }
+    CustomAttributes {
+     WeaponAttachmentAttributes "{557E85EEE1B60316}" {
+      AttachmentType AttachmentRIS1913Bipod "{631F58119BEAA8A6}" {
+      }
+     }
+     PreviewRenderAttributes "{557E85EEE1B60314}" {
+      CameraPreset Left
+      CameraOrbitAngles -45 -45 0
+     }
+    }
+    m_Size SLOT_1x1
+   }
+  }
+  MeshObject "{557E85EE39CED921}" {
+   Object "{5817344BC96EE34C}Assets/Weapons/Attachments/Misc/harris_bipod/att_rhs_lt703harris.xob"
+  }
+  RHS_BipodComponent "{5EB2C965DC95F460}" {
+   m_fBipodFoldedOffset 0.04
+   m_fBipodUnfoldedOffset 0.193
+  }
+  RHS_SGC_RadialMenuComponent "{5EB31322652FB921}" {
+   m_sDisplayName "Bipod"
+  }
+  ActionsManagerComponent "{557E85EEE1B603FA}" {
+   Enabled 1
+   ActionContexts {
+    UserActionContext "{557E85EEE1B603E0}" {
+     Position PointInfo "{557E85EEE1B603EB}" {
+      Offset 0 -0.0219 -0.062
+     }
+    }
+   }
+  }
+  RHS_BipodAnimationComponent "{6332E6D202A82495}" {
+   AnimGraph "{4258DBA4DFB03149}Assets/Weapons/Attachments/Misc/harris_bipod/workspaces/RHS_LT706.agr"
+   AnimInstance "{2834422873DA50D8}Assets/Weapons/Attachments/Misc/harris_bipod/workspaces/RHS_LT706_attachment.asi"
+   AnimVariables {
+    AnimationVariable "{633483DBD2BD1B6C}" {
+     VariableName "Bipod"
+     SignalName "RHS_BipodState"
+    }
+   }
+   AlwaysActive 1
+  }
+  RplComponent "{557E85EEE1B6031A}" {
+   "Parent Node From Parent Entity" 0
+  }
+ }
+ coords 155.425 1.13 116.101
+}

@@ -1,0 +1,32 @@
+{
+  "createdAt": "2026-10-28T15:12:46.840Z",
+  "mode": "simulation-only; no game commands dispatched",
+  "snapshot": {
+    "side": "WEST",
+    "time": 600,
+    "trigger": [
+      "TOWN_CAPTURED:Town2"
+    ],
+    "towns": 4,
+    "contacts": 4,
+    "roles": 8
+  },
+  "layers": [
+    {
+      "tier": "strategic",
+      "provider": "OpenAI API",
+      "model": "gpt-6-luna",
+      "elapsedMs": 1,
+      "summary": "Consolidate Town2 and make Town1 the next objective; leave unreachable Town3 alone. Keep Town2 and the home front protected, rebuild anti-tank strength for the enemy armor, and use a missile strike on",
+      "directives": [],
+      "raw": {
+        "version": 2,
+        "summary": "Consolidate Town2 and make Town1 the next objective; leave unreachable Town3 alone. Keep Town2 and the home front protected, rebuild anti-tank strength for the enemy armor, and use a missile strike on",
+        "directives": []
+      }
+    }
+  ],
+  "error": {
+    "message": "Local tactical output failed BECTI protocol validation: "
+  }
+}

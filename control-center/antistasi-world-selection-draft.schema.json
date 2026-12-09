@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://war-architect.local/schemas/antistasi-world-selection-draft-v1.json",
+  "title": "Antistasi Ultimate World Selection Draft",
+  "description": "Catalog-linked draft only. It does not launch a mission, assert runtime availability, or apply settings to Antistasi.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaId", "schemaVersion", "id", "revision", "status", "createdAt", "updatedAt", "catalogRef", "runtimeAvailability", "selection"],
+  "properties": {
+    "schemaId": { "const": "war-architect.antistasi-world-selection-draft" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "format": "uuid" },
+    "revision": { "type": "integer", "minimum": 0 },
+    "status": { "const": "draft" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "runtimeAvailability": { "const": "unknown" },
+    "catalogRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["catalogId", "schemaVersion", "catalogSha256", "workshopId", "sourceVersion", "sourceCommit", "sourceMapConfigSha256", "sourceMissionParamsSha256", "installedMapsPboSha256", "localPboScanReportSha256"],
+      "properties": {
+        "catalogId": { "const": "antistasi-ultimate-worlds" },
+        "schemaVersion": { "const": 1 },
+        "catalogSha256": { "$ref": "#/$defs/sha256" },
+        "workshopId": { "const": "3020755032" },
+        "sourceVersion": { "const": "12.0.3" },
+        "sourceCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "sourceMapConfigSha256": { "$ref": "#/$defs/sha256" },
+        "sourceMissionParamsSha256": { "$ref": "#/$defs/sha256" },
+        "installedMapsPboSha256": { "$ref": "#/$defs/sha256" },
+        "localPboScanReportSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "selection": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["worldId", "missionClass", "title", "dependencies", "scanAvailability", "missionProvenance"],
+          "properties": {
+            "worldId": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$", "maxLength": 80 },
+            "missionClass": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$", "maxLength": 120 },
+            "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "dependencies": {
+              "type": "object", "additionalProperties": false,
+              "required": ["addonConfigRequiredAddons", "missionAddons", "missionAddonsAuto", "localPboScan"],
+              "properties": {
+                "addonConfigRequiredAddons": { "$ref": "#/$defs/addonIds" },
+                "missionAddons": { "$ref": "#/$defs/addonIds" },
+                "missionAddonsAuto": { "$ref": "#/$defs/addonIds" },
+                "localPboScan": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["scanId", "scannedAtUtc", "coverage", "missingFromLocalPboScan", "scannedPatchIdsPresent"],
+                  "properties": {
+                    "scanId": { "type": "string", "maxLength": 100 },
+                    "scannedAtUtc": { "type": "string", "format": "date-time" },
+                    "coverage": { "type": "string", "maxLength": 500 },
+                    "missingFromLocalPboScan": { "$ref": "#/$defs/addonIds" },
+                    "scannedPatchIdsPresent": { "$ref": "#/$defs/addonIds" }
+                  }
+                }
+              }
+            },
+            "scanAvailability": {
+              "type": "object", "additionalProperties": false,
+              "required": ["status", "evidence", "missionFilePresentInInstalledMapsPbo", "installedPatchInventoryResolution", "patchScanEvidence"],
+              "properties": {
+                "status": { "const": "mission-file-present-in-scanned-maps-pbo" },
+                "evidence": { "const": "scan-evidence-only" },
+                "missionFilePresentInInstalledMapsPbo": { "const": true },
+                "installedPatchInventoryResolution": { "enum": ["some-mission-patch-ids-absent-from-local-pbo-scan", "all-mission-patch-ids-found-in-local-pbo-scan"] },
+                "patchScanEvidence": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["scanId", "scannedAtUtc", "evidence"],
+                  "properties": {
+                    "scanId": { "type": "string", "maxLength": 100 },
+                    "scannedAtUtc": { "type": "string", "format": "date-time" },
+                    "evidence": { "const": "installed-file-scan-only" }
+                  }
+                }
+              }
+            },
+            "missionProvenance": {
+              "type": "object", "additionalProperties": false,
+              "required": ["sourceRegistration", "installedMissionEntry", "installedMissionSha256", "installedMissionBytes"],
+              "properties": {
+                "sourceRegistration": { "type": "string", "minLength": 1, "maxLength": 300 },
+                "installedMissionEntry": { "type": "string", "pattern": "\\.mission\\.sqm$", "maxLength": 500 },
+                "installedMissionSha256": { "$ref": "#/$defs/sha256" },
+                "installedMissionBytes": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+    "addonIds": { "type": "array", "maxItems": 4096, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" } }
+  }
+}

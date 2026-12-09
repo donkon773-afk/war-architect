@@ -1,0 +1,179 @@
+{
+  "createdAt": "2026-10-28T15:30:30.450Z",
+  "mode": "two-level BECTI simulation; no Arma command dispatched",
+  "strategic": {
+    "provider": "OpenAI API",
+    "model": "gpt-6-luna",
+    "elapsedMs": 13799,
+    "summary": "Secure newly captured Rasman, then concentrate on Nur; favor the missile strike against the D-30 and rebuild some anti-tank and air-intercept capability before pressing the defended town.",
+    "directives": [
+      [
+        "PRIORITY_TOWN",
+        "Town1",
+        2,
+        "",
+        0,
+        600
+      ],
+      [
+        "ROLE_MIX",
+        "",
+        0,
+        "InfantryAT",
+        25,
+        600
+      ],
+      [
+        "ROLE_MIX",
+        "",
+        0,
+        "AirIntercept",
+        15,
+        600
+      ],
+      [
+        "MISSILE_STRIKE",
+        "2:12",
+        0,
+        "",
+        0,
+        300
+      ]
+    ],
+    "raw": {
+      "version": 2,
+      "summary": "Secure newly captured Rasman, then concentrate on Nur; favor the missile strike against the D-30 and rebuild some anti-tank and air-intercept capability before pressing the defended town.",
+      "directives": [
+        {
+          "type": "PRIORITY_TOWN",
+          "target": "Town1",
+          "weight": 2,
+          "role": "",
+          "share": 0,
+          "ttl": 600
+        },
+        {
+          "type": "ROLE_MIX",
+          "target": "",
+          "weight": 0,
+          "role": "InfantryAT",
+          "share": 25,
+          "ttl": 600
+        },
+        {
+          "type": "ROLE_MIX",
+          "target": "",
+          "weight": 0,
+          "role": "AirIntercept",
+          "share": 15,
+          "ttl": 600
+        },
+        {
+          "type": "MISSILE_STRIKE",
+          "target": "2:12",
+          "weight": 0,
+          "role": "",
+          "share": 0,
+          "ttl": 300
+        }
+      ]
+    }
+  },
+  "tacticalBenchmarks": [
+    {
+      "provider": "Antigravity CLI",
+      "model": "gemini-3.8-flash-low",
+      "effort": "low",
+      "elapsedMs": 17867,
+      "valid": true,
+      "summary": "Engage the stationary T-72 threat near the front with artillery and CAS air support while avoiding Nur temporarily due to heavy infantry losses.",
+      "directives": [
+        [
+          "AVOID_TOWN",
+          "Town1",
+          0,
+          "",
+          0,
+          240
+        ],
+        [
+          "FIRE_SUPPORT",
+          "2:11",
+          0,
+          "",
+          0,
+          180
+        ],
+        [
+          "AIR_SUPPORT",
+          "2:11",
+          0,
+          "",
+          0,
+          240
+        ]
+      ],
+      "raw": {
+        "version": 2,
+        "summary": "Engage the stationary T-72 threat near the front with artillery and CAS air support while avoiding Nur temporarily due to heavy infantry losses.",
+        "directives": [
+          {
+            "type": "AVOID_TOWN",
+            "target": "Town1",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 240
+          },
+          {
+            "type": "FIRE_SUPPORT",
+            "target": "2:11",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 180
+          },
+          {
+            "type": "AIR_SUPPORT",
+            "target": "2:11",
+            "weight": 0,
+            "role": "",
+            "share": 0,
+            "ttl": 240
+          }
+        ]
+      }
+    },
+    {
+      "provider": "Antigravity CLI",
+      "model": "gemini-3.8-flash-medium",
+      "effort": "low",
+      "elapsedMs": 3287,
+      "valid": false,
+      "error": "Antigravity gemini-3.8-flash-medium: error: invalid model selection (--model \"gemini-3.8-flash-medium\" --effort \"low\"): --model gemini-3.8-flash-medium conflicts with --effort=low"
+    },
+    {
+      "provider": "Antigravity CLI",
+      "model": "gemini-3.8-flash-high",
+      "effort": "low",
+      "elapsedMs": 2898,
+      "valid": false,
+      "error": "Antigravity gemini-3.8-flash-high: error: invalid model selection (--model \"gemini-3.8-flash-high\" --effort \"low\"): --model gemini-3.8-flash-high conflicts with --effort=low"
+    }
+  ],
+  "localModel": {
+    "loaded": false,
+    "called": false
+  },
+  "candidates": [
+    "gemini-3.8-flash-low",
+    "gemini-3.8-flash-medium",
+    "gemini-3.8-flash-high"
+  ],
+  "selectedFastest": "gemini-3.8-flash-low",
+  "success": true,
+  "notes": [
+    "Candidate speed is measured end to end, including Antigravity CLI startup.",
+    "The fastest valid Flash profile is selected for the BECTI tactical tier."
+  ]
+}

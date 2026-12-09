@@ -1,0 +1,181 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WarArchitectMapCompatManifest",
+  "description": "Versioned manifest for War Architect Antistasi map compatibility registry v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "source",
+    "summary",
+    "worlds"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "mod",
+        "version",
+        "gitTag",
+        "gitCommit"
+      ],
+      "properties": {
+        "mod": {
+          "type": "string",
+          "const": "Antistasi Ultimate"
+        },
+        "version": {
+          "type": "string",
+          "const": "12.0.3"
+        },
+        "gitTag": {
+          "type": "string",
+          "const": "v12.0.3"
+        },
+        "gitCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "totalWorlds",
+        "nativeA3uCount",
+        "extensionCount",
+        "blockedCount",
+        "farabadStatus"
+      ],
+      "properties": {
+        "totalWorlds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nativeA3uCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extensionCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blockedCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "farabadStatus": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "worlds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "worldId",
+          "terrainId",
+          "missionClass",
+          "supportMode",
+          "requiredMods",
+          "sourceEvidence",
+          "mapInfoStatus",
+          "navGridStatus",
+          "reasons"
+        ],
+        "properties": {
+          "worldId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "terrainId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "missionClass": {
+            "type": ["string", "null"]
+          },
+          "supportMode": {
+            "type": "string",
+            "enum": [
+              "native-a3u",
+              "war-architect-extension",
+              "blocked"
+            ]
+          },
+          "requiredMods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "workshopId",
+                "modName",
+                "requiredPbos"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "workshopId": {
+                  "type": ["string", "null"]
+                },
+                "modName": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "requiredPbos": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "sourceEvidence": {
+            "type": "object",
+            "required": [
+              "sourcePaths",
+              "sourceCommit"
+            ],
+            "properties": {
+              "sourcePaths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sourceCommit": {
+                "type": ["string", "null"]
+              }
+            },
+            "additionalProperties": false
+          },
+          "mapInfoStatus": {
+            "type": "string"
+          },
+          "navGridStatus": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

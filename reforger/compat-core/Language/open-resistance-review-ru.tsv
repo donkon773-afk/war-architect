@@ -1,0 +1,79 @@
+# Final source-context review. These messages are translated only at display seams.
+%1 | target %2 | %3 | %4	%1 | цель %2 | %3 | %4
+MARS: %1	СИМУЛЯТОР: %1
+ETA %1:%2	ПРИБЫТИЕ ЧЕРЕЗ %1:%2
+ETA %1:0%2	ПРИБЫТИЕ ЧЕРЕЗ %1:0%2
+ETA ~%1 MIN	ПРИБЫТИЕ ПРИМЕРНО ЧЕРЕЗ %1 МИН
+ETA UNDER 1 MIN	ДО ПРИБЫТИЯ МЕНЕЕ 1 МИН
+Executor requested	Запрошено развёртывание сил
+no operation executor	Исполнитель операции недоступен
+Operation timed out	Время операции истекло
+Spawn acknowledgement timed out	Истекло время ожидания подтверждения развёртывания
+Target is no longer Rebel-owned territory	Цель больше не находится на территории Сопротивления
+Target location no longer registered	Район цели больше не зарегистрирован
+Search duration elapsed or search entity unavailable	Время поиска истекло или поисковая группа недоступна
+Stop limit reached or no further reachable town road point	Достигнут предел остановок или нет следующего доступного участка дороги в населённом пункте
+reported contact	сообщённый контакт
+town patrol	патрулирование населённого пункта
+final defence	последний рубеж обороны
+retaliation	ответный удар
+friendly base	союзная база
+%1 has players, a garrison or an operation nearby	Рядом с %1 находятся игроки, гарнизон или действующая операция
+asset faction binding failed: %1	Не удалось назначить технике фракцию: %1
+asset resource failed: %1	Не удалось загрузить ресурс техники: %1
+asset has no usable crew compartments or exceeds its reserved crew allowance	У техники нет доступных мест экипажа либо численность экипажа превышает выделенный лимит
+capacity-limited defence established; no late additions during clearance	Оборона развёрнута в пределах лимита; во время зачистки подкрепления не добавляются
+defence perimeter exceeds fixed strategic capture radius	Периметр обороны выходит за установленный радиус захвата
+deployment window elapsed	Время развёртывания истекло
+group resource/faction setup failed	Не удалось загрузить группу или назначить ей фракцию
+no clear asset pad (terrain, spacing, player clearance, navigation or obstruction)	Нет свободной площадки для техники: мешают рельеф, интервалы, игроки, навигация или препятствия
+no clear walkable team/crew spawn point	Нет свободной проходимой точки для размещения группы или экипажа
+ownership changed	Сменился владелец
+perimeter terrain rejected: half-width=%1 relief=%2 limit=%3; relocate to an audited flat site	Площадка не подходит: полуширина %1, перепад высот %2, предел %3. Выберите проверенную ровную площадку
+role has no character for a roster unit (faction presets)	В наборе фракции нет персонажа для этой роли подразделения
+slot=%1 %2	позиция=%1 %2
+slot=%1 has no vehicle of its requested type in the roster faction preset/content packs	Для позиции %1 нет техники нужного типа в наборе фракции или подключённых пакетах
+unregistered location	незарегистрированный район
+invalid or unsupported header	Повреждённый или неподдерживаемый заголовок сохранения
+saved quarantine or empty roster	Сохранённый состав изолирован после ошибки либо пуст
+role/faction %1/%2	роль/фракция %1/%2
+disabled	отключено
+ok	готово
+unavailable	недоступно
+none	нет
+attachment	обвес
+clothing	одежда
+contents	содержимое
+magazine	магазин
+no cloth component	нет компонента одежды
+loadouts	комплекты снаряжения
+nothing (the default preset has neither it nor a rifleman)	ничего: в стандартном наборе нет ни этой роли, ни стрелка
+prefab	шаблон объекта
+unregistered	не зарегистрировано
+ADD %1	ДОБАВИТЬ %1
+<empty>	(пусто)
+<missing component>	(компонент отсутствует)
+<none>	(нет)
+native rejection=%1	отказ движка=%1
+readiness=%1	готовность=%1
+canEnter=%1 entering=%2 exiting=%3 inside=%4 initialDeployment=%5	посадка разрешена=%1 садится=%2 выходит=%3 внутри=%4 начальное развёртывание=%5
+checked=%1/%2 pads=%3 spacing=%4 water=%5 slope=%6 obstacles=%7 innerRadius=%8 outerRadius=%9	проверено=%1/%2 площадок=%3 интервалы=%4 вода=%5 уклон=%6 препятствия=%7 внутренний радиус=%8 внешний радиус=%9
+%1 adjusted=%2/%3	%1; скорректировано=%2/%3
+WEAPONS  %1	ОРУЖИЕ  %1
+ACCESSORIES  %1	ОБВЕС  %1
+AMMUNITION  %1	БОЕПРИПАСЫ  %1
+GEAR  %1	СНАРЯЖЕНИЕ  %1
+EQUIPMENT  %1	ОБОРУДОВАНИЕ  %1
+LIGHT VEHICLES  %1	ЛЁГКАЯ ТЕХНИКА  %1
+TRUCKS  %1	ГРУЗОВИКИ  %1
+ARMOURED  %1	БРОНЕТЕХНИКА  %1
+HELICOPTERS  %1	ВЕРТОЛЁТЫ  %1
+seated	на месте
+empty	пусто
+missing	отсутствует
+Rifle Squad	Стрелковое отделение
+Fire Team	Огневая группа
+RIFLE SQUAD	СТРЕЛКОВОЕ ОТДЕЛЕНИЕ
+FIRE TEAM	ОГНЕВАЯ ГРУППА
+Campaign update	Новости кампании
+CAMPAIGN UPDATE	НОВОСТИ КАМПАНИИ

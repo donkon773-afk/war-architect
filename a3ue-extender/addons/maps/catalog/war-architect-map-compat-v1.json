@@ -1,0 +1,2061 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "mod": "Antistasi Ultimate",
+    "version": "12.0.3",
+    "gitTag": "v12.0.3",
+    "gitCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+  },
+  "summary": {
+    "totalWorlds": 68,
+    "nativeA3uCount": 67,
+    "extensionCount": 0,
+    "blockedCount": 1,
+    "farabadStatus": "blocked"
+  },
+  "worlds": [
+    {
+      "worldId": "abramia",
+      "terrainId": "abramia",
+      "missionClass": "Antistasi_abramia",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_abramia.abramia/mission.sqm",
+          "A3A/addons/maps/Antistasi_abramia.abramia/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_abramia.abramia/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Altis",
+      "terrainId": "Altis",
+      "missionClass": "Antistasi_Altis",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Altis.Altis/mission.sqm",
+          "A3A/addons/maps/Antistasi_Altis.Altis/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Altis.Altis/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "blud_vidda",
+      "terrainId": "blud_vidda",
+      "missionClass": "Antistasi_blud_vidda",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_blud_vidda.blud_vidda/mission.sqm",
+          "A3A/addons/maps/Antistasi_blud_vidda.blud_vidda/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_blud_vidda.blud_vidda/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "bornholm",
+      "terrainId": "bornholm",
+      "missionClass": "Antistasi_bornholm",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_bornholm.bornholm/mission.sqm",
+          "A3A/addons/maps/Antistasi_bornholm.bornholm/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_bornholm.bornholm/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "brf_sumava",
+      "terrainId": "brf_sumava",
+      "missionClass": "Antistasi_brf_sumava",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_brf_sumava.brf_sumava/mission.sqm",
+          "A3A/addons/maps/Antistasi_brf_sumava.brf_sumava/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_brf_sumava.brf_sumava/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "cam_lao_nam",
+      "terrainId": "cam_lao_nam",
+      "missionClass": "Antistasi_cam_lao_nam",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_cam_lao_nam.cam_lao_nam/mission.sqm",
+          "A3A/addons/maps/Antistasi_cam_lao_nam.cam_lao_nam/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_cam_lao_nam.cam_lao_nam/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "chernarus",
+      "terrainId": "chernarus",
+      "missionClass": "Antistasi_chernarus",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_chernarus.chernarus/mission.sqm",
+          "A3A/addons/maps/Antistasi_chernarus.chernarus/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_chernarus.chernarus/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "chernarus_summer",
+      "terrainId": "chernarus_summer",
+      "missionClass": "Antistasi_chernarus_summer",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_chernarus_summer.chernarus_summer/mission.sqm",
+          "A3A/addons/maps/Antistasi_chernarus_summer.chernarus_summer/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_chernarus_summer.chernarus_summer/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Chernarus_Winter",
+      "terrainId": "chernarus_winter",
+      "missionClass": "Antistasi_Chernarus_Winter",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_chernarus_winter.chernarus_winter/mission.sqm",
+          "A3A/addons/maps/Antistasi_chernarus_winter.chernarus_winter/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_chernarus_winter.chernarus_winter/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "chernarusredux",
+      "terrainId": "chernarusredux",
+      "missionClass": "Antistasi_chernarusredux",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_chernarusredux.chernarusredux/mission.sqm",
+          "A3A/addons/maps/Antistasi_chernarusredux.chernarusredux/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_chernarusredux.chernarusredux/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "cup_chernarus_A3",
+      "terrainId": "cup_chernarus_A3",
+      "missionClass": "Antistasi_cup_chernarus_A3",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_cup_chernarus_A3.cup_chernarus_A3/mission.sqm",
+          "A3A/addons/maps/Antistasi_cup_chernarus_A3.cup_chernarus_A3/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_cup_chernarus_A3.cup_chernarus_A3/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "drakovac",
+      "terrainId": "drakovac",
+      "missionClass": "Antistasi_drakovac",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_drakovac.drakovac/mission.sqm",
+          "A3A/addons/maps/Antistasi_drakovac.drakovac/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_drakovac.drakovac/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "egl_laghisola",
+      "terrainId": "egl_laghisola",
+      "missionClass": "Antistasi_egl_laghisola",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_egl_laghisola.egl_laghisola/mission.sqm",
+          "A3A/addons/maps/Antistasi_egl_laghisola.egl_laghisola/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_egl_laghisola.egl_laghisola/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Enoch",
+      "terrainId": "Enoch",
+      "missionClass": "Antistasi_Enoch",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Enoch.Enoch/mission.sqm",
+          "A3A/addons/maps/Antistasi_Enoch.Enoch/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Enoch.Enoch/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Esseker",
+      "terrainId": "Esseker",
+      "missionClass": "Antistasi_Esseker",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Esseker.Esseker/mission.sqm",
+          "A3A/addons/maps/Antistasi_Esseker.Esseker/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Esseker.Esseker/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "fapovo",
+      "terrainId": "fapovo",
+      "missionClass": "Antistasi_fapovo",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_fapovo.fapovo/mission.sqm",
+          "A3A/addons/maps/Antistasi_fapovo.fapovo/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_fapovo.fapovo/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Farabad",
+      "terrainId": "Farabad",
+      "missionClass": null,
+      "supportMode": "blocked",
+      "requiredMods": [
+        {
+          "workshopId": "3667101730",
+          "modName": "MDE Walzton Objects",
+          "requiredPbos": [
+            "go_map_farabad.pbo",
+            "go_map_farabad_data.pbo"
+          ],
+          "id": "3667101730",
+          "name": "MDE Walzton Objects"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "H:/SteamLibrary/steamapps/common/Arma 3/!Workshop/@Walzton, USA Objects/addons/go_map_farabad.pbo",
+          "H:/SteamLibrary/steamapps/common/Arma 3/!Workshop/@Walzton, USA Objects/addons/go_map_farabad_data.pbo"
+        ],
+        "sourceCommit": null
+      },
+      "mapInfoStatus": "missing",
+      "navGridStatus": "missing",
+      "reasons": [
+        "No native Antistasi mission template exists in Antistasi Ultimate v12.0.3 (missing missionClass, mission.sqm, and mapInfo.hpp).",
+        "Missing War Architect extension static mapInfo (population, cities, antennas, banks, garrison, climate).",
+        "Missing NavGrid road navigation graph (navGrid.sqf).",
+        "Terrain PBO confirmed in local workshop scan (workshopId: 3667101730, modName: \"MDE Walzton Objects\", requiredPbos: [\"go_map_farabad.pbo\", \"go_map_farabad_data.pbo\"], terrainId: \"Farabad\"); map is blocked until a complete map plan is authored and verified."
+      ]
+    },
+    {
+      "worldId": "gm_weferlingen_summer",
+      "terrainId": "gm_weferlingen_summer",
+      "missionClass": "Antistasi_gm_weferlingen_summer",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_gm_weferlingen_summer.gm_weferlingen_summer/mission.sqm",
+          "A3A/addons/maps/Antistasi_gm_weferlingen_summer.gm_weferlingen_summer/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_gm_weferlingen_summer.gm_weferlingen_summer/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "gm_weferlingen_winter",
+      "terrainId": "gm_weferlingen_winter",
+      "missionClass": "Antistasi_gm_weferlingen_winter",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_gm_weferlingen_winter.gm_weferlingen_winter/mission.sqm",
+          "A3A/addons/maps/Antistasi_gm_weferlingen_winter.gm_weferlingen_winter/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_gm_weferlingen_winter.gm_weferlingen_winter/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "green_sea",
+      "terrainId": "green_sea",
+      "missionClass": "Antistasi_green_sea",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_green_sea.green_sea/mission.sqm",
+          "A3A/addons/maps/Antistasi_green_sea.green_sea/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_green_sea.green_sea/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "green_sea_2023",
+      "terrainId": "green_sea_2023",
+      "missionClass": "Antistasi_green_sea_2023",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_green_sea_2023.green_sea_2023/mission.sqm",
+          "A3A/addons/maps/Antistasi_green_sea_2023.green_sea_2023/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_green_sea_2023.green_sea_2023/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Gulfcoast",
+      "terrainId": "Gulfcoast",
+      "missionClass": "Antistasi_Gulfcoast",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Gulfcoast.Gulfcoast/mission.sqm",
+          "A3A/addons/maps/Antistasi_Gulfcoast.Gulfcoast/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Gulfcoast.Gulfcoast/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "iron_excelsior_Tobruk",
+      "terrainId": "iron_excelsior_Tobruk",
+      "missionClass": "Antistasi_iron_excelsior_Tobruk",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_iron_excelsior_Tobruk.iron_excelsior_Tobruk/mission.sqm",
+          "A3A/addons/maps/Antistasi_iron_excelsior_Tobruk.iron_excelsior_Tobruk/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_iron_excelsior_Tobruk.iron_excelsior_Tobruk/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "isladuala3",
+      "terrainId": "isladuala3",
+      "missionClass": "Antistasi_isladuala3",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_isladuala3.isladuala3/mission.sqm",
+          "A3A/addons/maps/Antistasi_isladuala3.isladuala3/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_isladuala3.isladuala3/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Kapaulio",
+      "terrainId": "Kapaulio",
+      "missionClass": "Antistasi_Kapaulio",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Kapaulio.Kapaulio/mission.sqm",
+          "A3A/addons/maps/Antistasi_Kapaulio.Kapaulio/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Kapaulio.Kapaulio/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Kunduz",
+      "terrainId": "Kunduz",
+      "missionClass": "Antistasi_Kunduz",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Kunduz.Kunduz/mission.sqm",
+          "A3A/addons/maps/Antistasi_Kunduz.Kunduz/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Kunduz.Kunduz/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "kunduz_valley",
+      "terrainId": "kunduz_valley",
+      "missionClass": "Antistasi_kunduz_valley",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_kunduz_valley.kunduz_valley/mission.sqm",
+          "A3A/addons/maps/Antistasi_kunduz_valley.kunduz_valley/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_kunduz_valley.kunduz_valley/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "lingor3",
+      "terrainId": "lingor3",
+      "missionClass": "Antistasi_lingor3",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_lingor3.lingor3/mission.sqm",
+          "A3A/addons/maps/Antistasi_lingor3.lingor3/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_lingor3.lingor3/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "lythium",
+      "terrainId": "Lythium",
+      "missionClass": "Antistasi_lythium",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Lythium.Lythium/mission.sqm",
+          "A3A/addons/maps/Antistasi_Lythium.Lythium/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Lythium.Lythium/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Malden",
+      "terrainId": "Malden",
+      "missionClass": "Antistasi_Malden",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Malden.Malden/mission.sqm",
+          "A3A/addons/maps/Antistasi_Malden.Malden/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Malden.Malden/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "mehland",
+      "terrainId": "mehland",
+      "missionClass": "Antistasi_mehland",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_mehland.mehland/mission.sqm",
+          "A3A/addons/maps/Antistasi_mehland.mehland/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_mehland.mehland/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "namalsk",
+      "terrainId": "namalsk",
+      "missionClass": "Antistasi_namalsk",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_namalsk.namalsk/mission.sqm",
+          "A3A/addons/maps/Antistasi_namalsk.namalsk/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_namalsk.namalsk/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Napf",
+      "terrainId": "Napf",
+      "missionClass": "Antistasi_Napf",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Napf.Napf/mission.sqm",
+          "A3A/addons/maps/Antistasi_Napf.Napf/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Napf.Napf/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "NapfWinter",
+      "terrainId": "NapfWinter",
+      "missionClass": "Antistasi_NapfWinter",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_NapfWinter.NapfWinter/mission.sqm",
+          "A3A/addons/maps/Antistasi_NapfWinter.NapfWinter/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_NapfWinter.NapfWinter/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "OPTRE_Madrigal",
+      "terrainId": "OPTRE_Madrigal",
+      "missionClass": "Antistasi_OPTRE_Madrigal",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_OPTRE_Madrigal.OPTRE_Madrigal/mission.sqm",
+          "A3A/addons/maps/Antistasi_OPTRE_Madrigal.OPTRE_Madrigal/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_OPTRE_Madrigal.OPTRE_Madrigal/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Panthera3",
+      "terrainId": "Panthera3",
+      "missionClass": "Antistasi_Panthera3",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Panthera3.Panthera3/mission.sqm",
+          "A3A/addons/maps/Antistasi_Panthera3.Panthera3/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Panthera3.Panthera3/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "pja310",
+      "terrainId": "pja310",
+      "missionClass": "Antistasi_pja310",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_pja310.pja310/mission.sqm",
+          "A3A/addons/maps/Antistasi_pja310.pja310/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_pja310.pja310/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "psyfx_pht",
+      "terrainId": "psyfx_pht",
+      "missionClass": "Antistasi_psyfx_pht",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_psyfx_pht.psyfx_pht/mission.sqm",
+          "A3A/addons/maps/Antistasi_psyfx_pht.psyfx_pht/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_psyfx_pht.psyfx_pht/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "pulau",
+      "terrainId": "pulau",
+      "missionClass": "Antistasi_pulau",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_pulau.pulau/mission.sqm",
+          "A3A/addons/maps/Antistasi_pulau.pulau/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_pulau.pulau/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "regero",
+      "terrainId": "regero",
+      "missionClass": "Antistasi_regero",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_regero.regero/mission.sqm",
+          "A3A/addons/maps/Antistasi_regero.regero/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_regero.regero/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "rhspkl",
+      "terrainId": "rhspkl",
+      "missionClass": "Antistasi_rhspkl",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_rhspkl.rhspkl/mission.sqm",
+          "A3A/addons/maps/Antistasi_rhspkl.rhspkl/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_rhspkl.rhspkl/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "ruha",
+      "terrainId": "ruha",
+      "missionClass": "Antistasi_ruha",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_ruha.ruha/mission.sqm",
+          "A3A/addons/maps/Antistasi_ruha.ruha/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_ruha.ruha/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "sara",
+      "terrainId": "sara",
+      "missionClass": "Antistasi_sara",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_sara.sara/mission.sqm",
+          "A3A/addons/maps/Antistasi_sara.sara/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_sara.sara/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "SefrouRamal",
+      "terrainId": "SefrouRamal",
+      "missionClass": "Antistasi_SefrouRamal",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_SefrouRamal.SefrouRamal/mission.sqm",
+          "A3A/addons/maps/Antistasi_SefrouRamal.SefrouRamal/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_SefrouRamal.SefrouRamal/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Sehreno",
+      "terrainId": "Sehreno",
+      "missionClass": "Antistasi_Sehreno",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Sehreno.Sehreno/mission.sqm",
+          "A3A/addons/maps/Antistasi_Sehreno.Sehreno/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Sehreno.Sehreno/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "SPE_Mortain",
+      "terrainId": "SPE_Mortain",
+      "missionClass": "Antistasi_SPE_Mortain",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_SPE_Mortain.SPE_Mortain/mission.sqm",
+          "A3A/addons/maps/Antistasi_SPE_Mortain.SPE_Mortain/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_SPE_Mortain.SPE_Mortain/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "SPE_Normandy",
+      "terrainId": "SPE_Normandy",
+      "missionClass": "Antistasi_SPE_Normandy",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_SPE_Normandy.SPE_Normandy/mission.sqm",
+          "A3A/addons/maps/Antistasi_SPE_Normandy.SPE_Normandy/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_SPE_Normandy.SPE_Normandy/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "spex_utah_beach",
+      "terrainId": "spex_utah_beach",
+      "missionClass": "Antistasi_spex_utah_beach",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_spex_utah_beach.spex_utah_beach/mission.sqm",
+          "A3A/addons/maps/Antistasi_spex_utah_beach.spex_utah_beach/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_spex_utah_beach.spex_utah_beach/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Staszow",
+      "terrainId": "Staszow",
+      "missionClass": "Antistasi_Staszow",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Staszow.Staszow/mission.sqm",
+          "A3A/addons/maps/Antistasi_Staszow.Staszow/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Staszow.Staszow/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "StaszowWinter",
+      "terrainId": "StaszowWinter",
+      "missionClass": "Antistasi_StaszowWinter",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_StaszowWinter.StaszowWinter/mission.sqm",
+          "A3A/addons/maps/Antistasi_StaszowWinter.StaszowWinter/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_StaszowWinter.StaszowWinter/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "stozec",
+      "terrainId": "stozec",
+      "missionClass": "Antistasi_stozec",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_stozec.stozec/mission.sqm",
+          "A3A/addons/maps/Antistasi_stozec.stozec/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_stozec.stozec/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "stubbhult",
+      "terrainId": "stubbhult",
+      "missionClass": "Antistasi_stubbhult",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_stubbhult.stubbhult/mission.sqm",
+          "A3A/addons/maps/Antistasi_stubbhult.stubbhult/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_stubbhult.stubbhult/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "takistan",
+      "terrainId": "takistan",
+      "missionClass": "Antistasi_takistan",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_takistan.takistan/mission.sqm",
+          "A3A/addons/maps/Antistasi_takistan.takistan/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_takistan.takistan/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Tanoa",
+      "terrainId": "Tanoa",
+      "missionClass": "Antistasi_Tanoa",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Tanoa.Tanoa/mission.sqm",
+          "A3A/addons/maps/Antistasi_Tanoa.Tanoa/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Tanoa.Tanoa/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "tem_anizay",
+      "terrainId": "tem_anizay",
+      "missionClass": "Antistasi_tem_anizay",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_tem_anizay.tem_anizay/mission.sqm",
+          "A3A/addons/maps/Antistasi_tem_anizay.tem_anizay/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_tem_anizay.tem_anizay/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "tem_chernarus",
+      "terrainId": "tem_chernarus",
+      "missionClass": "Antistasi_tem_chernarus",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_tem_chernarus.tem_chernarus/mission.sqm",
+          "A3A/addons/maps/Antistasi_tem_chernarus.tem_chernarus/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_tem_chernarus.tem_chernarus/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "tem_chernarusw",
+      "terrainId": "tem_chernarusw",
+      "missionClass": "Antistasi_tem_chernarusw",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_tem_chernarusw.tem_chernarusw/mission.sqm",
+          "A3A/addons/maps/Antistasi_tem_chernarusw.tem_chernarusw/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_tem_chernarusw.tem_chernarusw/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "tem_kujari",
+      "terrainId": "tem_kujari",
+      "missionClass": "Antistasi_tem_kujari",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_tem_kujari.tem_kujari/mission.sqm",
+          "A3A/addons/maps/Antistasi_tem_kujari.tem_kujari/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_tem_kujari.tem_kujari/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Tembelan",
+      "terrainId": "Tembelan",
+      "missionClass": "Antistasi_Tembelan",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Tembelan.Tembelan/mission.sqm",
+          "A3A/addons/maps/Antistasi_Tembelan.Tembelan/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Tembelan.Tembelan/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "UMB_Armavir",
+      "terrainId": "UMB_Armavir",
+      "missionClass": "Antistasi_UMB_Armavir",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_UMB_Armavir.UMB_Armavir/mission.sqm",
+          "A3A/addons/maps/Antistasi_UMB_Armavir.UMB_Armavir/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_UMB_Armavir.UMB_Armavir/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "UMB_Colombia",
+      "terrainId": "UMB_Colombia",
+      "missionClass": "Antistasi_UMB_Colombia",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_UMB_Colombia.UMB_Colombia/mission.sqm",
+          "A3A/addons/maps/Antistasi_UMB_Colombia.UMB_Colombia/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_UMB_Colombia.UMB_Colombia/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "vn_khe_sanh",
+      "terrainId": "vn_khe_sanh",
+      "missionClass": "Antistasi_vn_khe_sanh",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_vn_khe_sanh.vn_khe_sanh/mission.sqm",
+          "A3A/addons/maps/Antistasi_vn_khe_sanh.vn_khe_sanh/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_vn_khe_sanh.vn_khe_sanh/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "vt7",
+      "terrainId": "vt7",
+      "missionClass": "Antistasi_vt7",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_vt7.vt7/mission.sqm",
+          "A3A/addons/maps/Antistasi_vt7.vt7/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_vt7.vt7/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "VTF_Korsac",
+      "terrainId": "VTF_Korsac",
+      "missionClass": "Antistasi_VTF_Korsac",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_VTF_Korsac.VTF_Korsac/mission.sqm",
+          "A3A/addons/maps/Antistasi_VTF_Korsac.VTF_Korsac/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_VTF_Korsac.VTF_Korsac/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "VTF_Korsac_Winter",
+      "terrainId": "VTF_Korsac_Winter",
+      "missionClass": "Antistasi_VTF_Korsac_Winter",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_VTF_Korsac_Winter.VTF_Korsac_Winter/mission.sqm",
+          "A3A/addons/maps/Antistasi_VTF_Korsac_Winter.VTF_Korsac_Winter/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_VTF_Korsac_Winter.VTF_Korsac_Winter/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "Winthera3",
+      "terrainId": "Winthera3",
+      "missionClass": "Antistasi_Winthera3",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_Winthera3.Winthera3/mission.sqm",
+          "A3A/addons/maps/Antistasi_Winthera3.Winthera3/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_Winthera3.Winthera3/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "WW2_Omaha_Beach",
+      "terrainId": "WW2_Omaha_Beach",
+      "missionClass": "Antistasi_WW2_Omaha_Beach",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_WW2_Omaha_Beach.WW2_Omaha_Beach/mission.sqm",
+          "A3A/addons/maps/Antistasi_WW2_Omaha_Beach.WW2_Omaha_Beach/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_WW2_Omaha_Beach.WW2_Omaha_Beach/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    },
+    {
+      "worldId": "yulakia",
+      "terrainId": "yulakia",
+      "missionClass": "Antistasi_yulakia",
+      "supportMode": "native-a3u",
+      "requiredMods": [
+        {
+          "workshopId": "3020755032",
+          "modName": "Antistasi Ultimate",
+          "requiredPbos": [
+            "maps.pbo",
+            "core.pbo"
+          ],
+          "id": "3020755032",
+          "name": "Antistasi Ultimate"
+        }
+      ],
+      "sourceEvidence": {
+        "sourcePaths": [
+          "A3A/addons/maps/Antistasi_yulakia.yulakia/mission.sqm",
+          "A3A/addons/maps/Antistasi_yulakia.yulakia/mapInfo.hpp",
+          "A3A/addons/maps/Antistasi_yulakia.yulakia/navGrid.sqf",
+          "A3A/addons/maps/config.cpp"
+        ],
+        "sourceCommit": "ac1d1a2a449dcd8f09ebc43515f10c0ade22bd90"
+      },
+      "mapInfoStatus": "native-a3u-source-verified",
+      "navGridStatus": "native-a3u-source-verified",
+      "reasons": []
+    }
+  ]
+}
