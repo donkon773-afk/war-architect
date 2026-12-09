@@ -11,7 +11,7 @@ function findPwsh() {
     'C:\\Program Files\\PowerShell\\7\\pwsh.exe',
     path.join(process.env.USERPROFILE || '', '.cache', 'codex-runtimes', 'codex-primary-runtime', 'dependencies', 'native', 'powershell', 'pwsh.exe'),
   ];
-  return candidates.find((p) => p && fs.existsSync(p)) || 'pwsh';
+  return candidates.find((p) => p && fs.existsSync(p)) || 'powershell.exe';
 }
 
 module.exports = { findPwsh };

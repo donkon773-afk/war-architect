@@ -97,7 +97,7 @@ H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@TMT - Turkish Forces
 H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@(CUP) Iranian Armed Forces
 H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@ace
 H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@3CB Factions
-H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@ADF Re-Cut [Beta]
+H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@ADF Re-Cut
 H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@Community Factions Project (CFP)
 H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@CROMIL v3.3 (Croatian Military Mod)
 H:\SteamLibrary\steamapps\common\Arma 3\!Workshop\@French Armed Forces

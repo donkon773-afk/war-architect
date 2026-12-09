@@ -1,0 +1,24 @@
+{
+  "id": "australia-civilwar-2035",
+  "title": "Австралия 2035: Южный крест (хост, Ops30)",
+  "world": "australia",
+  "mode": "frontlineCampaign",
+  "mission": "../../missions/Australia_CivilWar_2035_Host.australia",
+  "summary": "Слой ACW поверх Dynamic Civil War: кампания для игры на хосте (без HC), 30 дополнительных операций, магазин отрядов под High Command, флот из загруженных модов, ПВО и крылатые ракеты, автоматическая дальность прорисовки для авиации и Зевса.",
+  "requires": [
+    "@CBA_A3",
+    "@NeroAI_Operations_Test_20261014 (acw_sensors, acw_guidance, blackfox_bridge — необязательно)"
+  ],
+  "launch": "host",
+  "build": "node tools/build-acw-host.js",
+  "docs": [
+    "../../docs/ACW_OPS30_RU.md",
+    "../../docs/ACW_PLAY_RU.md",
+    "../../docs/ACW_FRONTLINE_IMPLEMENTATION_RU.md"
+  ],
+  "fixes": [],
+  "builtIn": [
+    "view",
+    "naval"
+  ]
+}

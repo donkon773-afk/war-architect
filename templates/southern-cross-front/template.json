@@ -1,0 +1,30 @@
+{
+  "id": "southern-cross-front",
+  "title": "Южный крест · Фронт",
+  "world": "australia",
+  "mode": "frontline",
+  "mission": "SouthernCross_Front.australia",
+  "summary": "Австралия, 2035: коалиция против Восточного блока на движке «Напф: линия фронта». Выделенный сервер + 2 headless-клиента, стартовый выбор сторон DCW, пауза на время подбора снаряжения, ЧВК и линия ГУР «Warhammer».",
+  "requires": [
+    "@CBA_A3",
+    "@Arma3MCP_Dev (a3mcp_war, bfw_warkit)"
+  ],
+  "launch": "dedicated+hc",
+  "origin": "C:/Users/Admin/Desktop/ИИ/Arma3_MCP/work/SouthernCross_Front (снимок 2026-12-09)",
+  "docs": [
+    "docs/SOUTHERN_CROSS_FRONT.md",
+    "docs/SX_MERGE_TABLE.md",
+    "docs/SX_NEWMODS_API.md"
+  ],
+  "fixes": [
+    "nf/net.sqf: задержка приказа по слабой связи больше не делает doStop командиру отряда игрока (High Command); возврат на маршрут через doFollow + setCurrentWaypoint",
+    "nf/perf.sqf: дальняя прорисовка в Зевсе и с камеры дрона, удержание 25 с после посадки",
+    "sx/naval.sqf: если ни одного класса из проверенных списков нет в модах — запасной флот из конфига (SX_fnc_navScan)"
+  ],
+  "builtIn": [
+    "view",
+    "hold",
+    "ew",
+    "naval"
+  ]
+}

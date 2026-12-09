@@ -118,6 +118,8 @@ const server=http.createServer(async(req,res)=>{
     if(req.method==='GET'&&url.pathname==='/api/worlds')return send(res,200,require('./scenario-design').worlds().map(w=>({...w,background:require('./map-background').metadata(w),hasImage:['.img','.svg'].some(ext=>fs.existsSync(path.join(__dirname,'data/map-images',w.id+ext)))})));
     if(req.method==='GET'&&url.pathname==='/api/background-job')return send(res,200,backgroundJob);
     if(req.method==='GET'&&url.pathname==='/api/design')return send(res,200,require('./scenario-design').load(url.searchParams.get('world')));
+    if(req.method==='GET'&&url.pathname==='/api/scenario-templates'){const t=require('./scenario-templates');return send(res,200,{templates:t.list(),modules:t.modules()});}
+    if(req.method==='POST'&&url.pathname==='/api/scenario-template/create')return send(res,200,require('./scenario-templates').create(await body(req)));
     if(req.method==='GET'&&url.pathname==='/api/scenario-library')return send(res,200,require('./scenario-library').list());
     if(req.method==='GET'&&url.pathname==='/api/map-presets')return send(res,200,{presets:require('./map-presets').list(),current:require('./map-presets').current()});
     if(req.method==='GET'&&url.pathname==='/api/map-preset')return send(res,200,require('./map-presets').get(url.searchParams.get('id')));

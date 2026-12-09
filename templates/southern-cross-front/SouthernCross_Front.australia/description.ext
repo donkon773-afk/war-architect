@@ -1,0 +1,246 @@
+// «Южный крест · Фронт» — описание миссии. Контракт: docs/SOUTHERN_CROSS_FRONT.md
+author = "A3MCP";
+onLoadName = "Южный крест · Фронт";
+onLoadMission = "Австралия, 2035. Коалиция держит запад, Восточный блок — центр и восток. Войной командуют нейросети.";
+briefingName = "Южный крест · Фронт";
+
+enableDebugConsole = 1;
+// стартовое окно выбора сторон и фракций (перенос DCW, sx\setup.sqf)
+#include "sx\setup.hpp"
+
+cba_settings_hasSettingsFile = 1;
+class CfgFunctions
+{
+    class NF
+    {
+        class Network
+        {
+            class utilBootstrap { file = "nf\util.sqf"; preInit = 1; };
+        };
+        class Curator
+        {
+            class zeusInit { file = "nf\zeus.sqf"; preInit = 1; };
+        };
+    };
+    class BFW
+    {
+        tag = "BFW";
+        class Mission
+        {
+            class missionConfig { file = "bfw_config.sqf"; preInit = 1; };
+        };
+    };
+};
+saving = 0;
+disabledAI = 0;
+// сетевая игра: возрождение через 20 с; точку выбирает сервер (onPlayerRespawn.sqf, nf\stubs.sqf)
+respawn = 3;
+respawnDelay = 20;
+respawnOnStart = -1;
+respawnButton = 1;
+joinUnassigned = 1;
+// Мод TFC_CA включает белый список remoteExec (mode = 1): на выделенном сервере он блокирует Зевс,
+// покупки, разговоры и приказы. Настройка миссии важнее настроек модов.
+class CfgRemoteExec
+{
+    class Functions
+    {
+        mode = 2;
+        jip = 1;
+    };
+    class Commands
+    {
+        mode = 2;
+        jip = 1;
+    };
+};
+class Params
+{
+    class SX_setup
+    {
+        title = "Стартовый выбор сторон и фракций";
+        values[] = {1, 0};
+        texts[] = {"Окно выбора у ведущего (как в «Гражданской войне»)", "Без окна: коалиция против Востока"};
+        default = 1;
+    };
+    class NF_zeus
+    {
+        title = "Зевс у игроков";
+        values[] = {0, 1, 2};
+        texts[] = {"Нет в первой фазе, есть во второй", "С первой минуты", "Выключен"};
+        default = 1;
+    };
+    class SX_timeMult
+    {
+        title = "Ускорение времени";
+        values[] = {1, 4, 7, 12};
+        texts[] = {"×1 (реальное)", "×4", "×7", "×12"};
+        default = 7;
+    };
+    class SX_startHour
+    {
+        title = "Час начала";
+        values[] = {0, 5, 8, 12, 17, 21};
+        texts[] = {"00:00 (полночь)", "05:00 (рассвет)", "08:00 (утро)", "12:00 (полдень)", "17:00 (вечер)", "21:00 (сумерки)"};
+        default = 5;
+    };
+    class SX_weather
+    {
+        title = "Погода";
+        values[] = {0, 1, 2, 3};
+        texts[] = {"Не меняется", "Меняется редко", "Меняется часто", "Меняется очень часто"};
+        default = 2;
+    };
+    class SX_worldsim
+    {
+        title = "События мира";
+        values[] = {0, 1, 2, 3};
+        texts[] = {"Выключены", "Редко", "Обычно", "Густо"};
+        default = 2;
+    };
+    class SX_hold
+    {
+        title = "Пауза на выборе сторон и снаряжении";
+        values[] = {0, 1};
+        texts[] = {"Нет", "Да"};
+        default = 1;
+    };
+    class SX_naval
+    {
+        title = "Флот";
+        values[] = {0, 1};
+        texts[] = {"Выключен", "Включён"};
+        default = 1;
+    };
+    class SX_newmods
+    {
+        title = "Техника новых модов";
+        values[] = {0, 1};
+        texts[] = {"Выключена", "Включена"};
+        default = 1;
+    };
+    class SX_broadcast
+    {
+        title = "Радиоэфир с ведущими";
+        values[] = {0, 1};
+        texts[] = {"Выключен", "Включён"};
+        default = 1;
+    };
+    class SX_airlift
+    {
+        title = "Вертолётный десант";
+        values[] = {0, 1};
+        texts[] = {"Выключен", "Включён"};
+        default = 1;
+    };
+    class SX_strongpoints
+    {
+        title = "Опорные пункты противника";
+        values[] = {0, 1};
+        texts[] = {"Выключены", "Включены"};
+        default = 1;
+    };
+    class SX_keytargets
+    {
+        title = "Ключевые цели (ПВО, РЛС, штабы)";
+        values[] = {0, 1};
+        texts[] = {"Выключены", "Включены"};
+        default = 1;
+    };
+    class SX_flyby
+    {
+        title = "Фоновые пролёты авиации";
+        values[] = {0, 1};
+        texts[] = {"Выключены", "Включены"};
+        default = 1;
+    };
+    class SX_abm
+    {
+        title = "Видимый перехват ракет";
+        values[] = {0, 1};
+        texts[] = {"Выключен", "Включён"};
+        default = 1;
+    };
+    class SX_convoys
+    {
+        title = "Колонны снабжения к ПВО";
+        values[] = {0, 1};
+        texts[] = {"Выключены", "Включены"};
+        default = 1;
+    };
+    class SX_cleanup
+    {
+        title = "Уборка остатков (ЮК)";
+        values[] = {0, 1};
+        texts[] = {"Выключена", "Включена"};
+        default = 1;
+    };
+    class SX_loadout
+    {
+        title = "Снаряжение отряда";
+        values[] = {0, 1};
+        texts[] = {"Выключено", "Включено"};
+        default = 1;
+    };
+    class SX_medevac
+    {
+        title = "Медэвак";
+        values[] = {0, 1};
+        texts[] = {"Выключен", "Включён"};
+        default = 1;
+    };
+    class SX_arsenal
+    {
+        title = "Ящик-арсенал на базе";
+        values[] = {0, 1};
+        texts[] = {"Выключен", "Включён"};
+        default = 1;
+    };
+    class SX_occupied
+    {
+        title = "Доля посёлков, занятых противником (%), если окна выбора нет";
+        values[] = {0, 3, 5, 25, 50};
+        texts[] = {"Нет", "3", "5", "25", "50"};
+        default = 5;
+    };
+};
+class Header
+{
+    gameType = Coop;
+    minPlayers = 1;
+    maxPlayers = 10;
+};
+allowFunctionsLog = 0;
+
+// уборка трупов и обломков движком (дополняет nf\perf.sqf)
+corpseManagerMode = 1;
+corpseLimit = 22;
+corpseRemovalMinTime = 180;
+corpseRemovalMaxTime = 600;
+wreckManagerMode = 1;
+wreckLimit = 10;
+wreckRemovalMinTime = 300;
+wreckRemovalMaxTime = 900;
+minPlayerDistance = 200;
+
+class CfgDebriefing
+{
+    class end1
+    {
+        title = "Победа коалиции";
+        subtitle = "Австралия освобождена";
+        description = "Противник потерял главную базу или почти всю территорию.";
+    };
+    class SX_Defeat
+    {
+        title = "Миссия провалена";
+        subtitle = "Sharp End International вышла из боя";
+        description = "Погибла большая часть группы Хансман, две группы ЧВК или больше половины личного состава, либо исчерпан предел возрождений. При следующем запуске миссии — откат к последней контрольной точке.";
+    };
+    class loser
+    {
+        title = "Поражение";
+        subtitle = "Операция провалена";
+        description = "Коалиция потеряла главную базу или почти всю территорию.";
+    };
+};
