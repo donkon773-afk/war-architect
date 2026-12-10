@@ -445,7 +445,7 @@ NF_fnc_ambSendTo = {
     [_grp, "setBehaviour", "AWARE"] call NF_fnc_netCall;
     [_grp, "setCombatMode", "RED"] call NF_fnc_netCall;
     [_grp, "setSpeedMode", "NORMAL"] call NF_fnc_netCall;
-    [_grp, "NF_fnc_ambWaypointTask", ["send", _pos]] call SX_fnc_ownerDo;
+    [_grp, "NF_fnc_ambWaypointTask", [_grp, "send", _pos]] call SX_fnc_ownerDo;
     _grp setVariable ["NF_amb_alert", time];
 };
 
@@ -817,7 +817,7 @@ NF_fnc_ambSpawnRoam = {
                         [_grp, "setBehaviour", "SAFE"] call NF_fnc_netCall;
                         [_grp, "setCombatMode", "YELLOW"] call NF_fnc_netCall;
                         [_grp, "setSpeedMode", "LIMITED"] call NF_fnc_netCall;
-                        [_grp, "NF_fnc_ambWaypointTask", ["route", _route]] call SX_fnc_ownerDo;
+                        [_grp, "NF_fnc_ambWaypointTask", [_grp, "route", _route]] call SX_fnc_ownerDo;
                         _grp enableDynamicSimulation true;
                         _grps pushBack _grp;
                         _vehs pushBack _veh;

@@ -179,7 +179,7 @@ NF_fnc_cellSettle = {
 
     private _type = _rec get "type";
     private _title = (NF_cellTypes get _type) select 0;
-    private _where = (_rec get "target") call SX_fnc_placeText;
+    private _where = [_rec get "target"] call SX_fnc_placeText;
     private _text = format ["%1 %2: %3.", _title, _where, ["нападавшие отступили", "отряд был остановлен"] select (_outcome == "foiled")];
     private _g = _rec getOrDefault ["grp", grpNull];
     private _objs = if (isNull _g) then { [] } else { +(units _g) };

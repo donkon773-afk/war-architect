@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Архитектор войны</title>
+<style>
+:root{--bg:#0a0f15;--panel:#0d151d;--border:#223244;--accent:#46c8dc;--on-accent:#03161b;--muted:#8d9db0;--text:#e3e9ef;--warn:#f3b94d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:14px/1.4 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:var(--text);background:transparent;border:1px solid transparent;border-radius:6px;cursor:pointer;min-height:36px;padding:6px 14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
+.brand{font-weight:600;letter-spacing:.04em;margin-right:14px;white-space:nowrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{font-weight:600;color:var(--muted)}
+.tabs button:hover{color:var(--text);border-color:var(--border)}
+.tabs button[aria-selected=true]{color:var(--on-accent);background:var(--accent)}
+.more{margin-left:auto;display:flex;gap:4px}
+.more button{color:var(--muted);font-size:13px}
+.more button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+.sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--border);min-height:46px}
+.sub[hidden]{display:none}
+.sub span{color:var(--muted);font-size:13px;margin-right:6px}
+.sub button{border-color:var(--border);min-height:32px;padding:4px 12px}
+.sub button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#0c2229}
+.sub .to-server{margin-left:auto;border-color:var(--border);color:var(--muted)}
+.profiles{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 14px;border-bottom:1px solid var(--border)}
+.profiles[hidden]{display:none}
+.profiles input,.profiles select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:7px;max-width:300px}
+.profiles button{border-color:var(--accent);color:var(--accent)}
+.profiles button:disabled{opacity:.5;cursor:default}
+.profiles output{color:var(--muted);font-size:12px}
+.profiles output[data-error=true]{color:var(--warn)}
+.stage{position:relative;flex:1;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+iframe[hidden]{display:none}
+.note{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);padding:24px;text-align:center}
+.note[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">АРХИТЕКТОР ВОЙНЫ</div>
+  <div class="tabs" role="tablist" aria-label="Основные разделы" id="tabs"></div>
+  <div class="more" id="more"></div>
+</div>
+<div class="sub" id="sub" hidden></div>
+<div class="profiles" id="profiles" hidden>
+  <label for="profileName">Имя профиля</label><input id="profileName" maxlength="60" autocomplete="off">
+  <button id="saveProfile" title="Сохранить профиль (Ctrl+S)" disabled>Сохранить профиль</button>
+  <select id="savedProfiles" aria-label="Сохранённые профили этого режима" disabled><option value="">Сохранённые профили…</option></select>
+  <output id="profileStatus" aria-live="polite"></output>
+</div>
+<div class="stage" id="stage"><div class="note" id="note" hidden></div></div>
+<script>
+const SESSION="__SESSION_TOKEN__";
+// Each constructor keeps its native store and revision checks.
+const MODES=[
+  {id:'becti',title:'BECTI — противостояние',ops:'becti'},
+  {id:'frontline',title:'Линия фронта',ops:'campaign'},
+  {id:'warlords',title:'Warlords',src:'/classic?shell=1&tab=launch'},
+  {id:'antistasi',title:'Antistasi',src:'/antistasi-awx?embedded=1'},
+  {id:'ground',title:'Штурм и оборона',ops:'ground',server:'operations'},
+  {id:'air',title:'Воздушное сражение',ops:'operations',server:'operations'}
+];
+const TABS=[
+  {id:'modes',title:'Режимы'},
+  {id:'armies',title:'Армии',src:'/armies?embedded=1'},
+  {id:'map',title:'Карта',src:'/designer?embedded=1&workspace=1'},
+  {id:'server',title:'Сервер'},
+  {id:'missions',title:'Миссии',src:'/classic?shell=1&tab=missions'}
+];
+const MORE=[
+  {id:'macs',title:'MACS',src:'/classic?shell=1&tab=jevluna'},
+  {id:'lab',title:'Эксперименты',src:'/classic?shell=1&tab=devmode'}
+];
+const $=id=>document.getElementById(id),frames=new Map();
+const query=new URLSearchParams(location.search);
+let tab='modes',mode=localStorage.getItem('aw-shell-mode')||'becti',opsOrigin=null;
+const profileStates=new Map(),pendingProfiles=new Map();let profileRequest=0;
+function profileState(id){if(!profileStates.has(id))profileStates.set(id,{name:'',selected:null,profiles:[],ready:false,busy:false,status:'Загрузка конструктора…',error:false});return profileStates.get(id);}
+function renderProfiles(){
+  $('profiles').hidden=tab!=='modes';if(tab!=='modes')return;
+  const s=profileState(mode);$('profileName').value=s.name;
+  $('saveProfile').disabled=!s.ready||s.busy;$('savedProfiles').disabled=!s.ready||s.busy;
+  $('profileName').disabled=s.busy;
+  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Сохранённые профили…';
+  $('savedProfiles').replaceChildren(placeholder,...s.profiles.map(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;return o;}));
+  $('savedProfiles').value=s.selected||'';$('profileStatus').textContent=s.status;$('profileStatus').dataset.error=String(s.error);
+}
+function profileMessage(id,status,error=false){Object.assign(profileState(id),{status,error});if(id===mode)renderProfiles();}
+function profileCall(id,action,values={}){
+  const f=frames.get('mode:'+id);
+  if(!f?.getAttribute('src'))return Promise.reject(Error('Конструктор ещё загружается.'));
+  const origin=new URL(f.src,location.href).origin,key='profile-'+(++profileRequest);
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{pendingProfiles.delete(key);reject(Error('Конструктор не ответил. Обновите панель и повторите.'));},45000);
+    pendingProfiles.set(key,{id,source:f.contentWindow,origin,resolve,reject,timer});
+    f.contentWindow.postMessage({type:'aw-mode-profile-request',id:key,mode:id,action,...values},origin);
+  });
+}
+addEventListener('message',event=>{
+  const message=event.data;
+  if(message?.type==='aw-mode-profile-shortcut'){
+    const f=frames.get('mode:'+mode);
+    if(tab==='modes'&&message.mode===mode&&f&&event.source===f.contentWindow&&event.origin===new URL(f.src,location.href).origin)void saveProfile();
+    return;
+  }
+  if(message?.type!=='aw-mode-profile-response')return;
+  const p=pendingProfiles.get(message.id);
+  if(!p||event.source!==p.source||event.origin!==p.origin||message.mode!==p.id)return;
+  clearTimeout(p.timer);pendingProfiles.delete(message.id);
+  if(message.error)p.reject(Error(message.error));else p.resolve(message.result);
+});
+async function refreshProfiles(id,attempt=0){
+  const s=profileState(id);
+  try{
+    const result=await profileCall(id,'list');s.profiles=result.profiles;s.selected=result.selected||null;s.ready=true;
+    if(!s.name)s.name=s.profiles.find(p=>p.id===s.selected)?.name||'';
+    profileMessage(id,s.profiles.length?'Профилей: '+s.profiles.length:'Пока нет сохранённых профилей.');
+  }catch(error){
+    if(error.message.includes('ещё загружается')&&attempt<80){setTimeout(()=>void refreshProfiles(id,attempt+1),250);return;}
+    s.ready=false;profileMessage(id,error.message,true);
+  }
+}
+async function saveProfile(){
+  const id=mode,s=profileState(id);if(tab!=='modes'||s.busy)return;
+  if(!s.ready)return profileMessage(id,'Дождитесь загрузки конструктора.',true);
+  if(!s.name.trim()){$('profileName').focus();return profileMessage(id,'Введите имя профиля.',true);}
+  s.busy=true;profileMessage(id,'Сохранение…');
+  try{const saved=await profileCall(id,'save',{name:s.name});await refreshProfiles(id);s.selected=saved.id;s.name=saved.name;profileMessage(id,'Профиль «'+saved.name+'» сохранён.');}
+  catch(error){profileMessage(id,error.message,true);}
+  finally{s.busy=false;if(id===mode)renderProfiles();}
+}
+async function loadProfile(profileId){
+  const id=mode,s=profileState(id);if(!profileId||s.busy)return;
+  s.busy=true;profileMessage(id,'Загрузка профиля…');
+  try{const saved=await profileCall(id,'load',{profileId});s.selected=saved.id;s.name=saved.name;profileMessage(id,'Профиль «'+saved.name+'» загружен.');}
+  catch(error){profileMessage(id,error.message,true);}
+  finally{s.busy=false;if(id===mode)renderProfiles();}
+}
+$('profileName').oninput=()=>{profileState(mode).name=$('profileName').value;};
+$('saveProfile').onclick=()=>void saveProfile();$('savedProfiles').onchange=()=>void loadProfile($('savedProfiles').value);
+addEventListener('keydown',event=>{if(tab==='modes'&&(event.ctrlKey||event.metaKey)&&(event.code==='KeyS'||event.key?.toLowerCase()==='s')){event.preventDefault();void saveProfile();}},true);
+
+async function operationsOrigin(){
+  if(opsOrigin)return opsOrigin;
+  const res=await fetch('/api/operations-panel',{method:'POST',headers:{'x-nero-session':SESSION,'Content-Type':'application/json'},body:'{}'});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'Окно операций не запустилось');
+  return opsOrigin=data.origin;
+}
+function frame(key,srcFactory){
+  for(const f of frames.values())f.hidden=true;
+  $('note').hidden=true;
+  let f=frames.get(key);
+  if(!f){
+    f=document.createElement('iframe');f.title=key;frames.set(key,f);$('stage').append(f);
+    if(key.startsWith('mode:'))f.addEventListener('load',()=>{if(f.getAttribute('src'))void refreshProfiles(key.slice(5));});
+    Promise.resolve().then(srcFactory).then(src=>{f.src=src;}).catch(error=>{f.hidden=true;frames.delete(key);f.remove();$('note').hidden=false;$('note').textContent=error.message+' Нажмите вкладку ещё раз, чтобы повторить.';});
+  }
+  f.hidden=false;
+}
+function serverMode(){const m=MODES.find(x=>x.id===mode);return m&&m.server?m.server:mode;}
+function show(){
+  for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',b.dataset.tab===tab);
+  const sub=$('sub');sub.hidden=tab!=='modes';
+  renderProfiles();
+  if(tab==='modes'){
+    for(const b of sub.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
+    const m=MODES.find(x=>x.id===mode)||MODES[0];
+    frame('mode:'+m.id,m.ops?async()=>(await operationsOrigin())+'/'+m.ops+'?embedded=1':()=>m.src);
+  }else if(tab==='server'){
+    // One server page per mode keeps unsaved edits of each mode apart.
+    frame('server:'+serverMode(),()=>'/dedicated?mode='+encodeURIComponent(serverMode()));
+  }else{
+    const t=TABS.concat(MORE).find(x=>x.id===tab);frame('tab:'+t.id,()=>t.src);
+  }
+  history.replaceState(null,'','/?tab='+tab+(tab==='modes'||tab==='server'?'&mode='+mode:''));
+}
+function build(){
+  const add=(box,list)=>{for(const t of list){const b=document.createElement('button');b.textContent=t.title;b.dataset.tab=t.id;b.setAttribute('role','tab');b.onclick=()=>{tab=t.id;show();};box.append(b);}};
+  add($('tabs'),TABS);add($('more'),MORE);
+  const sub=$('sub'),label=document.createElement('span');label.textContent='Режим:';sub.append(label);
+  for(const m of MODES){const b=document.createElement('button');b.textContent=m.title;b.dataset.mode=m.id;b.onclick=()=>{mode=m.id;localStorage.setItem('aw-shell-mode',mode);show();};sub.append(b);}
+  const go=document.createElement('button');go.className='to-server';go.textContent='Сервер для этого режима →';go.onclick=()=>{tab='server';show();};sub.append(go);
+}
+// Old links keep working: ?tab=launch|maps|setups|operations&operation=…
+const legacy={launch:['modes','warlords'],maps:['map'],setups:['armies'],presets:['missions'],missions:['missions'],antistasi:['modes','antistasi'],jevluna:['macs'],devmode:['lab'],operations:['modes',{ground:'ground',campaign:'frontline',becti:'becti'}[query.get('operation')]||'air']};
+const asked=query.get('tab');
+if(asked&&TABS.concat(MORE).some(t=>t.id===asked)){tab=asked;if(MODES.some(m=>m.id===query.get('mode')))mode=query.get('mode');}
+else if(legacy[asked]){tab=legacy[asked][0];if(legacy[asked][1])mode=legacy[asked][1];}
+if(!MODES.some(m=>m.id===mode))mode='becti';
+build();show();
+</script>
+</body>
+</html>

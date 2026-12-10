@@ -19,9 +19,13 @@
   async function createFromTemplate(p,button){
     const folder=prompt('Имя папки новой миссии (латиница, цифры, _):',p.id.replace(/[^A-Za-z0-9]+/g,'_')+'_'+new Date().toISOString().slice(0,10).replace(/-/g,''));if(!folder)return;
     const title=prompt('Название миссии в игре:',p.title)||p.title;
-    const offer=['hcfix','hold','ew','view','naval'].filter(m=>!(p.builtIn||[]).includes(m));
-    const names={hcfix:'High Command слушается приказов',hold:'пауза на время Арсенала',ew:'РЭБ против дронов',view:'дальность прорисовки (авиация, Зевс)',naval:'корабли из загруженных модов'};
-    const modules=offer.length?(prompt('Добавить модули конструктора (через запятую, пусто — без модулей):\n'+offer.map(m=>m+' — '+names[m]).join('\n'),offer.join(','))||'').split(',').map(s=>s.trim()).filter(Boolean):[];
+    // Module list with titles comes from the server (scenario-templates.js MODULE_INFO); the short list below is only for a server started before that field existed.
+    const basic=['hcfix','hold','ew','view','naval'];
+    let info=basic.map(id=>({id,title:{hcfix:'High Command слушается приказов',hold:'пауза на время Арсенала',ew:'РЭБ против дронов',view:'дальность прорисовки (авиация, Зевс)',naval:'корабли из загруженных модов'}[id],description:'',requires:[]}));
+    try{const r=await api('/api/scenario-templates');if(Array.isArray(r.moduleInfo)&&r.moduleInfo.length)info=r.moduleInfo;}catch(e){}
+    const offer=info.filter(m=>!(p.builtIn||[]).includes(m.id));
+    const line=m=>m.id+' — '+m.title+(m.description?': '+m.description:'')+((m.requires||[]).length?' Нужно: '+m.requires.join(', ')+'.':'');
+    const modules=offer.length?(prompt('Добавить модули конструктора (через запятую, пусто — без модулей):\n'+offer.map(line).join('\n'),offer.filter(m=>basic.includes(m.id)).map(m=>m.id).join(','))||'').split(',').map(s=>s.trim()).filter(Boolean):[];
     button.disabled=true;
     try{const r=await api('/api/scenario-template/create',{id:p.id,folder,title,modules});by('missionLibraryStatus').textContent='Миссия создана: '+r.path+(r.modules.length?' · модули: '+r.modules.join(', '):'');}
     catch(e){by('missionLibraryStatus').textContent='Не удалось создать миссию: '+e.message;}

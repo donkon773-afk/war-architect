@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),becti=require('../control-center/becti'),equipment=require('../control-center/campaign-equipment');
+const {worldPatch}=require('./world-patch');
 const q=s=>'"'+String(s).replaceAll('"','""')+'"',arr=a=>'['+a.map(v=>Array.isArray(v)?arr(v):typeof v==='string'?q(v):v).join(',')+']';
 const root=path.resolve(__dirname,'..');
 const functions=['campaignRepairPlan','campaignEngineerGate','campaignSensors','campaignAirDefense','campaignPlayerControl','campaignIFF','campaignCountermeasure','campaignCMChance','campaignCruiseTrack','campaignADGate','campaignADFuse','campaignADMagazine','campaignADAhead','campaignMissileCompatible','campaignMissileGate','campaignMissileEngage'];
@@ -10,7 +11,7 @@ function servicePosition(d,w,land){
  throw Error('Нет отдельного участка суши для служебной зоны BECTI вдали от баз и секторов.');
 }
 function missionAddons(d,world){
- const addons=['A3_Characters_F','A3_Modules_F','NeroAirDefense',world];
+ const addons=['A3_Characters_F','A3_Modules_F','NeroAirDefense',worldPatch(world)];
  const usesPook=Array.isArray(d.sides)&&d.sides.some(side=>Array.isArray(side.shop)&&side.shop.some(row=>/^pook_/i.test(row.class||'')));
  const hasPookBase=Array.isArray(d.extraMods)&&d.extraMods.some(mod=>/[\\/]1595678775$/i.test(mod)||/Pook Soviet Air Force Pack$/i.test(mod));
  const hasPookCup=Array.isArray(d.extraMods)&&d.extraMods.some(mod=>/[\\/]1596166970$/i.test(mod)||/Pook Soviet Air Force Pack - CUP Edition/i.test(mod));

@@ -79,6 +79,13 @@ SX_fnc_holdWarKit = {
         _cfg set ["bases", [west call _of, east call _of]];
     };
     [_cfg] call BFW_fnc_configure;
+    // BFW_fnc_configure отклоняет вызов, пришедший по сети не с сервера, а паузу снимает ведущий через remoteExecCall:
+    // тогда старт оставался 1e7 и РЭБ с дронами ждали 40-минутной страховки. Сервер дописывает значения сам.
+    if (isServer && {!isNil "BFW_cfg"}) then {
+        private _fixed = false;
+        { if ((BFW_cfg getOrDefault [_x, []]) isNotEqualTo _y) then { BFW_cfg set [_x, _y]; _fixed = true } } forEach _cfg;
+        if (_fixed) then { publicVariable "BFW_cfg" };
+    };
     ["HOLD", format ["War Kit: РЭБ с %1 с, дроны с %2 с, базы %3", round (BFW_cfg get "ewStart"), round (BFW_cfg get "uasStart"), BFW_cfg get "bases"]] call SX_fnc_log;
 };
 

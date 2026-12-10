@@ -19,12 +19,20 @@
   "fixes": [
     "nf/net.sqf: задержка приказа по слабой связи больше не делает doStop командиру отряда игрока (High Command); возврат на маршрут через doFollow + setCurrentWaypoint",
     "nf/perf.sqf: дальняя прорисовка в Зевсе и с камеры дрона, удержание 25 с после посадки",
-    "sx/naval.sqf: если ни одного класса из проверенных списков нет в модах — запасной флот из конфига (SX_fnc_navScan)"
+    "sx/naval.sqf: если ни одного класса из проверенных списков нет в модах — запасной флот из конфига (SX_fnc_navScan)",
+    "sx/hold.sqf: после снятия паузы сервер сам записывает старт РЭБ и дронов War Kit в BFW_cfg (раньше ждали 40-минутной страховки)",
+    "sx/broadcast.sqf, nf/ambient.sqf, sx/gur.sqf, sx/naval.sqf, sx/core.sqf, nf/cells.sqf: ошибки скриптов из журнала сервера 2026-12-06 (см. README_RU.md)"
   ],
   "builtIn": [
     "view",
     "hold",
     "ew",
-    "naval"
+    "naval",
+    "fpv",
+    "radio",
+    "bridge",
+    "weather",
+    "cleanup",
+    "repair"
   ]
 }

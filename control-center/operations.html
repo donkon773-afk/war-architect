@@ -621,4 +621,64 @@ const NeroHelp=(()=>{
 
 </script>
 <!-- theme-sync:end -->
+<!-- mode-profiles:start -->
+<script>
+(function receiver(handle, mode) {
+  if (parent === window || !document.referrer) return;
+  const origin = new URL(document.referrer).origin;
+  if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) return;
+  let running = false;
+  addEventListener('message', async event => {
+    const message = event.data;
+    if (event.source !== parent || event.origin !== origin || message?.type !== 'aw-mode-profile-request' || message.mode !== mode) return;
+    if (!['list', 'save', 'load'].includes(message.action) || typeof message.id !== 'string') return;
+    const reply = value => parent.postMessage({type: 'aw-mode-profile-response', id: message.id, mode, ...value}, origin);
+    if (running) return reply({error: 'Дождитесь завершения работы с профилем.'});
+    running = true;
+    try { reply({result: await handle(message)}); }
+    catch (error) { reply({error: error.message}); }
+    finally { running = false; }
+  });
+  addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && (event.code === 'KeyS' || event.key?.toLowerCase() === 's')) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      parent.postMessage({type: 'aw-mode-profile-shortcut', mode}, origin);
+    }
+  }, true);
+})(...(function operationsHandler() {
+  const mode = {'/becti': 'becti', '/campaign': 'frontline', '/ground': 'ground', '/operations': 'air', '/': 'air'}[location.pathname];
+  const type = {becti: 'becti', frontline: 'frontlineCampaign', ground: 'assaultDefense', air: 'airBattle'}[mode];
+  return [async message => {
+    if (!bootstrap || !draft) throw Error('Конструктор ещё загружается.');
+    if (draft.type !== type) throw Error('В окне открыт другой режим.');
+    if (message.action === 'list') {
+      const {operations} = await api('/api/operations');
+      return {profiles: operations.filter(row => row.type === type).map(row => ({id: row.id, name: row.title})), selected: record?.id || null};
+    }
+    if (busy || saving) throw Error('Дождитесь завершения текущей операции.');
+    if (message.action === 'load') {
+      const saved = await api('/api/operation?id=' + encodeURIComponent(message.profileId));
+      if (saved.design.type !== type) throw Error('Профиль принадлежит другому режиму.');
+      await window.NeroOP_flushShared?.();
+      record = saved; draft = structuredClone(saved.design); dirty = false; undos = {};
+      fill(); tab('main');
+      return {id: saved.id, name: saved.design.title};
+    }
+    const name = String(message.name || '').trim();
+    if (!name || name.length > 60) throw Error('Введите имя профиля до 60 символов.');
+    const {operations} = await api('/api/operations');
+    const matches = operations.filter(row => row.type === type && row.title === name);
+    const target = matches.find(row => row.id === record?.id) || matches[0];
+    if (matches.length > 1 && !matches.some(row => row.id === record?.id)) throw Error('Есть несколько профилей с таким именем. Сначала выберите нужный в списке.');
+    const previous = record;
+    if (target && target.id !== record?.id) record = target;
+    draft.title = name; $('title').value = name; mark();
+    try {
+      const saved = await save(!target);
+      return {id: saved.id, name: saved.design.title};
+    } catch (error) { record = previous; throw error; }
+  }, mode];
+})());
+</script>
+<!-- mode-profiles:end -->
 </body></html>

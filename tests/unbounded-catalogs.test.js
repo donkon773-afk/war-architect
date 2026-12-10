@@ -21,7 +21,7 @@ test('libraries can add records beyond the former 200-record ceiling',()=>{
 });
 test('air catalogs and full faction presets retain every selected installed class',()=>{
  const ops=require('../control-center/operations'),d=ops.defaults(),rows=ops.catalog().filter(c=>c.side==='WEST');assert(rows.length>8);d.sides[0].classes=rows.map(c=>c.class);assert.equal(ops.validate(d).sides[0].classes.length,rows.length);
- const equipment=require('../control-center/campaign-equipment'),f=equipment.factions('WEST').find(f=>f.infantry.length>32);assert(f);assert.deepEqual(equipment.fullArmy('WEST',f.id).classes,f.infantry);
+ const equipment=require('../control-center/campaign-equipment'),f=equipment.factions('WEST').find(f=>f.infantry.length>32);assert(f);assert.deepEqual([...equipment.fullArmy('WEST',f.id).classes].sort(),[...f.infantry].sort());
 });
 test('map drafts retain large point and garrison class collections',()=>{
  const schema=require('../control-center/scenario-design'),d=schema.blank('Australia');

@@ -6,11 +6,13 @@ const sources={russian:'https://roe.ru/pdfs/pdf_2699.pdf',bmp3:'https://roe.ru/p
 function vehicle(a,m={}){
  const id=a.class||'',text=id+' '+(a.label||'');let category=a.category||a.kind,uiCategory=category,source='',verified=false;
  const air=['PLANE','HELICOPTER'].includes(a.kind),staticWeapon=a.kind==='STATIC'||m.staticWeapon===true;
+ // Taru pods carry supplies/passengers but have no vehicle propulsion.
+ if(/(?:^Land_Pod_Heli_Transport_04_|Taru_.*_Pod_)/i.test(id))return {category:'CARGO',uiCategory:'CARGO',categoryLabel:'Грузовые модули',buildMenu:'',classificationSource:'',classificationVerified:false};
  if(/FP5/i.test(id))category='ARTILLERY_STATIC';
  else if(a.kind==='SHIP')category='SHIP';
  else if(/lcmr|tpq.?48/i.test(id)&&!air){category='STATIC';uiCategory='RADAR';}
  else if(/radar/i.test(id)&&!air)category='RADAR';
- else if(/(?:^|_)(?:sam|s300|s400|patriot|nasams|buk|tor|tunguska|strela10|2s6|9k35|9k33|9k331|9k37)(?:_|[0-9]|m|$)/i.test(id))category='SAM';
+ else if(/(?:^|_)(?:sam|hq[_-]?6a|s300|s400|patriot|nasams|buk|tor|tunguska|strela10|2s6|9k35|9k33|9k331|9k37)(?:_|[0-9]|m|$)/i.test(id))category='SAM';
  else if(/AAA_System|skynex|praetorian|antiair|anti_air|_AA_|M6LineBacker|M163|zsu|zu23|zu_23|vulcan|avenger|gepard|shilka|tigris|cheetah/i.test(id))category='AAA';
  else if(/mlrs|m270|bm21|bm_21|grad|himars|m142/i.test(text))category='MLRS';
  else if(m.artillery)category=staticWeapon?'ARTILLERY_STATIC':'ARTILLERY_SP';

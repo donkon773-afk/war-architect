@@ -1186,7 +1186,10 @@ SX_fnc_navTickUnit = {
         if (_clashIdx >= 0) then {
             private _other = (SX_navalShips select _clashIdx) get "obj";
             // отходит тот, у кого netId больше, чтобы не расходились синхронно в одну сторону
-            if ((netId _obj) > (netId _other)) then {
+            // netId — строка ("2:1234"), оператор > со строками не работает: сравниваем сортировкой
+            private _ids = [netId _obj, netId _other];
+            _ids sort true;
+            if ((_ids select 1) isEqualTo (netId _obj)) then {
                 private _awayDir = _other getDir _obj;
                 private _divert = [_pos getPos [_spacing, _awayDir], 1500, 12] call SX_fnc_seaPos;
                 if (_divert isNotEqualTo []) then { [_rec, _divert, "patrol"] call SX_fnc_navSetMove };

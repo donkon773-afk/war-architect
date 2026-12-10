@@ -1,0 +1,3629 @@
+{
+  "meta": {
+    "version": 1,
+    "updated": "2026-12-10",
+    "title": "ПВО и ПРО: реальные данные и экспертные вероятности перехвата для единой модели воздушного боя",
+    "units": "rangeKm — дальняя граница зоны поражения по самолёту, км; altitudeMinM / altitudeMaxM — высоты поражения, м; radar.detectionRangeKm — дальность обнаружения РЛС, км; opticalRangeKm — дальность работы без РЛС (оптика, тепловизор, глаза расчёта), км; channels — сколько целей обстреливается одновременно; missilesReady — ракет на пусковой; targetMaxSpeedMs — наибольшая скорость поражаемой цели, м/с.",
+    "notes": [
+      "Основной источник — локальный ttx-claude.json; ttx-gemini.json — сверка и дополнительные записи.",
+      "Расхождения >30% относительно Claude перечислены в DISCREPANCIES.md; null в основном источнике сохранён.",
+      "Прежние записи без соответствия и привязки Arma сохранены; pkSingleShot и коэффициенты — игровые оценки, не измеренные ТТХ."
+    ],
+    "tiers": [
+      "manpads",
+      "shorad",
+      "medium",
+      "long",
+      "abm"
+    ],
+    "targetClasses": [
+      "aircraft",
+      "helicopter",
+      "drone",
+      "cruise_subsonic",
+      "cruise_supersonic",
+      "ballistic_short",
+      "aeroballistic",
+      "hypersonic"
+    ],
+    "pkBasis": "expert_estimate"
+  },
+  "systems": [
+    {
+      "id": "stinger",
+      "name": "FIM-92 Stinger",
+      "tier": "manpads",
+      "rangeKm": 4.8,
+      "altitudeMinM": 10,
+      "altitudeMaxM": 3800,
+      "radar": {
+        "name": null,
+        "type": "none",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": 8,
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": "ir",
+      "pkSingleShot": {
+        "aircraft": 0.3,
+        "helicopter": 0.5,
+        "drone": 0.5,
+        "cruise_subsonic": 0.3,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*Stinger*"
+      ],
+      "armaAnalogs": [
+        "*_static_AA_F"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "fim92_stinger",
+      "crossCheckId": "stinger",
+      "reference": {
+        "id": "fim92_stinger",
+        "name_ru": "FIM-92 Stinger",
+        "tier": "manpads",
+        "origin": "USA",
+        "range_km": 4.8,
+        "min_range_km": 0.2,
+        "alt_max_m": 3800,
+        "radar": null,
+        "radar_range_km": null,
+        "optical_only_range_km": 8,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.3,
+          "helicopter": 0.5,
+          "drone": 0.5,
+          "cruise_subsonic": 0.3,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "stinger"
+      },
+      "minRangeKm": 0.2
+    },
+    {
+      "id": "igla",
+      "name": "9К38 Игла",
+      "tier": "manpads",
+      "rangeKm": 5.2,
+      "altitudeMinM": 10,
+      "altitudeMaxM": 3500,
+      "radar": {
+        "name": null,
+        "type": "none",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": 8,
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": 360,
+      "guidance": "ir",
+      "pkSingleShot": {
+        "aircraft": 0.3,
+        "helicopter": 0.45,
+        "drone": 0.4,
+        "cruise_subsonic": 0.25,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*Igla*",
+        "*9K38*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "igla_9k38",
+      "crossCheckId": null,
+      "reference": {
+        "id": "igla_9k38",
+        "name_ru": "9К38 Игла",
+        "tier": "manpads",
+        "origin": "USSR/Russia",
+        "range_km": 5.2,
+        "min_range_km": 0.5,
+        "alt_max_m": 3500,
+        "radar": null,
+        "radar_range_km": null,
+        "optical_only_range_km": 8,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.3,
+          "helicopter": 0.45,
+          "drone": 0.4,
+          "cruise_subsonic": 0.25,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "minRangeKm": 0.5
+    },
+    {
+      "id": "verba_9k333",
+      "name": "9К333 Верба",
+      "sourceId": "verba_9k333",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "verba",
+      "reference": {
+        "id": "verba_9k333",
+        "name_ru": "9К333 Верба",
+        "tier": "manpads",
+        "origin": "Russia",
+        "range_km": 6.4,
+        "min_range_km": 0.5,
+        "alt_max_m": 4500,
+        "radar": null,
+        "radar_range_km": null,
+        "optical_only_range_km": 8,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.35,
+          "helicopter": 0.5,
+          "drone": 0.5,
+          "cruise_subsonic": 0.3,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "verba"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "manpads",
+      "rangeKm": 6.4,
+      "minRangeKm": 0.5,
+      "altitudeMaxM": 4500,
+      "altitudeMinM": null,
+      "opticalRangeKm": 8,
+      "radar": {
+        "name": null,
+        "type": "none",
+        "detectionRangeKm": null
+      },
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.35,
+        "helicopter": 0.5,
+        "drone": 0.5,
+        "cruise_subsonic": 0.3,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "starstreak",
+      "name": "Starstreak",
+      "sourceId": "starstreak",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "starstreak",
+      "reference": {
+        "id": "starstreak",
+        "name_ru": "Starstreak",
+        "tier": "manpads",
+        "origin": "UK",
+        "range_km": 7,
+        "min_range_km": 0.3,
+        "alt_max_m": 5000,
+        "radar": null,
+        "radar_range_km": null,
+        "optical_only_range_km": 8,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.3,
+          "helicopter": 0.6,
+          "drone": 0.3,
+          "cruise_subsonic": 0.15,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "starstreak"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "manpads",
+      "rangeKm": 7,
+      "minRangeKm": 0.3,
+      "altitudeMaxM": 5000,
+      "altitudeMinM": null,
+      "opticalRangeKm": 8,
+      "radar": {
+        "name": null,
+        "type": "none",
+        "detectionRangeKm": null
+      },
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.3,
+        "helicopter": 0.6,
+        "drone": 0.3,
+        "cruise_subsonic": 0.15,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "avenger",
+      "name": "AN/TWQ-1 Avenger",
+      "tier": "shorad",
+      "rangeKm": 8,
+      "altitudeMinM": 10,
+      "altitudeMaxM": 3800,
+      "radar": {
+        "name": null,
+        "type": "none",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": 10,
+      "channels": 1,
+      "missilesReady": 8,
+      "targetMaxSpeedMs": null,
+      "guidance": "ir",
+      "pkSingleShot": {
+        "aircraft": 0.3,
+        "helicopter": 0.5,
+        "drone": 0.6,
+        "cruise_subsonic": 0.3,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*Avenger*",
+        "*Linebacker*",
+        "LAVAD_*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "Ракеты Stinger; обнаружение — тепловизор и внешнее целеуказание.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "avenger",
+      "crossCheckId": "avenger",
+      "reference": {
+        "id": "avenger",
+        "name_ru": "AN/TWQ-1 Avenger",
+        "tier": "shorad",
+        "origin": "USA",
+        "range_km": 8,
+        "min_range_km": 0.5,
+        "alt_max_m": 3800,
+        "radar": null,
+        "radar_range_km": null,
+        "optical_only_range_km": 10,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.3,
+          "helicopter": 0.5,
+          "drone": 0.6,
+          "cruise_subsonic": 0.3,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "avenger"
+      },
+      "minRangeKm": 0.5
+    },
+    {
+      "id": "strela10",
+      "name": "9К35М3 Стрела-10М3",
+      "tier": "shorad",
+      "rangeKm": 5,
+      "altitudeMinM": 25,
+      "altitudeMaxM": 3500,
+      "radar": {
+        "name": null,
+        "type": "none",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": 10,
+      "channels": 1,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": 420,
+      "guidance": "ir",
+      "pkSingleShot": {
+        "aircraft": 0.25,
+        "helicopter": 0.4,
+        "drone": 0.35,
+        "cruise_subsonic": 0.2,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "tbd_mtlb_strela_*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "strela10m3",
+      "crossCheckId": null,
+      "reference": {
+        "id": "strela10m3",
+        "name_ru": "9К35М3 Стрела-10М3",
+        "tier": "shorad",
+        "origin": "USSR/Russia",
+        "range_km": 5,
+        "min_range_km": 0.8,
+        "alt_max_m": 3500,
+        "radar": null,
+        "radar_range_km": null,
+        "optical_only_range_km": 10,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.25,
+          "helicopter": 0.4,
+          "drone": 0.35,
+          "cruise_subsonic": 0.2,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "minRangeKm": 0.8
+    },
+    {
+      "id": "gepard",
+      "name": "Flakpanzer Gepard",
+      "tier": "shorad",
+      "rangeKm": 5.5,
+      "altitudeMinM": 0,
+      "altitudeMaxM": 3000,
+      "radar": {
+        "name": "MPDR-12 (обзор) + доплеровская РЛС сопровождения",
+        "type": "own",
+        "detectionRangeKm": 15
+      },
+      "opticalRangeKm": null,
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": "gun",
+      "pkSingleShot": {
+        "aircraft": 0.4,
+        "helicopter": 0.6,
+        "drone": 0.8,
+        "cruise_subsonic": 0.5,
+        "cruise_supersonic": 0.1,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "VME_PLA_PGZ07*",
+        "O_PGZ09_*"
+      ],
+      "armaAnalogs": [
+        "*APC_Tracked_01_AA_*"
+      ],
+      "confidence": "approximate",
+      "notes": "Классы PGZ-07/PGZ-09 (спаренная 35-мм установка того же типа) привязаны сюда как ближайший аналог: их собственные ТТХ в открытых источниках неполны.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "gepard",
+      "crossCheckId": "gepard",
+      "reference": {
+        "id": "gepard",
+        "name_ru": "Flakpanzer Gepard",
+        "tier": "shorad",
+        "origin": "Germany",
+        "range_km": 5.5,
+        "min_range_km": 0,
+        "alt_max_m": 3000,
+        "radar": "MPDR-12 (обзор) + доплеровская РЛС сопровождения",
+        "radar_range_km": 15,
+        "optical_only_range_km": null,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.4,
+          "helicopter": 0.6,
+          "drone": 0.8,
+          "cruise_subsonic": 0.5,
+          "cruise_supersonic": 0.1,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "gepard"
+      },
+      "minRangeKm": 0
+    },
+    {
+      "id": "shilka",
+      "name": "ЗСУ-23-4 Шилка",
+      "tier": "shorad",
+      "rangeKm": 2.5,
+      "altitudeMinM": 0,
+      "altitudeMaxM": 1500,
+      "radar": {
+        "name": "РПК-2 Тобол",
+        "type": "own",
+        "detectionRangeKm": 20
+      },
+      "opticalRangeKm": null,
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": 450,
+      "guidance": "gun",
+      "pkSingleShot": {
+        "aircraft": 0.2,
+        "helicopter": 0.4,
+        "drone": 0.5,
+        "cruise_subsonic": 0.2,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*ZSU*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "shilka",
+      "crossCheckId": "shilka",
+      "reference": {
+        "id": "shilka",
+        "name_ru": "ЗСУ-23-4 Шилка",
+        "tier": "shorad",
+        "origin": "USSR",
+        "range_km": 2.5,
+        "min_range_km": 0,
+        "alt_max_m": 1500,
+        "radar": "РПК-2 Тобол",
+        "radar_range_km": 20,
+        "optical_only_range_km": null,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.2,
+          "helicopter": 0.4,
+          "drone": 0.5,
+          "cruise_subsonic": 0.2,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "shilka"
+      },
+      "minRangeKm": 0
+    },
+    {
+      "id": "tunguska",
+      "name": "2К22М1 Тунгуска-М1",
+      "tier": "shorad",
+      "rangeKm": 10,
+      "altitudeMinM": 15,
+      "altitudeMaxM": 3500,
+      "radar": {
+        "name": "1РЛ144М",
+        "type": "own",
+        "detectionRangeKm": 18
+      },
+      "opticalRangeKm": null,
+      "channels": 1,
+      "missilesReady": 8,
+      "targetMaxSpeedMs": 500,
+      "guidance": "command",
+      "pkSingleShot": {
+        "aircraft": 0.5,
+        "helicopter": 0.65,
+        "drone": 0.6,
+        "cruise_subsonic": 0.4,
+        "cruise_supersonic": 0.1,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*2S6*",
+        "*Tunguska*",
+        "pook_SA19*"
+      ],
+      "armaAnalogs": [
+        "*APC_Tracked_02_AA_*"
+      ],
+      "confidence": "approximate",
+      "notes": "10 км — ракета 9М311-М1 («Тунгуска-М1»); у 9М311 — 8 км. Ракета сопровождается оптическим визиром, поэтому без РЛС комплекс стреляет на дальность прямой видимости.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "tunguska_m1",
+      "crossCheckId": "tunguska",
+      "reference": {
+        "id": "tunguska_m1",
+        "name_ru": "2К22М1 Тунгуска-М1",
+        "tier": "shorad",
+        "origin": "Russia",
+        "range_km": 10,
+        "min_range_km": 0,
+        "alt_max_m": 3500,
+        "radar": "1РЛ144М",
+        "radar_range_km": 18,
+        "optical_only_range_km": null,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.5,
+          "helicopter": 0.65,
+          "drone": 0.6,
+          "cruise_subsonic": 0.4,
+          "cruise_supersonic": 0.1,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "tunguska"
+      },
+      "minRangeKm": 0
+    },
+    {
+      "id": "skynex",
+      "name": "Rheinmetall Skynex",
+      "tier": "shorad",
+      "rangeKm": 4,
+      "altitudeMinM": 0,
+      "altitudeMaxM": 3000,
+      "radar": {
+        "name": "X-TAR3D",
+        "type": "own",
+        "detectionRangeKm": 50
+      },
+      "opticalRangeKm": null,
+      "channels": null,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": "gun",
+      "pkSingleShot": {
+        "aircraft": 0.3,
+        "helicopter": 0.6,
+        "drone": 0.85,
+        "cruise_subsonic": 0.5,
+        "cruise_supersonic": 0.1,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*_JC_W_AAA_System_01_F",
+        "*_JC_D_AAA_System_01_F",
+        "*_JC_U_AAA_System_01_F"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "35-мм снаряды AHEAD с программируемым подрывом.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "skynex",
+      "crossCheckId": null,
+      "reference": {
+        "id": "skynex",
+        "name_ru": "Rheinmetall Skynex",
+        "tier": "shorad",
+        "origin": "Germany",
+        "range_km": 4,
+        "min_range_km": 0,
+        "alt_max_m": 3000,
+        "radar": "X-TAR3D",
+        "radar_range_km": 50,
+        "optical_only_range_km": null,
+        "channels": null,
+        "intercept": {
+          "aircraft": 0.3,
+          "helicopter": 0.6,
+          "drone": 0.85,
+          "cruise_subsonic": 0.5,
+          "cruise_supersonic": 0.1,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "minRangeKm": 0
+    },
+    {
+      "id": "osa",
+      "name": "9К33М3 Оса-АКМ",
+      "tier": "shorad",
+      "rangeKm": 10,
+      "altitudeMinM": 25,
+      "altitudeMaxM": 5000,
+      "radar": {
+        "name": "СОЦ 9С33М3",
+        "type": "own",
+        "detectionRangeKm": 30
+      },
+      "opticalRangeKm": null,
+      "channels": 1,
+      "missilesReady": 6,
+      "targetMaxSpeedMs": 500,
+      "guidance": "command",
+      "pkSingleShot": {
+        "aircraft": 0.5,
+        "helicopter": 0.6,
+        "drone": 0.4,
+        "cruise_subsonic": 0.25,
+        "cruise_supersonic": 0.05,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_SA8*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "osa_akm",
+      "crossCheckId": "osa_akm",
+      "reference": {
+        "id": "osa_akm",
+        "name_ru": "9К33М3 Оса-АКМ",
+        "tier": "shorad",
+        "origin": "USSR",
+        "range_km": 10,
+        "min_range_km": 1.5,
+        "alt_max_m": 5000,
+        "radar": "СОЦ 9С33М3",
+        "radar_range_km": 30,
+        "optical_only_range_km": null,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.5,
+          "helicopter": 0.6,
+          "drone": 0.4,
+          "cruise_subsonic": 0.25,
+          "cruise_supersonic": 0.05,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "osa_akm"
+      },
+      "minRangeKm": 1.5
+    },
+    {
+      "id": "tor_m2",
+      "name": "9К332 Тор-М2",
+      "tier": "shorad",
+      "rangeKm": 15,
+      "altitudeMinM": 10,
+      "altitudeMaxM": 10000,
+      "radar": {
+        "name": "РЛС ЦУ + РЛС наведения 9А331МУ",
+        "type": "own",
+        "detectionRangeKm": 32
+      },
+      "opticalRangeKm": null,
+      "channels": 4,
+      "missilesReady": 16,
+      "targetMaxSpeedMs": 1000,
+      "guidance": "command",
+      "pkSingleShot": {
+        "aircraft": 0.7,
+        "helicopter": 0.8,
+        "drone": 0.7,
+        "cruise_subsonic": 0.6,
+        "cruise_supersonic": 0.35,
+        "ballistic_short": 0.05,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_9K332*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "tor_m2",
+      "crossCheckId": "tor_m2",
+      "reference": {
+        "id": "tor_m2",
+        "name_ru": "9К332 Тор-М2",
+        "tier": "shorad",
+        "origin": "Russia",
+        "range_km": 15,
+        "min_range_km": 1,
+        "alt_max_m": 10000,
+        "radar": "РЛС ЦУ + РЛС наведения 9А331МУ",
+        "radar_range_km": 32,
+        "optical_only_range_km": null,
+        "channels": 4,
+        "intercept": {
+          "aircraft": 0.7,
+          "helicopter": 0.8,
+          "drone": 0.7,
+          "cruise_subsonic": 0.6,
+          "cruise_supersonic": 0.35,
+          "ballistic_short": 0.05,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "tor_m2"
+      },
+      "minRangeKm": 1
+    },
+    {
+      "id": "pantsir_s1",
+      "name": "Панцирь-С1",
+      "tier": "shorad",
+      "rangeKm": 20,
+      "altitudeMinM": 15,
+      "altitudeMaxM": 15000,
+      "radar": {
+        "name": "1РС1-1Е (обзор) / 1РС2-1Е (сопровождение)",
+        "type": "own",
+        "detectionRangeKm": 36
+      },
+      "opticalRangeKm": 20,
+      "channels": 4,
+      "missilesReady": 12,
+      "targetMaxSpeedMs": 1000,
+      "guidance": "command",
+      "pkSingleShot": {
+        "aircraft": 0.7,
+        "helicopter": 0.8,
+        "drone": 0.6,
+        "cruise_subsonic": 0.6,
+        "cruise_supersonic": 0.35,
+        "ballistic_short": 0.1,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_96K6*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "Есть оптико-электронный канал сопровождения: без РЛС работает одним каналом.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "pantsir_s1",
+      "crossCheckId": "pantsir_s1",
+      "reference": {
+        "id": "pantsir_s1",
+        "name_ru": "Панцирь-С1",
+        "tier": "shorad",
+        "origin": "Russia",
+        "range_km": 20,
+        "min_range_km": 1,
+        "alt_max_m": 15000,
+        "radar": "1РС1-1Е (обзор) / 1РС2-1Е (сопровождение)",
+        "radar_range_km": 36,
+        "optical_only_range_km": 20,
+        "channels": 4,
+        "intercept": {
+          "aircraft": 0.7,
+          "helicopter": 0.8,
+          "drone": 0.6,
+          "cruise_subsonic": 0.6,
+          "cruise_supersonic": 0.35,
+          "ballistic_short": 0.1,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "pantsir_s1"
+      },
+      "minRangeKm": 1
+    },
+    {
+      "id": "pantsir_sm",
+      "name": "Панцирь-СМ",
+      "sourceId": "pantsir_sm",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "pantsir_sm",
+        "name_ru": "Панцирь-СМ",
+        "tier": "shorad",
+        "origin": "Russia",
+        "range_km": 40,
+        "min_range_km": 1,
+        "alt_max_m": 15000,
+        "radar": "РЛС обнаружения АФАР (обозначение не раскрыто)",
+        "radar_range_km": 75,
+        "optical_only_range_km": null,
+        "channels": 4,
+        "intercept": {
+          "aircraft": 0.75,
+          "helicopter": 0.8,
+          "drone": 0.65,
+          "cruise_subsonic": 0.65,
+          "cruise_supersonic": 0.4,
+          "ballistic_short": 0.15,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "shorad",
+      "rangeKm": 40,
+      "minRangeKm": 1,
+      "altitudeMaxM": 15000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "РЛС обнаружения АФАР (обозначение не раскрыто)",
+        "type": "external",
+        "detectionRangeKm": 75
+      },
+      "channels": 4,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.75,
+        "helicopter": 0.8,
+        "drone": 0.65,
+        "cruise_subsonic": 0.65,
+        "cruise_supersonic": 0.4,
+        "ballistic_short": 0.15,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "iron_dome",
+      "name": "Iron Dome",
+      "sourceId": "iron_dome",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "iron_dome",
+      "reference": {
+        "id": "iron_dome",
+        "name_ru": "Iron Dome",
+        "tier": "shorad",
+        "origin": "Israel",
+        "range_km": 70,
+        "min_range_km": 4,
+        "alt_max_m": 10000,
+        "radar": "EL/M-2084 MMR",
+        "radar_range_km": null,
+        "optical_only_range_km": null,
+        "channels": null,
+        "intercept": {
+          "aircraft": 0.4,
+          "helicopter": 0.5,
+          "drone": 0.8,
+          "cruise_subsonic": 0.7,
+          "cruise_supersonic": 0.3,
+          "ballistic_short": 0.1,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "iron_dome"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "shorad",
+      "rangeKm": 70,
+      "minRangeKm": 4,
+      "altitudeMaxM": 10000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "EL/M-2084 MMR",
+        "type": "external",
+        "detectionRangeKm": null
+      },
+      "channels": null,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.4,
+        "helicopter": 0.5,
+        "drone": 0.8,
+        "cruise_subsonic": 0.7,
+        "cruise_supersonic": 0.3,
+        "ballistic_short": 0.1,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "camm_sky_sabre",
+      "name": "Sky Sabre (CAMM)",
+      "sourceId": "camm_sky_sabre",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "camm_sky_sabre",
+        "name_ru": "Sky Sabre (CAMM)",
+        "tier": "medium",
+        "origin": "UK",
+        "range_km": 25,
+        "min_range_km": 1,
+        "alt_max_m": null,
+        "radar": "Giraffe AMB",
+        "radar_range_km": 120,
+        "optical_only_range_km": null,
+        "channels": 8,
+        "intercept": {
+          "aircraft": 0.75,
+          "helicopter": 0.7,
+          "drone": 0.7,
+          "cruise_subsonic": 0.75,
+          "cruise_supersonic": 0.5,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "medium",
+      "rangeKm": 25,
+      "minRangeKm": 1,
+      "altitudeMaxM": null,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "Giraffe AMB",
+        "type": "external",
+        "detectionRangeKm": 120
+      },
+      "channels": 8,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.75,
+        "helicopter": 0.7,
+        "drone": 0.7,
+        "cruise_subsonic": 0.75,
+        "cruise_supersonic": 0.5,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "nasams",
+      "name": "NASAMS 2 (AIM-120)",
+      "tier": "medium",
+      "rangeKm": 30,
+      "altitudeMinM": 30,
+      "altitudeMaxM": null,
+      "radar": {
+        "name": "AN/MPQ-64F1 Sentinel",
+        "type": "external",
+        "detectionRangeKm": 75
+      },
+      "opticalRangeKm": null,
+      "channels": 72,
+      "missilesReady": 6,
+      "targetMaxSpeedMs": null,
+      "guidance": "radar_active",
+      "pkSingleShot": {
+        "aircraft": 0.75,
+        "helicopter": 0.7,
+        "drone": 0.7,
+        "cruise_subsonic": 0.75,
+        "cruise_supersonic": 0.45,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_NASAMS*",
+        "*_JC_W_SAM_system_01_F",
+        "*_JC_D_SAM_system_01_F",
+        "*_JC_U_SAM_system_01_F"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "Ракета AIM-120 с активной головкой: число каналов не публикуется, модель берёт его по числу ракет на пусковой.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "nasams",
+      "crossCheckId": "nasams",
+      "reference": {
+        "id": "nasams",
+        "name_ru": "NASAMS 2 (AIM-120)",
+        "tier": "medium",
+        "origin": "Norway/USA",
+        "range_km": 30,
+        "min_range_km": null,
+        "alt_max_m": null,
+        "radar": "AN/MPQ-64F1 Sentinel",
+        "radar_range_km": 75,
+        "optical_only_range_km": null,
+        "channels": 72,
+        "intercept": {
+          "aircraft": 0.75,
+          "helicopter": 0.7,
+          "drone": 0.7,
+          "cruise_subsonic": 0.75,
+          "cruise_supersonic": 0.45,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "nasams"
+      },
+      "minRangeKm": null
+    },
+    {
+      "id": "iris_t_slm",
+      "name": "IRIS-T SLM",
+      "sourceId": "iris_t_slm",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "iris_t_slm",
+      "reference": {
+        "id": "iris_t_slm",
+        "name_ru": "IRIS-T SLM",
+        "tier": "medium",
+        "origin": "Germany",
+        "range_km": 40,
+        "min_range_km": null,
+        "alt_max_m": 20000,
+        "radar": "Hensoldt TRML-4D",
+        "radar_range_km": 250,
+        "optical_only_range_km": null,
+        "channels": null,
+        "intercept": {
+          "aircraft": 0.8,
+          "helicopter": 0.75,
+          "drone": 0.8,
+          "cruise_subsonic": 0.85,
+          "cruise_supersonic": 0.55,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "iris_t_slm"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "medium",
+      "rangeKm": 40,
+      "minRangeKm": null,
+      "altitudeMaxM": 20000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "Hensoldt TRML-4D",
+        "type": "external",
+        "detectionRangeKm": 250
+      },
+      "channels": null,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.8,
+        "helicopter": 0.75,
+        "drone": 0.8,
+        "cruise_subsonic": 0.85,
+        "cruise_supersonic": 0.55,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "hawk",
+      "name": "MIM-23 I-Hawk",
+      "tier": "medium",
+      "rangeKm": 45,
+      "altitudeMinM": 60,
+      "altitudeMaxM": 18000,
+      "radar": {
+        "name": "AN/MPQ-50 / AN/MPQ-61 HPIR",
+        "type": "external",
+        "detectionRangeKm": 100
+      },
+      "opticalRangeKm": null,
+      "channels": 1,
+      "missilesReady": 3,
+      "targetMaxSpeedMs": null,
+      "guidance": "radar_semi_active",
+      "pkSingleShot": {
+        "aircraft": 0.6,
+        "helicopter": 0.5,
+        "drone": 0.3,
+        "cruise_subsonic": 0.4,
+        "cruise_supersonic": 0.1,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_MIM23*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "mim23_hawk",
+      "crossCheckId": null,
+      "reference": {
+        "id": "mim23_hawk",
+        "name_ru": "MIM-23 I-Hawk",
+        "tier": "medium",
+        "origin": "USA",
+        "range_km": 45,
+        "min_range_km": 1.5,
+        "alt_max_m": 18000,
+        "radar": "AN/MPQ-50 / AN/MPQ-61 HPIR",
+        "radar_range_km": 100,
+        "optical_only_range_km": null,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.6,
+          "helicopter": 0.5,
+          "drone": 0.3,
+          "cruise_subsonic": 0.4,
+          "cruise_supersonic": 0.1,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "minRangeKm": 1.5
+    },
+    {
+      "id": "buk_m1",
+      "name": "9К37М1 Бук-М1",
+      "tier": "medium",
+      "rangeKm": 35,
+      "altitudeMinM": 15,
+      "altitudeMaxM": 22000,
+      "radar": {
+        "name": "9С18М1 Купол",
+        "type": "own",
+        "detectionRangeKm": 160
+      },
+      "opticalRangeKm": null,
+      "channels": 6,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": 800,
+      "guidance": "radar_semi_active",
+      "pkSingleShot": {
+        "aircraft": 0.7,
+        "helicopter": 0.6,
+        "drone": 0.3,
+        "cruise_subsonic": 0.4,
+        "cruise_supersonic": 0.2,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_9K37_*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "buk_m1",
+      "crossCheckId": "buk_m1",
+      "reference": {
+        "id": "buk_m1",
+        "name_ru": "9К37М1 Бук-М1",
+        "tier": "medium",
+        "origin": "USSR",
+        "range_km": 35,
+        "min_range_km": 3,
+        "alt_max_m": 22000,
+        "radar": "9С18М1 Купол",
+        "radar_range_km": 160,
+        "optical_only_range_km": null,
+        "channels": 6,
+        "intercept": {
+          "aircraft": 0.7,
+          "helicopter": 0.6,
+          "drone": 0.3,
+          "cruise_subsonic": 0.4,
+          "cruise_supersonic": 0.2,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "buk_m1"
+      },
+      "minRangeKm": 3
+    },
+    {
+      "id": "buk_m3",
+      "name": "9К317М Бук-М3",
+      "sourceId": "buk_m3",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "buk_m3",
+      "reference": {
+        "id": "buk_m3",
+        "name_ru": "9К317М Бук-М3",
+        "tier": "medium",
+        "origin": "Russia",
+        "range_km": 70,
+        "min_range_km": 2.5,
+        "alt_max_m": 35000,
+        "radar": "9С18М1-3 / 9С36М",
+        "radar_range_km": 160,
+        "optical_only_range_km": null,
+        "channels": 36,
+        "intercept": {
+          "aircraft": 0.85,
+          "helicopter": 0.7,
+          "drone": 0.5,
+          "cruise_subsonic": 0.6,
+          "cruise_supersonic": 0.5,
+          "ballistic_short": 0.3,
+          "aeroballistic": 0.1,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "buk_m3"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "medium",
+      "rangeKm": 70,
+      "minRangeKm": 2.5,
+      "altitudeMaxM": 35000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "9С18М1-3 / 9С36М",
+        "type": "external",
+        "detectionRangeKm": 160
+      },
+      "channels": 36,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.85,
+        "helicopter": 0.7,
+        "drone": 0.5,
+        "cruise_subsonic": 0.6,
+        "cruise_supersonic": 0.5,
+        "ballistic_short": 0.3,
+        "aeroballistic": 0.1,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "s125",
+      "name": "С-125 Печора-2М",
+      "tier": "medium",
+      "rangeKm": 35,
+      "altitudeMinM": 20,
+      "altitudeMaxM": 20000,
+      "radar": {
+        "name": "СНР-125 + П-18",
+        "type": "external",
+        "detectionRangeKm": 100
+      },
+      "opticalRangeKm": null,
+      "channels": 2,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": 700,
+      "guidance": "command",
+      "pkSingleShot": {
+        "aircraft": 0.6,
+        "helicopter": 0.5,
+        "drone": 0.2,
+        "cruise_subsonic": 0.2,
+        "cruise_supersonic": 0.05,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_SA3_static*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "s125_pechora2m",
+      "crossCheckId": "s_125",
+      "reference": {
+        "id": "s125_pechora2m",
+        "name_ru": "С-125 Печора-2М",
+        "tier": "medium",
+        "origin": "USSR/Russia",
+        "range_km": 35,
+        "min_range_km": 3.5,
+        "alt_max_m": 20000,
+        "radar": "СНР-125 + П-18",
+        "radar_range_km": 100,
+        "optical_only_range_km": null,
+        "channels": 2,
+        "intercept": {
+          "aircraft": 0.6,
+          "helicopter": 0.5,
+          "drone": 0.2,
+          "cruise_subsonic": 0.2,
+          "cruise_supersonic": 0.05,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "s_125"
+      },
+      "minRangeKm": 3.5
+    },
+    {
+      "id": "s200ve",
+      "name": "С-200ВЭ Вега",
+      "sourceId": "s200ve",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "s_200",
+      "reference": {
+        "id": "s200ve",
+        "name_ru": "С-200ВЭ Вега",
+        "tier": "long",
+        "origin": "USSR",
+        "range_km": 240,
+        "min_range_km": 17,
+        "alt_max_m": 40000,
+        "radar": "5Н62В (РПЦ)",
+        "radar_range_km": null,
+        "optical_only_range_km": null,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.7,
+          "helicopter": 0,
+          "drone": 0.1,
+          "cruise_subsonic": 0.1,
+          "cruise_supersonic": 0.05,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "s_200"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "long",
+      "rangeKm": 240,
+      "minRangeKm": 17,
+      "altitudeMaxM": 40000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "5Н62В (РПЦ)",
+        "type": "external",
+        "detectionRangeKm": null
+      },
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.7,
+        "helicopter": 0,
+        "drone": 0.1,
+        "cruise_subsonic": 0.1,
+        "cruise_supersonic": 0.05,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "s300ps",
+      "name": "С-300ПС",
+      "tier": "long",
+      "rangeKm": 75,
+      "altitudeMinM": 25,
+      "altitudeMaxM": 27000,
+      "radar": {
+        "name": "30Н6 (наведение) + 5Н66М / 36Д6 (обнаружение)",
+        "type": "external",
+        "detectionRangeKm": 150
+      },
+      "opticalRangeKm": null,
+      "channels": 6,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": 1200,
+      "guidance": "radar_semi_active",
+      "pkSingleShot": {
+        "aircraft": 0.8,
+        "helicopter": 0.6,
+        "drone": 0.4,
+        "cruise_subsonic": 0.6,
+        "cruise_supersonic": 0.5,
+        "ballistic_short": 0.4,
+        "aeroballistic": 0.1,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_5P85*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "s300ps",
+      "crossCheckId": "s_300ps",
+      "reference": {
+        "id": "s300ps",
+        "name_ru": "С-300ПС",
+        "tier": "long",
+        "origin": "USSR/Russia",
+        "range_km": 75,
+        "min_range_km": 5,
+        "alt_max_m": 27000,
+        "radar": "30Н6 (наведение) + 5Н66М / 36Д6 (обнаружение)",
+        "radar_range_km": 150,
+        "optical_only_range_km": null,
+        "channels": 6,
+        "intercept": {
+          "aircraft": 0.8,
+          "helicopter": 0.6,
+          "drone": 0.4,
+          "cruise_subsonic": 0.6,
+          "cruise_supersonic": 0.5,
+          "ballistic_short": 0.4,
+          "aeroballistic": 0.1,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "s_300ps"
+      },
+      "minRangeKm": 5
+    },
+    {
+      "id": "s300v4",
+      "name": "С-300В4",
+      "sourceId": "s300v4",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "s_300v4",
+      "reference": {
+        "id": "s300v4",
+        "name_ru": "С-300В4",
+        "tier": "long",
+        "origin": "Russia",
+        "range_km": 400,
+        "min_range_km": 1,
+        "alt_max_m": 37000,
+        "radar": "9С15М2 Обзор-3 / 9С19М2 Имбирь / 9С32М",
+        "radar_range_km": 250,
+        "optical_only_range_km": null,
+        "channels": 24,
+        "intercept": {
+          "aircraft": 0.85,
+          "helicopter": 0.6,
+          "drone": 0.5,
+          "cruise_subsonic": 0.7,
+          "cruise_supersonic": 0.6,
+          "ballistic_short": 0.7,
+          "aeroballistic": 0.5,
+          "hypersonic": 0.2
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "s_300v4"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "long",
+      "rangeKm": 400,
+      "minRangeKm": 1,
+      "altitudeMaxM": 37000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "9С15М2 Обзор-3 / 9С19М2 Имбирь / 9С32М",
+        "type": "external",
+        "detectionRangeKm": 250
+      },
+      "channels": 24,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.85,
+        "helicopter": 0.6,
+        "drone": 0.5,
+        "cruise_subsonic": 0.7,
+        "cruise_supersonic": 0.6,
+        "ballistic_short": 0.7,
+        "aeroballistic": 0.5,
+        "hypersonic": 0.2
+      }
+    },
+    {
+      "id": "s350_vityaz",
+      "name": "С-350 Витязь",
+      "sourceId": "s350_vityaz",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "s350_vityaz",
+        "name_ru": "С-350 Витязь",
+        "tier": "long",
+        "origin": "Russia",
+        "range_km": 120,
+        "min_range_km": 1.5,
+        "alt_max_m": 30000,
+        "radar": "50Н6А",
+        "radar_range_km": 400,
+        "optical_only_range_km": null,
+        "channels": 16,
+        "intercept": {
+          "aircraft": 0.85,
+          "helicopter": 0.7,
+          "drone": 0.5,
+          "cruise_subsonic": 0.75,
+          "cruise_supersonic": 0.6,
+          "ballistic_short": 0.6,
+          "aeroballistic": 0.3,
+          "hypersonic": 0.05
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "long",
+      "rangeKm": 120,
+      "minRangeKm": 1.5,
+      "altitudeMaxM": 30000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "50Н6А",
+        "type": "external",
+        "detectionRangeKm": 400
+      },
+      "channels": 16,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.85,
+        "helicopter": 0.7,
+        "drone": 0.5,
+        "cruise_subsonic": 0.75,
+        "cruise_supersonic": 0.6,
+        "ballistic_short": 0.6,
+        "aeroballistic": 0.3,
+        "hypersonic": 0.05
+      }
+    },
+    {
+      "id": "s400",
+      "name": "С-400 Триумф",
+      "tier": "long",
+      "rangeKm": 400,
+      "altitudeMinM": 10,
+      "altitudeMaxM": 30000,
+      "radar": {
+        "name": "91Н6Е (обнаружение) / 92Н6Е (наведение)",
+        "type": "external",
+        "detectionRangeKm": 390
+      },
+      "opticalRangeKm": null,
+      "channels": 10,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": 4800,
+      "guidance": "radar_semi_active",
+      "pkSingleShot": {
+        "aircraft": 0.9,
+        "helicopter": 0.6,
+        "drone": 0.4,
+        "cruise_subsonic": 0.7,
+        "cruise_supersonic": 0.6,
+        "ballistic_short": 0.6,
+        "aeroballistic": 0.4,
+        "hypersonic": 0.1
+      },
+      "arma": [
+        "pook_SA21_static*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "250 км — ракета 48Н6Е3; у 40Н6Е заявлено до 380–400 км. По баллистическим целям дальняя граница — около 60 км. Число каналов в источниках — от 6 до 10 на многофункциональную РЛС.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "s400",
+      "crossCheckId": "s_400",
+      "reference": {
+        "id": "s400",
+        "name_ru": "С-400 Триумф",
+        "tier": "long",
+        "origin": "Russia",
+        "range_km": 400,
+        "min_range_km": 2,
+        "alt_max_m": 30000,
+        "radar": "91Н6Е (обнаружение) / 92Н6Е (наведение)",
+        "radar_range_km": 390,
+        "optical_only_range_km": null,
+        "channels": 10,
+        "intercept": {
+          "aircraft": 0.9,
+          "helicopter": 0.6,
+          "drone": 0.4,
+          "cruise_subsonic": 0.7,
+          "cruise_supersonic": 0.6,
+          "ballistic_short": 0.6,
+          "aeroballistic": 0.4,
+          "hypersonic": 0.1
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "s_400"
+      },
+      "minRangeKm": 2
+    },
+    {
+      "id": "s500",
+      "name": "С-500 Прометей",
+      "sourceId": "s500",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "s_500",
+      "reference": {
+        "id": "s500",
+        "name_ru": "С-500 Прометей",
+        "tier": "abm",
+        "origin": "Russia",
+        "range_km": 600,
+        "min_range_km": null,
+        "alt_max_m": 200000,
+        "radar": "91Н6АМ / 96Л6-ЦП / 77Т6 / 76Т6",
+        "radar_range_km": null,
+        "optical_only_range_km": null,
+        "channels": 10,
+        "intercept": {
+          "aircraft": 0.9,
+          "helicopter": 0.5,
+          "drone": 0.4,
+          "cruise_subsonic": 0.7,
+          "cruise_supersonic": 0.7,
+          "ballistic_short": 0.8,
+          "aeroballistic": 0.6,
+          "hypersonic": 0.3
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "s_500"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "abm",
+      "rangeKm": 600,
+      "minRangeKm": null,
+      "altitudeMaxM": 200000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "91Н6АМ / 96Л6-ЦП / 77Т6 / 76Т6",
+        "type": "external",
+        "detectionRangeKm": null
+      },
+      "channels": 10,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.9,
+        "helicopter": 0.5,
+        "drone": 0.4,
+        "cruise_subsonic": 0.7,
+        "cruise_supersonic": 0.7,
+        "ballistic_short": 0.8,
+        "aeroballistic": 0.6,
+        "hypersonic": 0.3
+      }
+    },
+    {
+      "id": "hq9",
+      "name": "HQ-9",
+      "sourceId": "hq9",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "hq_9",
+      "reference": {
+        "id": "hq9",
+        "name_ru": "HQ-9",
+        "tier": "long",
+        "origin": "China",
+        "range_km": 200,
+        "min_range_km": 6,
+        "alt_max_m": 27000,
+        "radar": "HT-233",
+        "radar_range_km": 120,
+        "optical_only_range_km": null,
+        "channels": 6,
+        "intercept": {
+          "aircraft": 0.8,
+          "helicopter": 0.6,
+          "drone": 0.4,
+          "cruise_subsonic": 0.65,
+          "cruise_supersonic": 0.5,
+          "ballistic_short": 0.4,
+          "aeroballistic": 0.2,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "hq_9"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "long",
+      "rangeKm": 200,
+      "minRangeKm": 6,
+      "altitudeMaxM": 27000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "HT-233",
+        "type": "external",
+        "detectionRangeKm": 120
+      },
+      "channels": 6,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.8,
+        "helicopter": 0.6,
+        "drone": 0.4,
+        "cruise_subsonic": 0.65,
+        "cruise_supersonic": 0.5,
+        "ballistic_short": 0.4,
+        "aeroballistic": 0.2,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "samp_t",
+      "name": "SAMP/T (Aster 30)",
+      "sourceId": "samp_t",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "samp_t",
+      "reference": {
+        "id": "samp_t",
+        "name_ru": "SAMP/T (Aster 30)",
+        "tier": "long",
+        "origin": "France/Italy",
+        "range_km": 120,
+        "min_range_km": 3,
+        "alt_max_m": 20000,
+        "radar": "Arabel",
+        "radar_range_km": 100,
+        "optical_only_range_km": null,
+        "channels": 10,
+        "intercept": {
+          "aircraft": 0.85,
+          "helicopter": 0.7,
+          "drone": 0.6,
+          "cruise_subsonic": 0.8,
+          "cruise_supersonic": 0.7,
+          "ballistic_short": 0.6,
+          "aeroballistic": 0.4,
+          "hypersonic": 0.1
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "samp_t"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "long",
+      "rangeKm": 120,
+      "minRangeKm": 3,
+      "altitudeMaxM": 20000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "Arabel",
+        "type": "external",
+        "detectionRangeKm": 100
+      },
+      "channels": 10,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.85,
+        "helicopter": 0.7,
+        "drone": 0.6,
+        "cruise_subsonic": 0.8,
+        "cruise_supersonic": 0.7,
+        "ballistic_short": 0.6,
+        "aeroballistic": 0.4,
+        "hypersonic": 0.1
+      }
+    },
+    {
+      "id": "patriot_pac2",
+      "name": "Patriot PAC-2 GEM-T",
+      "tier": "long",
+      "rangeKm": 160,
+      "altitudeMinM": 60,
+      "altitudeMaxM": 24000,
+      "radar": {
+        "name": "AN/MPQ-65",
+        "type": "external",
+        "detectionRangeKm": 150
+      },
+      "opticalRangeKm": null,
+      "channels": 9,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": null,
+      "guidance": "radar_semi_active",
+      "pkSingleShot": {
+        "aircraft": 0.85,
+        "helicopter": 0.6,
+        "drone": 0.6,
+        "cruise_subsonic": 0.75,
+        "cruise_supersonic": 0.7,
+        "ballistic_short": 0.5,
+        "aeroballistic": 0.3,
+        "hypersonic": 0.05
+      },
+      "arma": [
+        "pook_MIM104_PAC2*"
+      ],
+      "armaAnalogs": [
+        "*SAM_System_03_*"
+      ],
+      "confidence": "approximate",
+      "notes": "9 каналов — число ракет, наводимых одновременно на конечном участке. По баллистическим целям дальняя граница — около 20 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "patriot_pac2_gemt",
+      "crossCheckId": "patriot_pac2",
+      "reference": {
+        "id": "patriot_pac2_gemt",
+        "name_ru": "Patriot PAC-2 GEM-T",
+        "tier": "long",
+        "origin": "USA",
+        "range_km": 160,
+        "min_range_km": 3,
+        "alt_max_m": 24000,
+        "radar": "AN/MPQ-65",
+        "radar_range_km": 150,
+        "optical_only_range_km": null,
+        "channels": 9,
+        "intercept": {
+          "aircraft": 0.85,
+          "helicopter": 0.6,
+          "drone": 0.6,
+          "cruise_subsonic": 0.75,
+          "cruise_supersonic": 0.7,
+          "ballistic_short": 0.5,
+          "aeroballistic": 0.3,
+          "hypersonic": 0.05
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "patriot_pac2"
+      },
+      "minRangeKm": 3
+    },
+    {
+      "id": "patriot_pac3_mse",
+      "name": "Patriot PAC-3 MSE",
+      "tier": "abm",
+      "rangeKm": 60,
+      "altitudeMinM": 50,
+      "altitudeMaxM": 36000,
+      "radar": {
+        "name": "AN/MPQ-65 / LTAMDS",
+        "type": "external",
+        "detectionRangeKm": 150
+      },
+      "opticalRangeKm": null,
+      "channels": 9,
+      "missilesReady": 12,
+      "targetMaxSpeedMs": null,
+      "guidance": "radar_active",
+      "pkSingleShot": {
+        "aircraft": 0.8,
+        "helicopter": 0.5,
+        "drone": 0.6,
+        "cruise_subsonic": 0.85,
+        "cruise_supersonic": 0.85,
+        "ballistic_short": 0.8,
+        "aeroballistic": 0.6,
+        "hypersonic": 0.2
+      },
+      "arma": [
+        "pook_MIM104_PAC3*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "Официальные дальности не публикуются. По оценке CSIS — около 35 км по баллистической цели; 60 км по самолёту — оценка. Перехват прямым попаданием, активная головка.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "patriot_pac3_mse",
+      "crossCheckId": "patriot_pac3",
+      "reference": {
+        "id": "patriot_pac3_mse",
+        "name_ru": "Patriot PAC-3 MSE",
+        "tier": "abm",
+        "origin": "USA",
+        "range_km": 60,
+        "min_range_km": 3,
+        "alt_max_m": 36000,
+        "radar": "AN/MPQ-65 / LTAMDS",
+        "radar_range_km": 150,
+        "optical_only_range_km": null,
+        "channels": 9,
+        "intercept": {
+          "aircraft": 0.8,
+          "helicopter": 0.5,
+          "drone": 0.6,
+          "cruise_subsonic": 0.85,
+          "cruise_supersonic": 0.85,
+          "ballistic_short": 0.8,
+          "aeroballistic": 0.6,
+          "hypersonic": 0.2
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "patriot_pac3"
+      },
+      "minRangeKm": 3
+    },
+    {
+      "id": "davids_sling",
+      "name": "David's Sling (Stunner)",
+      "sourceId": "davids_sling",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "davids_sling",
+      "reference": {
+        "id": "davids_sling",
+        "name_ru": "David's Sling (Stunner)",
+        "tier": "long",
+        "origin": "Israel/USA",
+        "range_km": 300,
+        "min_range_km": null,
+        "alt_max_m": 15000,
+        "radar": "EL/M-2084 MMR",
+        "radar_range_km": null,
+        "optical_only_range_km": null,
+        "channels": null,
+        "intercept": {
+          "aircraft": 0.8,
+          "helicopter": 0.5,
+          "drone": 0.5,
+          "cruise_subsonic": 0.8,
+          "cruise_supersonic": 0.7,
+          "ballistic_short": 0.7,
+          "aeroballistic": 0.5,
+          "hypersonic": 0.1
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "davids_sling"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "long",
+      "rangeKm": 300,
+      "minRangeKm": null,
+      "altitudeMaxM": 15000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "EL/M-2084 MMR",
+        "type": "external",
+        "detectionRangeKm": null
+      },
+      "channels": null,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.8,
+        "helicopter": 0.5,
+        "drone": 0.5,
+        "cruise_subsonic": 0.8,
+        "cruise_supersonic": 0.7,
+        "ballistic_short": 0.7,
+        "aeroballistic": 0.5,
+        "hypersonic": 0.1
+      }
+    },
+    {
+      "id": "thaad",
+      "name": "THAAD",
+      "tier": "abm",
+      "rangeKm": 200,
+      "altitudeMinM": 40000,
+      "altitudeMaxM": 150000,
+      "radar": {
+        "name": "AN/TPY-2",
+        "type": "external",
+        "detectionRangeKm": 1000
+      },
+      "opticalRangeKm": null,
+      "channels": null,
+      "missilesReady": 8,
+      "targetMaxSpeedMs": null,
+      "guidance": "ir_imaging",
+      "pkSingleShot": {
+        "aircraft": 0,
+        "helicopter": 0,
+        "drone": 0,
+        "cruise_subsonic": 0,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0.85,
+        "aeroballistic": 0.5,
+        "hypersonic": 0.1
+      },
+      "arma": [],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "Пусковой THAAD в установленных модах нет (есть только РЛС AN/TPY-2); запись нужна модели и тестам. Перехват на высотах от 40 км, поэтому по самолётам и крылатым ракетам не работает.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "thaad",
+      "crossCheckId": "thaad",
+      "reference": {
+        "id": "thaad",
+        "name_ru": "THAAD",
+        "tier": "abm",
+        "origin": "USA",
+        "range_km": 200,
+        "min_range_km": null,
+        "alt_max_m": 150000,
+        "radar": "AN/TPY-2",
+        "radar_range_km": 1000,
+        "optical_only_range_km": null,
+        "channels": null,
+        "intercept": {
+          "aircraft": 0,
+          "helicopter": 0,
+          "drone": 0,
+          "cruise_subsonic": 0,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0.85,
+          "aeroballistic": 0.5,
+          "hypersonic": 0.1
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "thaad"
+      },
+      "minRangeKm": null
+    },
+    {
+      "id": "arrow2",
+      "name": "Arrow 2",
+      "sourceId": "arrow2",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "arrow2",
+        "name_ru": "Arrow 2",
+        "tier": "abm",
+        "origin": "Israel/USA",
+        "range_km": 150,
+        "min_range_km": null,
+        "alt_max_m": 60000,
+        "radar": "EL/M-2080 Green Pine",
+        "radar_range_km": 500,
+        "optical_only_range_km": null,
+        "channels": null,
+        "intercept": {
+          "aircraft": 0,
+          "helicopter": 0,
+          "drone": 0,
+          "cruise_subsonic": 0,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0.85,
+          "aeroballistic": 0.5,
+          "hypersonic": 0.1
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "abm",
+      "rangeKm": 150,
+      "minRangeKm": null,
+      "altitudeMaxM": 60000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "EL/M-2080 Green Pine",
+        "type": "external",
+        "detectionRangeKm": 500
+      },
+      "channels": null,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0,
+        "helicopter": 0,
+        "drone": 0,
+        "cruise_subsonic": 0,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0.85,
+        "aeroballistic": 0.5,
+        "hypersonic": 0.1
+      }
+    },
+    {
+      "id": "arrow3",
+      "name": "Arrow 3",
+      "sourceId": "arrow3",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "arrow3",
+        "name_ru": "Arrow 3",
+        "tier": "abm",
+        "origin": "Israel/USA",
+        "range_km": 2400,
+        "min_range_km": null,
+        "alt_max_m": null,
+        "radar": "EL/M-2080S Super Green Pine",
+        "radar_range_km": 900,
+        "optical_only_range_km": null,
+        "channels": null,
+        "intercept": {
+          "aircraft": 0,
+          "helicopter": 0,
+          "drone": 0,
+          "cruise_subsonic": 0,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0.3,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "abm",
+      "rangeKm": 2400,
+      "minRangeKm": null,
+      "altitudeMaxM": null,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "EL/M-2080S Super Green Pine",
+        "type": "external",
+        "detectionRangeKm": 900
+      },
+      "channels": null,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0,
+        "helicopter": 0,
+        "drone": 0,
+        "cruise_subsonic": 0,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0.3,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "aegis_sm2_blk3b",
+      "name": "Aegis + SM-2 Block IIIB",
+      "sourceId": "aegis_sm2_blk3b",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "aegis_sm2_blk3b",
+        "name_ru": "Aegis + SM-2 Block IIIB",
+        "tier": "long",
+        "origin": "USA",
+        "range_km": 167,
+        "min_range_km": null,
+        "alt_max_m": 24000,
+        "radar": "AN/SPY-1D",
+        "radar_range_km": 320,
+        "optical_only_range_km": null,
+        "channels": 18,
+        "intercept": {
+          "aircraft": 0.85,
+          "helicopter": 0.5,
+          "drone": 0.6,
+          "cruise_subsonic": 0.8,
+          "cruise_supersonic": 0.7,
+          "ballistic_short": 0.1,
+          "aeroballistic": 0.05,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "long",
+      "rangeKm": 167,
+      "minRangeKm": null,
+      "altitudeMaxM": 24000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "AN/SPY-1D",
+        "type": "external",
+        "detectionRangeKm": 320
+      },
+      "channels": 18,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.85,
+        "helicopter": 0.5,
+        "drone": 0.6,
+        "cruise_subsonic": 0.8,
+        "cruise_supersonic": 0.7,
+        "ballistic_short": 0.1,
+        "aeroballistic": 0.05,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "aegis_sm3_blk2a",
+      "name": "Aegis BMD + SM-3 Block IIA",
+      "sourceId": "aegis_sm3_blk2a",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "aegis_sm3_blk2a",
+        "name_ru": "Aegis BMD + SM-3 Block IIA",
+        "tier": "abm",
+        "origin": "USA/Japan",
+        "range_km": 2500,
+        "min_range_km": null,
+        "alt_max_m": null,
+        "radar": "AN/SPY-1D(V) / AN/SPY-6",
+        "radar_range_km": null,
+        "optical_only_range_km": null,
+        "channels": null,
+        "intercept": {
+          "aircraft": 0,
+          "helicopter": 0,
+          "drone": 0,
+          "cruise_subsonic": 0,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0.2,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "abm",
+      "rangeKm": 2500,
+      "minRangeKm": null,
+      "altitudeMaxM": null,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "AN/SPY-1D(V) / AN/SPY-6",
+        "type": "external",
+        "detectionRangeKm": null
+      },
+      "channels": null,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0,
+        "helicopter": 0,
+        "drone": 0,
+        "cruise_subsonic": 0,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0.2,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "aegis_sm6",
+      "name": "Aegis + SM-6",
+      "sourceId": "aegis_sm6",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "aegis_sm6",
+        "name_ru": "Aegis + SM-6",
+        "tier": "long",
+        "origin": "USA",
+        "range_km": 370,
+        "min_range_km": null,
+        "alt_max_m": 33000,
+        "radar": "AN/SPY-1D / AN/SPY-6",
+        "radar_range_km": 320,
+        "optical_only_range_km": null,
+        "channels": 18,
+        "intercept": {
+          "aircraft": 0.9,
+          "helicopter": 0.5,
+          "drone": 0.6,
+          "cruise_subsonic": 0.85,
+          "cruise_supersonic": 0.8,
+          "ballistic_short": 0.6,
+          "aeroballistic": 0.4,
+          "hypersonic": 0.2
+        },
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "long",
+      "rangeKm": 370,
+      "minRangeKm": null,
+      "altitudeMaxM": 33000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "AN/SPY-1D / AN/SPY-6",
+        "type": "external",
+        "detectionRangeKm": 320
+      },
+      "channels": 18,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.9,
+        "helicopter": 0.5,
+        "drone": 0.6,
+        "cruise_subsonic": 0.85,
+        "cruise_supersonic": 0.8,
+        "ballistic_short": 0.6,
+        "aeroballistic": 0.4,
+        "hypersonic": 0.2
+      }
+    },
+    {
+      "id": "ref_igla",
+      "name": "Игла-С",
+      "sourceId": "igla",
+      "sources": [
+        "data/realworld/sources/ttx-gemini.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "igla",
+        "name_ru": "Игла-С",
+        "tier": "manpads",
+        "origin": "Russia",
+        "range_km": 6,
+        "min_range_km": 0.5,
+        "alt_max_m": 3500,
+        "radar": null,
+        "radar_range_km": null,
+        "optical_only_range_km": 7,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.6,
+          "helicopter": 0.8,
+          "drone": 0.7,
+          "cruise_subsonic": 0.4,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-gemini.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "manpads",
+      "rangeKm": 6,
+      "minRangeKm": 0.5,
+      "altitudeMaxM": 3500,
+      "altitudeMinM": null,
+      "opticalRangeKm": 7,
+      "radar": {
+        "name": null,
+        "type": "none",
+        "detectionRangeKm": null
+      },
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.6,
+        "helicopter": 0.8,
+        "drone": 0.7,
+        "cruise_subsonic": 0.4,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral 3",
+      "sourceId": "mistral",
+      "sources": [
+        "data/realworld/sources/ttx-gemini.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "mistral",
+        "name_ru": "Mistral 3",
+        "tier": "manpads",
+        "origin": "France",
+        "range_km": 7.5,
+        "min_range_km": 0.5,
+        "alt_max_m": 3000,
+        "radar": null,
+        "radar_range_km": null,
+        "optical_only_range_km": 7,
+        "channels": 1,
+        "intercept": {
+          "aircraft": 0.7,
+          "helicopter": 0.8,
+          "drone": 0.8,
+          "cruise_subsonic": 0.5,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        },
+        "sources": [
+          "data/realworld/sources/ttx-gemini.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "manpads",
+      "rangeKm": 7.5,
+      "minRangeKm": 0.5,
+      "altitudeMaxM": 3000,
+      "altitudeMinM": null,
+      "opticalRangeKm": 7,
+      "radar": {
+        "name": null,
+        "type": "none",
+        "detectionRangeKm": null
+      },
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.7,
+        "helicopter": 0.8,
+        "drone": 0.8,
+        "cruise_subsonic": 0.5,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      }
+    },
+    {
+      "id": "s_350",
+      "name": "С-350 Витязь",
+      "sourceId": "s_350",
+      "sources": [
+        "data/realworld/sources/ttx-gemini.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "s_350",
+        "name_ru": "С-350 Витязь",
+        "tier": "medium",
+        "origin": "Russia",
+        "range_km": 120,
+        "min_range_km": 1.5,
+        "alt_max_m": 30000,
+        "radar": "50Н6А",
+        "radar_range_km": 200,
+        "optical_only_range_km": null,
+        "channels": 16,
+        "intercept": {
+          "aircraft": 0.9,
+          "helicopter": 0.8,
+          "drone": 0.8,
+          "cruise_subsonic": 0.85,
+          "cruise_supersonic": 0.6,
+          "ballistic_short": 0.7,
+          "aeroballistic": 0.3,
+          "hypersonic": 0.1
+        },
+        "sources": [
+          "data/realworld/sources/ttx-gemini.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "tier": "medium",
+      "rangeKm": 120,
+      "minRangeKm": 1.5,
+      "altitudeMaxM": 30000,
+      "altitudeMinM": null,
+      "opticalRangeKm": null,
+      "radar": {
+        "name": "50Н6А",
+        "type": "external",
+        "detectionRangeKm": 200
+      },
+      "channels": 16,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": null,
+      "pkSingleShot": {
+        "aircraft": 0.9,
+        "helicopter": 0.8,
+        "drone": 0.8,
+        "cruise_subsonic": 0.85,
+        "cruise_supersonic": 0.6,
+        "ballistic_short": 0.7,
+        "aeroballistic": 0.3,
+        "hypersonic": 0.1
+      }
+    },
+    {
+      "id": "strela2",
+      "name": "9К32 «Стрела-2»",
+      "tier": "manpads",
+      "rangeKm": 3.7,
+      "altitudeMinM": 50,
+      "altitudeMaxM": 1500,
+      "radar": {
+        "type": "none",
+        "name": null,
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": 3.7,
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": 220,
+      "guidance": "ir",
+      "pkSingleShot": {
+        "aircraft": 0.15,
+        "helicopter": 0.25,
+        "drone": 0.1,
+        "cruise_subsonic": 0.05,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*9K32*",
+        "*launch_Strela*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "КБМ (Коломна) — «Стрела-2»",
+        "Wikipedia: 9K32 Strela-2"
+      ]
+    },
+    {
+      "id": "rbs70",
+      "name": "RBS 70",
+      "tier": "manpads",
+      "rangeKm": 8,
+      "altitudeMinM": 0,
+      "altitudeMaxM": 5000,
+      "radar": {
+        "type": "none",
+        "name": null,
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": 8,
+      "channels": 1,
+      "missilesReady": 1,
+      "targetMaxSpeedMs": null,
+      "guidance": "laser",
+      "pkSingleShot": {
+        "aircraft": 0.4,
+        "helicopter": 0.5,
+        "drone": 0.3,
+        "cruise_subsonic": 0.15,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*RBS70*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "Наведение по лазерному лучу: тепловые ловушки и помехи РЛС на него не действуют. 8 км — ракета Bolide.",
+      "sources": [
+        "Saab — RBS 70 NG",
+        "Wikipedia: RBS 70"
+      ]
+    },
+    {
+      "id": "tor_m1",
+      "name": "9К331 «Тор-М1»",
+      "tier": "shorad",
+      "rangeKm": 12,
+      "altitudeMinM": 10,
+      "altitudeMaxM": 6000,
+      "radar": {
+        "type": "own",
+        "name": "станция обнаружения целей",
+        "detectionRangeKm": 25
+      },
+      "opticalRangeKm": null,
+      "channels": 2,
+      "missilesReady": 8,
+      "targetMaxSpeedMs": 700,
+      "guidance": "command",
+      "pkSingleShot": {
+        "aircraft": 0.6,
+        "helicopter": 0.7,
+        "drone": 0.6,
+        "cruise_subsonic": 0.6,
+        "cruise_supersonic": 0.35,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_9K331*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» / ИЭМЗ «Купол» — «Тор-М1»",
+        "Wikipedia: Tor missile system"
+      ]
+    },
+    {
+      "id": "hq7",
+      "name": "HQ-7 (FM-80)",
+      "tier": "shorad",
+      "rangeKm": 12,
+      "altitudeMinM": 30,
+      "altitudeMaxM": 5000,
+      "radar": {
+        "type": "own",
+        "name": "РЛС сопровождения пусковой + обзорная РЛС батареи",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": null,
+      "channels": 1,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": null,
+      "guidance": "command",
+      "pkSingleShot": {
+        "aircraft": 0.5,
+        "helicopter": 0.6,
+        "drone": 0.4,
+        "cruise_subsonic": 0.45,
+        "cruise_supersonic": 0.2,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "VME_PLA_HQ7*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "CPMIEC — FM-80 / FM-90",
+        "Wikipedia: HQ-7"
+      ]
+    },
+    {
+      "id": "zu23",
+      "name": "ЗУ-23-2",
+      "tier": "shorad",
+      "rangeKm": 2.5,
+      "altitudeMinM": 0,
+      "altitudeMaxM": 1500,
+      "radar": {
+        "type": "none",
+        "name": null,
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": 2.5,
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": 300,
+      "guidance": "gun",
+      "pkSingleShot": {
+        "aircraft": 0.08,
+        "helicopter": 0.2,
+        "drone": 0.15,
+        "cruise_subsonic": 0.03,
+        "cruise_supersonic": 0,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "*ZU23*",
+        "*ZU_23*",
+        "pook_ZSU57*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "Сюда же привязана ЗСУ-57-2 (pook_ZSU57): зенитная пушка без РЛС.",
+      "sources": [
+        "Wikipedia: ZU-23-2",
+        "airwar.ru / открытые справочники — ЗУ-23-2"
+      ]
+    },
+    {
+      "id": "cram",
+      "name": "Centurion C-RAM / Phalanx",
+      "tier": "shorad",
+      "rangeKm": 2,
+      "altitudeMinM": 0,
+      "altitudeMaxM": 2000,
+      "radar": {
+        "type": "own",
+        "name": "поисковая и следящая РЛС Ku-диапазона",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": null,
+      "channels": 1,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": "gun",
+      "pkSingleShot": {
+        "aircraft": 0.15,
+        "helicopter": 0.3,
+        "drone": 0.5,
+        "cruise_subsonic": 0.5,
+        "cruise_supersonic": 0.25,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_CRAM*",
+        "CUP_WV_B_CRAM*"
+      ],
+      "armaAnalogs": [
+        "B_AAA_System_01_F"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "US Army — C-RAM",
+        "Raytheon — Phalanx CIWS",
+        "Wikipedia: Phalanx CIWS"
+      ]
+    },
+    {
+      "id": "rim116",
+      "name": "RIM-116 RAM / SeaRAM",
+      "tier": "shorad",
+      "rangeKm": 9,
+      "altitudeMinM": 0,
+      "altitudeMaxM": null,
+      "radar": {
+        "type": "own",
+        "name": "РЛС и ИК-станция Phalanx (SeaRAM)",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": null,
+      "channels": null,
+      "missilesReady": 11,
+      "targetMaxSpeedMs": null,
+      "guidance": "ir",
+      "pkSingleShot": {
+        "aircraft": 0.3,
+        "helicopter": 0.4,
+        "drone": 0.5,
+        "cruise_subsonic": 0.7,
+        "cruise_supersonic": 0.5,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [],
+      "armaAnalogs": [
+        "B_SAM_System_01_F"
+      ],
+      "confidence": "approximate",
+      "notes": "Пассивное радиолокационное и инфракрасное самонаведение. Реальных классов в модах нет — только вымышленный Mk49 Spartan.",
+      "sources": [
+        "US Navy Fact File: RIM-116 Rolling Airframe Missile",
+        "Raytheon — SeaRAM"
+      ]
+    },
+    {
+      "id": "buk_m2",
+      "name": "9К317 «Бук-М2» / «Бук-М3»",
+      "tier": "medium",
+      "rangeKm": 45,
+      "altitudeMinM": 15,
+      "altitudeMaxM": 25000,
+      "radar": {
+        "type": "own",
+        "name": "РЛС самоходной огневой установки 9А317; обзорная 9С18М1-3",
+        "detectionRangeKm": 160
+      },
+      "opticalRangeKm": null,
+      "channels": 4,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": 1100,
+      "guidance": "radar_semi_active",
+      "pkSingleShot": {
+        "aircraft": 0.8,
+        "helicopter": 0.7,
+        "drone": 0.5,
+        "cruise_subsonic": 0.65,
+        "cruise_supersonic": 0.5,
+        "ballistic_short": 0.3,
+        "aeroballistic": 0.03,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_9K317*",
+        "pook_9K37M2*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "notes": "45 км и 4 канала — «Бук-М2» (9М317); у «Бук-М3» заявлено 70 км и 6 каналов. 160 км — обзорная РЛС дивизиона.",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» / НИИП им. Тихомирова — «Бук-М2Э»",
+        "Wikipedia: Buk missile system"
+      ]
+    },
+    {
+      "id": "s75",
+      "name": "С-75М «Волхов» / HQ-2",
+      "tier": "medium",
+      "rangeKm": 43,
+      "altitudeMinM": 400,
+      "altitudeMaxM": 30000,
+      "radar": {
+        "type": "external",
+        "name": "СНР-75",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": null,
+      "channels": 1,
+      "missilesReady": 1,
+      "targetMaxSpeedMs": 1000,
+      "guidance": "command",
+      "pkSingleShot": {
+        "aircraft": 0.4,
+        "helicopter": 0.2,
+        "drone": 0.05,
+        "cruise_subsonic": 0.15,
+        "cruise_supersonic": 0.05,
+        "ballistic_short": 0,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [
+        "pook_SA2_*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — С-75",
+        "Wikipedia: S-75 Dvina"
+      ]
+    },
+    {
+      "id": "essm",
+      "name": "RIM-162 ESSM",
+      "tier": "medium",
+      "rangeKm": 50,
+      "altitudeMinM": 0,
+      "altitudeMaxM": null,
+      "radar": {
+        "type": "external",
+        "name": "корабельная РЛС подсвета",
+        "detectionRangeKm": null
+      },
+      "opticalRangeKm": null,
+      "channels": null,
+      "missilesReady": null,
+      "targetMaxSpeedMs": null,
+      "guidance": "radar_semi_active",
+      "pkSingleShot": {
+        "aircraft": 0.75,
+        "helicopter": 0.6,
+        "drone": 0.45,
+        "cruise_subsonic": 0.75,
+        "cruise_supersonic": 0.6,
+        "ballistic_short": 0.05,
+        "aeroballistic": 0,
+        "hypersonic": 0
+      },
+      "arma": [],
+      "armaAnalogs": [
+        "B_SAM_System_02_F"
+      ],
+      "confidence": "approximate",
+      "notes": "Реальных классов в модах нет — только вымышленный Mk21 Centurion.",
+      "sources": [
+        "US Navy Fact File: Evolved Seasparrow Missile",
+        "Raytheon — ESSM"
+      ]
+    },
+    {
+      "id": "s300pmu2",
+      "name": "С-300ПМУ-2 «Фаворит» (SA-20)",
+      "tier": "long",
+      "rangeKm": 200,
+      "altitudeMinM": 10,
+      "altitudeMaxM": 27000,
+      "radar": {
+        "type": "external",
+        "name": "30Н6Е2 (подсвет и наведение), 64Н6Е2 (обзор)",
+        "detectionRangeKm": 300
+      },
+      "opticalRangeKm": null,
+      "channels": 6,
+      "missilesReady": 4,
+      "targetMaxSpeedMs": 2800,
+      "guidance": "radar_semi_active",
+      "pkSingleShot": {
+        "aircraft": 0.85,
+        "helicopter": 0.65,
+        "drone": 0.45,
+        "cruise_subsonic": 0.75,
+        "cruise_supersonic": 0.65,
+        "ballistic_short": 0.5,
+        "aeroballistic": 0.1,
+        "hypersonic": 0.03
+      },
+      "arma": [
+        "pook_SA20_static*"
+      ],
+      "armaAnalogs": [
+        "*SAM_System_04_*",
+        "I_SAF_SAM_System*"
+      ],
+      "confidence": "approximate",
+      "notes": "По баллистическим целям дальняя граница — около 40 км.",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — С-300ПМУ-2 «Фаворит»",
+        "CSIS Missile Threat: S-300",
+        "Рособоронэкспорт — каталог"
+      ]
+    }
+  ],
+  "radars": [
+    {
+      "id": "91n6e",
+      "name": "91Н6Е (обзор, С-400)",
+      "role": "search",
+      "detectionRangeKm": 600,
+      "arma": [
+        "pook_91N6E*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "claimed",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — С-400",
+        "CSIS Missile Threat: S-400 Triumf"
+      ]
+    },
+    {
+      "id": "92n6e",
+      "name": "92Н6Е (наведение, С-400)",
+      "role": "fire_control",
+      "detectionRangeKm": 400,
+      "arma": [
+        "pook_92N6E*"
+      ],
+      "armaAnalogs": [
+        "O_Radar_System_02_F"
+      ],
+      "confidence": "claimed",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — С-400",
+        "CSIS Missile Threat: S-400 Triumf"
+      ]
+    },
+    {
+      "id": "64n6e",
+      "name": "64Н6Е (обзор, С-300ПМУ)",
+      "role": "search",
+      "detectionRangeKm": 300,
+      "arma": [
+        "pook_64N6E*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — С-300ПМУ-1/2",
+        "Wikipedia: S-300 missile system"
+      ]
+    },
+    {
+      "id": "30n6e",
+      "name": "30Н6Е / 30Н6Е2 (подсвет и наведение, С-300)",
+      "role": "fire_control",
+      "detectionRangeKm": 300,
+      "arma": [
+        "pook_30N6E*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — С-300ПМУ-1/2",
+        "Wikipedia: S-300 missile system"
+      ]
+    },
+    {
+      "id": "96l6e",
+      "name": "96Л6Е (всевысотный обнаружитель)",
+      "role": "search",
+      "detectionRangeKm": 300,
+      "arma": [
+        "pook_96L6E*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — 96Л6Е",
+        "Рособоронэкспорт — каталог"
+      ]
+    },
+    {
+      "id": "76n6",
+      "name": "76Н6 (низковысотный обнаружитель)",
+      "role": "search",
+      "detectionRangeKm": 90,
+      "arma": [
+        "pook_76N6*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — 76Н6",
+        "Wikipedia: S-300 missile system"
+      ]
+    },
+    {
+      "id": "36d6",
+      "name": "36Д6 (СТ-68У)",
+      "role": "search",
+      "detectionRangeKm": 175,
+      "arma": [
+        "pook_36D6*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "НПК «Искра» — 36Д6",
+        "Wikipedia: 36D6 radar"
+      ]
+    },
+    {
+      "id": "p18",
+      "name": "П-18 «Терек»",
+      "role": "early_warning",
+      "detectionRangeKm": 250,
+      "arma": [
+        "pook_P18*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "открытые справочники по радиолокации (П-18)",
+        "Wikipedia: P-18 radar"
+      ]
+    },
+    {
+      "id": "p19",
+      "name": "П-19 «Дунай»",
+      "role": "search",
+      "detectionRangeKm": 160,
+      "arma": [
+        "pook_P19*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "открытые справочники по радиолокации (П-19)",
+        "Wikipedia: P-19 radar"
+      ]
+    },
+    {
+      "id": "p12",
+      "name": "П-12 «Енисей»",
+      "role": "early_warning",
+      "detectionRangeKm": 200,
+      "arma": [
+        "pook_P12*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "открытые справочники по радиолокации (П-12)",
+        "Wikipedia: P-12 radar"
+      ]
+    },
+    {
+      "id": "p15m",
+      "name": "П-15М",
+      "role": "search",
+      "detectionRangeKm": null,
+      "arma": [
+        "pook_P15M*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "estimate",
+      "sources": [
+        "открытые справочники по радиолокации (П-15)",
+        "Wikipedia: P-15 radar"
+      ]
+    },
+    {
+      "id": "p37",
+      "name": "П-37",
+      "role": "search",
+      "detectionRangeKm": 250,
+      "arma": [
+        "*p37*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "открытые справочники по радиолокации (П-37)",
+        "Wikipedia: P-35 radar"
+      ]
+    },
+    {
+      "id": "nebo_ue",
+      "name": "«Небо-УЕ» (55Ж6У)",
+      "role": "early_warning",
+      "detectionRangeKm": 400,
+      "arma": [
+        "pook_Nebo*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "ННИИРТ — «Небо-УЕ»",
+        "Рособоронэкспорт — каталог"
+      ]
+    },
+    {
+      "id": "snr75",
+      "name": "СНР-75",
+      "role": "fire_control",
+      "detectionRangeKm": null,
+      "arma": [
+        "pook_SNR75*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "estimate",
+      "sources": [
+        "Wikipedia: SNR-75 (Fan Song)"
+      ]
+    },
+    {
+      "id": "snr125",
+      "name": "СНР-125",
+      "role": "fire_control",
+      "detectionRangeKm": 80,
+      "arma": [
+        "pook_SA3_radar*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Концерн ВКО «Алмаз-Антей» — С-125",
+        "Wikipedia: S-125 Neva/Pechora"
+      ]
+    },
+    {
+      "id": "9s36",
+      "name": "9С36 (подсвет и наведение, «Бук-М2»)",
+      "role": "fire_control",
+      "detectionRangeKm": 120,
+      "arma": [
+        "pook_9S36*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "НИИП им. Тихомирова — «Бук-М2Э»",
+        "Wikipedia: Buk missile system"
+      ]
+    },
+    {
+      "id": "1s12",
+      "name": "1С12 (обзор, «Круг»)",
+      "role": "search",
+      "detectionRangeKm": null,
+      "arma": [
+        "pook_1S12*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "estimate",
+      "sources": [
+        "Wikipedia: 2K11 Krug"
+      ]
+    },
+    {
+      "id": "mpq53",
+      "name": "AN/MPQ-53 / AN/MPQ-65 (Patriot)",
+      "role": "fire_control",
+      "detectionRangeKm": 170,
+      "arma": [
+        "POOK_ANMPQ53*"
+      ],
+      "armaAnalogs": [
+        "*_Radar_System_01_F"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "US Army Weapon Systems Handbook: Patriot",
+        "CSIS Missile Threat: Patriot"
+      ]
+    },
+    {
+      "id": "mpq64",
+      "name": "AN/MPQ-64 Sentinel",
+      "role": "search",
+      "detectionRangeKm": 75,
+      "arma": [
+        "pook_ANMPQ64*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "US Army Weapon Systems Handbook: Sentinel",
+        "Raytheon — Sentinel"
+      ]
+    },
+    {
+      "id": "mpq50",
+      "name": "AN/MPQ-50 (обзор, HAWK)",
+      "role": "search",
+      "detectionRangeKm": 104,
+      "arma": [
+        "pook_ANMPQ50*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Wikipedia: MIM-23 Hawk"
+      ]
+    },
+    {
+      "id": "mpq61",
+      "name": "AN/MPQ-61 / AN/MPQ-62 (подсвет и маловысотный обзор, HAWK)",
+      "role": "fire_control",
+      "detectionRangeKm": null,
+      "arma": [
+        "pook_ANMPQ61*",
+        "pook_ANMPQ62*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "estimate",
+      "sources": [
+        "Wikipedia: MIM-23 Hawk"
+      ]
+    },
+    {
+      "id": "tps59",
+      "name": "AN/TPS-59",
+      "role": "early_warning",
+      "detectionRangeKm": 740,
+      "arma": [
+        "pook_ANTPS59*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "Lockheed Martin — AN/TPS-59",
+        "USMC — AN/TPS-59(V)3"
+      ]
+    },
+    {
+      "id": "tpy2",
+      "name": "AN/TPY-2 (THAAD)",
+      "role": "fire_control",
+      "detectionRangeKm": 1000,
+      "arma": [
+        "pook_ANTPY2*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "estimate",
+      "sources": [
+        "US Missile Defense Agency — AN/TPY-2 Fact Sheet",
+        "Raytheon — AN/TPY-2"
+      ]
+    },
+    {
+      "id": "fps132",
+      "name": "AN/FPS-132 UEWR",
+      "role": "early_warning",
+      "detectionRangeKm": 4800,
+      "arma": [
+        "pook_ANFPS132*"
+      ],
+      "armaAnalogs": [],
+      "confidence": "approximate",
+      "sources": [
+        "US Missile Defense Agency — Upgraded Early Warning Radars Fact Sheet"
+      ]
+    }
+  ],
+  "generic": {
+    "notes": "Запасные профили для ЗРК и РЛС из модов, которых нет в таблице выше. Это НЕ реальные образцы: дальности заданы сразу в игровых метрах, вероятности — экспертная оценка.",
+    "systems": [
+      {
+        "id": "generic_sam_radar",
+        "name": "ЗРК с РЛС (нет в таблице)",
+        "tier": "shorad",
+        "gameRangeM": 9000,
+        "altitudeMinM": 10,
+        "altitudeMaxM": 10000,
+        "radarType": "own",
+        "gameRadarM": 16000,
+        "gameOpticalM": 4000,
+        "channels": 2,
+        "missilesReady": 6,
+        "guidance": "command",
+        "pkSingleShot": {
+          "aircraft": 0.55,
+          "helicopter": 0.6,
+          "drone": 0.45,
+          "cruise_subsonic": 0.45,
+          "cruise_supersonic": 0.2,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        }
+      },
+      {
+        "id": "generic_sam_optical",
+        "name": "ЗРК без РЛС (нет в таблице)",
+        "tier": "manpads",
+        "gameRangeM": 4500,
+        "altitudeMinM": 10,
+        "altitudeMaxM": 3500,
+        "radarType": "none",
+        "gameRadarM": 0,
+        "gameOpticalM": 4500,
+        "channels": 1,
+        "missilesReady": 4,
+        "guidance": "ir",
+        "pkSingleShot": {
+          "aircraft": 0.35,
+          "helicopter": 0.45,
+          "drone": 0.25,
+          "cruise_subsonic": 0.15,
+          "cruise_supersonic": 0,
+          "ballistic_short": 0,
+          "aeroballistic": 0,
+          "hypersonic": 0
+        }
+      }
+    ],
+    "gameRadarM": 16000
+  }
+}

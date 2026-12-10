@@ -1,0 +1,3395 @@
+{
+ "aircraft": [
+  {
+   "id": "f16c_blk50",
+   "name_ru": "F-16C Block 50/52",
+   "role": "multirole",
+   "origin": "USA",
+   "year": 1991,
+   "max_speed_kmh": 2120,
+   "combat_radius_km": 550,
+   "ceiling_m": 15240,
+   "radar": "AN/APG-68(V)9",
+   "radar_range_km": 105,
+   "rcs_m2": 1.2,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-47",
+    "AN/ALQ-131 jammer pod",
+    "AN/ALQ-184 jammer pod",
+    "AN/ALR-69 RWR"
+   ],
+   "weapons": [
+    "M61A1 20mm",
+    "AIM-9X",
+    "AIM-120C",
+    "AGM-65",
+    "AGM-88",
+    "GBU-12",
+    "GBU-31 JDAM"
+   ]
+  },
+  {
+   "id": "f16_blk70",
+   "name_ru": "F-16 Block 70/72 (F-16V)",
+   "role": "multirole",
+   "origin": "USA",
+   "year": 2019,
+   "max_speed_kmh": 2120,
+   "combat_radius_km": 550,
+   "ceiling_m": 15240,
+   "radar": "AN/APG-83 SABR",
+   "radar_range_km": 120,
+   "rcs_m2": 1.2,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-47",
+    "AN/ALQ-254 Viper Shield",
+    "AN/ALR-69A RWR"
+   ],
+   "weapons": [
+    "M61A1 20mm",
+    "AIM-9X",
+    "AIM-120D",
+    "AGM-88",
+    "AGM-154 JSOW",
+    "GBU-39 SDB",
+    "GBU-31 JDAM"
+   ]
+  },
+  {
+   "id": "f15c",
+   "name_ru": "F-15C Eagle",
+   "role": "air_superiority",
+   "origin": "USA",
+   "year": 1979,
+   "max_speed_kmh": 2650,
+   "combat_radius_km": 1060,
+   "ceiling_m": 20000,
+   "radar": "AN/APG-63(V)3",
+   "radar_range_km": 150,
+   "rcs_m2": 10,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-45",
+    "AN/ALQ-135 internal jammer",
+    "AN/ALR-56C RWR"
+   ],
+   "weapons": [
+    "M61A1 20mm",
+    "AIM-9X",
+    "AIM-120C"
+   ]
+  },
+  {
+   "id": "f15e",
+   "name_ru": "F-15E Strike Eagle",
+   "role": "strike_fighter",
+   "origin": "USA",
+   "year": 1988,
+   "max_speed_kmh": 2660,
+   "combat_radius_km": 1270,
+   "ceiling_m": 18200,
+   "radar": "AN/APG-82(V)1",
+   "radar_range_km": 150,
+   "rcs_m2": 10,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-45",
+    "AN/ALQ-250 EPAWSS",
+    "AN/ALR-56C RWR"
+   ],
+   "weapons": [
+    "M61A1 20mm",
+    "AIM-9X",
+    "AIM-120C",
+    "GBU-31 JDAM",
+    "GBU-39 SDB",
+    "AGM-158 JASSM",
+    "AGM-65"
+   ]
+  },
+  {
+   "id": "fa18e",
+   "name_ru": "F/A-18E Super Hornet",
+   "role": "multirole",
+   "origin": "USA",
+   "year": 2001,
+   "max_speed_kmh": 1915,
+   "combat_radius_km": 720,
+   "ceiling_m": 15000,
+   "radar": "AN/APG-79",
+   "radar_range_km": 150,
+   "rcs_m2": 1,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-47",
+    "AN/ALE-55 towed decoy",
+    "AN/ALQ-214 IDECM jammer",
+    "AN/ALR-67(V)3 RWR"
+   ],
+   "weapons": [
+    "M61A2 20mm",
+    "AIM-9X",
+    "AIM-120D",
+    "AGM-88E",
+    "AGM-84 Harpoon",
+    "AGM-158C LRASM",
+    "GBU-31 JDAM"
+   ]
+  },
+  {
+   "id": "f22a",
+   "name_ru": "F-22A Raptor",
+   "role": "air_superiority",
+   "origin": "USA",
+   "year": 2005,
+   "max_speed_kmh": 2410,
+   "combat_radius_km": 850,
+   "ceiling_m": 19800,
+   "radar": "AN/APG-77(V)1",
+   "radar_range_km": 200,
+   "rcs_m2": 0.0001,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALR-94 RWR/ESM"
+   ],
+   "weapons": [
+    "M61A2 20mm",
+    "AIM-9X",
+    "AIM-120D",
+    "GBU-32 JDAM",
+    "GBU-39 SDB"
+   ]
+  },
+  {
+   "id": "f35a",
+   "name_ru": "F-35A Lightning II",
+   "role": "multirole_stealth",
+   "origin": "USA",
+   "year": 2016,
+   "max_speed_kmh": 1930,
+   "combat_radius_km": 1090,
+   "ceiling_m": 15240,
+   "radar": "AN/APG-81",
+   "radar_range_km": 150,
+   "rcs_m2": 0.005,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ASQ-239 Barracuda EW",
+    "AN/AAQ-37 DAS missile warning"
+   ],
+   "weapons": [
+    "GAU-22/A 25mm",
+    "AIM-9X",
+    "AIM-120D",
+    "GBU-31 JDAM",
+    "GBU-39 SDB",
+    "AGM-154 JSOW",
+    "B61-12"
+   ]
+  },
+  {
+   "id": "f35b",
+   "name_ru": "F-35B Lightning II",
+   "role": "multirole_stealth_stovl",
+   "origin": "USA",
+   "year": 2015,
+   "max_speed_kmh": 1930,
+   "combat_radius_km": 830,
+   "ceiling_m": 15240,
+   "radar": "AN/APG-81",
+   "radar_range_km": 150,
+   "rcs_m2": 0.005,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ASQ-239 Barracuda EW",
+    "AN/AAQ-37 DAS missile warning"
+   ],
+   "weapons": [
+    "GAU-22/A 25mm pod",
+    "AIM-9X",
+    "AIM-120D",
+    "GBU-32 JDAM",
+    "GBU-12",
+    "GBU-39 SDB"
+   ]
+  },
+  {
+   "id": "a10c",
+   "name_ru": "A-10C Thunderbolt II",
+   "role": "close_air_support",
+   "origin": "USA",
+   "year": 2007,
+   "max_speed_kmh": 706,
+   "combat_radius_km": 460,
+   "ceiling_m": 13700,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-47",
+    "AN/ALQ-131 jammer pod",
+    "AN/ALQ-184 jammer pod",
+    "AN/AAR-47 MWS",
+    "AN/ALR-69 RWR"
+   ],
+   "weapons": [
+    "GAU-8/A 30mm",
+    "AGM-65",
+    "Hydra 70/APKWS",
+    "GBU-12",
+    "GBU-38 JDAM",
+    "AIM-9"
+   ]
+  },
+  {
+   "id": "av8b_plus",
+   "name_ru": "AV-8B+ Harrier II",
+   "role": "attack_vstol",
+   "origin": "USA/UK",
+   "year": 1993,
+   "max_speed_kmh": 1085,
+   "combat_radius_km": 556,
+   "ceiling_m": 15000,
+   "radar": "AN/APG-65",
+   "radar_range_km": 80,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-47",
+    "AN/ALQ-164 jammer pod",
+    "AN/AAR-47 MWS",
+    "AN/ALR-67 RWR"
+   ],
+   "weapons": [
+    "GAU-12 25mm",
+    "AIM-9",
+    "AIM-120",
+    "AGM-65",
+    "GBU-12",
+    "GBU-38 JDAM"
+   ]
+  },
+  {
+   "id": "b52h",
+   "name_ru": "B-52H Stratofortress",
+   "role": "strategic_bomber",
+   "origin": "USA",
+   "year": 1961,
+   "max_speed_kmh": 1000,
+   "combat_radius_km": 7200,
+   "ceiling_m": 15000,
+   "radar": "AN/APQ-166",
+   "radar_range_km": null,
+   "rcs_m2": 100,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALQ-172 jammer",
+    "AN/ALR-46 RWR",
+    "ADM-160 MALD"
+   ],
+   "weapons": [
+    "AGM-86B/C ALCM",
+    "AGM-158 JASSM",
+    "ADM-160 MALD",
+    "GBU-31 JDAM",
+    "Mk 82"
+   ]
+  },
+  {
+   "id": "b1b",
+   "name_ru": "B-1B Lancer",
+   "role": "strategic_bomber",
+   "origin": "USA",
+   "year": 1986,
+   "max_speed_kmh": 1335,
+   "combat_radius_km": 5500,
+   "ceiling_m": 18000,
+   "radar": "AN/APQ-164",
+   "radar_range_km": null,
+   "rcs_m2": 1,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALQ-161A jammer",
+    "AN/ALE-50 towed decoy"
+   ],
+   "weapons": [
+    "AGM-158 JASSM-ER",
+    "AGM-158C LRASM",
+    "GBU-31 JDAM",
+    "GBU-38 JDAM",
+    "Mk 82"
+   ]
+  },
+  {
+   "id": "b2a",
+   "name_ru": "B-2A Spirit",
+   "role": "stealth_bomber",
+   "origin": "USA",
+   "year": 1997,
+   "max_speed_kmh": 1010,
+   "combat_radius_km": 5600,
+   "ceiling_m": 15200,
+   "radar": "AN/APQ-181",
+   "radar_range_km": null,
+   "rcs_m2": 0.001,
+   "irst": false,
+   "countermeasures": [
+    "AN/APR-50 ESM"
+   ],
+   "weapons": [
+    "GBU-57 MOP",
+    "GBU-31 JDAM",
+    "GBU-38 JDAM",
+    "AGM-158 JASSM",
+    "B61",
+    "B83"
+   ]
+  },
+  {
+   "id": "su24m",
+   "name_ru": "Су-24М",
+   "role": "frontline_bomber",
+   "origin": "USSR/Russia",
+   "year": 1983,
+   "max_speed_kmh": 1700,
+   "combat_radius_km": 615,
+   "ceiling_m": 11000,
+   "radar": "Орион-А / Рельеф",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "хафф",
+    "ловушки АПП-50",
+    "станция помех Сорбция",
+    "СПО-15 Берёза"
+   ],
+   "weapons": [
+    "ГШ-6-23",
+    "Х-25МЛ",
+    "Х-29Л/Т",
+    "Х-31П",
+    "Х-59",
+    "КАБ-500",
+    "ФАБ-500",
+    "Р-60"
+   ]
+  },
+  {
+   "id": "su25sm3",
+   "name_ru": "Су-25СМ3",
+   "role": "close_air_support",
+   "origin": "USSR/Russia",
+   "year": 2018,
+   "max_speed_kmh": 950,
+   "combat_radius_km": 375,
+   "ceiling_m": 7000,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "хафф",
+    "ловушки АСО-2В/УВ-26",
+    "комплекс Витебск (Президент-С) Л370 с ЛСПОН",
+    "СПО Л150 Пастель"
+   ],
+   "weapons": [
+    "ГШ-30-2",
+    "С-8",
+    "С-13",
+    "С-25",
+    "Х-25МЛ",
+    "Х-29Л",
+    "КАБ-500",
+    "ФАБ-500",
+    "Р-73"
+   ]
+  },
+  {
+   "id": "su27s",
+   "name_ru": "Су-27С",
+   "role": "air_superiority",
+   "origin": "USSR/Russia",
+   "year": 1985,
+   "max_speed_kmh": 2500,
+   "combat_radius_km": 1340,
+   "ceiling_m": 19000,
+   "radar": "Н001 Меч",
+   "radar_range_km": 100,
+   "rcs_m2": 15,
+   "irst": true,
+   "countermeasures": [
+    "хафф",
+    "ловушки АПП-50",
+    "станция помех Сорбция-С",
+    "СПО-15 Берёза"
+   ],
+   "weapons": [
+    "ГШ-30-1",
+    "Р-27Р/Т",
+    "Р-27ЭР/ЭТ",
+    "Р-73"
+   ]
+  },
+  {
+   "id": "su30sm",
+   "name_ru": "Су-30СМ",
+   "role": "multirole",
+   "origin": "Russia",
+   "year": 2012,
+   "max_speed_kmh": 2120,
+   "combat_radius_km": 1500,
+   "ceiling_m": 17300,
+   "radar": "Н011М Барс",
+   "radar_range_km": 140,
+   "rcs_m2": 10,
+   "irst": true,
+   "countermeasures": [
+    "хафф",
+    "ловушки АПП-50",
+    "станция помех Сорбция-С / Хибины-10В",
+    "СПО Л150 Пастель"
+   ],
+   "weapons": [
+    "ГШ-30-1",
+    "Р-77-1",
+    "Р-73",
+    "Р-27ЭР",
+    "Х-29",
+    "Х-31",
+    "Х-59МК",
+    "КАБ-500"
+   ]
+  },
+  {
+   "id": "su34",
+   "name_ru": "Су-34",
+   "role": "strike_fighter",
+   "origin": "Russia",
+   "year": 2014,
+   "max_speed_kmh": 1900,
+   "combat_radius_km": 1100,
+   "ceiling_m": 15000,
+   "radar": "Ш-141 (В004)",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "хафф",
+    "ловушки УВ-50/АПП-50",
+    "станция РЭБ Л175В Хибины",
+    "СПО Л150 Пастель"
+   ],
+   "weapons": [
+    "ГШ-30-1",
+    "Р-73",
+    "Р-77",
+    "Х-29",
+    "Х-31",
+    "Х-59МК",
+    "КАБ-500",
+    "ФАБ-500 с УМПК"
+   ]
+  },
+  {
+   "id": "su35s",
+   "name_ru": "Су-35С",
+   "role": "air_superiority_multirole",
+   "origin": "Russia",
+   "year": 2014,
+   "max_speed_kmh": 2400,
+   "combat_radius_km": 1600,
+   "ceiling_m": 18000,
+   "radar": "Н035 Ирбис",
+   "radar_range_km": 350,
+   "rcs_m2": 3,
+   "irst": true,
+   "countermeasures": [
+    "хафф",
+    "ловушки УВ-50",
+    "станция РЭБ Л175М Хибины-М",
+    "СПО Л150 Пастель"
+   ],
+   "weapons": [
+    "ГШ-30-1",
+    "Р-77-1",
+    "Р-73",
+    "Р-27ЭР/ЭТ",
+    "Р-37М",
+    "Х-31",
+    "Х-59МК",
+    "КАБ-500"
+   ]
+  },
+  {
+   "id": "su57",
+   "name_ru": "Су-57",
+   "role": "multirole_stealth",
+   "origin": "Russia",
+   "year": 2020,
+   "max_speed_kmh": 2600,
+   "combat_radius_km": 1500,
+   "ceiling_m": 20000,
+   "radar": "Н036 Белка",
+   "radar_range_km": 400,
+   "rcs_m2": 0.1,
+   "irst": true,
+   "countermeasures": [
+    "хафф",
+    "ловушки",
+    "комплекс РЭБ Гималаи Л402",
+    "лазерные контрмеры 101КС-О (DIRCM)",
+    "СПО 101КС-У"
+   ],
+   "weapons": [
+    "ГШ-30-1",
+    "Р-77М",
+    "Р-74М2",
+    "Р-37М",
+    "Х-59МК2",
+    "Х-69",
+    "КАБ-250"
+   ]
+  },
+  {
+   "id": "mig29_9_12",
+   "name_ru": "МиГ-29 (9.12)",
+   "role": "frontline_fighter",
+   "origin": "USSR",
+   "year": 1983,
+   "max_speed_kmh": 2450,
+   "combat_radius_km": 700,
+   "ceiling_m": 18000,
+   "radar": "Н019 Сапфир-29",
+   "radar_range_km": 70,
+   "rcs_m2": 5,
+   "irst": true,
+   "countermeasures": [
+    "хафф",
+    "ловушки ППИ-26",
+    "СПО-15 Берёза"
+   ],
+   "weapons": [
+    "ГШ-30-1",
+    "Р-27Р/Т",
+    "Р-73",
+    "Р-60"
+   ]
+  },
+  {
+   "id": "mig31bm",
+   "name_ru": "МиГ-31БМ",
+   "role": "interceptor",
+   "origin": "Russia",
+   "year": 2011,
+   "max_speed_kmh": 3000,
+   "combat_radius_km": 720,
+   "ceiling_m": 20600,
+   "radar": "Заслон-М",
+   "radar_range_km": 280,
+   "rcs_m2": 20,
+   "irst": true,
+   "countermeasures": [
+    "хафф",
+    "ловушки",
+    "СПО"
+   ],
+   "weapons": [
+    "ГШ-6-23",
+    "Р-33С",
+    "Р-37М",
+    "Р-77-1",
+    "Р-73",
+    "Х-31П"
+   ]
+  },
+  {
+   "id": "mig31k",
+   "name_ru": "МиГ-31К",
+   "role": "strike_carrier",
+   "origin": "Russia",
+   "year": 2018,
+   "max_speed_kmh": 3000,
+   "combat_radius_km": 720,
+   "ceiling_m": 20600,
+   "radar": "Заслон-М",
+   "radar_range_km": 280,
+   "rcs_m2": 20,
+   "irst": true,
+   "countermeasures": [
+    "хафф",
+    "ловушки",
+    "СПО"
+   ],
+   "weapons": [
+    "Х-47М2 Кинжал"
+   ]
+  },
+  {
+   "id": "tu22m3",
+   "name_ru": "Ту-22М3",
+   "role": "long_range_bomber",
+   "origin": "USSR/Russia",
+   "year": 1983,
+   "max_speed_kmh": 2300,
+   "combat_radius_km": 2400,
+   "ceiling_m": 13300,
+   "radar": "ПНА-Д",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "хафф",
+    "ловушки АПП-50",
+    "станция помех СПС-151/152",
+    "СПО Сирена-3"
+   ],
+   "weapons": [
+    "Х-22",
+    "Х-32",
+    "ФАБ-250",
+    "ФАБ-500",
+    "ФАБ-3000",
+    "ГШ-23"
+   ]
+  },
+  {
+   "id": "tu95ms",
+   "name_ru": "Ту-95МС",
+   "role": "strategic_bomber",
+   "origin": "USSR/Russia",
+   "year": 1981,
+   "max_speed_kmh": 830,
+   "combat_radius_km": 6500,
+   "ceiling_m": 12000,
+   "radar": "Обзор-МС",
+   "radar_range_km": null,
+   "rcs_m2": 100,
+   "irst": false,
+   "countermeasures": [
+    "хафф",
+    "ловушки",
+    "станция помех Мак-УЛ / СПС"
+   ],
+   "weapons": [
+    "Х-101",
+    "Х-102",
+    "Х-555",
+    "Х-55",
+    "ГШ-23 (кормовая)"
+   ]
+  },
+  {
+   "id": "tu160",
+   "name_ru": "Ту-160",
+   "role": "strategic_bomber",
+   "origin": "USSR/Russia",
+   "year": 1987,
+   "max_speed_kmh": 2220,
+   "combat_radius_km": 7300,
+   "ceiling_m": 15000,
+   "radar": "Обзор-К",
+   "radar_range_km": null,
+   "rcs_m2": 15,
+   "irst": false,
+   "countermeasures": [
+    "хафф",
+    "ловушки",
+    "комплекс РЭБ Байкал"
+   ],
+   "weapons": [
+    "Х-101",
+    "Х-102",
+    "Х-555",
+    "Х-55СМ"
+   ]
+  },
+  {
+   "id": "typhoon_t3",
+   "name_ru": "Eurofighter Typhoon (Tranche 3)",
+   "role": "multirole",
+   "origin": "Europe",
+   "year": 2013,
+   "max_speed_kmh": 2495,
+   "combat_radius_km": 1390,
+   "ceiling_m": 19800,
+   "radar": "CAPTOR-M / ECRS Mk0",
+   "radar_range_km": 150,
+   "rcs_m2": 0.5,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "DASS Praetorian jammer",
+    "Ariel towed decoy",
+    "MAWS",
+    "ESM/RWR"
+   ],
+   "weapons": [
+    "Mauser BK-27",
+    "Meteor",
+    "AIM-120C",
+    "IRIS-T",
+    "ASRAAM",
+    "Storm Shadow",
+    "Taurus KEPD 350",
+    "Brimstone",
+    "Paveway IV"
+   ]
+  },
+  {
+   "id": "rafale_f3r",
+   "name_ru": "Dassault Rafale F3R",
+   "role": "multirole",
+   "origin": "France",
+   "year": 2018,
+   "max_speed_kmh": 1910,
+   "combat_radius_km": 1850,
+   "ceiling_m": 15800,
+   "radar": "RBE2-AA",
+   "radar_range_km": 140,
+   "rcs_m2": 1,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "SPECTRA EW suite (jammer, RWR, MWS, LWR)"
+   ],
+   "weapons": [
+    "GIAT 30M791",
+    "Meteor",
+    "MICA IR/EM",
+    "SCALP-EG",
+    "AASM Hammer",
+    "Exocet AM39",
+    "ASMP-A"
+   ]
+  },
+  {
+   "id": "gripen_c",
+   "name_ru": "Saab JAS 39C Gripen",
+   "role": "multirole",
+   "origin": "Sweden",
+   "year": 2002,
+   "max_speed_kmh": 2200,
+   "combat_radius_km": 800,
+   "ceiling_m": 15240,
+   "radar": "PS-05/A",
+   "radar_range_km": 120,
+   "rcs_m2": 0.5,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "BOP/BOL dispensers",
+    "EWS 39 (jammer, RWR, MAW)"
+   ],
+   "weapons": [
+    "Mauser BK-27",
+    "AIM-120C",
+    "Meteor",
+    "IRIS-T",
+    "AIM-9L",
+    "GBU-12",
+    "RBS-15F"
+   ]
+  },
+  {
+   "id": "gripen_e",
+   "name_ru": "Saab JAS 39E Gripen",
+   "role": "multirole",
+   "origin": "Sweden",
+   "year": 2023,
+   "max_speed_kmh": 2200,
+   "combat_radius_km": 1300,
+   "ceiling_m": 16000,
+   "radar": "Raven ES-05",
+   "radar_range_km": null,
+   "rcs_m2": 0.5,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "Arexis EW suite (GaN jammer)",
+    "MAW",
+    "RWR"
+   ],
+   "weapons": [
+    "Mauser BK-27",
+    "Meteor",
+    "IRIS-T",
+    "AIM-120",
+    "Taurus KEPD 350",
+    "RBS-15F",
+    "GBU-39 SDB"
+   ]
+  },
+  {
+   "id": "tornado_ids",
+   "name_ru": "Panavia Tornado IDS",
+   "role": "strike",
+   "origin": "Europe",
+   "year": 1982,
+   "max_speed_kmh": 2400,
+   "combat_radius_km": 1390,
+   "ceiling_m": 15240,
+   "radar": "Texas Instruments GMR/TFR",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "BOZ-107 dispenser",
+    "Cerberus jammer pod",
+    "Sky Shadow jammer pod",
+    "RWR"
+   ],
+   "weapons": [
+    "Mauser BK-27",
+    "Taurus KEPD 350",
+    "Storm Shadow",
+    "Brimstone",
+    "AGM-88 HARM",
+    "AIM-9L",
+    "Paveway IV"
+   ]
+  },
+  {
+   "id": "mirage2000_5",
+   "name_ru": "Mirage 2000-5",
+   "role": "multirole",
+   "origin": "France",
+   "year": 1997,
+   "max_speed_kmh": 2340,
+   "combat_radius_km": 740,
+   "ceiling_m": 17000,
+   "radar": "RDY",
+   "radar_range_km": 110,
+   "rcs_m2": 2,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "ICMS Mk3 jammer",
+    "Spirale dispensers",
+    "RWR"
+   ],
+   "weapons": [
+    "DEFA 554 30mm",
+    "MICA IR/EM",
+    "Magic II",
+    "SCALP-EG (2000D/-5F)",
+    "AASM Hammer"
+   ]
+  },
+  {
+   "id": "j10c",
+   "name_ru": "J-10C",
+   "role": "multirole",
+   "origin": "China",
+   "year": 2018,
+   "max_speed_kmh": 2200,
+   "combat_radius_km": 550,
+   "ceiling_m": 18000,
+   "radar": "AESA (обозначение не раскрыто)",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "EW suite",
+    "MAWS"
+   ],
+   "weapons": [
+    "GSh-23 (Тип 23-3)",
+    "PL-15",
+    "PL-10",
+    "PL-12",
+    "LS-6",
+    "YJ-91"
+   ]
+  },
+  {
+   "id": "j16",
+   "name_ru": "J-16",
+   "role": "multirole_strike",
+   "origin": "China",
+   "year": 2015,
+   "max_speed_kmh": 2440,
+   "combat_radius_km": 1500,
+   "ceiling_m": 17300,
+   "radar": "AESA (обозначение не раскрыто)",
+   "radar_range_km": null,
+   "rcs_m2": 10,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "EW pods"
+   ],
+   "weapons": [
+    "GSh-30-1",
+    "PL-15",
+    "PL-10",
+    "YJ-83K",
+    "KD-88",
+    "YJ-91",
+    "LS-6"
+   ]
+  },
+  {
+   "id": "j20",
+   "name_ru": "J-20",
+   "role": "air_superiority_stealth",
+   "origin": "China",
+   "year": 2017,
+   "max_speed_kmh": 2100,
+   "combat_radius_km": 2000,
+   "ceiling_m": 20000,
+   "radar": "Type 1475 (KLJ-5) AESA",
+   "radar_range_km": null,
+   "rcs_m2": 0.05,
+   "irst": true,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "EOTS/DAS missile warning"
+   ],
+   "weapons": [
+    "PL-15",
+    "PL-10",
+    "PL-21"
+   ]
+  },
+  {
+   "id": "h6k",
+   "name_ru": "H-6K",
+   "role": "long_range_bomber",
+   "origin": "China",
+   "year": 2011,
+   "max_speed_kmh": 1050,
+   "combat_radius_km": 3000,
+   "ceiling_m": 12800,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "EW suite"
+   ],
+   "weapons": [
+    "CJ-20",
+    "YJ-12",
+    "KD-20"
+   ]
+  },
+  {
+   "id": "ah64d",
+   "name_ru": "AH-64D Apache Longbow",
+   "role": "attack_helicopter",
+   "origin": "USA",
+   "year": 1997,
+   "max_speed_kmh": 293,
+   "combat_radius_km": 150,
+   "ceiling_m": 6400,
+   "radar": "AN/APG-78 Longbow (наземные цели)",
+   "radar_range_km": 8,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "M130 dispenser",
+    "AN/ALQ-144 IR jammer",
+    "AN/AAR-57 CMWS",
+    "AN/AVR-2 LWR",
+    "AN/APR-39 RWR"
+   ],
+   "weapons": [
+    "M230 30mm",
+    "AGM-114K/L Hellfire",
+    "Hydra 70",
+    "FIM-92 Stinger (ATAS)"
+   ]
+  },
+  {
+   "id": "ah64e",
+   "name_ru": "AH-64E Apache Guardian",
+   "role": "attack_helicopter",
+   "origin": "USA",
+   "year": 2011,
+   "max_speed_kmh": 300,
+   "combat_radius_km": 150,
+   "ceiling_m": 6100,
+   "radar": "AN/APG-78 Longbow",
+   "radar_range_km": 8,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/AAR-57 CMWS",
+    "CIRCM (DIRCM)",
+    "AN/AVR-2 LWR",
+    "AN/APR-39 RWR"
+   ],
+   "weapons": [
+    "M230 30mm",
+    "AGM-114R Hellfire",
+    "AGM-179 JAGM",
+    "Spike NLOS",
+    "Hydra 70/APKWS",
+    "Stinger"
+   ]
+  },
+  {
+   "id": "ah1z",
+   "name_ru": "AH-1Z Viper",
+   "role": "attack_helicopter",
+   "origin": "USA",
+   "year": 2010,
+   "max_speed_kmh": 411,
+   "combat_radius_km": 230,
+   "ceiling_m": 6100,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-47",
+    "AN/AAR-47 MWS",
+    "AN/APR-39 RWR"
+   ],
+   "weapons": [
+    "M197 20mm",
+    "AGM-114 Hellfire",
+    "AGM-179 JAGM",
+    "AIM-9X",
+    "Hydra 70/APKWS"
+   ]
+  },
+  {
+   "id": "tiger_had",
+   "name_ru": "Eurocopter Tiger HAD",
+   "role": "attack_helicopter",
+   "origin": "Europe",
+   "year": 2013,
+   "max_speed_kmh": 290,
+   "combat_radius_km": null,
+   "ceiling_m": 4000,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "MILDS MWS",
+    "RWR",
+    "LWR"
+   ],
+   "weapons": [
+    "GIAT 30mm",
+    "Spike-ER",
+    "AGM-114 Hellfire",
+    "Mistral",
+    "70mm rockets"
+   ]
+  },
+  {
+   "id": "uh60m",
+   "name_ru": "UH-60M Black Hawk",
+   "role": "utility_helicopter",
+   "origin": "USA",
+   "year": 2007,
+   "max_speed_kmh": 294,
+   "combat_radius_km": null,
+   "ceiling_m": 5800,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/ALE-47",
+    "AN/AAR-57 CMWS",
+    "AN/APR-39 RWR"
+   ],
+   "weapons": [
+    "M134 7.62mm",
+    "M240H 7.62mm"
+   ]
+  },
+  {
+   "id": "ch47f",
+   "name_ru": "CH-47F Chinook",
+   "role": "heavy_transport_helicopter",
+   "origin": "USA",
+   "year": 2006,
+   "max_speed_kmh": 315,
+   "combat_radius_km": 370,
+   "ceiling_m": 6100,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "AN/AAR-57 CMWS",
+    "AN/APR-39 RWR"
+   ],
+   "weapons": [
+    "M240 7.62mm",
+    "M134 7.62mm"
+   ]
+  },
+  {
+   "id": "mi8amtsh",
+   "name_ru": "Ми-8АМТШ",
+   "role": "transport_attack_helicopter",
+   "origin": "Russia",
+   "year": 2010,
+   "max_speed_kmh": 250,
+   "combat_radius_km": null,
+   "ceiling_m": 6000,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "ловушки УВ-26/АСО-2В",
+    "комплекс Витебск (Президент-С) Л370",
+    "ЭВУ (экранно-выхлопные устройства)"
+   ],
+   "weapons": [
+    "ПКТ",
+    "С-8",
+    "ГШ-23 (подвесной)",
+    "9М120 Атака"
+   ]
+  },
+  {
+   "id": "mi24p",
+   "name_ru": "Ми-24П / Ми-35М",
+   "role": "attack_helicopter",
+   "origin": "USSR/Russia",
+   "year": 1981,
+   "max_speed_kmh": 335,
+   "combat_radius_km": 160,
+   "ceiling_m": 4900,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "ловушки АСО-2В/УВ-26",
+    "ИК-станция помех Л166В Липа",
+    "Витебск (на Ми-35М)",
+    "ЭВУ"
+   ],
+   "weapons": [
+    "ГШ-30-2К / ГШ-23В",
+    "9М114 Штурм-В",
+    "9М120 Атака",
+    "С-8",
+    "С-13",
+    "Игла-В"
+   ]
+  },
+  {
+   "id": "mi28nm",
+   "name_ru": "Ми-28НМ",
+   "role": "attack_helicopter",
+   "origin": "Russia",
+   "year": 2019,
+   "max_speed_kmh": 300,
+   "combat_radius_km": 200,
+   "ceiling_m": 5600,
+   "radar": "Н025 Арбалет",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "ловушки УВ-26",
+    "комплекс Президент-С (Витебск) Л370 с ЛСПОН",
+    "СПО"
+   ],
+   "weapons": [
+    "2А42 30мм",
+    "9М120 Атака",
+    "Вихрь",
+    "ЛМУР (изделие 305)",
+    "С-8",
+    "С-13",
+    "Игла-В"
+   ]
+  },
+  {
+   "id": "ka52",
+   "name_ru": "Ка-52 / Ка-52М",
+   "role": "attack_helicopter",
+   "origin": "Russia",
+   "year": 2011,
+   "max_speed_kmh": 300,
+   "combat_radius_km": null,
+   "ceiling_m": 5500,
+   "radar": "Арбалет-52 (ФН01)",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "ловушки УВ-26",
+    "комплекс Президент-С (Витебск) Л370 с ЛСПОН",
+    "СПО"
+   ],
+   "weapons": [
+    "2А42 30мм",
+    "9К121 Вихрь",
+    "9М120 Атака",
+    "ЛМУР (изделие 305)",
+    "С-8",
+    "С-13",
+    "Игла-В"
+   ]
+  },
+  {
+   "id": "z10",
+   "name_ru": "Z-10",
+   "role": "attack_helicopter",
+   "origin": "China",
+   "year": 2012,
+   "max_speed_kmh": 300,
+   "combat_radius_km": null,
+   "ceiling_m": 6400,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "chaff",
+    "flares",
+    "MWS",
+    "LWR"
+   ],
+   "weapons": [
+    "23mm/30mm cannon",
+    "HJ-10",
+    "AKD-10",
+    "TY-90",
+    "rockets"
+   ]
+  },
+  {
+   "id": "bayraktar_tb2",
+   "name_ru": "Bayraktar TB2",
+   "role": "male_uav_strike",
+   "origin": "Turkey",
+   "year": 2014,
+   "max_speed_kmh": 220,
+   "combat_radius_km": 150,
+   "ceiling_m": 7600,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [],
+   "weapons": [
+    "MAM-L",
+    "MAM-C"
+   ]
+  },
+  {
+   "id": "bayraktar_akinci",
+   "name_ru": "Bayraktar Akıncı",
+   "role": "hale_uav_strike",
+   "origin": "Turkey",
+   "year": 2021,
+   "max_speed_kmh": 360,
+   "combat_radius_km": null,
+   "ceiling_m": 12000,
+   "radar": "Murad AESA",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [
+    "EW suite"
+   ],
+   "weapons": [
+    "MAM-L",
+    "MAM-T",
+    "KUZGUN",
+    "SOM-A",
+    "Teber"
+   ]
+  },
+  {
+   "id": "mq9a",
+   "name_ru": "MQ-9A Reaper",
+   "role": "male_uav_strike",
+   "origin": "USA",
+   "year": 2007,
+   "max_speed_kmh": 480,
+   "combat_radius_km": 1850,
+   "ceiling_m": 15200,
+   "radar": "AN/APY-8 Lynx (SAR/GMTI)",
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [],
+   "weapons": [
+    "AGM-114 Hellfire",
+    "GBU-12",
+    "GBU-38 JDAM"
+   ]
+  },
+  {
+   "id": "orion_inokhodets",
+   "name_ru": "Орион (Иноходец)",
+   "role": "male_uav_strike",
+   "origin": "Russia",
+   "year": 2020,
+   "max_speed_kmh": 200,
+   "combat_radius_km": 250,
+   "ceiling_m": 7500,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [],
+   "weapons": [
+    "КАБ-20",
+    "КАБ-50",
+    "УПАБ-50",
+    "Х-БПЛА"
+   ]
+  },
+  {
+   "id": "wing_loong_2",
+   "name_ru": "Wing Loong II",
+   "role": "male_uav_strike",
+   "origin": "China",
+   "year": 2018,
+   "max_speed_kmh": 370,
+   "combat_radius_km": null,
+   "ceiling_m": 9000,
+   "radar": null,
+   "radar_range_km": null,
+   "rcs_m2": null,
+   "irst": false,
+   "countermeasures": [],
+   "weapons": [
+    "BA-7",
+    "LS-6",
+    "GB-3",
+    "FT-9"
+   ]
+  }
+ ],
+ "missiles": [
+  {
+   "id": "aim9x",
+   "name_ru": "AIM-9X Sidewinder",
+   "class": "aam_short",
+   "origin": "USA",
+   "range_km": 35,
+   "speed_mach": 2.5,
+   "cruise_alt_m": null,
+   "warhead_kg": 9.4,
+   "guidance": [
+    "inertial",
+    "iir",
+    "datalink"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "aim120c7",
+   "name_ru": "AIM-120C-7 AMRAAM",
+   "class": "aam_medium",
+   "origin": "USA",
+   "range_km": 105,
+   "speed_mach": 4,
+   "cruise_alt_m": null,
+   "warhead_kg": 18,
+   "guidance": [
+    "inertial",
+    "datalink",
+    "active_radar"
+   ],
+   "seeker_range_km": 16,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "aim120d",
+   "name_ru": "AIM-120D AMRAAM",
+   "class": "aam_long",
+   "origin": "USA",
+   "range_km": 160,
+   "speed_mach": 4,
+   "cruise_alt_m": null,
+   "warhead_kg": 18,
+   "guidance": [
+    "inertial",
+    "gps",
+    "datalink",
+    "active_radar"
+   ],
+   "seeker_range_km": 16,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "aim7m",
+   "name_ru": "AIM-7M Sparrow",
+   "class": "aam_medium",
+   "origin": "USA",
+   "range_km": 70,
+   "speed_mach": 2.5,
+   "cruise_alt_m": null,
+   "warhead_kg": 40,
+   "guidance": [
+    "inertial",
+    "semi_active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "meteor",
+   "name_ru": "MBDA Meteor",
+   "class": "aam_long",
+   "origin": "Europe",
+   "range_km": 150,
+   "speed_mach": 4,
+   "cruise_alt_m": null,
+   "warhead_kg": null,
+   "guidance": [
+    "inertial",
+    "datalink",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "mica_em",
+   "name_ru": "MICA EM",
+   "class": "aam_medium",
+   "origin": "France",
+   "range_km": 80,
+   "speed_mach": 4,
+   "cruise_alt_m": null,
+   "warhead_kg": 12,
+   "guidance": [
+    "inertial",
+    "datalink",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "iris_t",
+   "name_ru": "IRIS-T",
+   "class": "aam_short",
+   "origin": "Germany",
+   "range_km": 25,
+   "speed_mach": 3,
+   "cruise_alt_m": null,
+   "warhead_kg": 11.4,
+   "guidance": [
+    "inertial",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "asraam",
+   "name_ru": "AIM-132 ASRAAM",
+   "class": "aam_short",
+   "origin": "UK",
+   "range_km": 50,
+   "speed_mach": 3,
+   "cruise_alt_m": null,
+   "warhead_kg": 10,
+   "guidance": [
+    "inertial",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "r73",
+   "name_ru": "Р-73",
+   "class": "aam_short",
+   "origin": "USSR/Russia",
+   "range_km": 30,
+   "speed_mach": 2.5,
+   "cruise_alt_m": null,
+   "warhead_kg": 7.4,
+   "guidance": [
+    "ir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "r74m",
+   "name_ru": "Р-74М (К-74М)",
+   "class": "aam_short",
+   "origin": "Russia",
+   "range_km": 40,
+   "speed_mach": 2.5,
+   "cruise_alt_m": null,
+   "warhead_kg": 7.4,
+   "guidance": [
+    "inertial",
+    "ir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "r27er",
+   "name_ru": "Р-27ЭР",
+   "class": "aam_medium",
+   "origin": "USSR/Russia",
+   "range_km": 130,
+   "speed_mach": 4.5,
+   "cruise_alt_m": null,
+   "warhead_kg": 39,
+   "guidance": [
+    "inertial",
+    "semi_active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "r77_1",
+   "name_ru": "Р-77-1 (РВВ-СД)",
+   "class": "aam_medium",
+   "origin": "Russia",
+   "range_km": 110,
+   "speed_mach": 4,
+   "cruise_alt_m": null,
+   "warhead_kg": 22.5,
+   "guidance": [
+    "inertial",
+    "datalink",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "r37m",
+   "name_ru": "Р-37М (РВВ-БД)",
+   "class": "aam_long",
+   "origin": "Russia",
+   "range_km": 300,
+   "speed_mach": 6,
+   "cruise_alt_m": null,
+   "warhead_kg": 60,
+   "guidance": [
+    "inertial",
+    "datalink",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "pl10",
+   "name_ru": "PL-10",
+   "class": "aam_short",
+   "origin": "China",
+   "range_km": 20,
+   "speed_mach": null,
+   "cruise_alt_m": null,
+   "warhead_kg": null,
+   "guidance": [
+    "inertial",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "pl12",
+   "name_ru": "PL-12",
+   "class": "aam_medium",
+   "origin": "China",
+   "range_km": 70,
+   "speed_mach": 4,
+   "cruise_alt_m": null,
+   "warhead_kg": null,
+   "guidance": [
+    "inertial",
+    "datalink",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "pl15",
+   "name_ru": "PL-15",
+   "class": "aam_long",
+   "origin": "China",
+   "range_km": 200,
+   "speed_mach": 5,
+   "cruise_alt_m": null,
+   "warhead_kg": null,
+   "guidance": [
+    "inertial",
+    "datalink",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "agm65d",
+   "name_ru": "AGM-65D Maverick",
+   "class": "agm",
+   "origin": "USA",
+   "range_km": 27,
+   "speed_mach": 0.9,
+   "cruise_alt_m": null,
+   "warhead_kg": 57,
+   "guidance": [
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "agm114k",
+   "name_ru": "AGM-114K Hellfire II",
+   "class": "agm",
+   "origin": "USA",
+   "range_km": 8,
+   "speed_mach": 1.3,
+   "cruise_alt_m": null,
+   "warhead_kg": 9,
+   "guidance": [
+    "laser"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "agm114l",
+   "name_ru": "AGM-114L Longbow Hellfire",
+   "class": "agm",
+   "origin": "USA",
+   "range_km": 8,
+   "speed_mach": 1.3,
+   "cruise_alt_m": null,
+   "warhead_kg": 9,
+   "guidance": [
+    "inertial",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "agm179_jagm",
+   "name_ru": "AGM-179 JAGM",
+   "class": "agm",
+   "origin": "USA",
+   "range_km": 8,
+   "speed_mach": 1.3,
+   "cruise_alt_m": null,
+   "warhead_kg": 9,
+   "guidance": [
+    "laser",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "brimstone2",
+   "name_ru": "Brimstone 2",
+   "class": "agm",
+   "origin": "UK",
+   "range_km": 60,
+   "speed_mach": 1.3,
+   "cruise_alt_m": null,
+   "warhead_kg": 6.3,
+   "guidance": [
+    "inertial",
+    "laser",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "agm88b",
+   "name_ru": "AGM-88B HARM",
+   "class": "arm",
+   "origin": "USA",
+   "range_km": 150,
+   "speed_mach": 2,
+   "cruise_alt_m": null,
+   "warhead_kg": 66,
+   "guidance": [
+    "inertial",
+    "anti_radiation"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "agm88e",
+   "name_ru": "AGM-88E AARGM",
+   "class": "arm",
+   "origin": "USA",
+   "range_km": 150,
+   "speed_mach": 2,
+   "cruise_alt_m": null,
+   "warhead_kg": 66,
+   "guidance": [
+    "inertial",
+    "gps",
+    "anti_radiation",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh29l",
+   "name_ru": "Х-29Л",
+   "class": "agm",
+   "origin": "USSR/Russia",
+   "range_km": 10,
+   "speed_mach": 2,
+   "cruise_alt_m": null,
+   "warhead_kg": 317,
+   "guidance": [
+    "laser"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh29t",
+   "name_ru": "Х-29Т",
+   "class": "agm",
+   "origin": "USSR/Russia",
+   "range_km": 30,
+   "speed_mach": 2,
+   "cruise_alt_m": null,
+   "warhead_kg": 317,
+   "guidance": [
+    "tv"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh25ml",
+   "name_ru": "Х-25МЛ",
+   "class": "agm",
+   "origin": "USSR/Russia",
+   "range_km": 10,
+   "speed_mach": 2.5,
+   "cruise_alt_m": null,
+   "warhead_kg": 86,
+   "guidance": [
+    "laser"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh31p",
+   "name_ru": "Х-31П",
+   "class": "arm",
+   "origin": "USSR/Russia",
+   "range_km": 110,
+   "speed_mach": 3.5,
+   "cruise_alt_m": null,
+   "warhead_kg": 87,
+   "guidance": [
+    "inertial",
+    "anti_radiation"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh58ushke",
+   "name_ru": "Х-58УШКЭ",
+   "class": "arm",
+   "origin": "Russia",
+   "range_km": 245,
+   "speed_mach": 3.6,
+   "cruise_alt_m": null,
+   "warhead_kg": 149,
+   "guidance": [
+    "inertial",
+    "anti_radiation"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "vikhr_m",
+   "name_ru": "9К121 Вихрь-М",
+   "class": "agm",
+   "origin": "Russia",
+   "range_km": 10,
+   "speed_mach": 1.8,
+   "cruise_alt_m": null,
+   "warhead_kg": 8,
+   "guidance": [
+    "laser"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "ataka_9m120",
+   "name_ru": "9М120 Атака",
+   "class": "agm",
+   "origin": "Russia",
+   "range_km": 6,
+   "speed_mach": 1.6,
+   "cruise_alt_m": null,
+   "warhead_kg": 7.4,
+   "guidance": [
+    "datalink"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "lmur_305",
+   "name_ru": "ЛМУР (изделие 305)",
+   "class": "agm",
+   "origin": "Russia",
+   "range_km": 14,
+   "speed_mach": null,
+   "cruise_alt_m": null,
+   "warhead_kg": 25,
+   "guidance": [
+    "inertial",
+    "tv",
+    "iir",
+    "datalink"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "tomahawk_blk4",
+   "name_ru": "BGM-109 Tomahawk Block IV",
+   "class": "cruise_subsonic",
+   "origin": "USA",
+   "range_km": 1600,
+   "speed_mach": 0.75,
+   "cruise_alt_m": 50,
+   "warhead_kg": 450,
+   "guidance": [
+    "inertial",
+    "gps",
+    "tercom",
+    "iir",
+    "datalink"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": 0.05,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "jassm",
+   "name_ru": "AGM-158A JASSM",
+   "class": "cruise_subsonic",
+   "origin": "USA",
+   "range_km": 370,
+   "speed_mach": 0.8,
+   "cruise_alt_m": null,
+   "warhead_kg": 450,
+   "guidance": [
+    "inertial",
+    "gps",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": 0.01,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "jassm_er",
+   "name_ru": "AGM-158B JASSM-ER",
+   "class": "cruise_subsonic",
+   "origin": "USA",
+   "range_km": 925,
+   "speed_mach": 0.8,
+   "cruise_alt_m": null,
+   "warhead_kg": 450,
+   "guidance": [
+    "inertial",
+    "gps",
+    "iir",
+    "datalink"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": 0.01,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "lrasm",
+   "name_ru": "AGM-158C LRASM",
+   "class": "cruise_subsonic",
+   "origin": "USA",
+   "range_km": 560,
+   "speed_mach": 0.8,
+   "cruise_alt_m": null,
+   "warhead_kg": 450,
+   "guidance": [
+    "inertial",
+    "gps",
+    "datalink",
+    "anti_radiation",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": 0.01,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "storm_shadow",
+   "name_ru": "Storm Shadow / SCALP-EG",
+   "class": "cruise_subsonic",
+   "origin": "UK/France",
+   "range_km": 250,
+   "speed_mach": 0.8,
+   "cruise_alt_m": 40,
+   "warhead_kg": 450,
+   "guidance": [
+    "inertial",
+    "gps",
+    "tercom",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": 0.05,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "taurus_kepd350",
+   "name_ru": "Taurus KEPD 350",
+   "class": "cruise_subsonic",
+   "origin": "Germany/Sweden",
+   "range_km": 500,
+   "speed_mach": 0.9,
+   "cruise_alt_m": 40,
+   "warhead_kg": 480,
+   "guidance": [
+    "inertial",
+    "gps",
+    "tercom",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": 0.05,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "kalibr_3m14",
+   "name_ru": "3М14 Калибр",
+   "class": "cruise_subsonic",
+   "origin": "Russia",
+   "range_km": 1500,
+   "speed_mach": 0.8,
+   "cruise_alt_m": 50,
+   "warhead_kg": 450,
+   "guidance": [
+    "inertial",
+    "gps",
+    "tercom",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": 0.1,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kalibr_3m54",
+   "name_ru": "3М54 Калибр (противокорабельная)",
+   "class": "cruise_supersonic",
+   "origin": "Russia",
+   "range_km": 220,
+   "speed_mach": 2.9,
+   "cruise_alt_m": 15,
+   "warhead_kg": 200,
+   "guidance": [
+    "inertial",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "kh101",
+   "name_ru": "Х-101",
+   "class": "cruise_subsonic",
+   "origin": "Russia",
+   "range_km": 2800,
+   "speed_mach": 0.7,
+   "cruise_alt_m": 50,
+   "warhead_kg": 450,
+   "guidance": [
+    "inertial",
+    "gps",
+    "tercom",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": 0.01,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh555",
+   "name_ru": "Х-555",
+   "class": "cruise_subsonic",
+   "origin": "Russia",
+   "range_km": 2000,
+   "speed_mach": 0.75,
+   "cruise_alt_m": 60,
+   "warhead_kg": 410,
+   "guidance": [
+    "inertial",
+    "gps",
+    "tercom"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh22",
+   "name_ru": "Х-22",
+   "class": "cruise_supersonic",
+   "origin": "USSR/Russia",
+   "range_km": 600,
+   "speed_mach": 4,
+   "cruise_alt_m": 22000,
+   "warhead_kg": 950,
+   "guidance": [
+    "inertial",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh32",
+   "name_ru": "Х-32",
+   "class": "cruise_supersonic",
+   "origin": "Russia",
+   "range_km": 1000,
+   "speed_mach": 4.2,
+   "cruise_alt_m": 40000,
+   "warhead_kg": 500,
+   "guidance": [
+    "inertial",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "kh59mk2",
+   "name_ru": "Х-59МК2",
+   "class": "cruise_subsonic",
+   "origin": "Russia",
+   "range_km": 285,
+   "speed_mach": 0.8,
+   "cruise_alt_m": null,
+   "warhead_kg": 310,
+   "guidance": [
+    "inertial",
+    "gps",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "oniks_p800",
+   "name_ru": "П-800 Оникс",
+   "class": "cruise_supersonic",
+   "origin": "Russia",
+   "range_km": 600,
+   "speed_mach": 2.6,
+   "cruise_alt_m": 14000,
+   "warhead_kg": 250,
+   "guidance": [
+    "inertial",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "neptune_r360",
+   "name_ru": "Р-360 Нептун",
+   "class": "cruise_subsonic",
+   "origin": "Ukraine",
+   "range_km": 280,
+   "speed_mach": 0.75,
+   "cruise_alt_m": 15,
+   "warhead_kg": 150,
+   "guidance": [
+    "inertial",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "neptune_long",
+   "name_ru": "Длинный Нептун",
+   "class": "cruise_subsonic",
+   "origin": "Ukraine",
+   "range_km": 1000,
+   "speed_mach": null,
+   "cruise_alt_m": null,
+   "warhead_kg": null,
+   "guidance": [
+    "inertial",
+    "gps"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "harpoon_blk2",
+   "name_ru": "RGM/AGM-84 Harpoon Block II",
+   "class": "cruise_subsonic",
+   "origin": "USA",
+   "range_km": 124,
+   "speed_mach": 0.85,
+   "cruise_alt_m": 5,
+   "warhead_kg": 221,
+   "guidance": [
+    "inertial",
+    "gps",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "nsm",
+   "name_ru": "Naval Strike Missile (NSM)",
+   "class": "cruise_subsonic",
+   "origin": "Norway",
+   "range_km": 185,
+   "speed_mach": 0.9,
+   "cruise_alt_m": 5,
+   "warhead_kg": 125,
+   "guidance": [
+    "inertial",
+    "gps",
+    "tercom",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "exocet_am39",
+   "name_ru": "Exocet AM39",
+   "class": "cruise_subsonic",
+   "origin": "France",
+   "range_km": 70,
+   "speed_mach": 0.93,
+   "cruise_alt_m": 3,
+   "warhead_kg": 165,
+   "guidance": [
+    "inertial",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "iskander_k_9m728",
+   "name_ru": "9М728 Искандер-К",
+   "class": "cruise_subsonic",
+   "origin": "Russia",
+   "range_km": 500,
+   "speed_mach": 0.7,
+   "cruise_alt_m": 50,
+   "warhead_kg": 480,
+   "guidance": [
+    "inertial",
+    "gps",
+    "tercom"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "iskander_m_9m723",
+   "name_ru": "9М723 Искандер-М",
+   "class": "ballistic_short",
+   "origin": "Russia",
+   "range_km": 500,
+   "speed_mach": 6,
+   "cruise_alt_m": 50000,
+   "warhead_kg": 480,
+   "guidance": [
+    "inertial",
+    "gps",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "tochka_u",
+   "name_ru": "9М79-1 Точка-У",
+   "class": "ballistic_short",
+   "origin": "USSR",
+   "range_km": 120,
+   "speed_mach": 3.5,
+   "cruise_alt_m": 26000,
+   "warhead_kg": 482,
+   "guidance": [
+    "inertial"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "atacms_m57",
+   "name_ru": "MGM-140 ATACMS (M57, моноблок)",
+   "class": "ballistic_short",
+   "origin": "USA",
+   "range_km": 300,
+   "speed_mach": 3,
+   "cruise_alt_m": 50000,
+   "warhead_kg": 227,
+   "guidance": [
+    "inertial",
+    "gps"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "prsm_inc1",
+   "name_ru": "PrSM Increment 1",
+   "class": "ballistic_short",
+   "origin": "USA",
+   "range_km": 500,
+   "speed_mach": null,
+   "cruise_alt_m": null,
+   "warhead_kg": null,
+   "guidance": [
+    "inertial",
+    "gps"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": null
+  },
+  {
+   "id": "kinzhal_kh47m2",
+   "name_ru": "Х-47М2 Кинжал",
+   "class": "aeroballistic",
+   "origin": "Russia",
+   "range_km": 1000,
+   "speed_mach": 10,
+   "cruise_alt_m": null,
+   "warhead_kg": 480,
+   "guidance": [
+    "inertial",
+    "gps",
+    "iir"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "zircon_3m22",
+   "name_ru": "3М22 Циркон",
+   "class": "hypersonic",
+   "origin": "Russia",
+   "range_km": 1000,
+   "speed_mach": 8,
+   "cruise_alt_m": null,
+   "warhead_kg": 300,
+   "guidance": [
+    "inertial",
+    "active_radar"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": true
+  },
+  {
+   "id": "geran2",
+   "name_ru": "Герань-2 (Shahed-136)",
+   "class": "loitering",
+   "origin": "Iran/Russia",
+   "range_km": 2000,
+   "speed_mach": 0.15,
+   "cruise_alt_m": null,
+   "warhead_kg": 50,
+   "guidance": [
+    "inertial",
+    "gps"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "geran3",
+   "name_ru": "Герань-3 (Shahed-238)",
+   "class": "loitering",
+   "origin": "Iran/Russia",
+   "range_km": null,
+   "speed_mach": 0.4,
+   "cruise_alt_m": null,
+   "warhead_kg": 50,
+   "guidance": [
+    "inertial",
+    "gps"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "lancet3",
+   "name_ru": "Ланцет-3",
+   "class": "loitering",
+   "origin": "Russia",
+   "range_km": 40,
+   "speed_mach": 0.1,
+   "cruise_alt_m": null,
+   "warhead_kg": 3,
+   "guidance": [
+    "tv",
+    "datalink"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  },
+  {
+   "id": "switchblade600",
+   "name_ru": "Switchblade 600",
+   "class": "loitering",
+   "origin": "USA",
+   "range_km": 40,
+   "speed_mach": 0.15,
+   "cruise_alt_m": null,
+   "warhead_kg": null,
+   "guidance": [
+    "gps",
+    "tv",
+    "iir",
+    "datalink"
+   ],
+   "seeker_range_km": null,
+   "rcs_m2": null,
+   "terminal_maneuver": false
+  }
+ ],
+ "air_defense": [
+  {
+   "id": "fim92_stinger",
+   "name_ru": "FIM-92 Stinger",
+   "tier": "manpads",
+   "origin": "USA",
+   "range_km": 4.8,
+   "min_range_km": 0.2,
+   "alt_max_m": 3800,
+   "radar": null,
+   "radar_range_km": null,
+   "optical_only_range_km": 8,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.3,
+    "helicopter": 0.5,
+    "drone": 0.5,
+    "cruise_subsonic": 0.3,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "igla_9k38",
+   "name_ru": "9К38 Игла",
+   "tier": "manpads",
+   "origin": "USSR/Russia",
+   "range_km": 5.2,
+   "min_range_km": 0.5,
+   "alt_max_m": 3500,
+   "radar": null,
+   "radar_range_km": null,
+   "optical_only_range_km": 8,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.3,
+    "helicopter": 0.45,
+    "drone": 0.4,
+    "cruise_subsonic": 0.25,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "verba_9k333",
+   "name_ru": "9К333 Верба",
+   "tier": "manpads",
+   "origin": "Russia",
+   "range_km": 6.4,
+   "min_range_km": 0.5,
+   "alt_max_m": 4500,
+   "radar": null,
+   "radar_range_km": null,
+   "optical_only_range_km": 8,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.35,
+    "helicopter": 0.5,
+    "drone": 0.5,
+    "cruise_subsonic": 0.3,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "starstreak",
+   "name_ru": "Starstreak",
+   "tier": "manpads",
+   "origin": "UK",
+   "range_km": 7,
+   "min_range_km": 0.3,
+   "alt_max_m": 5000,
+   "radar": null,
+   "radar_range_km": null,
+   "optical_only_range_km": 8,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.3,
+    "helicopter": 0.6,
+    "drone": 0.3,
+    "cruise_subsonic": 0.15,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "avenger",
+   "name_ru": "AN/TWQ-1 Avenger",
+   "tier": "shorad",
+   "origin": "USA",
+   "range_km": 8,
+   "min_range_km": 0.5,
+   "alt_max_m": 3800,
+   "radar": null,
+   "radar_range_km": null,
+   "optical_only_range_km": 10,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.3,
+    "helicopter": 0.5,
+    "drone": 0.6,
+    "cruise_subsonic": 0.3,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "strela10m3",
+   "name_ru": "9К35М3 Стрела-10М3",
+   "tier": "shorad",
+   "origin": "USSR/Russia",
+   "range_km": 5,
+   "min_range_km": 0.8,
+   "alt_max_m": 3500,
+   "radar": null,
+   "radar_range_km": null,
+   "optical_only_range_km": 10,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.25,
+    "helicopter": 0.4,
+    "drone": 0.35,
+    "cruise_subsonic": 0.2,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "gepard",
+   "name_ru": "Flakpanzer Gepard",
+   "tier": "shorad",
+   "origin": "Germany",
+   "range_km": 5.5,
+   "min_range_km": 0,
+   "alt_max_m": 3000,
+   "radar": "MPDR-12 (обзор) + доплеровская РЛС сопровождения",
+   "radar_range_km": 15,
+   "optical_only_range_km": null,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.4,
+    "helicopter": 0.6,
+    "drone": 0.8,
+    "cruise_subsonic": 0.5,
+    "cruise_supersonic": 0.1,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "shilka",
+   "name_ru": "ЗСУ-23-4 Шилка",
+   "tier": "shorad",
+   "origin": "USSR",
+   "range_km": 2.5,
+   "min_range_km": 0,
+   "alt_max_m": 1500,
+   "radar": "РПК-2 Тобол",
+   "radar_range_km": 20,
+   "optical_only_range_km": null,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.2,
+    "helicopter": 0.4,
+    "drone": 0.5,
+    "cruise_subsonic": 0.2,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "tunguska_m1",
+   "name_ru": "2К22М1 Тунгуска-М1",
+   "tier": "shorad",
+   "origin": "Russia",
+   "range_km": 10,
+   "min_range_km": 0,
+   "alt_max_m": 3500,
+   "radar": "1РЛ144М",
+   "radar_range_km": 18,
+   "optical_only_range_km": null,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.5,
+    "helicopter": 0.65,
+    "drone": 0.6,
+    "cruise_subsonic": 0.4,
+    "cruise_supersonic": 0.1,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "skynex",
+   "name_ru": "Rheinmetall Skynex",
+   "tier": "shorad",
+   "origin": "Germany",
+   "range_km": 4,
+   "min_range_km": 0,
+   "alt_max_m": 3000,
+   "radar": "X-TAR3D",
+   "radar_range_km": 50,
+   "optical_only_range_km": null,
+   "channels": null,
+   "intercept": {
+    "aircraft": 0.3,
+    "helicopter": 0.6,
+    "drone": 0.85,
+    "cruise_subsonic": 0.5,
+    "cruise_supersonic": 0.1,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "osa_akm",
+   "name_ru": "9К33М3 Оса-АКМ",
+   "tier": "shorad",
+   "origin": "USSR",
+   "range_km": 10,
+   "min_range_km": 1.5,
+   "alt_max_m": 5000,
+   "radar": "СОЦ 9С33М3",
+   "radar_range_km": 30,
+   "optical_only_range_km": null,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.5,
+    "helicopter": 0.6,
+    "drone": 0.4,
+    "cruise_subsonic": 0.25,
+    "cruise_supersonic": 0.05,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "tor_m2",
+   "name_ru": "9К332 Тор-М2",
+   "tier": "shorad",
+   "origin": "Russia",
+   "range_km": 15,
+   "min_range_km": 1,
+   "alt_max_m": 10000,
+   "radar": "РЛС ЦУ + РЛС наведения 9А331МУ",
+   "radar_range_km": 32,
+   "optical_only_range_km": null,
+   "channels": 4,
+   "intercept": {
+    "aircraft": 0.7,
+    "helicopter": 0.8,
+    "drone": 0.7,
+    "cruise_subsonic": 0.6,
+    "cruise_supersonic": 0.35,
+    "ballistic_short": 0.05,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "pantsir_s1",
+   "name_ru": "Панцирь-С1",
+   "tier": "shorad",
+   "origin": "Russia",
+   "range_km": 20,
+   "min_range_km": 1,
+   "alt_max_m": 15000,
+   "radar": "1РС1-1Е (обзор) / 1РС2-1Е (сопровождение)",
+   "radar_range_km": 36,
+   "optical_only_range_km": 20,
+   "channels": 4,
+   "intercept": {
+    "aircraft": 0.7,
+    "helicopter": 0.8,
+    "drone": 0.6,
+    "cruise_subsonic": 0.6,
+    "cruise_supersonic": 0.35,
+    "ballistic_short": 0.1,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "pantsir_sm",
+   "name_ru": "Панцирь-СМ",
+   "tier": "shorad",
+   "origin": "Russia",
+   "range_km": 40,
+   "min_range_km": 1,
+   "alt_max_m": 15000,
+   "radar": "РЛС обнаружения АФАР (обозначение не раскрыто)",
+   "radar_range_km": 75,
+   "optical_only_range_km": null,
+   "channels": 4,
+   "intercept": {
+    "aircraft": 0.75,
+    "helicopter": 0.8,
+    "drone": 0.65,
+    "cruise_subsonic": 0.65,
+    "cruise_supersonic": 0.4,
+    "ballistic_short": 0.15,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "iron_dome",
+   "name_ru": "Iron Dome",
+   "tier": "shorad",
+   "origin": "Israel",
+   "range_km": 70,
+   "min_range_km": 4,
+   "alt_max_m": 10000,
+   "radar": "EL/M-2084 MMR",
+   "radar_range_km": null,
+   "optical_only_range_km": null,
+   "channels": null,
+   "intercept": {
+    "aircraft": 0.4,
+    "helicopter": 0.5,
+    "drone": 0.8,
+    "cruise_subsonic": 0.7,
+    "cruise_supersonic": 0.3,
+    "ballistic_short": 0.1,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "camm_sky_sabre",
+   "name_ru": "Sky Sabre (CAMM)",
+   "tier": "medium",
+   "origin": "UK",
+   "range_km": 25,
+   "min_range_km": 1,
+   "alt_max_m": null,
+   "radar": "Giraffe AMB",
+   "radar_range_km": 120,
+   "optical_only_range_km": null,
+   "channels": 8,
+   "intercept": {
+    "aircraft": 0.75,
+    "helicopter": 0.7,
+    "drone": 0.7,
+    "cruise_subsonic": 0.75,
+    "cruise_supersonic": 0.5,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "nasams",
+   "name_ru": "NASAMS 2 (AIM-120)",
+   "tier": "medium",
+   "origin": "Norway/USA",
+   "range_km": 30,
+   "min_range_km": null,
+   "alt_max_m": null,
+   "radar": "AN/MPQ-64F1 Sentinel",
+   "radar_range_km": 75,
+   "optical_only_range_km": null,
+   "channels": 72,
+   "intercept": {
+    "aircraft": 0.75,
+    "helicopter": 0.7,
+    "drone": 0.7,
+    "cruise_subsonic": 0.75,
+    "cruise_supersonic": 0.45,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "iris_t_slm",
+   "name_ru": "IRIS-T SLM",
+   "tier": "medium",
+   "origin": "Germany",
+   "range_km": 40,
+   "min_range_km": null,
+   "alt_max_m": 20000,
+   "radar": "Hensoldt TRML-4D",
+   "radar_range_km": 250,
+   "optical_only_range_km": null,
+   "channels": null,
+   "intercept": {
+    "aircraft": 0.8,
+    "helicopter": 0.75,
+    "drone": 0.8,
+    "cruise_subsonic": 0.85,
+    "cruise_supersonic": 0.55,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "mim23_hawk",
+   "name_ru": "MIM-23 I-Hawk",
+   "tier": "medium",
+   "origin": "USA",
+   "range_km": 45,
+   "min_range_km": 1.5,
+   "alt_max_m": 18000,
+   "radar": "AN/MPQ-50 / AN/MPQ-61 HPIR",
+   "radar_range_km": 100,
+   "optical_only_range_km": null,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.6,
+    "helicopter": 0.5,
+    "drone": 0.3,
+    "cruise_subsonic": 0.4,
+    "cruise_supersonic": 0.1,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "buk_m1",
+   "name_ru": "9К37М1 Бук-М1",
+   "tier": "medium",
+   "origin": "USSR",
+   "range_km": 35,
+   "min_range_km": 3,
+   "alt_max_m": 22000,
+   "radar": "9С18М1 Купол",
+   "radar_range_km": 160,
+   "optical_only_range_km": null,
+   "channels": 6,
+   "intercept": {
+    "aircraft": 0.7,
+    "helicopter": 0.6,
+    "drone": 0.3,
+    "cruise_subsonic": 0.4,
+    "cruise_supersonic": 0.2,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "buk_m3",
+   "name_ru": "9К317М Бук-М3",
+   "tier": "medium",
+   "origin": "Russia",
+   "range_km": 70,
+   "min_range_km": 2.5,
+   "alt_max_m": 35000,
+   "radar": "9С18М1-3 / 9С36М",
+   "radar_range_km": 160,
+   "optical_only_range_km": null,
+   "channels": 36,
+   "intercept": {
+    "aircraft": 0.85,
+    "helicopter": 0.7,
+    "drone": 0.5,
+    "cruise_subsonic": 0.6,
+    "cruise_supersonic": 0.5,
+    "ballistic_short": 0.3,
+    "aeroballistic": 0.1,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "s125_pechora2m",
+   "name_ru": "С-125 Печора-2М",
+   "tier": "medium",
+   "origin": "USSR/Russia",
+   "range_km": 35,
+   "min_range_km": 3.5,
+   "alt_max_m": 20000,
+   "radar": "СНР-125 + П-18",
+   "radar_range_km": 100,
+   "optical_only_range_km": null,
+   "channels": 2,
+   "intercept": {
+    "aircraft": 0.6,
+    "helicopter": 0.5,
+    "drone": 0.2,
+    "cruise_subsonic": 0.2,
+    "cruise_supersonic": 0.05,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "s200ve",
+   "name_ru": "С-200ВЭ Вега",
+   "tier": "long",
+   "origin": "USSR",
+   "range_km": 240,
+   "min_range_km": 17,
+   "alt_max_m": 40000,
+   "radar": "5Н62В (РПЦ)",
+   "radar_range_km": null,
+   "optical_only_range_km": null,
+   "channels": 1,
+   "intercept": {
+    "aircraft": 0.7,
+    "helicopter": 0,
+    "drone": 0.1,
+    "cruise_subsonic": 0.1,
+    "cruise_supersonic": 0.05,
+    "ballistic_short": 0,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "s300ps",
+   "name_ru": "С-300ПС",
+   "tier": "long",
+   "origin": "USSR/Russia",
+   "range_km": 75,
+   "min_range_km": 5,
+   "alt_max_m": 27000,
+   "radar": "30Н6 (наведение) + 5Н66М / 36Д6 (обнаружение)",
+   "radar_range_km": 150,
+   "optical_only_range_km": null,
+   "channels": 6,
+   "intercept": {
+    "aircraft": 0.8,
+    "helicopter": 0.6,
+    "drone": 0.4,
+    "cruise_subsonic": 0.6,
+    "cruise_supersonic": 0.5,
+    "ballistic_short": 0.4,
+    "aeroballistic": 0.1,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "s300v4",
+   "name_ru": "С-300В4",
+   "tier": "long",
+   "origin": "Russia",
+   "range_km": 400,
+   "min_range_km": 1,
+   "alt_max_m": 37000,
+   "radar": "9С15М2 Обзор-3 / 9С19М2 Имбирь / 9С32М",
+   "radar_range_km": 250,
+   "optical_only_range_km": null,
+   "channels": 24,
+   "intercept": {
+    "aircraft": 0.85,
+    "helicopter": 0.6,
+    "drone": 0.5,
+    "cruise_subsonic": 0.7,
+    "cruise_supersonic": 0.6,
+    "ballistic_short": 0.7,
+    "aeroballistic": 0.5,
+    "hypersonic": 0.2
+   }
+  },
+  {
+   "id": "s350_vityaz",
+   "name_ru": "С-350 Витязь",
+   "tier": "long",
+   "origin": "Russia",
+   "range_km": 120,
+   "min_range_km": 1.5,
+   "alt_max_m": 30000,
+   "radar": "50Н6А",
+   "radar_range_km": 400,
+   "optical_only_range_km": null,
+   "channels": 16,
+   "intercept": {
+    "aircraft": 0.85,
+    "helicopter": 0.7,
+    "drone": 0.5,
+    "cruise_subsonic": 0.75,
+    "cruise_supersonic": 0.6,
+    "ballistic_short": 0.6,
+    "aeroballistic": 0.3,
+    "hypersonic": 0.05
+   }
+  },
+  {
+   "id": "s400",
+   "name_ru": "С-400 Триумф",
+   "tier": "long",
+   "origin": "Russia",
+   "range_km": 400,
+   "min_range_km": 2,
+   "alt_max_m": 30000,
+   "radar": "91Н6Е (обнаружение) / 92Н6Е (наведение)",
+   "radar_range_km": 390,
+   "optical_only_range_km": null,
+   "channels": 10,
+   "intercept": {
+    "aircraft": 0.9,
+    "helicopter": 0.6,
+    "drone": 0.4,
+    "cruise_subsonic": 0.7,
+    "cruise_supersonic": 0.6,
+    "ballistic_short": 0.6,
+    "aeroballistic": 0.4,
+    "hypersonic": 0.1
+   }
+  },
+  {
+   "id": "s500",
+   "name_ru": "С-500 Прометей",
+   "tier": "abm",
+   "origin": "Russia",
+   "range_km": 600,
+   "min_range_km": null,
+   "alt_max_m": 200000,
+   "radar": "91Н6АМ / 96Л6-ЦП / 77Т6 / 76Т6",
+   "radar_range_km": null,
+   "optical_only_range_km": null,
+   "channels": 10,
+   "intercept": {
+    "aircraft": 0.9,
+    "helicopter": 0.5,
+    "drone": 0.4,
+    "cruise_subsonic": 0.7,
+    "cruise_supersonic": 0.7,
+    "ballistic_short": 0.8,
+    "aeroballistic": 0.6,
+    "hypersonic": 0.3
+   }
+  },
+  {
+   "id": "hq9",
+   "name_ru": "HQ-9",
+   "tier": "long",
+   "origin": "China",
+   "range_km": 200,
+   "min_range_km": 6,
+   "alt_max_m": 27000,
+   "radar": "HT-233",
+   "radar_range_km": 120,
+   "optical_only_range_km": null,
+   "channels": 6,
+   "intercept": {
+    "aircraft": 0.8,
+    "helicopter": 0.6,
+    "drone": 0.4,
+    "cruise_subsonic": 0.65,
+    "cruise_supersonic": 0.5,
+    "ballistic_short": 0.4,
+    "aeroballistic": 0.2,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "samp_t",
+   "name_ru": "SAMP/T (Aster 30)",
+   "tier": "long",
+   "origin": "France/Italy",
+   "range_km": 120,
+   "min_range_km": 3,
+   "alt_max_m": 20000,
+   "radar": "Arabel",
+   "radar_range_km": 100,
+   "optical_only_range_km": null,
+   "channels": 10,
+   "intercept": {
+    "aircraft": 0.85,
+    "helicopter": 0.7,
+    "drone": 0.6,
+    "cruise_subsonic": 0.8,
+    "cruise_supersonic": 0.7,
+    "ballistic_short": 0.6,
+    "aeroballistic": 0.4,
+    "hypersonic": 0.1
+   }
+  },
+  {
+   "id": "patriot_pac2_gemt",
+   "name_ru": "Patriot PAC-2 GEM-T",
+   "tier": "long",
+   "origin": "USA",
+   "range_km": 160,
+   "min_range_km": 3,
+   "alt_max_m": 24000,
+   "radar": "AN/MPQ-65",
+   "radar_range_km": 150,
+   "optical_only_range_km": null,
+   "channels": 9,
+   "intercept": {
+    "aircraft": 0.85,
+    "helicopter": 0.6,
+    "drone": 0.6,
+    "cruise_subsonic": 0.75,
+    "cruise_supersonic": 0.7,
+    "ballistic_short": 0.5,
+    "aeroballistic": 0.3,
+    "hypersonic": 0.05
+   }
+  },
+  {
+   "id": "patriot_pac3_mse",
+   "name_ru": "Patriot PAC-3 MSE",
+   "tier": "abm",
+   "origin": "USA",
+   "range_km": 60,
+   "min_range_km": 3,
+   "alt_max_m": 36000,
+   "radar": "AN/MPQ-65 / LTAMDS",
+   "radar_range_km": 150,
+   "optical_only_range_km": null,
+   "channels": 9,
+   "intercept": {
+    "aircraft": 0.8,
+    "helicopter": 0.5,
+    "drone": 0.6,
+    "cruise_subsonic": 0.85,
+    "cruise_supersonic": 0.85,
+    "ballistic_short": 0.8,
+    "aeroballistic": 0.6,
+    "hypersonic": 0.2
+   }
+  },
+  {
+   "id": "davids_sling",
+   "name_ru": "David's Sling (Stunner)",
+   "tier": "long",
+   "origin": "Israel/USA",
+   "range_km": 300,
+   "min_range_km": null,
+   "alt_max_m": 15000,
+   "radar": "EL/M-2084 MMR",
+   "radar_range_km": null,
+   "optical_only_range_km": null,
+   "channels": null,
+   "intercept": {
+    "aircraft": 0.8,
+    "helicopter": 0.5,
+    "drone": 0.5,
+    "cruise_subsonic": 0.8,
+    "cruise_supersonic": 0.7,
+    "ballistic_short": 0.7,
+    "aeroballistic": 0.5,
+    "hypersonic": 0.1
+   }
+  },
+  {
+   "id": "thaad",
+   "name_ru": "THAAD",
+   "tier": "abm",
+   "origin": "USA",
+   "range_km": 200,
+   "min_range_km": null,
+   "alt_max_m": 150000,
+   "radar": "AN/TPY-2",
+   "radar_range_km": 1000,
+   "optical_only_range_km": null,
+   "channels": null,
+   "intercept": {
+    "aircraft": 0,
+    "helicopter": 0,
+    "drone": 0,
+    "cruise_subsonic": 0,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0.85,
+    "aeroballistic": 0.5,
+    "hypersonic": 0.1
+   }
+  },
+  {
+   "id": "arrow2",
+   "name_ru": "Arrow 2",
+   "tier": "abm",
+   "origin": "Israel/USA",
+   "range_km": 150,
+   "min_range_km": null,
+   "alt_max_m": 60000,
+   "radar": "EL/M-2080 Green Pine",
+   "radar_range_km": 500,
+   "optical_only_range_km": null,
+   "channels": null,
+   "intercept": {
+    "aircraft": 0,
+    "helicopter": 0,
+    "drone": 0,
+    "cruise_subsonic": 0,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0.85,
+    "aeroballistic": 0.5,
+    "hypersonic": 0.1
+   }
+  },
+  {
+   "id": "arrow3",
+   "name_ru": "Arrow 3",
+   "tier": "abm",
+   "origin": "Israel/USA",
+   "range_km": 2400,
+   "min_range_km": null,
+   "alt_max_m": null,
+   "radar": "EL/M-2080S Super Green Pine",
+   "radar_range_km": 900,
+   "optical_only_range_km": null,
+   "channels": null,
+   "intercept": {
+    "aircraft": 0,
+    "helicopter": 0,
+    "drone": 0,
+    "cruise_subsonic": 0,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0.3,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "aegis_sm2_blk3b",
+   "name_ru": "Aegis + SM-2 Block IIIB",
+   "tier": "long",
+   "origin": "USA",
+   "range_km": 167,
+   "min_range_km": null,
+   "alt_max_m": 24000,
+   "radar": "AN/SPY-1D",
+   "radar_range_km": 320,
+   "optical_only_range_km": null,
+   "channels": 18,
+   "intercept": {
+    "aircraft": 0.85,
+    "helicopter": 0.5,
+    "drone": 0.6,
+    "cruise_subsonic": 0.8,
+    "cruise_supersonic": 0.7,
+    "ballistic_short": 0.1,
+    "aeroballistic": 0.05,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "aegis_sm3_blk2a",
+   "name_ru": "Aegis BMD + SM-3 Block IIA",
+   "tier": "abm",
+   "origin": "USA/Japan",
+   "range_km": 2500,
+   "min_range_km": null,
+   "alt_max_m": null,
+   "radar": "AN/SPY-1D(V) / AN/SPY-6",
+   "radar_range_km": null,
+   "optical_only_range_km": null,
+   "channels": null,
+   "intercept": {
+    "aircraft": 0,
+    "helicopter": 0,
+    "drone": 0,
+    "cruise_subsonic": 0,
+    "cruise_supersonic": 0,
+    "ballistic_short": 0.2,
+    "aeroballistic": 0,
+    "hypersonic": 0
+   }
+  },
+  {
+   "id": "aegis_sm6",
+   "name_ru": "Aegis + SM-6",
+   "tier": "long",
+   "origin": "USA",
+   "range_km": 370,
+   "min_range_km": null,
+   "alt_max_m": 33000,
+   "radar": "AN/SPY-1D / AN/SPY-6",
+   "radar_range_km": 320,
+   "optical_only_range_km": null,
+   "channels": 18,
+   "intercept": {
+    "aircraft": 0.9,
+    "helicopter": 0.5,
+    "drone": 0.6,
+    "cruise_subsonic": 0.85,
+    "cruise_supersonic": 0.8,
+    "ballistic_short": 0.6,
+    "aeroballistic": 0.4,
+    "hypersonic": 0.2
+   }
+  }
+ ]
+}

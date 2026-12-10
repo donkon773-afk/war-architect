@@ -88,6 +88,9 @@ def overview(folder, size=8192):
     draw_vectors(img, vec, 0, 0, world, world, mpp)
     out = folder / 'overview8k.jpg'; tmp = folder / 'overview8k.tmp.jpg'
     img.save(tmp, quality=90, subsampling=0, optimize=True); tmp.replace(out)
+    # 09.12.2026: record the real overview width (8192 or 10240) for the editor
+    bgf = folder / 'background.json'; meta = json.loads(bgf.read_text(encoding='utf-8'))
+    meta['overview8kWidth'] = size; bgf.write_text(json.dumps(meta), encoding='utf-8')
     print(json.dumps({'overview8k': str(out), 'size': size, 'metersPerPixel': round(mpp, 3)}))
 
 
@@ -101,6 +104,6 @@ def region(folder, x0, y0, x1, y1, mpp, out):
 
 if __name__ == '__main__':
     mode = sys.argv[1]
-    if mode == 'overview': overview(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 8192)
+    if mode == 'overview': overview(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10240)
     elif mode == 'region': region(sys.argv[2], *map(float, sys.argv[3:8]), sys.argv[8])
     else: raise SystemExit(__doc__)

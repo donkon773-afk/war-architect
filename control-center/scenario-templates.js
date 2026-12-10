@@ -7,7 +7,24 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_DIR = path.join(ROOT, 'templates');
-const MODULES = ['view', 'hcfix', 'hold', 'ew', 'naval'];
+// Constructor modules: templates/modules/aw_<id>.sqf. One line per module; title and description are shown to the owner
+// (plain Russian, one sentence). requires — mods the module cannot work without; uses — mods it picks up when loaded.
+const MODULE_INFO = {
+  view: {title: 'Дальность прорисовки', description: 'Сама переключает дальность видимости: пешком, в авиации и с камеры дрона, в Зевсе.', requires: [], uses: []},
+  hcfix: {title: 'Послушные отряды High Command', description: 'Отряды под вашим командованием выполняют новый приказ, даже если их командира остановил другой скрипт.', requires: [], uses: []},
+  hold: {title: 'Пауза на время Арсенала', description: 'Мир почти стоит, пока ведущий подбирает снаряжение; бой начинается по кнопке «Начать бой».', requires: [], uses: []},
+  ew: {title: 'РЭБ против дронов', description: 'Чужие дроны падают в зоне глушилки; с модом War Kit — полноценные станции РЭБ с метками на карте.', requires: [], uses: ['@Arma3MCP_Dev (bfw_warkit)', 'Crocus / Sania (FPV Drones pack)']},
+  fpv: {title: 'Ударные дроны (FPV и сбросы)', description: 'Стороны бьют по замеченной технике FPV-дронами и сбрасывают гранаты с коптеров; с War Kit дронами управляет он.', requires: [], uses: ['@Arma3MCP_Dev (bfw_warkit)', 'Crocus (FPV Drones pack)', 'Mavic 3']},
+  radio: {title: 'Радиосвязь подразделений', description: 'Вдали от вышек, за горами, в грозу и под глушилкой отряды ИИ получают приказы с задержкой или не получают вовсе.', requires: [], uses: ['модуль ew', 'модуль weather', '@Arma3MCP_Dev (bfw_warkit)']},
+  airdata: {title: 'Справочник авиации и ракет', description: 'Таблица реальных ТТХ авиации, ракет, ПВО и РЛС для единой модели воздушного боя.', requires: [], uses: []},
+  airdefense: {title: 'ПВО, ПРО и защита авиации', description: 'Перехватывает ракеты по классу цели, ограничивает ПВО без РЛС оптикой и включает средства противодействия авиации.', requires: [], uses: ['модуль airdata (добавляется автоматически)', 'ACW Guidance', 'ACW Pook Air Defense', 'NeroMissileProfiles', 'CBA_A3']},
+  bridge: {title: 'Мост ИИ-командующего', description: 'Подключает к сценарию внешнего ИИ-генерала: приказы, сводка и проверка покупок через один общий вход.', requires: ['@Arma3MCP_Dev (a3mcp_war) или ACW BlackFox Bridge — без обоих модуль молчит'], uses: ['модуль radio', 'модуль ew', 'модуль fpv', 'модуль weather']},
+  weather: {title: 'Живая погода и время', description: 'Погода плавно меняется по цепочке состояний, прогноз всегда сбывается; можно задать час начала и ускорение времени.', requires: [], uses: []},
+  cleanup: {title: 'Уборка поля боя', description: 'Убирает тела, обломки, брошенное оружие и пустую технику там, где их не видит ни один игрок.', requires: [], uses: []},
+  repair: {title: 'Полевой ремонт техники', description: 'Игрок с ремкомплектом или боец-инженер чинит повреждённую машину на месте.', requires: [], uses: ['ACE3 (полоса хода ремонта)']},
+  naval: {title: 'Корабли из загруженных модов', description: 'Подбирает классы кораблей сторон: сначала проверенный список, иначе вооружённые корабли из модов.', requires: [], uses: []}
+};
+const MODULES = Object.keys(MODULE_INFO);
 
 function readJson(file) { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, '')); }
 
@@ -30,6 +47,11 @@ function modules({dir = DEFAULT_DIR} = {}) {
   return MODULES.filter(m => fs.existsSync(path.join(dir, 'modules', 'aw_' + m + '.sqf')));
 }
 
+// Modules with what the constructor shows about them: [{id, title, description, requires, uses}]
+function moduleInfo({dir = DEFAULT_DIR} = {}) {
+  return modules({dir}).map(id => ({id, ...MODULE_INFO[id]}));
+}
+
 function copyDir(from, to) {
   fs.mkdirSync(to, {recursive: true});
   for (const e of fs.readdirSync(from, {withFileTypes: true})) {
@@ -50,7 +72,7 @@ function create({id, title, folder, modules: wanted = []} = {}, {dir = DEFAULT_D
   const target = path.join(missionsDir, name + '.' + t.world);
   if (path.dirname(target) !== path.resolve(missionsDir)) throw Error('Недопустимое имя папки.');
   if (fs.existsSync(target)) throw Error('Папка уже есть: ' + target + '. Выберите другое имя.');
-  const mods = [...new Set(wanted)];
+  const mods = [...new Set(wanted.flatMap(m => m === 'airdefense' ? ['airdata', m] : [m]))];
   const unknown = mods.filter(m => !MODULES.includes(m));
   if (unknown.length) throw Error('Неизвестные модули: ' + unknown.join(', '));
   // a module whose job the scenario already does itself would fight it (two view-distance loops, two pauses)
@@ -77,4 +99,4 @@ function create({id, title, folder, modules: wanted = []} = {}, {dir = DEFAULT_D
   return {id: t.id, title: title || t.title, world: t.world, path: target, modules: mods};
 }
 
-module.exports = {list, modules, create, MODULES};
+module.exports = {list, modules, moduleInfo, create, MODULES, MODULE_INFO};

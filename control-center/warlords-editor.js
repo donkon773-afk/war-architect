@@ -21,9 +21,8 @@ function validate(value,options={}){const catalog=options.catalog!==false,validC
  for(const [prefix,side] of [['west',1],['east',0],['green',2]]){
   const key=prefix+'Infantry',costKey=prefix+'InfantryCosts',ids=v[key]??null,costs=v[costKey]??{};
   const valid=id=>validClass(id)&&(!catalog||x.assets.some(a=>a.class===id&&a.side===side&&a.kind==='INFANTRY'));
-  // Explicit lists must contain 1-256 available classes; otherwise a saved
-  // preset can silently produce a side with no purchasable infantry.
-  if(ids!==null&&(!Array.isArray(ids)||ids.length<1||ids.length>256||ids.some(id=>!valid(id))))throw new Error('Покупка пехоты: выберите от 1 до 256 доступных бойцов своей стороны.');
+  // null selects the faction roster; [] deliberately leaves its infantry shop empty.
+  if(ids!==null&&(!Array.isArray(ids)||ids.length>256||ids.some(id=>!valid(id))))throw new Error('Покупка пехоты: выберите до 256 доступных бойцов своей стороны.');
   if(!costs||typeof costs!=='object'||Array.isArray(costs)||Object.entries(costs).some(([id,cost])=>!valid(id)||!Number.isInteger(cost)||cost<60||cost>50000))throw new Error('Цена пехоты должна быть целым числом от 60 до 50000 CP для доступного бойца своей стороны.');
   v[key]=ids===null?null:[...new Set(ids)];v[costKey]={...costs};
  }return v;}

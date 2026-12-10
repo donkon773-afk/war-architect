@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конструктор армий — Архитектор войны</title>
+<style>
+:root{--bg:#0a0f15;--card:#101922;--panel:#0d151d;--border:#223244;--accent:#46c8dc;--on-accent:#03161b;--muted:#8d9db0;--text:#e3e9ef;--ok:#45c27c;--warn:#f3b94d;--danger:#f05a52;--wa-accent-soft:#0c2229;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:var(--text);background:#070b10;border:1px solid var(--border);border-radius:6px;min-height:34px;padding:5px 10px}
+button{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.danger{border-color:var(--danger);color:var(--danger)}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--panel)}
+header h1{font-size:16px;margin:0 6px 0 0;font-weight:600;white-space:nowrap}
+header label{color:var(--muted);font-size:12px;display:flex;flex-direction:column;gap:2px}
+header select{max-width:260px}
+.savebar{margin-left:auto;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.savebar input{width:230px}
+#note{flex-basis:100%;font-size:13px;min-height:18px;color:var(--muted)}
+#note.ok{color:var(--ok)}#note.bad{color:var(--danger)}#note.warn{color:var(--warn)}
+aside{border-right:1px solid var(--border);background:var(--panel);overflow:auto;padding:12px 14px}
+aside input{width:100%;margin-bottom:10px}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;font-weight:600}
+aside h2:first-of-type{margin-top:4px}
+.list{display:flex;flex-direction:column;gap:3px}
+.list button{text-align:left;display:flex;flex-direction:column;gap:0;min-height:0;padding:6px 9px;line-height:1.3}
+.list button[aria-current=true]{border-color:var(--accent);background:var(--wa-accent-soft)}
+.list small{color:var(--muted);font-size:11px}
+.empty{color:var(--muted);font-size:13px;margin:0 0 6px}
+main{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.tabs{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid var(--border);background:var(--panel);flex-wrap:wrap;align-items:flex-end}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:none;padding:7px 16px}
+.tabs button[aria-selected=true]{background:var(--bg);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tabs .count{margin-left:auto;color:var(--muted);font-size:13px;padding:0 0 8px}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);min-height:0}
+.pane{overflow:auto;padding:12px 16px;min-height:0}
+.pane+.pane{border-left:1px solid var(--border)}
+.pane h3{margin:0 0 2px;font-size:15px;font-weight:600}
+.hint{color:var(--muted);font-size:13px;margin:0 0 10px;max-width:70ch}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.filters input{grid-column:1/-1}
+.filters select,.filters input{width:100%}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{min-height:0;padding:2px 9px;font-size:12px;border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.group{margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--accent);display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:3px}
+.group span{color:var(--muted);font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);padding:8px;position:relative}
+.card.in{border-color:var(--ok)}
+.pic{width:96px;height:60px;border-radius:5px;background:#070b10;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic svg{width:74px;height:46px;fill:var(--accent);color:var(--accent)}
+.pic svg .va-glass{fill:var(--card)}
+.pic[role=button]{cursor:zoom-in}
+.card .credit{grid-column:1/-1;font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.credit a{color:var(--muted)}
+.photo-view{max-width:min(920px,95vw);max-height:95vh;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:14px}
+.photo-view::backdrop{background:#000b}
+.photo-view img{display:block;max-width:100%;max-height:75vh;margin:10px auto;object-fit:contain}
+.photo-view .credit{font-size:12px}
+.card b{display:block;font-size:13.5px;line-height:1.25;padding-right:30px;overflow-wrap:anywhere}
+.card .meta{color:var(--muted);font-size:12px}
+.card .ttx{grid-column:1/-1;font-size:12px;margin:0;color:var(--text)}
+.card .ttx span{color:var(--muted)}
+.card .game{grid-column:1/-1;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.card .game code{font:11px Consolas,monospace}
+.badge{display:inline-block;font-size:11px;border-radius:999px;padding:0 7px;border:1px solid var(--border);color:var(--muted);margin-right:4px}
+.badge.warn{color:var(--warn);border-color:var(--warn)}
+.card .act{position:absolute;top:6px;right:6px;min-height:0;width:28px;height:28px;padding:0;font-size:17px;line-height:1;border-radius:6px}
+.card .act.add{color:var(--ok);border-color:var(--ok)}
+.card .act.del{color:var(--danger);border-color:var(--danger)}
+.more{margin:10px 0;width:100%}
+.auto{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card)}
+.auto input{min-height:0;width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+@media (max-width:1100px){.panes{grid-template-columns:1fr}.pane+.pane{border-left:none;border-top:1px solid var(--border)}}
+@media (max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr)}aside{max-height:220px;border-right:none;border-bottom:1px solid var(--border)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Конструктор армий</h1>
+    <button id="realworld" title="Фото реальных образцов из справочников авиации, ракет и ПВО">Авиация, ракеты и ПВО</button>
+    <label>Сторона<select id="side" title="За кого воюет эта армия"></select></label>
+    <label>Фракция<select id="faction" title="Фракция нужна режимам игры: по ней берутся командир и пехота по умолчанию"></select></label>
+    <div class="savebar">
+      <label>Название армии<input id="name" type="text" maxlength="80" placeholder="Например: Мотострелки, осень" autocomplete="off"></label>
+      <button id="save" class="primary" title="Сохраняет армию целиком: название, сторону, фракцию и все три раздела">Сохранить армию</button>
+      <button id="export" title="Создаёт или обновляет сетап стороны с этим составом — его можно выбрать в режимах игры">Экспорт в сетап стороны</button>
+      <button id="remove" class="danger" title="Убирает сохранённую армию в корзину">Удалить</button>
+    </div>
+    <div id="note" role="status" aria-live="polite"></div>
+  </header>
+  <aside>
+    <input id="find" type="search" placeholder="Поиск армии или пресета" autocomplete="off" aria-label="Поиск армии или пресета">
+    <button id="blank" style="width:100%" title="Пустая армия: сторону и фракцию выберите сверху, состав наберите из каталога">+ Новая армия с нуля</button>
+    <h2>Мои армии</h2>
+    <div id="mine" class="list"></div>
+    <h2>Готовые: сетапы сторон</h2>
+    <div id="setups" class="list"></div>
+    <h2>Готовые: фракции целиком</h2>
+    <div id="factions" class="list"></div>
+  </aside>
+  <main>
+    <div class="tabs" role="tablist" aria-label="Разделы армии">
+      <button role="tab" data-section="infantry">Пехота</button>
+      <button role="tab" data-section="vehicles">Техника</button>
+      <button role="tab" data-section="statics">Стационарное вооружение</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="panes">
+      <section class="pane" aria-label="Состав армии">
+        <h3 id="inTitle">В армии</h3>
+        <p class="hint" id="inHint"></p>
+        <label class="auto" id="autoBox" hidden><input type="checkbox" id="auto"><span>Автоматический состав пехоты. Игра сама возьмёт бойцов выбранной фракции; свой список не нужен. Снимите галочку, чтобы набрать бойцов вручную.</span></label>
+        <div id="inList"></div>
+      </section>
+      <section class="pane" aria-label="Каталог">
+        <h3>Каталог — что можно добавить</h3>
+        <p class="hint" id="catHint"></p>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Поиск: Т-72, Abrams, БМП, rhs_…" autocomplete="off" aria-label="Поиск по каталогу">
+          <select id="fSide" aria-label="Фильтр по стороне"></select>
+          <select id="fFaction" aria-label="Фильтр по фракции"></select>
+          <select id="fMod" aria-label="Фильтр по моду" style="grid-column:1/-1"></select>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div id="catList"></div>
+        <button id="more" class="more" hidden>Показать ещё</button>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="/vehicle-art.js"></script>
+<script>
+(() => {
+'use strict';
+const SESSION = '__SESSION_TOKEN__';
+const $ = id => document.getElementById(id);
+const SECTION_HINT = {
+  infantry: ['Бойцы, которых эта армия сможет нанимать.', 'Пехота показана по фракциям. Нажмите «+», чтобы добавить бойца в армию.'],
+  vehicles: ['Танки, бронемашины, артиллерия, авиация, корабли — сгруппированы по реальным классам.', 'Название на карточке — реальный образец. Мелким шрифтом — как машина называется в игре и её класс.'],
+  statics: ['Пулемёты и гранатомёты на станках, ПТРК, миномёты, буксируемые орудия и зенитки, РЛС.', 'Стационарное вооружение не ездит само: его ставят на позицию.']
+};
+const REC = { parent: ['определено по родительскому классу', 'Образец найден по классу-предку в конфиге мода. Возможна неточность — сверьтесь с названием в игре.'], type: ['известен только тип', 'Конкретный образец в справочнике не найден, определён только тип техники.'], none: ['не опознано', 'В справочнике реальной техники нет такого образца. Класс подобран по правилам Arma.'] };
+let ref = null, samples = new Map(), classes = new Map(), presets = { setups: [], factions: [] }, mine = [];
+let army = blankArmy(), units = new Map(), dirty = false, section = 'vehicles', openKey = '';
+const cat = { items: [], total: 0, groups: [], group: '', offset: 0, token: 0 };
+let busy = false;
+// Не даём открыть другую армию или изменить состав между запросом сохранения и ответом.
+async function action(fn) {
+  if (busy) return;
+  busy = true; document.querySelector('.app').inert = true;
+  try { await fn(); } catch (error) { fail(error); }
+  finally { busy = false; document.querySelector('.app').inert = false; }
+}
+
+function blankArmy() { return { id: null, revision: null, name: '', side: 'west', faction: '', infantry: [], vehicles: [], statics: [], infantryCosts: {}, origin: { type: 'blank', ref: '' }, exportedSetupId: null }; }
+function el(tag, props, kids) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key === 'text') node.textContent = value; else if (key === 'class') node.className = value; else if (key === 'on') for (const [name, fn] of Object.entries(value)) node.addEventListener(name, fn); else node.setAttribute(key, value === true ? '' : value);
+  }
+  for (const kid of kids || []) if (kid) node.append(kid);
+  return node;
+}
+function note(text, kind) { const n = $('note'); n.textContent = text || ''; n.className = kind || ''; }
+async function api(path, body) {
+  const res = await fetch(path, { method: body ? 'POST' : 'GET', headers: { 'x-nero-session': SESSION, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Ошибка сервера (' + res.status + ')');
+  return data;
+}
+const fail = error => note(error.message, 'bad');
+const sideLabel = id => (ref.sides.find(s => s.id === id) || {}).label || id;
+const classLabel = id => (classes.get(id) || {}).label || 'Прочее';
+const listOf = name => (name === 'infantry' ? army.infantry || [] : army[name]);
+const has = id => units.has(id.toLowerCase());
+
+/* ── Картинки: fetch с заголовком сессии → blob. Токен не попадает в адрес. ── */
+const blobs = new Map();
+const watcher = new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) { watcher.unobserve(entry.target); loadPicture(entry.target); } }, { rootMargin: '200px' });
+async function loadPicture(box) {
+  const id = box.dataset.cls;
+  const photo = box.photo, key = photo ? 'photo:' + photo.id : id;
+  try {
+    let url = blobs.get(key);
+    if (!url) {
+      const route = photo ? photo.route || `/api/armies/photo/${encodeURIComponent(photo.id)}` : '/api/armies/preview/' + encodeURIComponent(id);
+      const res = await fetch(route, { headers: { 'x-nero-session': SESSION } });
+      if (!res.ok) throw new Error('Картинка недоступна');
+      url = URL.createObjectURL(await res.blob());
+      blobs.set(key, url);
+      if (blobs.size > 500) { const first = blobs.keys().next().value; URL.revokeObjectURL(blobs.get(first)); blobs.delete(first); }
+    }
+    if (!box.isConnected) return;
+    const img = el('img', { alt: photo ? 'Фото: ' + (photo.photo.analogOf || photo.name) : '', loading: 'lazy' });
+    img.addEventListener('error', () => fallbackPicture(box));
+    img.addEventListener('load', () => {
+      box.replaceChildren(img);
+      if (photo) {
+        box.credit.hidden = false;
+        box.setAttribute('role', 'button'); box.setAttribute('tabindex', '0');
+        box.setAttribute('aria-label', 'Увеличить фото: ' + photo.name);
+        box.onclick = () => showPhoto(img.src, photo);
+        box.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showPhoto(img.src, photo); } };
+      }
+    });
+    img.src = url;
+  } catch { fallbackPicture(box); }
+}
+function fallbackPicture(box) {
+  if (!box.photo) return;
+  box.photo = null;
+  if (box.credit) box.credit.hidden = true;
+  if (box.preview) loadPicture(box); // прежний editorPreview, затем силуэт
+}
+function photoCredit(sample) {
+  const photo = sample.photo;
+  const node = el('div', { class: 'credit' }, [el('a', { href: photo.commonsUrl, target: '_blank', rel: 'noopener noreferrer', text: 'Фото: ' + (photo.artist || 'автор не указан') + ', ' + photo.license + ', Wikimedia Commons' })]);
+  if (sample.fict && sample.analog) node.append(el('div', { text: 'аналог: ' + sample.analog }));
+  return node;
+}
+function showPhoto(src, sample) {
+  const dialog = el('dialog', { class: 'photo-view', 'aria-label': 'Фото: ' + sample.name });
+  const close = () => dialog.close();
+  dialog.append(el('button', { text: 'Закрыть', on: { click: close } }), el('img', { src, alt: sample.photo.analogOf || sample.name }), photoCredit(sample));
+  dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+  dialog.addEventListener('close', () => dialog.remove());
+  document.body.append(dialog); dialog.showModal();
+}
+// Силуэт — готовая разметка из vehicle-art.js по коду класса (не данные каталога).
+function silhouette(art) {
+  const holder = document.createElement('template');
+  const code = /^[A-Z_]+$/.test(art || '') ? art : 'CAR';
+  holder.innerHTML = window.NeroVehicleArt ? window.NeroVehicleArt.svg(code, 'art') : '';
+  return holder.content.firstChild;
+}
+function picture(unit) {
+  const art = unit.section === 'infantry' ? 'INFANTRY' : (classes.get(unit.realClass) || {}).art || 'CAR';
+  const box = el('div', { class: 'pic', 'data-cls': unit.class }, [silhouette(art)]);
+  const sample = unit.photo && unit.photoKey ? {
+    id: (unit.section === 'infantry' ? 'infantry:' : 'realworld:') + unit.photoKey, name: unit.label,
+    photo: unit.photo, fict: unit.photoAnalog, analog: unit.photoArmy,
+    route: '/api/armies/' + (unit.section === 'infantry' ? 'infantry-photo/' : 'realworld-photo/') + unit.photoKey.split('|').map(encodeURIComponent).join('/')
+  } : unit.real ? samples.get(unit.real) : null;
+  box.photo = sample && sample.photo ? sample : null;
+  box.preview = unit.preview;
+  if (box.photo) { box.credit = photoCredit(sample); box.credit.hidden = true; }
+  if (box.photo || unit.preview) watcher.observe(box);
+  return box;
+}
+
+/* ── Карточка единицы ── */
+function ttx(sample, unit) {
+  if (!sample) return null;
+  const parts = [];
+  const air = /^(HELI|FIGHTER|MULTIROLE|ATTACK|FRONT_BOMBER|BOMBER|TRAINER|TRANSPORT_PLANE|SPECIAL_PLANE|TILTROTOR|LIGHT_PLANE|UCAV|RECON_UAV|LOITERING|SMALL_UAV)/.test(sample.cls), sea = /^(SHIP|SUBMARINE|LANDING_CRAFT|BOAT|USV)$/.test(sample.cls);
+  if (sample.mass !== null) parts.push([sea ? 'водоизмещение' : air ? 'взлётная масса' : 'масса', sample.mass < 1 ? Math.round(sample.mass * 10000) / 10 + ' кг' : String(sample.mass).replace('.', ',') + ' т']);
+  if (sample.crew !== null || sample.troops) parts.push([unit.section === 'statics' ? 'расчёт' : 'экипаж', (sample.crew === null ? '?' : sample.crew) + (sample.troops ? ' + десант ' + sample.troops : '')]);
+  if (sample.weapon) parts.push(['вооружение', sample.weapon]);
+  if (sample.year !== null) parts.push(['на вооружении с', sample.year + ' г.']);
+  if (sample.speed !== null) parts.push(['скорость', sample.speed + ' км/ч']);
+  if (!parts.length) return null;
+  const p = el('p', { class: 'ttx' });
+  parts.forEach(([key, value], index) => { p.append(el('span', { text: (index ? ' · ' : '') + key + ': ' }), document.createTextNode(value)); });
+  return p;
+}
+function card(unit, mode) {
+  const sample = unit.real ? samples.get(unit.real) : null;
+  const title = sample && !sample.generic ? sample.name : unit.label;
+  const inArmy = has(unit.class);
+  const meta = el('div', { class: 'meta' });
+  if (unit.section === 'infantry') meta.textContent = [unit.side ? sideLabel(unit.side) : '', unit.mod ? unit.mod.replace(/^@/, '') : ''].filter(Boolean).join(' · ');
+  else meta.textContent = [sample && sample.country !== '—' ? sample.country : '', classLabel(unit.realClass)].filter(Boolean).join(' · ');
+  const badges = el('div', {});
+  if (unit.section === 'infantry') {
+    badges.append(el('span', { class: 'badge', text: unit.roleLabel || 'Стрелок' }));
+    if (unit.photoCaption) badges.append(el('span', { class: 'badge', text: unit.photoCaption }));
+    if (unit.photo && unit.photo.role === 'general') badges.append(el('span', { class: 'badge', text: 'общее фото армии' }));
+  }
+  if (unit.missing) badges.append(el('span', { class: 'badge warn', text: 'нет в каталоге', title: 'Мод с этим классом не установлен или каталог модов давно не обновлялся. Класс сохранится в армии как есть.' }));
+  else if (unit.section !== 'infantry' && REC[unit.rec]) badges.append(el('span', { class: 'badge warn', text: REC[unit.rec][0], title: REC[unit.rec][1] }));
+  if (sample && sample.fict) badges.append(el('span', { class: 'badge', text: 'вымышленная', title: sample.analog ? 'Такой машины в реальности нет. Ближайший реальный образец: ' + sample.analog : 'Такой машины в реальности нет, ТТХ не указаны.' }));
+  if (unit.section !== 'infantry' && unit.side && unit.side !== army.side) badges.append(el('span', { class: 'badge warn', text: 'сторона: ' + sideLabel(unit.side), title: 'В игре этот класс принадлежит другой стороне. Некоторые режимы не примут чужую технику.' }));
+  const game = el('div', { class: 'game' });
+  game.append(document.createTextNode((sample ? 'в игре: ' + unit.label + ' · ' : '') + (unit.section !== 'infantry' && unit.mod ? unit.mod.replace(/^@/, '') + ' · ' : '')), el('code', { text: unit.class }));
+  const act = mode === 'in' || inArmy
+    ? el('button', { class: 'act del', text: '×', title: 'Убрать из армии', 'aria-label': 'Убрать из армии: ' + title, on: { click: () => removeUnit(unit) } })
+    : el('button', { class: 'act add', text: '+', title: 'Добавить в армию', 'aria-label': 'Добавить в армию: ' + title, on: { click: () => addUnit(unit) } });
+  const pic = picture(unit);
+  const node = el('div', { class: 'card' + (inArmy && mode !== 'in' ? ' in' : '') }, [pic, el('div', {}, [el('b', { text: title }), meta, badges.childNodes.length ? badges : null]), pic.credit, ttx(sample, unit), sample && sample.wiki ? el('div', { class: 'game', text: 'Справка: ' + sample.wiki }) : null, game, act]);
+  return node;
+}
+const groupOf = unit => (unit.section === 'infantry' ? unit.faction || '' : unit.realClass || '');
+function grouped(list, labelOf, mode) {
+  const frag = document.createDocumentFragment(), groups = new Map();
+  for (const unit of list) { const key = groupOf(unit); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(unit); }
+  const order = [...groups.keys()];
+  if (section !== 'infantry') order.sort((a, b) => (classes.get(a) || { rank: 999 }).rank - (classes.get(b) || { rank: 999 }).rank);
+  for (const key of order) {
+    const rows = groups.get(key);
+    frag.append(el('div', { class: 'group' }, [document.createTextNode(labelOf(key)), el('span', { text: String(rows.length) })]), el('div', { class: 'cards' }, rows.map(unit => card(unit, mode))));
+  }
+  return frag;
+}
+
+/* ── Состав армии ── */
+function markDirty() { dirty = true; renderHeader(); }
+function addUnit(unit) {
+  if (unit.section === 'infantry' && army.infantry === null) army.infantry = [];
+  const list = listOf(unit.section);
+  if (has(unit.class)) return;
+  if (list.length >= ref.limits[unit.section]) return note('В этом разделе уже ' + list.length + ' единиц — это предел для одной армии.', 'warn');
+  list.push(unit.class); units.set(unit.class.toLowerCase(), unit);
+  markDirty(); renderIn(); renderCatalog();
+}
+function removeUnit(unit) {
+  const list = listOf(unit.section), index = list.findIndex(id => id.toLowerCase() === unit.class.toLowerCase());
+  if (index < 0) return;
+  list.splice(index, 1); units.delete(unit.class.toLowerCase()); delete army.infantryCosts[unit.class];
+  markDirty(); renderIn(); renderCatalog();
+}
+function renderHeader() {
+  const count = name => (name === 'infantry' && army.infantry === null ? 'авто' : listOf(name).length);
+  $('count').textContent = 'Состав: пехота ' + count('infantry') + ' · техника ' + count('vehicles') + ' · стационарное ' + count('statics') + (dirty ? ' · есть несохранённые изменения' : '');
+  for (const tab of document.querySelectorAll('.tabs [role=tab]')) {
+    const id = tab.dataset.section;
+    tab.setAttribute('aria-selected', String(id === section));
+    tab.textContent = ref.sections.find(s => s.id === id).label + ' (' + count(id) + ')';
+  }
+  $('export').disabled = !army.id || dirty;
+  $('export').title = !army.id ? 'Сначала сохраните армию' : dirty ? 'Сначала сохраните изменения' : 'Создаёт или обновляет сетап стороны с этим составом — его можно выбрать в режимах игры';
+  $('remove').disabled = !army.id;
+}
+function renderIn() {
+  const list = listOf(section).map(id => units.get(id.toLowerCase())).filter(Boolean);
+  $('inTitle').textContent = 'В армии — ' + ref.sections.find(s => s.id === section).label.toLowerCase();
+  $('inHint').textContent = SECTION_HINT[section][0] + ' Нажмите «×», чтобы убрать.';
+  $('autoBox').hidden = section !== 'infantry';
+  $('auto').checked = army.infantry === null;
+  const box = $('inList');
+  if (section === 'infantry' && army.infantry === null) box.replaceChildren(el('p', { class: 'empty', text: 'Свой список бойцов не задан — используется автоматический состав фракции.' }));
+  else if (!list.length) box.replaceChildren(el('p', { class: 'empty', text: 'Пока пусто. Добавьте единицы из каталога справа — кнопкой «+».' }));
+  else box.replaceChildren(grouped(list, key => (section === 'infantry' ? factionName(key) : classLabel(key)), 'in'));
+  renderHeader();
+}
+const factionNames = new Map();
+const factionName = id => factionNames.get(id) || id || 'Без фракции';
+
+/* ── Каталог ── */
+function renderCatalog() {
+  $('catHint').textContent = SECTION_HINT[section][1] + ' Найдено: ' + cat.total + '.';
+  const chips = $('chips');
+  chips.replaceChildren();
+  if (section !== 'infantry' && cat.groups.length > 1) {
+    chips.append(el('button', { text: 'Все классы', 'aria-pressed': String(!cat.group), on: { click: () => { cat.group = ''; loadCatalog(true).catch(fail); } } }));
+    for (const group of cat.groups) chips.append(el('button', { text: group.label + ' ' + group.count, 'aria-pressed': String(cat.group === group.id), on: { click: () => { cat.group = cat.group === group.id ? '' : group.id; loadCatalog(true).catch(fail); } } }));
+  }
+  const box = $('catList');
+  if (!cat.items.length) box.replaceChildren(el('p', { class: 'empty', text: 'Ничего не найдено. Ослабьте фильтры или измените поиск.' }));
+  else box.replaceChildren(grouped(cat.items, key => (section === 'infantry' ? factionName(key) : classLabel(key)), 'cat'));
+  $('more').hidden = cat.items.length >= cat.total;
+  $('more').textContent = 'Показать ещё (' + cat.items.length + ' из ' + cat.total + ')';
+}
+async function loadCatalog(reset) {
+  if (reset) { cat.offset = 0; cat.items = []; }
+  const mine = ++cat.token;
+  $('more').disabled = true;
+  const params = new URLSearchParams({ section, side: $('fSide').value, faction: $('fFaction').value, mod: $('fMod').value, q: $('q').value.trim(), group: cat.group, offset: String(cat.offset), limit: '60' });
+  try {
+    const data = await api('/api/armies/catalog?' + params);
+    if (mine !== cat.token) return;   // пришёл ответ на устаревший запрос
+    cat.total = data.total; cat.groups = data.groups; cat.items = cat.items.concat(data.items); cat.offset = cat.items.length;
+    if (section === 'infantry') for (const group of data.groups) factionNames.set(group.id, group.label);
+    renderCatalog();
+  } catch (error) { if (mine === cat.token) throw error; }
+  finally { if (mine === cat.token) $('more').disabled = false; }
+}
+function fillSelect(select, rows, first, keep) {
+  select.replaceChildren(el('option', { value: '', text: first }));
+  for (const row of rows) select.append(el('option', { value: row.id, text: row.label + (row.count ? ' (' + row.count + ')' : '') }));
+  select.value = rows.some(row => row.id === keep) ? keep : '';
+}
+async function loadFacets() {
+    const data = await api('/api/armies/facets?' + new URLSearchParams({ section, side: $('fSide').value }));
+    for (const row of data.factions) factionNames.set(row.id, row.label);
+    fillSelect($('fFaction'), data.factions, 'Любая фракция', $('fFaction').value);
+    fillSelect($('fMod'), data.mods, 'Любой мод', $('fMod').value);
+}
+// Список фракций армии: те, у кого есть пехота этой стороны.
+async function loadArmyFactions() {
+    const data = await api('/api/armies/facets?' + new URLSearchParams({ section: 'infantry', side: army.side }));
+    for (const row of data.factions) factionNames.set(row.id, row.label);
+    const rows = data.factions.map(row => ({ id: row.id, label: row.label }));
+    if (army.faction && !rows.some(row => row.id === army.faction)) rows.unshift({ id: army.faction, label: factionName(army.faction) + ' (нет в каталоге)' });
+    fillSelect($('faction'), rows, '— выберите фракцию —', army.faction);
+}
+async function switchSection(next) {
+  ++cat.token; cat.items = []; cat.groups = []; cat.total = 0;
+  section = next; cat.group = '';
+  $('fFaction').value = ''; $('fMod').value = '';
+  renderIn();
+  await loadFacets();
+  await loadCatalog(true);
+}
+
+/* ── Списки слева ── */
+function row(item, key, sub) {
+  return el('button', { 'aria-current': String(openKey === key), title: item.name, on: { click: () => action(() => open(key)) } }, [el('span', { text: item.name }), el('small', { text: sub })]);
+}
+function renderLists() {
+  const words = $('find').value.trim().toLocaleLowerCase('ru').split(/\s+/).filter(Boolean);
+  const match = item => words.every(word => (item.name + ' ' + item.faction).toLocaleLowerCase('ru').includes(word));
+  const sub = item => sideLabel(item.side) + ' · пехота ' + (item.infantry === 'auto' ? 'авто' : item.infantry);
+  const fill = (box, rows, prefix, text, extra) => {
+    const shown = rows.filter(match);
+    if (!shown.length) return box.replaceChildren(el('p', { class: 'empty', text }));
+    box.replaceChildren(...shown.slice(0, 120).map(item => row(item, prefix + item.id, extra(item))), ...(shown.length > 120 ? [el('p', { class: 'empty', text: 'Показаны первые 120 из ' + shown.length + ' — уточните поиск.' })] : []));
+  };
+  fill($('mine'), mine, 'army:', mine.length ? 'По поиску ничего нет.' : 'Сохранённых армий пока нет.', item => sub(item) + ' · техника ' + item.vehicles + ' · стац. ' + item.statics);
+  fill($('setups'), presets.setups, '', 'Нет подходящих сетапов.', item => sub(item) + ' · техника и стац. ' + item.units);
+  fill($('factions'), presets.factions, '', 'Нет подходящих фракций.', item => sub(item) + ' · техника и стац. ' + item.units);
+}
+function adopt(data, key) {
+  const a = data.army;
+  army = { id: a.id || null, revision: a.revision || null, name: a.name || '', side: a.side, faction: a.faction, infantry: a.infantry === null ? null : [...a.infantry], vehicles: [...a.vehicles], statics: [...a.statics], infantryCosts: { ...(a.infantryCosts || {}) }, origin: a.origin || { type: 'blank', ref: '' }, exportedSetupId: a.exportedSetupId || null };
+  units = new Map();
+  for (const name of ['infantry', 'vehicles', 'statics']) for (const unit of data.units[name]) units.set(unit.class.toLowerCase(), unit);
+  dirty = false; openKey = key;
+  $('name').value = army.name; $('side').value = army.side; $('fSide').value = army.side;
+}
+async function open(key) {
+  if (dirty && !confirm('В текущей армии есть несохранённые изменения. Открыть другую и потерять их?')) return;
+  try {
+    note('Загрузка…');
+    const data = key.startsWith('army:') ? await api('/api/armies/army?id=' + encodeURIComponent(key.slice(5))) : await api('/api/armies/preset?id=' + encodeURIComponent(key));
+    adopt(data, key);
+    if (!key.startsWith('army:')) { army.id = null; army.revision = null; dirty = true; }
+    note(key.startsWith('army:') ? 'Открыта сохранённая армия.' : 'Открыт готовый пресет. Измените что нужно, дайте название и нажмите «Сохранить армию».', '');
+    renderLists(); await loadArmyFactions(); await switchSection(section);
+  } catch (error) { fail(error); }
+}
+async function startBlank() {
+  if (dirty && !confirm('В текущей армии есть несохранённые изменения. Начать новую и потерять их?')) return;
+  const side = army.side;
+  army = blankArmy(); army.side = side; units = new Map(); dirty = false; openKey = '';
+  $('name').value = ''; $('side').value = side; $('fSide').value = side;
+  note('Новая армия. Выберите сторону и фракцию, добавьте состав и сохраните.', '');
+  renderLists(); await loadArmyFactions(); await switchSection(section);
+}
+
+/* ── Сохранение, экспорт, удаление ── */
+async function save(overwrite) {
+  const name = $('name').value.trim();
+  if (!name) { $('name').focus(); return note('Введите название армии.', 'bad'); }
+  if (!army.faction) { $('faction').focus(); return note('Выберите фракцию армии — без неё армию нельзя применить в режимах.', 'bad'); }
+  $('save').disabled = true;
+  try {
+    const body = { id: army.id, revision: army.revision, overwrite: overwrite === true, army: { name, side: army.side, faction: army.faction, infantry: army.infantry, vehicles: army.vehicles, statics: army.statics, infantryCosts: army.infantryCosts, origin: army.origin } };
+    const data = await api('/api/armies/save', body);
+    if (data.nameTaken) {
+      $('save').disabled = false;
+      if (confirm('Армия «' + name + '» у этой стороны уже сохранена. Заменить её текущим составом?')) return save(true);
+      return note('Не сохранено: выберите другое название.', 'warn');
+    }
+    mine = data.list; adopt(data, 'army:' + data.army.id);
+    note('Армия «' + data.army.name + '» сохранена.', 'ok');
+    renderLists(); renderIn(); renderCatalog();
+  } catch (error) { fail(error); } finally { $('save').disabled = false; }
+}
+async function exportSetup() {
+  try {
+    const data = await api('/api/armies/export-setup', { id: army.id });
+    mine = data.list; army.revision = data.army.revision; army.exportedSetupId = data.army.exportedSetupId;
+    note('Сетап стороны «' + data.setup.name + '» ' + (data.setup.updated ? 'обновлён' : 'создан') + ': техника и стационарное — ' + data.setup.assets + ', пехота — ' + (data.setup.infantry === 'auto' ? 'авто' : data.setup.infantry) + '. Его можно выбрать в режимах игры.', 'ok');
+    presets = await api('/api/armies/presets'); renderLists(); renderHeader();
+  } catch (error) { fail(error); }
+}
+async function remove() {
+  if (!army.id || !confirm('Удалить армию «' + army.name + '»? Файл уйдёт в корзину (data/armies/deleted).')) return;
+  try {
+    const data = await api('/api/armies/delete', { id: army.id, revision: army.revision });
+    mine = data.list; dirty = false;
+    await startBlank(); note('Армия удалена.', 'ok');
+  } catch (error) { fail(error); }
+}
+
+/* ── Запуск ── */
+// В этих справочниках раньше не было отдельного отображения в панели.
+// Используем тот же просмотр фото, авторизацию, атрибуцию и увеличение.
+async function showRealworld() {
+  const records = await api('/api/armies/realworld');
+  const dialog = el('dialog', { class: 'photo-view', 'aria-label': 'Справочник авиации, ракет и ПВО' });
+  const close = () => dialog.close();
+  const grid = el('div', { class: 'cards' }), select = el('select', { 'aria-label': 'Раздел справочника' });
+  const search = el('input', { type: 'search', placeholder: 'Название образца', 'aria-label': 'Поиск образца' });
+  const groups = { aircraft: 'Авиация', missiles: 'Ракеты', air_defense: 'ПВО' };
+  for (const [id, name] of Object.entries(groups)) select.append(el('option', { value: id, text: name }));
+  select.value = 'aircraft';
+  function render() {
+    const rows = records.filter(row => row.group === select.value && row.name.toLowerCase().includes(search.value.toLowerCase()));
+    grid.replaceChildren(...rows.map(row => {
+      const pic = picture({ class: row.id, label: row.name, section: 'realworld', realClass: { aircraft: 'FIGHTER', missiles: 'TBM', air_defense: 'SAM_LONG' }[row.group], photoKey: row.photoKey, photo: row.photo });
+      const card = el('div', { class: 'card' }, [pic, el('b', { text: row.name }), pic.credit,
+        row.photo ? null : el('div', { class: 'game', text: 'Фото ещё не загружено' })]);
+      return card;
+    }));
+  }
+  select.addEventListener('change', render); search.addEventListener('input', render);
+  dialog.append(el('button', { text: 'Закрыть', on: { click: close } }), el('h3', { text: 'Авиация, ракеты и ПВО' }), select, search, grid);
+  dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+  dialog.addEventListener('close', () => { for (const box of grid.querySelectorAll('.pic')) watcher.unobserve(box); dialog.remove(); });
+  document.body.append(dialog); render(); dialog.showModal();
+}
+$('realworld').addEventListener('click', () => action(showRealworld));
+let typing = 0;
+const later = fn => { clearTimeout(typing); typing = setTimeout(() => { if (!busy) fn().catch(fail); }, 250); };
+async function start() {
+  note('Загрузка каталога… при первом открытии это занимает несколько секунд.');
+  try {
+    ref = await api('/api/armies/reference');
+    samples = new Map(ref.samples.map(sample => [sample.id, sample]));
+    classes = new Map(ref.classes.map((item, rank) => [item.id, { ...item, rank }]));
+    for (const select of [$('side'), $('fSide')]) for (const side of ref.sides) select.append(el('option', { value: side.id, text: side.label }));
+    $('fSide').prepend(el('option', { value: '', text: 'Любая сторона' }));
+    $('fSide').value = army.side;
+    [presets, mine] = await Promise.all([api('/api/armies/presets'), api('/api/armies/list')]);
+    renderLists(); await loadArmyFactions(); await switchSection('vehicles');
+    const r = ref.recognition;
+    note('Справочник: ' + ref.samples.length + ' образцов. Опознано ' + Math.round((r.exact + r.parent) / Math.max(1, r.total) * 100) + '% техники каталога; картинок предпросмотра: ' + ref.previews + '.', '');
+  } catch (error) { fail(error); }
+}
+$('side').addEventListener('change', () => action(async () => { army.side = $('side').value; army.faction = ''; $('fSide').value = army.side; markDirty(); await loadArmyFactions(); await loadFacets(); await loadCatalog(true); renderIn(); }));
+$('faction').addEventListener('change', () => { army.faction = $('faction').value; markDirty(); });
+$('name').addEventListener('input', () => { if (!dirty) markDirty(); });
+$('auto').addEventListener('change', () => {
+  if ($('auto').checked) { if (army.infantry && army.infantry.length && !confirm('Свой список бойцов будет очищен. Продолжить?')) { $('auto').checked = false; return; } for (const id of army.infantry || []) units.delete(id.toLowerCase()); army.infantry = null; army.infantryCosts = {}; }
+  else army.infantry = [];
+  markDirty(); renderIn(); renderCatalog();
+});
+for (const tab of document.querySelectorAll('.tabs [role=tab]')) tab.addEventListener('click', () => action(() => switchSection(tab.dataset.section)));
+$('q').addEventListener('input', () => later(() => loadCatalog(true)));
+$('fSide').addEventListener('change', () => action(async () => { await loadFacets(); cat.group = ''; await loadCatalog(true); }));
+$('fFaction').addEventListener('change', () => { cat.group = ''; loadCatalog(true).catch(fail); });
+$('fMod').addEventListener('change', () => { cat.group = ''; loadCatalog(true).catch(fail); });
+$('more').addEventListener('click', () => action(() => loadCatalog(false)));
+$('find').addEventListener('input', renderLists);
+$('blank').addEventListener('click', () => action(startBlank));
+$('save').addEventListener('click', () => action(() => save(false)));
+$('export').addEventListener('click', () => action(exportSetup));
+$('remove').addEventListener('click', () => action(remove));
+window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
+action(start);
+})();
+</script>
+</body>
+</html>

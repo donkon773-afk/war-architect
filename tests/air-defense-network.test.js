@@ -1,8 +1,16 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {parseConfig}=require('../tools/validate-mission'),equipment=require('../control-center/campaign-equipment');
+// Explicit fixture mods: the user's last launch may omit the audited class owner.
+function fixtureMods(){const names=['@CUP Vehicles','@3CB Factions','@RE- RHS Escalation','@ace'];return names.map(name=>{const mod=require('../control-center/warlords-editor').inventory().mods.find(m=>m.name===name);assert(mod,'Fixture mod missing: '+name);return mod.path;});}
+test('air-defense definitions exclude an audited override when its owning mod is disabled',()=>{
+ const mods=fixtureMods().filter(p=>path.basename(p)!=='@RE- RHS Escalation');
+ const result=require('../tools/build-air-defense-addon').prepare(mods,{vehicleClasses:['rhs_zsu234_aa']});
+ const cfg=parseConfig(result.config,{rejectDuplicateDeclarations:true});
+ assert.equal(cfg.classes.CfgNeroAirDefense.classes.rhs_zsu234_aa,undefined);
+});
 test('stationary config uses derived classes, limited local sensors, no mobile patches and preserves ammo stocks',()=>{
- const mods=JSON.parse(fs.readFileSync(path.join(__dirname,'../control-center/data/operations-launch.json'),'utf8')).mods;
+ const mods=fixtureMods();
  const result=require('../tools/build-air-defense-addon').prepare(mods),cfg=parseConfig(result.config,{rejectDuplicateDeclarations:true}),defs=cfg.classes.CfgNeroAirDefense.classes;
  assert.equal(cfg.classes.CfgNeroAirDefense.values.linkRadius,3000);assert.ok(result.stationaryVariants>10);
  for(const id of ['B_SAM_System_03_F','O_SAM_System_04_F']){const d=defs[id].values,v=cfg.classes.CfgVehicles.classes[d.spawnClass];assert.equal(d.missileRange,5000);assert.equal(v.parent,id);assert.equal(v.classes.Components.classes.SensorsManagerComponent.classes.Components.classes.ActiveRadarSensorComponent.classes.AirTarget.values.maxRange,5500);}
@@ -14,7 +22,7 @@ test('stationary config uses derived classes, limited local sensors, no mobile p
  assert.equal(cfg.classes.CfgAmmo.classes.NeroAD_AheadFragment.values.indirectHit,0);assert.equal(cfg.classes.CfgAmmo.classes.NeroAD_AheadFragment.values.timeToLive,.6);
 });
 test('radar-network keeps mobile anti-air on native AI-creatable vehicle classes',()=>{
- const mods=JSON.parse(fs.readFileSync(path.join(__dirname,'../control-center/data/operations-launch.json'),'utf8')).mods;
+ const mods=fixtureMods();
  const result=require('../tools/build-air-defense-addon').prepare(mods,{radarNetwork:true}),cfg=parseConfig(result.config,{rejectDuplicateDeclarations:true}),defs=cfg.classes.CfgNeroAirDefense.classes;
  for(const id of ['O_APC_Tracked_02_AA_F','CUP_O_2S6_RU','rhs_zsu234_aa','CUP_O_UAZ_AA_RU','UK3CB_O_2S6M_Tunguska_VPV']){const d=defs[id].values;assert.equal(d.stationary,0,id);assert.equal(d.spawnClass,id,id);assert.equal(cfg.classes.CfgVehicles.classes['NeroAD_V_'+id],undefined,id);}
  const [radarId,radar]=Object.entries(defs).find(([,d])=>d.values.category==='RADAR');assert.ok(radar);assert.notEqual(radar.values.spawnClass,radarId);assert.ok(cfg.classes.CfgVehicles.classes[radar.values.spawnClass]);

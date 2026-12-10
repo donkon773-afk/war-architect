@@ -136,7 +136,6 @@ if (isServer) then {
         params ["_pos", ["_people", []]];
         private _g = ["wh", _pos, _people, [], true] call SX_fnc_pmcSpawn;
         if (isNull _g) exitWith { grpNull };
-        _g setSkill 0.75;
         { _x setSkill (0.7 + random 0.15) } forEach units _g;
         SX_gurGrp = _g;
         publicVariable "SX_gurGrp";

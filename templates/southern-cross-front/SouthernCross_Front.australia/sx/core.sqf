@@ -98,8 +98,12 @@ SX_fnc_seaPos = {
 
 // [позиция] → «1,2 км СВ от Леоноры»-подобный текст (обёртка NF_fnc_placeName, терпит nil и пустые позиции)
 SX_fnc_placeText = {
-    params [["_p", [], [[], objNull]]];
-    if (_p isEqualType objNull) then { _p = getPosATL _p };
+    // принимает и [позиция], и [объект], и саму позицию [x,y,z] без обёртки (так зовёт часть старого кода)
+    private _p = if (_this isEqualType [] && {count _this > 0}) then { _this select 0 } else { _this };
+    if (isNil "_p") exitWith { "" };
+    if (_p isEqualType 0) then { _p = _this };
+    if (_p isEqualType objNull) then { _p = if (isNull _p) then { [] } else { getPosATL _p } };
+    if !(_p isEqualType []) exitWith { "" };
     if (count _p < 2) exitWith { "" };
     _p call NF_fnc_placeName
 };

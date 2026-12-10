@@ -91,7 +91,8 @@ SX_fnc_casterSay = {
     SX_casterHistory set [_c get "id", _history];
 
     {
-        private _i = SX_events findIf {(_x getOrDefault ["id", -1]) == _x};
+        private _evId = _x;    // внутри findIf _x — уже запись события, номер берём заранее
+        private _i = SX_events findIf {(_x getOrDefault ["id", -1]) isEqualTo _evId};
         if (_i >= 0) then {
             private _event = SX_events select _i;
             private _aired = _event getOrDefault ["aired", createHashMap];

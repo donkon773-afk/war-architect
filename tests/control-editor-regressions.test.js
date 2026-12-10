@@ -45,9 +45,10 @@ test('installed status checks the selected scenario, with different addon names 
     assert(packages.installed('antistasi',core));fs.writeFileSync(packages.descriptor('warlords',core).installed,'old W');assert(!packages.installed('warlords',core));assert(packages.installed('antistasi',core));assert.throws(()=>packages.descriptor('../bad',core));
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
-test('real PowerShell installer backs up and installs either scenario; failed verification keeps old addon',()=>{
+test('real PowerShell installer backs up and installs either scenario; failed verification keeps old addon',t=>{
   const source=fs.readFileSync('control-center/launch.ps1','utf8'),block=source.slice(source.indexOf('$addonSourceName=if'),source.indexOf('# Stop only known bridge'));
-  const shell=[process.env.NEROAI_PWSH,'C:/Program Files/PowerShell/7/pwsh.exe',path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')].find(p=>p&&fs.existsSync(p));assert(shell);
+  const shell=[process.env.NEROAI_PWSH,'C:/Program Files/PowerShell/7/pwsh.exe',path.join(process.env.USERPROFILE||'','.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe')].concat('pwsh').find(p=>p&&cp.spawnSync(p,['-NoProfile','-Command','$PSVersionTable.PSVersion.Major'],{encoding:'utf8',windowsHide:true}).stdout?.trim()==='7');
+  if(!shell)return t.skip('Нет PowerShell 7 (pwsh): задайте NEROAI_PWSH или добавьте pwsh в PATH; Windows PowerShell 5 не подходит.');
   const quote=v=>"'"+v.replaceAll("'","''")+"'";
   for(const [scenario,name,prefix] of [['warlords','NeroWL.pbo','NeroWL'],['antistasi','NeroAI5.pbo','NeroAI5']])for(const fail of [false,true]){
     const dir=temp();try{const project=path.join(dir,'project'),game=path.join(dir,'game'),mod=path.join(game,scenario),installed=path.join(mod,'addons',name);for(const d of ['tools','dist/candidate',scenario==='antistasi'?'addons/NeroAI5':'addons/NeroAI3'])fs.mkdirSync(path.join(project,d),{recursive:true});fs.mkdirSync(path.dirname(installed),{recursive:true});fs.writeFileSync(installed,'old');fs.writeFileSync(path.join(project,'dist/candidate',name),'new');fs.writeFileSync(path.join(project,'tools/verify-pbo.js'),"if(!require('fs').existsSync(process.argv[3]))process.exit(2);process.exit("+Number(fail)+')');

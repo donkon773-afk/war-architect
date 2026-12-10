@@ -1,0 +1,3394 @@
+{
+  "meta": {
+    "version": 1,
+    "updated": "2026-12-10",
+    "title": "Ракеты и барражирующие боеприпасы: реальные данные для единой модели воздушного боя",
+    "units": "rangeKm — максимальная дальность пуска, км; speedMach — наибольшая скорость, число Маха; flightAltitudeM — типовая высота полёта на маршевом участке (для баллистических — null: высота в игре задаётся траекторией); seekerRangeKm — дальность захвата цели головкой самонаведения, км; rcsM2 — оценка ЭПР, м².",
+    "notes": [
+      "Основной источник — локальный ttx-claude.json; ttx-gemini.json — сверка и дополнительные записи.",
+      "Расхождения >30% относительно Claude перечислены в DISCREPANCIES.md; null в основном источнике сохранён.",
+      "Прежние записи без соответствия и привязки Arma сохранены; pkSingleShot и коэффициенты — игровые оценки, не измеренные ТТХ."
+    ],
+    "classes": [
+      "aam_short",
+      "aam_medium",
+      "aam_long",
+      "agm",
+      "arm",
+      "cruise_subsonic",
+      "cruise_supersonic",
+      "ballistic_short",
+      "aeroballistic",
+      "hypersonic",
+      "loitering"
+    ],
+    "seekers": [
+      "ir",
+      "ir_imaging",
+      "radar_semi_active",
+      "radar_active",
+      "radar_passive",
+      "command",
+      "laser",
+      "tv",
+      "inertial"
+    ]
+  },
+  "records": [
+    {
+      "id": "aim9x",
+      "name": "AIM-9X Sidewinder",
+      "class": "aam_short",
+      "rangeKm": 35,
+      "speedMach": 2.5,
+      "flightAltitudeM": null,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*AIM9X*",
+        "ammo_Missile_BIM9X*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "aim9x",
+      "crossCheckId": "aim_9x",
+      "reference": {
+        "id": "aim9x",
+        "name_ru": "AIM-9X Sidewinder",
+        "class": "aam_short",
+        "origin": "USA",
+        "range_km": 35,
+        "speed_mach": 2.5,
+        "cruise_alt_m": null,
+        "warhead_kg": 9.4,
+        "guidance": [
+          "inertial",
+          "iir",
+          "datalink"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "aim_9x"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 9.4
+    },
+    {
+      "id": "aim120c",
+      "name": "AIM-120C-7 AMRAAM",
+      "class": "aam_medium",
+      "rangeKm": 105,
+      "speedMach": 4,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": 16,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*AIM120C*",
+        "*AIM120_AA*",
+        "*AIM120T*",
+        "*AMRAAM_C*",
+        "EF2K_AIM120*",
+        "pook_NASAMS_AIM120*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "aim120c7",
+      "crossCheckId": "aim_120c",
+      "reference": {
+        "id": "aim120c7",
+        "name_ru": "AIM-120C-7 AMRAAM",
+        "class": "aam_medium",
+        "origin": "USA",
+        "range_km": 105,
+        "speed_mach": 4,
+        "cruise_alt_m": null,
+        "warhead_kg": 18,
+        "guidance": [
+          "inertial",
+          "datalink",
+          "active_radar"
+        ],
+        "seeker_range_km": 16,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "aim_120c"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 18
+    },
+    {
+      "id": "aim120d",
+      "name": "AIM-120D AMRAAM",
+      "class": "aam_long",
+      "rangeKm": 160,
+      "speedMach": 4,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": 16,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*AIM120D*",
+        "*AMRAAM_D*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "aim120d",
+      "crossCheckId": "aim_120d",
+      "reference": {
+        "id": "aim120d",
+        "name_ru": "AIM-120D AMRAAM",
+        "class": "aam_long",
+        "origin": "USA",
+        "range_km": 160,
+        "speed_mach": 4,
+        "cruise_alt_m": null,
+        "warhead_kg": 18,
+        "guidance": [
+          "inertial",
+          "gps",
+          "datalink",
+          "active_radar"
+        ],
+        "seeker_range_km": 16,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "aim_120d"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 18
+    },
+    {
+      "id": "aim7m",
+      "name": "AIM-7M Sparrow",
+      "sourceId": "aim7m",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "aim7m",
+        "name_ru": "AIM-7M Sparrow",
+        "class": "aam_medium",
+        "origin": "USA",
+        "range_km": 70,
+        "speed_mach": 2.5,
+        "cruise_alt_m": null,
+        "warhead_kg": 40,
+        "guidance": [
+          "inertial",
+          "semi_active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "aam_medium",
+      "rangeKm": 70,
+      "speedMach": 2.5,
+      "flightAltitudeM": null,
+      "warheadKg": 40,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "radar_semi_active",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "meteor",
+      "name": "MBDA Meteor",
+      "sourceId": "meteor",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "meteor",
+      "reference": {
+        "id": "meteor",
+        "name_ru": "MBDA Meteor",
+        "class": "aam_long",
+        "origin": "Europe",
+        "range_km": 150,
+        "speed_mach": 4,
+        "cruise_alt_m": null,
+        "warhead_kg": null,
+        "guidance": [
+          "inertial",
+          "datalink",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "meteor"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "aam_long",
+      "rangeKm": 150,
+      "speedMach": 4,
+      "flightAltitudeM": null,
+      "warheadKg": null,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "radar_active",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "mica_em",
+      "name": "MICA EM",
+      "sourceId": "mica_em",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "mica",
+      "reference": {
+        "id": "mica_em",
+        "name_ru": "MICA EM",
+        "class": "aam_medium",
+        "origin": "France",
+        "range_km": 80,
+        "speed_mach": 4,
+        "cruise_alt_m": null,
+        "warhead_kg": 12,
+        "guidance": [
+          "inertial",
+          "datalink",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "mica"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "aam_medium",
+      "rangeKm": 80,
+      "speedMach": 4,
+      "flightAltitudeM": null,
+      "warheadKg": 12,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "radar_active",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "iris_t",
+      "name": "IRIS-T",
+      "sourceId": "iris_t",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "iris_t_aam",
+      "reference": {
+        "id": "iris_t",
+        "name_ru": "IRIS-T",
+        "class": "aam_short",
+        "origin": "Germany",
+        "range_km": 25,
+        "speed_mach": 3,
+        "cruise_alt_m": null,
+        "warhead_kg": 11.4,
+        "guidance": [
+          "inertial",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "iris_t_aam"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "aam_short",
+      "rangeKm": 25,
+      "speedMach": 3,
+      "flightAltitudeM": null,
+      "warheadKg": 11.4,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "ir_imaging",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "asraam",
+      "name": "AIM-132 ASRAAM",
+      "sourceId": "asraam",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "asraam",
+        "name_ru": "AIM-132 ASRAAM",
+        "class": "aam_short",
+        "origin": "UK",
+        "range_km": 50,
+        "speed_mach": 3,
+        "cruise_alt_m": null,
+        "warhead_kg": 10,
+        "guidance": [
+          "inertial",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "aam_short",
+      "rangeKm": 50,
+      "speedMach": 3,
+      "flightAltitudeM": null,
+      "warheadKg": 10,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "ir_imaging",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "r73",
+      "name": "Р-73",
+      "class": "aam_short",
+      "rangeKm": 30,
+      "speedMach": 2.5,
+      "flightAltitudeM": null,
+      "seeker": "ir",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*R73*",
+        "*r74*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "r73",
+      "crossCheckId": "r_73",
+      "reference": {
+        "id": "r73",
+        "name_ru": "Р-73",
+        "class": "aam_short",
+        "origin": "USSR/Russia",
+        "range_km": 30,
+        "speed_mach": 2.5,
+        "cruise_alt_m": null,
+        "warhead_kg": 7.4,
+        "guidance": [
+          "ir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "r_73"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 7.4
+    },
+    {
+      "id": "r74m",
+      "name": "Р-74М (К-74М)",
+      "sourceId": "r74m",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "r74m",
+        "name_ru": "Р-74М (К-74М)",
+        "class": "aam_short",
+        "origin": "Russia",
+        "range_km": 40,
+        "speed_mach": 2.5,
+        "cruise_alt_m": null,
+        "warhead_kg": 7.4,
+        "guidance": [
+          "inertial",
+          "ir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "aam_short",
+      "rangeKm": 40,
+      "speedMach": 2.5,
+      "flightAltitudeM": null,
+      "warheadKg": 7.4,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "ir",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "r27r",
+      "name": "Р-27ЭР",
+      "class": "aam_medium",
+      "rangeKm": 130,
+      "speedMach": 4.5,
+      "flightAltitudeM": null,
+      "seeker": "radar_semi_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*R27R*",
+        "*r27er*",
+        "rhs_ammo_r27_base"
+      ],
+      "confidence": "approximate",
+      "notes": "75 км — Р-27Р; у энергетической Р-27ЭР — около 117–130 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "r27er",
+      "crossCheckId": null,
+      "reference": {
+        "id": "r27er",
+        "name_ru": "Р-27ЭР",
+        "class": "aam_medium",
+        "origin": "USSR/Russia",
+        "range_km": 130,
+        "speed_mach": 4.5,
+        "cruise_alt_m": null,
+        "warhead_kg": 39,
+        "guidance": [
+          "inertial",
+          "semi_active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": 39
+    },
+    {
+      "id": "r77",
+      "name": "Р-77-1 (РВВ-СД)",
+      "class": "aam_medium",
+      "rangeKm": 110,
+      "speedMach": 4,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*R77*"
+      ],
+      "confidence": "approximate",
+      "notes": "Захват головкой 9Б-1348 — 16 км по цели с ЭПР 5 м² (заявлено разработчиком).",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "r77_1",
+      "crossCheckId": "r_77_1",
+      "reference": {
+        "id": "r77_1",
+        "name_ru": "Р-77-1 (РВВ-СД)",
+        "class": "aam_medium",
+        "origin": "Russia",
+        "range_km": 110,
+        "speed_mach": 4,
+        "cruise_alt_m": null,
+        "warhead_kg": 22.5,
+        "guidance": [
+          "inertial",
+          "datalink",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "r_77_1"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 22.5
+    },
+    {
+      "id": "r37m",
+      "name": "Р-37М (РВВ-БД)",
+      "class": "aam_long",
+      "rangeKm": 300,
+      "speedMach": 6,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*R37M*"
+      ],
+      "confidence": "approximate",
+      "notes": "300 км — заявленная дальность Р-37М; у экспортной РВВ-БД — 200 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "r37m",
+      "crossCheckId": "r_37m",
+      "reference": {
+        "id": "r37m",
+        "name_ru": "Р-37М (РВВ-БД)",
+        "class": "aam_long",
+        "origin": "Russia",
+        "range_km": 300,
+        "speed_mach": 6,
+        "cruise_alt_m": null,
+        "warhead_kg": 60,
+        "guidance": [
+          "inertial",
+          "datalink",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "r_37m"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 60
+    },
+    {
+      "id": "pl10",
+      "name": "PL-10",
+      "class": "aam_short",
+      "rangeKm": 20,
+      "speedMach": null,
+      "flightAltitudeM": null,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*PL10*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "pl10",
+      "crossCheckId": null,
+      "reference": {
+        "id": "pl10",
+        "name_ru": "PL-10",
+        "class": "aam_short",
+        "origin": "China",
+        "range_km": 20,
+        "speed_mach": null,
+        "cruise_alt_m": null,
+        "warhead_kg": null,
+        "guidance": [
+          "inertial",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": null
+    },
+    {
+      "id": "pl12",
+      "name": "PL-12",
+      "class": "aam_medium",
+      "rangeKm": 70,
+      "speedMach": 4,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*PL12*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "pl12",
+      "crossCheckId": null,
+      "reference": {
+        "id": "pl12",
+        "name_ru": "PL-12",
+        "class": "aam_medium",
+        "origin": "China",
+        "range_km": 70,
+        "speed_mach": 4,
+        "cruise_alt_m": null,
+        "warhead_kg": null,
+        "guidance": [
+          "inertial",
+          "datalink",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": null
+    },
+    {
+      "id": "pl15",
+      "name": "PL-15",
+      "class": "aam_long",
+      "rangeKm": 200,
+      "speedMach": 5,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*PL15*"
+      ],
+      "confidence": "approximate",
+      "notes": "200 км — оценка для внутреннего варианта; у экспортной PL-15E заявлено 145 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "pl15",
+      "crossCheckId": "pl_15",
+      "reference": {
+        "id": "pl15",
+        "name_ru": "PL-15",
+        "class": "aam_long",
+        "origin": "China",
+        "range_km": 200,
+        "speed_mach": 5,
+        "cruise_alt_m": null,
+        "warhead_kg": null,
+        "guidance": [
+          "inertial",
+          "datalink",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "pl_15"
+      },
+      "armaAnalogs": [],
+      "warheadKg": null
+    },
+    {
+      "id": "agm65",
+      "name": "AGM-65D Maverick",
+      "class": "agm",
+      "rangeKm": 27,
+      "speedMach": 0.9,
+      "flightAltitudeM": null,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*AGM65*",
+        "*AGM_65*",
+        "*maverick*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "agm65d",
+      "crossCheckId": "agm_65",
+      "reference": {
+        "id": "agm65d",
+        "name_ru": "AGM-65D Maverick",
+        "class": "agm",
+        "origin": "USA",
+        "range_km": 27,
+        "speed_mach": 0.9,
+        "cruise_alt_m": null,
+        "warhead_kg": 57,
+        "guidance": [
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "agm_65"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 57
+    },
+    {
+      "id": "agm114",
+      "name": "AGM-114K Hellfire II",
+      "class": "agm",
+      "rangeKm": 8,
+      "speedMach": 1.3,
+      "flightAltitudeM": null,
+      "seeker": "laser",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*AGM114*",
+        "*AGM_114*",
+        "*Hellfire*"
+      ],
+      "confidence": "approximate",
+      "notes": "AGM-114L Longbow — активная миллиметровая головка.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "agm114k",
+      "crossCheckId": "agm_114",
+      "reference": {
+        "id": "agm114k",
+        "name_ru": "AGM-114K Hellfire II",
+        "class": "agm",
+        "origin": "USA",
+        "range_km": 8,
+        "speed_mach": 1.3,
+        "cruise_alt_m": null,
+        "warhead_kg": 9,
+        "guidance": [
+          "laser"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "agm_114"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 9
+    },
+    {
+      "id": "agm114l",
+      "name": "AGM-114L Longbow Hellfire",
+      "sourceId": "agm114l",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "agm114l",
+        "name_ru": "AGM-114L Longbow Hellfire",
+        "class": "agm",
+        "origin": "USA",
+        "range_km": 8,
+        "speed_mach": 1.3,
+        "cruise_alt_m": null,
+        "warhead_kg": 9,
+        "guidance": [
+          "inertial",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "agm",
+      "rangeKm": 8,
+      "speedMach": 1.3,
+      "flightAltitudeM": null,
+      "warheadKg": 9,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "radar_active",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "agm179_jagm",
+      "name": "AGM-179 JAGM",
+      "sourceId": "agm179_jagm",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "agm179_jagm",
+        "name_ru": "AGM-179 JAGM",
+        "class": "agm",
+        "origin": "USA",
+        "range_km": 8,
+        "speed_mach": 1.3,
+        "cruise_alt_m": null,
+        "warhead_kg": 9,
+        "guidance": [
+          "laser",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "agm",
+      "rangeKm": 8,
+      "speedMach": 1.3,
+      "flightAltitudeM": null,
+      "warheadKg": 9,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "laser",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "brimstone2",
+      "name": "Brimstone 2",
+      "sourceId": "brimstone2",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "brimstone",
+      "reference": {
+        "id": "brimstone2",
+        "name_ru": "Brimstone 2",
+        "class": "agm",
+        "origin": "UK",
+        "range_km": 60,
+        "speed_mach": 1.3,
+        "cruise_alt_m": null,
+        "warhead_kg": 6.3,
+        "guidance": [
+          "inertial",
+          "laser",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "brimstone"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "agm",
+      "rangeKm": 60,
+      "speedMach": 1.3,
+      "flightAltitudeM": null,
+      "warheadKg": 6.3,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "laser",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "agm88",
+      "name": "AGM-88B HARM",
+      "class": "arm",
+      "rangeKm": 150,
+      "speedMach": 2,
+      "flightAltitudeM": null,
+      "seeker": "radar_passive",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*AGM88*",
+        "*HARM*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "agm88b",
+      "crossCheckId": "agm_88",
+      "reference": {
+        "id": "agm88b",
+        "name_ru": "AGM-88B HARM",
+        "class": "arm",
+        "origin": "USA",
+        "range_km": 150,
+        "speed_mach": 2,
+        "cruise_alt_m": null,
+        "warhead_kg": 66,
+        "guidance": [
+          "inertial",
+          "anti_radiation"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "agm_88"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 66
+    },
+    {
+      "id": "agm88e",
+      "name": "AGM-88E AARGM",
+      "sourceId": "agm88e",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "agm88e",
+        "name_ru": "AGM-88E AARGM",
+        "class": "arm",
+        "origin": "USA",
+        "range_km": 150,
+        "speed_mach": 2,
+        "cruise_alt_m": null,
+        "warhead_kg": 66,
+        "guidance": [
+          "inertial",
+          "gps",
+          "anti_radiation",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "arm",
+      "rangeKm": 150,
+      "speedMach": 2,
+      "flightAltitudeM": null,
+      "warheadKg": 66,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "radar_passive",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "kh29",
+      "name": "Х-29Л",
+      "class": "agm",
+      "rangeKm": 10,
+      "speedMach": 2,
+      "flightAltitudeM": null,
+      "seeker": "laser",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*kh29*"
+      ],
+      "confidence": "approximate",
+      "notes": "Х-29Т — телевизионная головка, дальность до 12 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kh29l",
+      "crossCheckId": null,
+      "reference": {
+        "id": "kh29l",
+        "name_ru": "Х-29Л",
+        "class": "agm",
+        "origin": "USSR/Russia",
+        "range_km": 10,
+        "speed_mach": 2,
+        "cruise_alt_m": null,
+        "warhead_kg": 317,
+        "guidance": [
+          "laser"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": 317
+    },
+    {
+      "id": "kh29t",
+      "name": "Х-29Т",
+      "sourceId": "kh29t",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "kh_29",
+      "reference": {
+        "id": "kh29t",
+        "name_ru": "Х-29Т",
+        "class": "agm",
+        "origin": "USSR/Russia",
+        "range_km": 30,
+        "speed_mach": 2,
+        "cruise_alt_m": null,
+        "warhead_kg": 317,
+        "guidance": [
+          "tv"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kh_29"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "agm",
+      "rangeKm": 30,
+      "speedMach": 2,
+      "flightAltitudeM": null,
+      "warheadKg": 317,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "tv",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "kh25ml",
+      "name": "Х-25МЛ",
+      "class": "agm",
+      "rangeKm": 10,
+      "speedMach": 2.5,
+      "flightAltitudeM": null,
+      "seeker": "laser",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*kh25ml*",
+        "*kh25mt*",
+        "*kh25ma*",
+        "*kh25ms*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kh25ml",
+      "crossCheckId": null,
+      "reference": {
+        "id": "kh25ml",
+        "name_ru": "Х-25МЛ",
+        "class": "agm",
+        "origin": "USSR/Russia",
+        "range_km": 10,
+        "speed_mach": 2.5,
+        "cruise_alt_m": null,
+        "warhead_kg": 86,
+        "guidance": [
+          "laser"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": 86
+    },
+    {
+      "id": "kh31p",
+      "name": "Х-31П",
+      "class": "arm",
+      "rangeKm": 110,
+      "speedMach": 3.5,
+      "flightAltitudeM": null,
+      "seeker": "radar_passive",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*kh31p*"
+      ],
+      "confidence": "approximate",
+      "notes": "110 км — Х-31П; у Х-31ПД заявлено до 180–250 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kh31p",
+      "crossCheckId": "kh_31p",
+      "reference": {
+        "id": "kh31p",
+        "name_ru": "Х-31П",
+        "class": "arm",
+        "origin": "USSR/Russia",
+        "range_km": 110,
+        "speed_mach": 3.5,
+        "cruise_alt_m": null,
+        "warhead_kg": 87,
+        "guidance": [
+          "inertial",
+          "anti_radiation"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kh_31p"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 87
+    },
+    {
+      "id": "kh58",
+      "name": "Х-58УШКЭ",
+      "class": "arm",
+      "rangeKm": 245,
+      "speedMach": 3.6,
+      "flightAltitudeM": null,
+      "seeker": "radar_passive",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*kh58*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kh58ushke",
+      "crossCheckId": "kh_58",
+      "reference": {
+        "id": "kh58ushke",
+        "name_ru": "Х-58УШКЭ",
+        "class": "arm",
+        "origin": "Russia",
+        "range_km": 245,
+        "speed_mach": 3.6,
+        "cruise_alt_m": null,
+        "warhead_kg": 149,
+        "guidance": [
+          "inertial",
+          "anti_radiation"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kh_58"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 149
+    },
+    {
+      "id": "vikhr",
+      "name": "9К121 Вихрь-М",
+      "class": "agm",
+      "rangeKm": 10,
+      "speedMach": 1.8,
+      "flightAltitudeM": null,
+      "seeker": "laser",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*vikhr*",
+        "*9k121*"
+      ],
+      "confidence": "approximate",
+      "notes": "Наведение по лазерному лучу.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "vikhr_m",
+      "crossCheckId": "vikhr",
+      "reference": {
+        "id": "vikhr_m",
+        "name_ru": "9К121 Вихрь-М",
+        "class": "agm",
+        "origin": "Russia",
+        "range_km": 10,
+        "speed_mach": 1.8,
+        "cruise_alt_m": null,
+        "warhead_kg": 8,
+        "guidance": [
+          "laser"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "vikhr"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 8
+    },
+    {
+      "id": "ataka",
+      "name": "9М120 Атака",
+      "class": "agm",
+      "rangeKm": 6,
+      "speedMach": 1.6,
+      "flightAltitudeM": null,
+      "seeker": "command",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*9m120*",
+        "*ataka_v*",
+        "*shturm_ataka*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "ataka_9m120",
+      "crossCheckId": "ataka",
+      "reference": {
+        "id": "ataka_9m120",
+        "name_ru": "9М120 Атака",
+        "class": "agm",
+        "origin": "Russia",
+        "range_km": 6,
+        "speed_mach": 1.6,
+        "cruise_alt_m": null,
+        "warhead_kg": 7.4,
+        "guidance": [
+          "datalink"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "ataka"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 7.4
+    },
+    {
+      "id": "lmur_305",
+      "name": "ЛМУР (изделие 305)",
+      "sourceId": "lmur_305",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "lmur_305",
+        "name_ru": "ЛМУР (изделие 305)",
+        "class": "agm",
+        "origin": "Russia",
+        "range_km": 14,
+        "speed_mach": null,
+        "cruise_alt_m": null,
+        "warhead_kg": 25,
+        "guidance": [
+          "inertial",
+          "tv",
+          "iir",
+          "datalink"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "agm",
+      "rangeKm": 14,
+      "speedMach": null,
+      "flightAltitudeM": null,
+      "warheadKg": 25,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "tv",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "tomahawk",
+      "name": "BGM-109 Tomahawk Block IV",
+      "class": "cruise_subsonic",
+      "rangeKm": 1600,
+      "speedMach": 0.75,
+      "flightAltitudeM": 50,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": 0.05,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "profileId": "tomahawk",
+      "arma": [
+        "ammo_Missile_Cruise_01*",
+        "*bgm109*",
+        "Tomahawk"
+      ],
+      "confidence": "approximate",
+      "notes": "Наведение: инерциальное + GPS + TERCOM + DSMAC.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "tomahawk_blk4",
+      "crossCheckId": "tomahawk",
+      "reference": {
+        "id": "tomahawk_blk4",
+        "name_ru": "BGM-109 Tomahawk Block IV",
+        "class": "cruise_subsonic",
+        "origin": "USA",
+        "range_km": 1600,
+        "speed_mach": 0.75,
+        "cruise_alt_m": 50,
+        "warhead_kg": 450,
+        "guidance": [
+          "inertial",
+          "gps",
+          "tercom",
+          "iir",
+          "datalink"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.05,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "tomahawk"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 450
+    },
+    {
+      "id": "jassm",
+      "name": "AGM-158A JASSM",
+      "class": "cruise_subsonic",
+      "rangeKm": 370,
+      "speedMach": 0.8,
+      "flightAltitudeM": null,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": 0.01,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "profileId": "jassm",
+      "stealth": true,
+      "arma": [
+        "*agm158*"
+      ],
+      "confidence": "approximate",
+      "notes": "Малозаметная; на маршруте — инерциальное наведение + GPS, на конечном участке — тепловизионная головка.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "jassm",
+      "crossCheckId": "jassm",
+      "reference": {
+        "id": "jassm",
+        "name_ru": "AGM-158A JASSM",
+        "class": "cruise_subsonic",
+        "origin": "USA",
+        "range_km": 370,
+        "speed_mach": 0.8,
+        "cruise_alt_m": null,
+        "warhead_kg": 450,
+        "guidance": [
+          "inertial",
+          "gps",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.01,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "jassm"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 450
+    },
+    {
+      "id": "jassm_er",
+      "name": "AGM-158B JASSM-ER",
+      "sourceId": "jassm_er",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "jassm_er",
+        "name_ru": "AGM-158B JASSM-ER",
+        "class": "cruise_subsonic",
+        "origin": "USA",
+        "range_km": 925,
+        "speed_mach": 0.8,
+        "cruise_alt_m": null,
+        "warhead_kg": 450,
+        "guidance": [
+          "inertial",
+          "gps",
+          "iir",
+          "datalink"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.01,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "cruise_subsonic",
+      "rangeKm": 925,
+      "speedMach": 0.8,
+      "flightAltitudeM": null,
+      "warheadKg": 450,
+      "seekerRangeKm": null,
+      "rcsM2": 0.01,
+      "seeker": "ir_imaging",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "lrasm",
+      "name": "AGM-158C LRASM",
+      "sourceId": "lrasm",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "agm_158c_lrasm",
+      "reference": {
+        "id": "lrasm",
+        "name_ru": "AGM-158C LRASM",
+        "class": "cruise_subsonic",
+        "origin": "USA",
+        "range_km": 560,
+        "speed_mach": 0.8,
+        "cruise_alt_m": null,
+        "warhead_kg": 450,
+        "guidance": [
+          "inertial",
+          "gps",
+          "datalink",
+          "anti_radiation",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.01,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "agm_158c_lrasm"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "cruise_subsonic",
+      "rangeKm": 560,
+      "speedMach": 0.8,
+      "flightAltitudeM": null,
+      "warheadKg": 450,
+      "seekerRangeKm": null,
+      "rcsM2": 0.01,
+      "seeker": "radar_passive",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "scalp",
+      "name": "Storm Shadow / SCALP-EG",
+      "class": "cruise_subsonic",
+      "rangeKm": 250,
+      "speedMach": 0.8,
+      "flightAltitudeM": 40,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": 0.05,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "stealth": true,
+      "arma": [
+        "*SCALP_ammo*",
+        "HAFM_SCALP*"
+      ],
+      "confidence": "approximate",
+      "notes": "250 км — «свыше 250 км» по данным MBDA (экспортное ограничение); по оценкам — до 560 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "storm_shadow",
+      "crossCheckId": "storm_shadow",
+      "reference": {
+        "id": "storm_shadow",
+        "name_ru": "Storm Shadow / SCALP-EG",
+        "class": "cruise_subsonic",
+        "origin": "UK/France",
+        "range_km": 250,
+        "speed_mach": 0.8,
+        "cruise_alt_m": 40,
+        "warhead_kg": 450,
+        "guidance": [
+          "inertial",
+          "gps",
+          "tercom",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.05,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "storm_shadow"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 450
+    },
+    {
+      "id": "taurus_kepd350",
+      "name": "Taurus KEPD 350",
+      "sourceId": "taurus_kepd350",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "taurus",
+      "reference": {
+        "id": "taurus_kepd350",
+        "name_ru": "Taurus KEPD 350",
+        "class": "cruise_subsonic",
+        "origin": "Germany/Sweden",
+        "range_km": 500,
+        "speed_mach": 0.9,
+        "cruise_alt_m": 40,
+        "warhead_kg": 480,
+        "guidance": [
+          "inertial",
+          "gps",
+          "tercom",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.05,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "taurus"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "cruise_subsonic",
+      "rangeKm": 500,
+      "speedMach": 0.9,
+      "flightAltitudeM": 40,
+      "warheadKg": 480,
+      "seekerRangeKm": null,
+      "rcsM2": 0.05,
+      "seeker": "ir_imaging",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "kalibr",
+      "name": "3М14 Калибр",
+      "class": "cruise_subsonic",
+      "rangeKm": 1500,
+      "speedMach": 0.8,
+      "flightAltitudeM": 50,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": 0.1,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "profileId": "kalibr",
+      "arma": [
+        "*3m14*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kalibr_3m14",
+      "crossCheckId": "kalibr",
+      "reference": {
+        "id": "kalibr_3m14",
+        "name_ru": "3М14 Калибр",
+        "class": "cruise_subsonic",
+        "origin": "Russia",
+        "range_km": 1500,
+        "speed_mach": 0.8,
+        "cruise_alt_m": 50,
+        "warhead_kg": 450,
+        "guidance": [
+          "inertial",
+          "gps",
+          "tercom",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.1,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kalibr"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 450
+    },
+    {
+      "id": "kalibr_3m54",
+      "name": "3М54 Калибр (противокорабельная)",
+      "sourceId": "kalibr_3m54",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "kalibr_3m54",
+        "name_ru": "3М54 Калибр (противокорабельная)",
+        "class": "cruise_supersonic",
+        "origin": "Russia",
+        "range_km": 220,
+        "speed_mach": 2.9,
+        "cruise_alt_m": 15,
+        "warhead_kg": 200,
+        "guidance": [
+          "inertial",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "cruise_supersonic",
+      "rangeKm": 220,
+      "speedMach": 2.9,
+      "flightAltitudeM": 15,
+      "warheadKg": 200,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "radar_active",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "kh101",
+      "name": "Х-101",
+      "class": "cruise_subsonic",
+      "rangeKm": 2800,
+      "speedMach": 0.7,
+      "flightAltitudeM": 50,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": 0.01,
+      "terminalManeuver": "none",
+      "penaids": true,
+      "profileId": "kh101",
+      "stealth": true,
+      "arma": [
+        "*kh101*"
+      ],
+      "confidence": "approximate",
+      "notes": "2500 км — значение из realistic-missiles.json (по оценкам — до 4500 км и более). Сообщалось об отстреле ловушек на маршруте.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kh101",
+      "crossCheckId": "kh_101",
+      "reference": {
+        "id": "kh101",
+        "name_ru": "Х-101",
+        "class": "cruise_subsonic",
+        "origin": "Russia",
+        "range_km": 2800,
+        "speed_mach": 0.7,
+        "cruise_alt_m": 50,
+        "warhead_kg": 450,
+        "guidance": [
+          "inertial",
+          "gps",
+          "tercom",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.01,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kh_101"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 450
+    },
+    {
+      "id": "kh555",
+      "name": "Х-555",
+      "class": "cruise_subsonic",
+      "rangeKm": 2000,
+      "speedMach": 0.75,
+      "flightAltitudeM": 60,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "profileId": "kh555",
+      "arma": [
+        "*kh555*",
+        "*kh55*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kh555",
+      "crossCheckId": "kh_555",
+      "reference": {
+        "id": "kh555",
+        "name_ru": "Х-555",
+        "class": "cruise_subsonic",
+        "origin": "Russia",
+        "range_km": 2000,
+        "speed_mach": 0.75,
+        "cruise_alt_m": 60,
+        "warhead_kg": 410,
+        "guidance": [
+          "inertial",
+          "gps",
+          "tercom"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kh_555"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 410
+    },
+    {
+      "id": "kh22",
+      "name": "Х-22",
+      "class": "cruise_supersonic",
+      "rangeKm": 600,
+      "speedMach": 4,
+      "flightAltitudeM": 22000,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*kh22*",
+        "*Kh32*"
+      ],
+      "confidence": "approximate",
+      "notes": "Пикирует на цель с большой высоты; у Х-32 заявлены дальность до 1000 км и высота до 40 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kh22",
+      "crossCheckId": "kh_22",
+      "reference": {
+        "id": "kh22",
+        "name_ru": "Х-22",
+        "class": "cruise_supersonic",
+        "origin": "USSR/Russia",
+        "range_km": 600,
+        "speed_mach": 4,
+        "cruise_alt_m": 22000,
+        "warhead_kg": 950,
+        "guidance": [
+          "inertial",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kh_22"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 950
+    },
+    {
+      "id": "kh32",
+      "name": "Х-32",
+      "sourceId": "kh32",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "kh_32",
+      "reference": {
+        "id": "kh32",
+        "name_ru": "Х-32",
+        "class": "cruise_supersonic",
+        "origin": "Russia",
+        "range_km": 1000,
+        "speed_mach": 4.2,
+        "cruise_alt_m": 40000,
+        "warhead_kg": 500,
+        "guidance": [
+          "inertial",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kh_32"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "cruise_supersonic",
+      "rangeKm": 1000,
+      "speedMach": 4.2,
+      "flightAltitudeM": 40000,
+      "warheadKg": 500,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "radar_active",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "kh59mk2",
+      "name": "Х-59МК2",
+      "class": "cruise_subsonic",
+      "rangeKm": 285,
+      "speedMach": 0.8,
+      "flightAltitudeM": null,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*kh59*"
+      ],
+      "confidence": "approximate",
+      "notes": "290 км — Х-59МК2; у Х-59М с телевизионно-командным наведением — 115 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kh59mk2",
+      "crossCheckId": "kh_59",
+      "reference": {
+        "id": "kh59mk2",
+        "name_ru": "Х-59МК2",
+        "class": "cruise_subsonic",
+        "origin": "Russia",
+        "range_km": 285,
+        "speed_mach": 0.8,
+        "cruise_alt_m": null,
+        "warhead_kg": 310,
+        "guidance": [
+          "inertial",
+          "gps",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kh_59"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 310
+    },
+    {
+      "id": "oniks",
+      "name": "П-800 Оникс",
+      "class": "cruise_supersonic",
+      "rangeKm": 600,
+      "speedMach": 2.6,
+      "flightAltitudeM": 14000,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "profileId": "oniks",
+      "arma": [
+        "*3m55*"
+      ],
+      "confidence": "approximate",
+      "notes": "300 км — экспортный «Яхонт»; высота 14 км — на комбинированной траектории, у цели снижается до 10–15 м.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "oniks_p800",
+      "crossCheckId": null,
+      "reference": {
+        "id": "oniks_p800",
+        "name_ru": "П-800 Оникс",
+        "class": "cruise_supersonic",
+        "origin": "Russia",
+        "range_km": 600,
+        "speed_mach": 2.6,
+        "cruise_alt_m": 14000,
+        "warhead_kg": 250,
+        "guidance": [
+          "inertial",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": 250
+    },
+    {
+      "id": "neptune_r360",
+      "name": "Р-360 Нептун",
+      "sourceId": "neptune_r360",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "neptune",
+      "reference": {
+        "id": "neptune_r360",
+        "name_ru": "Р-360 Нептун",
+        "class": "cruise_subsonic",
+        "origin": "Ukraine",
+        "range_km": 280,
+        "speed_mach": 0.75,
+        "cruise_alt_m": 15,
+        "warhead_kg": 150,
+        "guidance": [
+          "inertial",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "neptune"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "cruise_subsonic",
+      "rangeKm": 280,
+      "speedMach": 0.75,
+      "flightAltitudeM": 15,
+      "warheadKg": 150,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "radar_active",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "neptune_long",
+      "name": "Длинный Нептун",
+      "sourceId": "neptune_long",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "neptune_long",
+        "name_ru": "Длинный Нептун",
+        "class": "cruise_subsonic",
+        "origin": "Ukraine",
+        "range_km": 1000,
+        "speed_mach": null,
+        "cruise_alt_m": null,
+        "warhead_kg": null,
+        "guidance": [
+          "inertial",
+          "gps"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "cruise_subsonic",
+      "rangeKm": 1000,
+      "speedMach": null,
+      "flightAltitudeM": null,
+      "warheadKg": null,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "inertial",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "harpoon",
+      "name": "RGM/AGM-84 Harpoon Block II",
+      "class": "cruise_subsonic",
+      "rangeKm": 124,
+      "speedMach": 0.85,
+      "flightAltitudeM": 5,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*agm84*",
+        "*agm_84*",
+        "*Harpoon*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "harpoon_blk2",
+      "crossCheckId": "harpoon",
+      "reference": {
+        "id": "harpoon_blk2",
+        "name_ru": "RGM/AGM-84 Harpoon Block II",
+        "class": "cruise_subsonic",
+        "origin": "USA",
+        "range_km": 124,
+        "speed_mach": 0.85,
+        "cruise_alt_m": 5,
+        "warhead_kg": 221,
+        "guidance": [
+          "inertial",
+          "gps",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "harpoon"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 221
+    },
+    {
+      "id": "nsm",
+      "name": "Naval Strike Missile (NSM)",
+      "class": "cruise_subsonic",
+      "rangeKm": 185,
+      "speedMach": 0.9,
+      "flightAltitudeM": 5,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "stealth": true,
+      "arma": [
+        "*asm_nsm*",
+        "TFC_M_JSM*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "nsm",
+      "crossCheckId": "nsm",
+      "reference": {
+        "id": "nsm",
+        "name_ru": "Naval Strike Missile (NSM)",
+        "class": "cruise_subsonic",
+        "origin": "Norway",
+        "range_km": 185,
+        "speed_mach": 0.9,
+        "cruise_alt_m": 5,
+        "warhead_kg": 125,
+        "guidance": [
+          "inertial",
+          "gps",
+          "tercom",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "nsm"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 125
+    },
+    {
+      "id": "exocet",
+      "name": "Exocet AM39",
+      "class": "cruise_subsonic",
+      "rangeKm": 70,
+      "speedMach": 0.93,
+      "flightAltitudeM": 3,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*exocet*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "exocet_am39",
+      "crossCheckId": null,
+      "reference": {
+        "id": "exocet_am39",
+        "name_ru": "Exocet AM39",
+        "class": "cruise_subsonic",
+        "origin": "France",
+        "range_km": 70,
+        "speed_mach": 0.93,
+        "cruise_alt_m": 3,
+        "warhead_kg": 165,
+        "guidance": [
+          "inertial",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": 165
+    },
+    {
+      "id": "iskander_k",
+      "name": "9М728 Искандер-К",
+      "class": "cruise_subsonic",
+      "rangeKm": 500,
+      "speedMach": 0.7,
+      "flightAltitudeM": 50,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*9M728*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "iskander_k_9m728",
+      "crossCheckId": null,
+      "reference": {
+        "id": "iskander_k_9m728",
+        "name_ru": "9М728 Искандер-К",
+        "class": "cruise_subsonic",
+        "origin": "Russia",
+        "range_km": 500,
+        "speed_mach": 0.7,
+        "cruise_alt_m": 50,
+        "warhead_kg": 480,
+        "guidance": [
+          "inertial",
+          "gps",
+          "tercom"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": 480
+    },
+    {
+      "id": "iskander_m_9m723",
+      "name": "9М723 Искандер-М",
+      "sourceId": "iskander_m_9m723",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "iskander_m",
+      "reference": {
+        "id": "iskander_m_9m723",
+        "name_ru": "9М723 Искандер-М",
+        "class": "ballistic_short",
+        "origin": "Russia",
+        "range_km": 500,
+        "speed_mach": 6,
+        "cruise_alt_m": 50000,
+        "warhead_kg": 480,
+        "guidance": [
+          "inertial",
+          "gps",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "iskander_m"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "ballistic_short",
+      "rangeKm": 500,
+      "speedMach": 6,
+      "flightAltitudeM": 50000,
+      "warheadKg": 480,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "ir_imaging",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "tochka_u",
+      "name": "9М79-1 Точка-У",
+      "class": "ballistic_short",
+      "rangeKm": 120,
+      "speedMach": 3.5,
+      "flightAltitudeM": 26000,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "profileId": "tochkaU",
+      "arma": [
+        "RHS_9M79*"
+      ],
+      "confidence": "approximate",
+      "notes": "RHS_9M79B — базовая «Точка», 70 км (realistic-missiles.json, запись tochka).",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "tochka_u",
+      "crossCheckId": "tochka_u",
+      "reference": {
+        "id": "tochka_u",
+        "name_ru": "9М79-1 Точка-У",
+        "class": "ballistic_short",
+        "origin": "USSR",
+        "range_km": 120,
+        "speed_mach": 3.5,
+        "cruise_alt_m": 26000,
+        "warhead_kg": 482,
+        "guidance": [
+          "inertial"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "tochka_u"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 482
+    },
+    {
+      "id": "atacms",
+      "name": "MGM-140 ATACMS (M57, моноблок)",
+      "class": "ballistic_short",
+      "rangeKm": 300,
+      "speedMach": 3,
+      "flightAltitudeM": 50000,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "profileId": "atacmsM57",
+      "arma": [
+        "*mgm140*",
+        "*ATACMS*",
+        "OFP_M57*"
+      ],
+      "confidence": "approximate",
+      "notes": "300 км — M39A1/M57; у M39 — 165 км.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "atacms_m57",
+      "crossCheckId": "atacms",
+      "reference": {
+        "id": "atacms_m57",
+        "name_ru": "MGM-140 ATACMS (M57, моноблок)",
+        "class": "ballistic_short",
+        "origin": "USA",
+        "range_km": 300,
+        "speed_mach": 3,
+        "cruise_alt_m": 50000,
+        "warhead_kg": 227,
+        "guidance": [
+          "inertial",
+          "gps"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "atacms"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 227
+    },
+    {
+      "id": "prsm",
+      "name": "PrSM Increment 1",
+      "class": "ballistic_short",
+      "rangeKm": 500,
+      "speedMach": null,
+      "flightAltitudeM": null,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "TFC_PrSM_*"
+      ],
+      "confidence": "approximate",
+      "notes": "«Свыше 400 км»; 499 км — предел, называвшийся при действии ДРСМД.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "prsm_inc1",
+      "crossCheckId": "prsm",
+      "reference": {
+        "id": "prsm_inc1",
+        "name_ru": "PrSM Increment 1",
+        "class": "ballistic_short",
+        "origin": "USA",
+        "range_km": 500,
+        "speed_mach": null,
+        "cruise_alt_m": null,
+        "warhead_kg": null,
+        "guidance": [
+          "inertial",
+          "gps"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": null,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "prsm"
+      },
+      "armaAnalogs": [],
+      "warheadKg": null
+    },
+    {
+      "id": "kinzhal",
+      "name": "Х-47М2 Кинжал",
+      "class": "aeroballistic",
+      "rangeKm": 1000,
+      "speedMach": 10,
+      "flightAltitudeM": null,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": true,
+      "profileId": "kinzhal",
+      "arma": [
+        "*kh47m2*"
+      ],
+      "confidence": "approximate",
+      "notes": "10 М — заявленная наибольшая скорость; 500 км — значение из realistic-missiles.json (заявлено до 2000 км с учётом носителя). Сообщалось о перехватах комплексом Patriot.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "kinzhal_kh47m2",
+      "crossCheckId": "kinzhal",
+      "reference": {
+        "id": "kinzhal_kh47m2",
+        "name_ru": "Х-47М2 Кинжал",
+        "class": "aeroballistic",
+        "origin": "Russia",
+        "range_km": 1000,
+        "speed_mach": 10,
+        "cruise_alt_m": null,
+        "warhead_kg": 480,
+        "guidance": [
+          "inertial",
+          "gps",
+          "iir"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "kinzhal"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 480
+    },
+    {
+      "id": "zircon",
+      "name": "3М22 Циркон",
+      "class": "hypersonic",
+      "rangeKm": 1000,
+      "speedMach": 8,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [],
+      "confidence": "approximate",
+      "notes": "В установленных модах класса нет; запись нужна модели и тестам как образец гиперзвуковой цели.",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "zircon_3m22",
+      "crossCheckId": "zircon",
+      "reference": {
+        "id": "zircon_3m22",
+        "name_ru": "3М22 Циркон",
+        "class": "hypersonic",
+        "origin": "Russia",
+        "range_km": 1000,
+        "speed_mach": 8,
+        "cruise_alt_m": null,
+        "warhead_kg": 300,
+        "guidance": [
+          "inertial",
+          "active_radar"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "zircon"
+      },
+      "armaAnalogs": [],
+      "warheadKg": 300
+    },
+    {
+      "id": "geran2",
+      "name": "Герань-2 (Shahed-136)",
+      "sourceId": "geran2",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "geran_2",
+      "reference": {
+        "id": "geran2",
+        "name_ru": "Герань-2 (Shahed-136)",
+        "class": "loitering",
+        "origin": "Iran/Russia",
+        "range_km": 2000,
+        "speed_mach": 0.15,
+        "cruise_alt_m": null,
+        "warhead_kg": 50,
+        "guidance": [
+          "inertial",
+          "gps"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "geran_2"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "loitering",
+      "rangeKm": 2000,
+      "speedMach": 0.15,
+      "flightAltitudeM": null,
+      "warheadKg": 50,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "inertial",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "geran3",
+      "name": "Герань-3 (Shahed-238)",
+      "sourceId": "geran3",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "geran3",
+        "name_ru": "Герань-3 (Shahed-238)",
+        "class": "loitering",
+        "origin": "Iran/Russia",
+        "range_km": null,
+        "speed_mach": 0.4,
+        "cruise_alt_m": null,
+        "warhead_kg": 50,
+        "guidance": [
+          "inertial",
+          "gps"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "loitering",
+      "rangeKm": null,
+      "speedMach": 0.4,
+      "flightAltitudeM": null,
+      "warheadKg": 50,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "inertial",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "lancet3",
+      "name": "Ланцет-3",
+      "sourceId": "lancet3",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "crossCheckId": "lancet",
+      "reference": {
+        "id": "lancet3",
+        "name_ru": "Ланцет-3",
+        "class": "loitering",
+        "origin": "Russia",
+        "range_km": 40,
+        "speed_mach": 0.1,
+        "cruise_alt_m": null,
+        "warhead_kg": 3,
+        "guidance": [
+          "tv",
+          "datalink"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": "lancet"
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "loitering",
+      "rangeKm": 40,
+      "speedMach": 0.1,
+      "flightAltitudeM": null,
+      "warheadKg": 3,
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "seeker": "tv",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "switchblade600",
+      "name": "Switchblade 600",
+      "class": "loitering",
+      "rangeKm": 40,
+      "speedMach": 0.15,
+      "flightAltitudeM": null,
+      "seeker": "tv",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "armaKind": "vehicle",
+      "arma": [
+        "*SwitchBlade_600"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "data/realworld/sources/ttx-claude.json"
+      ],
+      "sourceId": "switchblade600",
+      "crossCheckId": null,
+      "reference": {
+        "id": "switchblade600",
+        "name_ru": "Switchblade 600",
+        "class": "loitering",
+        "origin": "USA",
+        "range_km": 40,
+        "speed_mach": 0.15,
+        "cruise_alt_m": null,
+        "warhead_kg": null,
+        "guidance": [
+          "gps",
+          "tv",
+          "iir",
+          "datalink"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": null,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-claude.json"
+        ],
+        "crossCheckId": null
+      },
+      "armaAnalogs": [],
+      "warheadKg": null
+    },
+    {
+      "id": "aim_54",
+      "name": "AIM-54 Phoenix",
+      "sourceId": "aim_54",
+      "sources": [
+        "data/realworld/sources/ttx-gemini.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "aim_54",
+        "name_ru": "AIM-54 Phoenix",
+        "class": "aam_long",
+        "origin": "USA",
+        "range_km": 190,
+        "speed_mach": 5,
+        "cruise_alt_m": null,
+        "warhead_kg": 61,
+        "guidance": [
+          "inertial",
+          "semi_active_radar",
+          "active_radar"
+        ],
+        "seeker_range_km": 25,
+        "rcs_m2": 0.15,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-gemini.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "aam_long",
+      "rangeKm": 190,
+      "speedMach": 5,
+      "flightAltitudeM": null,
+      "warheadKg": 61,
+      "seekerRangeKm": 25,
+      "rcsM2": 0.15,
+      "seeker": "radar_semi_active",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "ref_exocet",
+      "name": "Exocet MM40 Block 3",
+      "sourceId": "exocet",
+      "sources": [
+        "data/realworld/sources/ttx-gemini.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "exocet",
+        "name_ru": "Exocet MM40 Block 3",
+        "class": "cruise_subsonic",
+        "origin": "France",
+        "range_km": 200,
+        "speed_mach": 0.9,
+        "cruise_alt_m": 5,
+        "warhead_kg": 165,
+        "guidance": [
+          "inertial",
+          "gps",
+          "active_radar"
+        ],
+        "seeker_range_km": 40,
+        "rcs_m2": 0.15,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-gemini.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "cruise_subsonic",
+      "rangeKm": 200,
+      "speedMach": 0.9,
+      "flightAltitudeM": 5,
+      "warheadKg": 165,
+      "seekerRangeKm": 40,
+      "rcsM2": 0.15,
+      "seeker": "radar_active",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "switchblade_300",
+      "name": "Switchblade 300",
+      "sourceId": "switchblade_300",
+      "sources": [
+        "data/realworld/sources/ttx-gemini.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "switchblade_300",
+        "name_ru": "Switchblade 300",
+        "class": "loitering",
+        "origin": "USA",
+        "range_km": 10,
+        "speed_mach": 0.13,
+        "cruise_alt_m": 500,
+        "warhead_kg": 1,
+        "guidance": [
+          "gps",
+          "tv"
+        ],
+        "seeker_range_km": 2,
+        "rcs_m2": 0.01,
+        "terminal_maneuver": true,
+        "sources": [
+          "data/realworld/sources/ttx-gemini.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "loitering",
+      "rangeKm": 10,
+      "speedMach": 0.13,
+      "flightAltitudeM": 500,
+      "warheadKg": 1,
+      "seekerRangeKm": 2,
+      "rcsM2": 0.01,
+      "seeker": "tv",
+      "terminalManeuver": "high",
+      "penaids": false
+    },
+    {
+      "id": "shahed_131",
+      "name": "Shahed 131",
+      "sourceId": "shahed_131",
+      "sources": [
+        "data/realworld/sources/ttx-gemini.json"
+      ],
+      "crossCheckId": null,
+      "reference": {
+        "id": "shahed_131",
+        "name_ru": "Shahed 131",
+        "class": "loitering",
+        "origin": "Iran",
+        "range_km": 900,
+        "speed_mach": 0.15,
+        "cruise_alt_m": 1500,
+        "warhead_kg": 15,
+        "guidance": [
+          "inertial",
+          "gps"
+        ],
+        "seeker_range_km": null,
+        "rcs_m2": 0.1,
+        "terminal_maneuver": false,
+        "sources": [
+          "data/realworld/sources/ttx-gemini.json"
+        ],
+        "crossCheckId": null
+      },
+      "confidence": "approximate",
+      "arma": [],
+      "armaAnalogs": [],
+      "class": "loitering",
+      "rangeKm": 900,
+      "speedMach": 0.15,
+      "flightAltitudeM": 1500,
+      "warheadKg": 15,
+      "seekerRangeKm": null,
+      "rcsM2": 0.1,
+      "seeker": "inertial",
+      "terminalManeuver": "none",
+      "penaids": false
+    },
+    {
+      "id": "aim9m",
+      "name": "AIM-9L/M Sidewinder",
+      "class": "aam_short",
+      "rangeKm": 18,
+      "speedMach": 2.5,
+      "flightAltitudeM": null,
+      "seeker": "ir",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "medium",
+      "penaids": false,
+      "arma": [
+        "*AIM9M*",
+        "*AIM_9L*",
+        "*Sidewinder_AA*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "USAF Fact Sheet: AIM-9 Sidewinder",
+        "Wikipedia: AIM-9 Sidewinder"
+      ]
+    },
+    {
+      "id": "r60",
+      "name": "Р-60М",
+      "class": "aam_short",
+      "rangeKm": 8,
+      "speedMach": 2.7,
+      "flightAltitudeM": null,
+      "seeker": "ir",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "medium",
+      "penaids": false,
+      "arma": [
+        "*R60*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "airwar.ru — Р-60",
+        "Wikipedia: R-60"
+      ]
+    },
+    {
+      "id": "r27t",
+      "name": "Р-27Т / Р-27ЭТ",
+      "class": "aam_medium",
+      "rangeKm": 70,
+      "speedMach": 4,
+      "flightAltitudeM": null,
+      "seeker": "ir",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "medium",
+      "penaids": false,
+      "arma": [
+        "*R27T*",
+        "*r27et*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "ГАХК «Артём» — Р-27",
+        "Wikipedia: R-27"
+      ]
+    },
+    {
+      "id": "r33",
+      "name": "Р-33",
+      "class": "aam_long",
+      "rangeKm": 120,
+      "speedMach": 4.5,
+      "flightAltitudeM": null,
+      "seeker": "radar_semi_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "low",
+      "penaids": false,
+      "arma": [
+        "*R33*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "ГосМКБ «Вымпел» — Р-33",
+        "Wikipedia: R-33"
+      ]
+    },
+    {
+      "id": "kh38",
+      "name": "Х-38М",
+      "class": "agm",
+      "rangeKm": 40,
+      "speedMach": 2.2,
+      "flightAltitudeM": null,
+      "seeker": "ir_imaging",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "low",
+      "penaids": false,
+      "arma": [
+        "*kh38*"
+      ],
+      "confidence": "approximate",
+      "notes": "Модульная: лазерная (МЛЭ), тепловизионная (МТЭ), активная радиолокационная (МАЭ), спутниковая (МКЭ) головки.",
+      "sources": [
+        "КТРВ — Х-38МЭ",
+        "Wikipedia: Kh-38"
+      ]
+    },
+    {
+      "id": "kh25mp",
+      "name": "Х-25МП",
+      "class": "arm",
+      "rangeKm": 40,
+      "speedMach": null,
+      "flightAltitudeM": null,
+      "seeker": "radar_passive",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "low",
+      "penaids": false,
+      "arma": [
+        "*kh25mp*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "КТРВ — Х-25МП",
+        "Wikipedia: Kh-25"
+      ]
+    },
+    {
+      "id": "yj91",
+      "name": "YJ-91",
+      "class": "arm",
+      "rangeKm": 120,
+      "speedMach": 3.5,
+      "flightAltitudeM": null,
+      "seeker": "radar_passive",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "medium",
+      "penaids": false,
+      "arma": [
+        "*YJ91*"
+      ],
+      "confidence": "estimate",
+      "notes": "Развитие Х-31П; цифры — по аналогии с прототипом.",
+      "sources": [
+        "Wikipedia: YJ-91",
+        "Jane's — открытые обзоры"
+      ]
+    },
+    {
+      "id": "agm86",
+      "name": "AGM-86C CALCM",
+      "class": "cruise_subsonic",
+      "rangeKm": 1100,
+      "speedMach": 0.73,
+      "flightAltitudeM": null,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "*AGM86*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "USAF Fact Sheet: AGM-86B/C/D",
+        "CSIS Missile Threat: ALCM"
+      ]
+    },
+    {
+      "id": "kh35",
+      "name": "Х-35 / Х-35У",
+      "class": "cruise_subsonic",
+      "rangeKm": 130,
+      "speedMach": 0.8,
+      "flightAltitudeM": 12,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "low",
+      "penaids": false,
+      "arma": [
+        "*kh35*"
+      ],
+      "confidence": "approximate",
+      "notes": "130 км — Х-35Э; у Х-35У — 260 км.",
+      "sources": [
+        "КТРВ — Х-35Э / Х-35УЭ",
+        "Wikipedia: Kh-35"
+      ]
+    },
+    {
+      "id": "flamingo",
+      "name": "FP-5 «Фламинго»",
+      "class": "cruise_subsonic",
+      "rangeKm": 3000,
+      "speedMach": 0.75,
+      "flightAltitudeM": null,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "arma": [
+        "Flamingo_CruiseMissile*"
+      ],
+      "confidence": "claimed",
+      "notes": "Цифры — заявления производителя (Fire Point), независимо не подтверждены.",
+      "sources": [
+        "Fire Point — заявления о FP-5 (публикации прессы, 2025)",
+        "Wikipedia: FP-5 Flamingo"
+      ]
+    },
+    {
+      "id": "kh31a",
+      "name": "Х-31А",
+      "class": "cruise_supersonic",
+      "rangeKm": 70,
+      "speedMach": 3,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "medium",
+      "penaids": false,
+      "arma": [
+        "pook_ammo_KH31"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "КТРВ — Х-31А / Х-31АД",
+        "Wikipedia: Kh-31"
+      ]
+    },
+    {
+      "id": "granit",
+      "name": "П-700 «Гранит»",
+      "class": "cruise_supersonic",
+      "rangeKm": 625,
+      "speedMach": 2.5,
+      "flightAltitudeM": null,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "medium",
+      "penaids": true,
+      "arma": [
+        "*P700*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "НПО машиностроения (открытые описания)",
+        "Wikipedia: P-700 Granit"
+      ]
+    },
+    {
+      "id": "moskit",
+      "name": "П-270 «Москит» (3М80)",
+      "class": "cruise_supersonic",
+      "rangeKm": 120,
+      "speedMach": 3,
+      "flightAltitudeM": 20,
+      "seeker": "radar_active",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "high",
+      "penaids": false,
+      "arma": [
+        "*3M80*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "МКБ «Радуга» — «Москит-Э»",
+        "Wikipedia: P-270 Moskit"
+      ]
+    },
+    {
+      "id": "scud_b",
+      "name": "Р-17 (Scud-B)",
+      "class": "ballistic_short",
+      "rangeKm": 300,
+      "speedMach": 5,
+      "flightAltitudeM": null,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "none",
+      "penaids": false,
+      "profileId": "scudB",
+      "arma": [
+        "*Scud*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "CSIS Missile Threat: Scud-B (SS-1c)"
+      ]
+    },
+    {
+      "id": "df15",
+      "name": "DF-15",
+      "class": "ballistic_short",
+      "rangeKm": 600,
+      "speedMach": null,
+      "flightAltitudeM": null,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "low",
+      "penaids": false,
+      "arma": [
+        "DF15_*"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "CSIS Missile Threat: DF-15 (CSS-6)"
+      ]
+    },
+    {
+      "id": "kh15",
+      "name": "Х-15",
+      "class": "aeroballistic",
+      "rangeKm": 300,
+      "speedMach": 5,
+      "flightAltitudeM": 40000,
+      "seeker": "inertial",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "low",
+      "penaids": false,
+      "arma": [
+        "*Kh15*"
+      ],
+      "confidence": "approximate",
+      "notes": "Набирает около 40 км и пикирует на цель.",
+      "sources": [
+        "МКБ «Радуга» (открытые описания)",
+        "Wikipedia: Kh-15"
+      ]
+    },
+    {
+      "id": "switchblade300",
+      "name": "Switchblade 300",
+      "class": "loitering",
+      "rangeKm": 10,
+      "speedMach": 0.13,
+      "flightAltitudeM": 150,
+      "seeker": "tv",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "medium",
+      "penaids": false,
+      "armaKind": "vehicle",
+      "arma": [
+        "*SwitchBlade_300"
+      ],
+      "confidence": "approximate",
+      "sources": [
+        "AeroVironment — Switchblade 300"
+      ]
+    },
+    {
+      "id": "zala_kub",
+      "name": "ZALA 421-16 / барражирующий боеприпас ZALA",
+      "class": "loitering",
+      "rangeKm": null,
+      "speedMach": null,
+      "flightAltitudeM": null,
+      "seeker": "tv",
+      "seekerRangeKm": null,
+      "rcsM2": null,
+      "terminalManeuver": "medium",
+      "penaids": false,
+      "armaKind": "vehicle",
+      "arma": [
+        "zala421_uav_*"
+      ],
+      "confidence": "estimate",
+      "notes": "В моде аппарат назван Zala Z-16; ТТХ не заполнены — нет уверенности, какой образец имелся в виду.",
+      "sources": [
+        "ZALA Aero — открытые описания"
+      ]
+    }
+  ]
+}
