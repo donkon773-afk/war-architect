@@ -204,7 +204,7 @@ async function loadPicture(box) {
       if (blobs.size > 500) { const first = blobs.keys().next().value; URL.revokeObjectURL(blobs.get(first)); blobs.delete(first); }
     }
     if (!box.isConnected) return;
-    const img = el('img', { alt: photo ? 'Фото: ' + (photo.photo.analogOf || photo.name) : '', loading: 'lazy' });
+    const img = el('img', { alt: photo ? 'Фото: ' + (photo.photo.analogOf || photo.name) : '' }); // без loading:lazy — картинка вне DOM иначе не грузится, а ленивость даёт IntersectionObserver
     img.addEventListener('error', () => fallbackPicture(box));
     img.addEventListener('load', () => {
       box.replaceChildren(img);

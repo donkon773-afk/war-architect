@@ -250,6 +250,17 @@ if (hasInterface) then {
 <font color='#9fd0ff'>Карта покрытия.</font> Кнопка в окне рации переключает слои: своя связь, КВ, ДМВ, гражданское радио, слышимость противника, зона пеленга.<br/><br/>
 <font color='#ff9a9a'>Пеленг.</font> Противник слышит ваши передачи и может прислать патруль. Аварийный канал 121,5 МГц свои слушают всегда."]];
 
+        // частоты своих сетей: из таблицы net.sqf, чтобы номер в дневнике всегда совпадал с рацией
+        if (!isNil "NF_netFreqs" && {!isNil "NF_fnc_netMHz"}) then {
+            private _me = player call NF_fnc_sideStr;
+            private _rows = (NF_netFreqs select { (_x select 2) == _me }) apply {
+                format ["<font color='#9fd0ff'>%1 МГц</font> — %2", (_x select 1) call NF_fnc_netMHz, _x select 4]
+            };
+            if (_rows isNotEqualTo []) then {
+                player createDiaryRecord ["nf", ["Частоты своих сетей", (_rows joinString "<br/>") + "<br/><br/>Аварийная авиационная 121,500 МГц слышна всем."]];
+            };
+        };
+
         player createDiaryRecord ["nf", ["Задания и эфир",
 "<font color='#9fd0ff'>Доска заданий</font> — «Командное меню» → «Задания». Боевые и тыловые поручения доступны в любое время.<br/>
 <font color='#9fd0ff'>Авиационные</font> появляются, когда кто-то из группы за штурвалом, в кабине оператора или управляет БПЛА. Принимаются прямо с борта.<br/>

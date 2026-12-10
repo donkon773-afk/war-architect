@@ -87,6 +87,7 @@ if (isServer) then {
         _text = _text call SX_fnc_gurName;
         private _log = SX_pmcLog getOrDefault ["wh", [], true];
         _log pushBack ("Штаб коалиции: " + _text);
+        if (!isNil "NF_fnc_radioEmit") then { ["WEST", "gur", format ["Штаб коалиции · %1", (SX_storyPeople get "liaison") select 0], _text, "", "W_gur"] call NF_fnc_radioEmit };
         (format ["[Штаб коалиции · %1] %2", (SX_storyPeople get "liaison") select 0, _text]) remoteExecCall ["systemChat", call SX_fnc_pmcTo];
     };
     SX_fnc_gurDiaryAll = {
@@ -263,7 +264,7 @@ if (isServer) then {
         ];
         { _j set [_x select 0, _x select 1] } forEach _extra;
         SX_gurJobs set [_id, _j];
-        private _ask = format ["%1. %2 Ответ — меню «Южный крест» или «принял» / «отказ» в канале ГУР.", _title, _text];
+        private _ask = format ["%1. %2 Ответ — меню «Южный крест» или «принял» / «отказ» в канале ГУР (%3).", _title, _text, ["WEST", "gur"] call NF_fnc_radioFreqText];
         if (_by == "gur") then { [objNull, "Хансман, есть дело. " + _ask] call SX_fnc_gurSay } else { [(["Просьба штаба: ", "Сюжетная задача: "] select (_stage >= 0)) + _ask] call SX_fnc_gurHq };
         call SX_fnc_gurPub;
         _j
@@ -1256,7 +1257,7 @@ if (isServer) then {
                     ["Хансман, говорит штаб коалиции. Контрактов на прямые боестолкновения у вас нет — наши задачи для вас рекомендации. Предлагаем временный договор о взаимопомощи: мы — полное обеспечение, вы — важные для нас поручения. Людей у нас мало, основные силы НАТО ещё в пути."] call SX_fnc_gurHq;
                     sleep 10;
                     ["Открываю вам канал с группой ГУР «Warhammer». Поддержите их, если попросят. Вместе вы готовили наших операторов FPV — вам будет проще."] call SX_fnc_gurHq;
-                    ["Протокол автономии", format ["Война застала группу Хансман врасплох: противник заглушил связь острова с материком, оперативный центр %1 («Арбитр») не отвечает. Действует протокол полной автономии — решения принимает командир.<br/><br/>Коалиция (офицер связи — %2) предложила временный договор о взаимопомощи: полное обеспечение в обмен на важные поручения. Прямых боевых контрактов нет, задачи коалиции — рекомендации.<br/><br/>Открыт канал «ГУР · Warhammer»: группа ГУР майора Гнатюка просит поддержки по требованию.", SX_pmcCompany, (SX_storyPeople get "liaison") select 0]] call SX_fnc_gurDiaryAll;
+                    ["Протокол автономии", format ["Война застала группу Хансман врасплох: противник заглушил связь острова с материком, оперативный центр %1 («Арбитр») не отвечает. Действует протокол полной автономии — решения принимает командир.<br/><br/>Коалиция (офицер связи — %2) предложила временный договор о взаимопомощи: полное обеспечение в обмен на важные поручения. Прямых боевых контрактов нет, задачи коалиции — рекомендации.<br/><br/>Открыт канал «ГУР · Warhammer» (в рации — %3): группа ГУР майора Гнатюка просит поддержки по требованию.", SX_pmcCompany, (SX_storyPeople get "liaison") select 0, ["WEST", "gur"] call NF_fnc_radioFreqText]] call SX_fnc_gurDiaryAll;
                 } else {
                     "Киев не отвечает: глушилки держат остров. Решения — за командиром группы «Оберег»." remoteExecCall ["systemChat", call SX_fnc_pmcTo];
                     sleep 10;

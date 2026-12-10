@@ -57,6 +57,110 @@ if (isNil "SX_nav_cfg") then {
     ];
 };
 
+// ---------------- автопоиск кораблей и катеров в CfgVehicles загруженных модов ----------------
+// Ручные списки shipClasses / boatClasses (с катерами DLC из sx\dlcships.sqf) остаются главными.
+// Найденное складывается в shipAuto / boatAuto и идёт в дело по режиму autoMode:
+//   "fallback" — только если у стороны нет ни одного загруженного класса из ручного списка этого вида (по умолчанию);
+//   "mix"      — в хвост ручного списка (флот разнороднее; при равном числе единиц ручные классы идут первыми);
+//   "off"      — автопоиск выключен.
+// Отбор: scope 2, simulation shipx, наследник Ship, не БПЛА, есть экипаж и оружие (горн не считается).
+// Корабль — mapSize от autoShipMinSize, катер — меньше и с местами десанта от autoBoatMinCargo.
+// Сторона из конфига: 1 → WEST, 0 → EAST, 2 (INDFOR) → той стороне, у которой найдено меньше (экипаж переходит в её группу).
+{
+    _x params ["_k", "_v"];
+    if !(_k in SX_nav_cfg) then { SX_nav_cfg set [_k, _v] };
+} forEach [
+    ["autoMode",         "fallback"],
+    ["autoShipMinSize",  35],
+    ["autoBoatMinCargo", 4],
+    ["autoMax",          8],
+    ["autoExclude",      ["HAFM_Naval_Russen_IND"]],
+    ["shipAuto",         createHashMapFromArray [["WEST", []], ["EAST", []]]],
+    ["boatAuto",         createHashMapFromArray [["WEST", []], ["EAST", []]]]
+];
+
+// [конфиг машины или башни] → есть ли настоящее оружие (на корне или в любой вложенной башне)
+SX_fnc_navCfgArmed = {
+    params ["_c"];
+    if (((getArray (_c >> "weapons")) findIf { ((toLower _x) find "horn") < 0 && {(toLower _x) != "fakeweapon"} }) >= 0) exitWith { true };
+    private _r = false;
+    {
+        if ([_x] call SX_fnc_navCfgArmed) exitWith { _r = true };
+    } forEach ("true" configClasses (_c >> "Turrets"));
+    _r
+};
+
+// один раз на сервере: заполнить shipAuto / boatAuto
+SX_fnc_navAutoScan = {
+    if (!isServer || {(SX_nav_cfg get "autoMode") == "off"}) exitWith {};
+    private _known = [];
+    { { _known append _y } forEach (SX_nav_cfg get _x) } forEach ["shipClasses", "boatClasses"];
+    _known = (_known select { _x isEqualType "" }) apply { toLower _x };
+    private _excl = (SX_nav_cfg get "autoExclude") apply { toLower _x };
+    private _minShip = SX_nav_cfg get "autoShipMinSize";
+    private _minCargo = SX_nav_cfg get "autoBoatMinCargo";
+    private _max = SX_nav_cfg get "autoMax";
+
+    private _found = [];  // [размер, класс, вид, сторонаЧисло]
+    {
+        private _cfg = _x;
+        private _cls = configName _cfg;
+        private _crew = getText (_cfg >> "crew");
+        if (
+            !((toLower _cls) in _known) && {!((toLower _cls) in _excl)}
+            && {_cls isKindOf "Ship"}
+            && {getNumber (_cfg >> "isUav") != 1}
+            && {_crew != "" && {isClass (configFile >> "CfgVehicles" >> _crew)}}
+            && {(getNumber (_cfg >> "side")) in [0, 1, 2]}
+            && {[_cfg] call SX_fnc_navCfgArmed}
+        ) then {
+            private _size = getNumber (_cfg >> "mapSize");
+            private _side = getNumber (_cfg >> "side");
+            if (_size >= _minShip) then {
+                _found pushBack [_size, _cls, "ship", _side];
+            } else {
+                if (_size > 0 && {getNumber (_cfg >> "transportSoldier") >= _minCargo}) then {
+                    _found pushBack [_size, _cls, "boat", _side];
+                };
+            };
+        };
+    } forEach ("getNumber (_x >> 'scope') == 2 && {(toLower getText (_x >> 'simulation')) == 'shipx'}" configClasses (configFile >> "CfgVehicles"));
+
+    // крупные первыми: при режиме mix и при нехватке места в autoMax остаются самые серьёзные
+    _found sort false;
+    private _out = createHashMapFromArray [["ship", createHashMapFromArray [["WEST", []], ["EAST", []]]], ["boat", createHashMapFromArray [["WEST", []], ["EAST", []]]]];
+    {
+        _x params ["", "_cls", "_kind", "_sNum"];
+        private _byS = _out get _kind;
+        private _s = switch (_sNum) do {
+            case 1: { "WEST" };
+            case 0: { "EAST" };
+            default { ["EAST", "WEST"] select (count (_byS get "WEST") < count (_byS get "EAST")) };
+        };
+        if (count (_byS get _s) < _max) then { (_byS get _s) pushBack _cls };
+    } forEach _found;
+    SX_nav_cfg set ["shipAuto", _out get "ship"];
+    SX_nav_cfg set ["boatAuto", _out get "boat"];
+    [format ["автопоиск (%1): корабли WEST %2, EAST %3; катера WEST %4, EAST %5",
+        SX_nav_cfg get "autoMode",
+        (_out get "ship") get "WEST", (_out get "ship") get "EAST",
+        (_out get "boat") get "WEST", (_out get "boat") get "EAST"]] call SX_fnc_navLog;
+};
+
+// [сторона, вид] → загруженные классы для постройки: ручной список, автопоиск — по autoMode
+SX_fnc_navClassPool = {
+    params [["_side", "WEST"], ["_kind", "ship"]];
+    private _isShip = _kind == "ship";
+    private _ok = { _x isEqualType "" && {_x != ""} && {isClass (configFile >> "CfgVehicles" >> _x)} };
+    private _man = ((SX_nav_cfg get (["boatClasses", "shipClasses"] select _isShip)) getOrDefault [_side, []]) select _ok;
+    private _auto = ((SX_nav_cfg getOrDefault [["boatAuto", "shipAuto"] select _isShip, createHashMap]) getOrDefault [_side, []]) select _ok;
+    switch (SX_nav_cfg getOrDefault ["autoMode", "fallback"]) do {
+        case "mix": { _man + (_auto - _man) };
+        case "off": { _man };
+        default { if (_man isEqualTo []) then { _auto } else { _man } };
+    }
+};
+
 SX_fnc_navLog = {
     params [["_txt", "", [""]]];
     ["NAVAL", _txt] call SX_fnc_log;
@@ -442,65 +546,10 @@ SX_fnc_navFreePos = {
     _found
 };
 
-// [роль стороны "WEST"|"EAST", "ship"|"boat"] → вооружённые корабли настоящей стороны из загруженных модов (сервер, кэш).
-// Перенос из «Южного креста» (acw\war\fn_navalInit.sqf): scope 2, не БПЛА, Ship, сторона из конфига, не меньше двух стволов/пусковых.
-// Крупные (mapSize >= 40) — «ship», мелкие — «boat»; по три разных корпуса, лучшие по вооружению (ПВО > ПКР > пушки).
-SX_fnc_navScan = {
-    params [["_role", "WEST"], ["_kind", "ship"]];
-    if (isNil "SX_navScanCache") then {
-        SX_navScanCache = createHashMap;
-        private _weaponsOf = {
-            params ["_c"];
-            private _w = getArray (_c >> "weapons");
-            { _w append ([_x] call _weaponsOf) } forEach ("true" configClasses (_c >> "Turrets"));
-            _w
-        };
-        private _rows = [];
-        {
-            private _c = _x;
-            private _ws = [_c] call _weaponsOf;
-            _ws = _ws arrayIntersect _ws;
-            private _aa = 0; private _ssm = 0; private _guns = 0;
-            {
-                private _mags = getArray (configFile >> "CfgWeapons" >> _x >> "magazines");
-                if (_mags isNotEqualTo []) then {
-                    private _ammo = configFile >> "CfgAmmo" >> getText (configFile >> "CfgMagazines" >> (_mags select 0) >> "ammo");
-                    if (getText (_ammo >> "simulation") == "shotMissile") then {
-                        if (getNumber (_ammo >> "airLock") > 0) then { _aa = _aa + 1 } else { _ssm = _ssm + 1 };
-                    } else { _guns = _guns + 1 };
-                };
-            } forEach _ws;
-            if (_aa + _ssm + _guns >= 2) then {
-                private _size = getNumber (_c >> "mapSize");
-                _rows pushBack [_aa * 100 + _ssm * 40 + _guns * 5 + (_size min 150), configName _c, getNumber (_c >> "side"),
-                    getText (_c >> "model"), ["boat", "ship"] select (_size >= 40)];
-            };
-        } forEach ("getNumber (_x >> 'scope') == 2 && {getNumber (_x >> 'isUav') == 0} && {getNumber (_x >> 'side') in [0, 1, 2]} && {(configName _x) isKindOf 'Ship'}" configClasses (configFile >> "CfgVehicles"));
-        _rows sort false;
-        SX_navScanCache set ["rows", _rows];
-    };
-    private _real = _role call NF_fnc_sideObj;
-    private _num = switch (_real) do { case east: { 0 }; case west: { 1 }; case resistance: { 2 }; default { -1 } };
-    private _key = format ["%1|%2", _num, _kind];
-    if (_key in SX_navScanCache) exitWith { SX_navScanCache get _key };
-    private _out = []; private _models = [];
-    {
-        _x params ["", "_cls", "_side", "_model", "_k"];
-        if (_side == _num && {_k == _kind} && {count _out < 3} && {!(_model in _models)}) then { _out pushBack _cls; _models pushBack _model };
-    } forEach (SX_navScanCache get "rows");
-    SX_navScanCache set [_key, _out];
-    if (_out isNotEqualTo []) then { [format ["%1/%2: проверенных классов нет в модах, запасной флот из конфига: %3", _role, _kind, _out]] call SX_fnc_navLog };
-    _out
-};
-
 SX_fnc_navSpawnUnit = {
     params [["_side", "WEST"], ["_kind", "ship"], ["_forcedName", ""]];
     if (!isServer) exitWith { createHashMap };
-    private _clsMap = SX_nav_cfg get (if (_kind == "ship") then { "shipClasses" } else { "boatClasses" });
-    private _avail = (_clsMap getOrDefault [_side, []]) select { _x isEqualType "" && {_x != ""} && {isClass (configFile >> "CfgVehicles" >> _x)} };
-    // Ни одного класса из списка нет в загруженных модах — берём вооружённые корабли стороны из конфига (SX_fnc_navScan).
-    // Проверенные списки выше всегда в приоритете: найденные сканом классы идут только как запасной флот.
-    if (_avail isEqualTo []) then { _avail = [_side, _kind] call SX_fnc_navScan };
+    private _avail = [_side, _kind] call SX_fnc_navClassPool;
     if (_avail isEqualTo []) exitWith { createHashMap };
     // разнородный флот: класс, которого у стороны сейчас меньше всего (погибший корабль заменяется тем же классом)
     private _cls = _avail select 0;
@@ -1185,11 +1234,11 @@ SX_fnc_navTickUnit = {
         };
         if (_clashIdx >= 0) then {
             private _other = (SX_navalShips select _clashIdx) get "obj";
-            // отходит тот, у кого netId больше, чтобы не расходились синхронно в одну сторону
-            // netId — строка ("2:1234"), оператор > со строками не работает: сравниваем сортировкой
-            private _ids = [netId _obj, netId _other];
-            _ids sort true;
-            if ((_ids select 1) isEqualTo (netId _obj)) then {
+            // отходит тот, у кого netId «старше», чтобы не расходились синхронно в одну сторону.
+            // netId — строка ("2:345"), а '>' в SQF строки не сравнивает: порядок даёт sort массива строк.
+            private _pair = [netId _obj, netId _other];
+            _pair sort true;
+            if ((_pair select 1) == (netId _obj) && {(netId _obj) != (netId _other)}) then {
                 private _awayDir = _other getDir _obj;
                 private _divert = [_pos getPos [_spacing, _awayDir], 1500, 12] call SX_fnc_seaPos;
                 if (_divert isNotEqualTo []) then { [_rec, _divert, "patrol"] call SX_fnc_navSetMove };
@@ -1236,15 +1285,16 @@ if (isServer && {isNil "SX_navalLoop"}) then {
         waitUntil { time > 5 };
         // даём SX_coreLoop выставить актуальное число HC для SX_fnc_budget
         sleep 2;
+        // sx\dlcships.sqf к этому моменту уже дописал катера DLC в ручные списки — автопоиск их не дублирует
+        call SX_fnc_navAutoScan;
 
         private _shipBudget = "ships" call SX_fnc_budget;
         private _boatBudget = "boats" call SX_fnc_budget;
 
         {
             private _side = _x;
-            private _shipCls = [((SX_nav_cfg get "shipClasses") getOrDefault [_side, []])] call NF_fnc_firstClass;
-            if (_shipCls == "") then {
-                private _noModMsg = format ["мод боевых кораблей (HAFM) не загружен — флот %1 состоит только из катеров", _side];
+            if (([_side, "ship"] call SX_fnc_navClassPool) isEqualTo []) then {
+                private _noModMsg = format ["модов с боевыми кораблями не найдено — флот %1 состоит только из катеров", _side];
                 [_noModMsg] call SX_fnc_navLog;
                 [_side, _noModMsg] call NF_fnc_eventSide;
             } else {
@@ -1318,7 +1368,7 @@ if (isServer && {isNil "SX_navalLoop"}) then {
                     private _sCap = "ships" call SX_fnc_budget;
                     private _sHave = (count (SX_navalShips select { (_x get "side") == _s && {(_x get "kind") == "ship"} }))
                                    + (count (SX_navalRespawns select { (_x select 0) == _s && {(_x select 1) == "ship"} }));
-                    private _hasShipCls = ([((SX_nav_cfg get "shipClasses") getOrDefault [_s, []])] call NF_fnc_firstClass) != "";
+                    private _hasShipCls = ([_s, "ship"] call SX_fnc_navClassPool) isNotEqualTo [];
                     if (_hasShipCls && {_sHave < _sCap}) then { [_s, "ship"] call SX_fnc_navSpawnUnit };
 
                     private _bCap = "boats" call SX_fnc_budget;

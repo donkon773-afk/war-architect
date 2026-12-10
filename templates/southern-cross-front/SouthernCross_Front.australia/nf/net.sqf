@@ -58,6 +58,7 @@ NF_netFreqs = [
     ["W_log", 64.300, "WEST", "VL", "Тыл и снабжение",              "open", "log"],
     ["W_hf",  7.850,  "WEST", "HF", "КВ: дальняя связь штаба",      "enc",  "cmd"],
     ["W_sqd", 311.500,"WEST", "UH", "Внутригрупповая",              "open", "sqd"],
+    ["W_gur", 47.950, "WEST", "VL", "ГУР · Warhammer (защищённая)", "enc",  "gur"],
     // Восточный блок
     ["E_cmd", 33.150, "EAST", "VL", "Командная сеть противника",    "enc",  "cmd"],
     ["E_inf", 36.400, "EAST", "VL", "Пехота противника",            "open", "inf"],
@@ -1137,6 +1138,15 @@ if (isServer) then {
             [_foe, format ["РАДИОПЕЛЕНГ: передача противника на %1 МГц, район [%2,%3] (точность ~%4 м)", _f call NF_fnc_netMHz, (round ((_p select 0) / 50)) * 50, (round ((_p select 1) / 50)) * 50, round _err]] call NF_fnc_eventSide;
             if (_side == "WEST" && {!isNil "NF_fnc_ambAlert"}) then { [_p] call NF_fnc_ambAlert };
             ["NET", format ["пеленг передачи %1 на %2 МГц, ошибка до %3 м", name _u, _f call NF_fnc_netMHz, round _err]] call NF_fnc_log;
+        };
+        // частота ГУР: передача уходит группе «Warhammer» (sx\gur.sqf), её ответы приходят на эту же частоту
+        if (_ch == "gur") exitWith {
+            if (isNil "SX_fnc_pmcNet" || {(missionNamespace getVariable ["SX_gurChan", 0]) <= 0}) exitWith {
+                [false, "на частоте ГУР никто не отвечает: группа «Warhammer» ещё не на связи"] call _receipt;
+            };
+            [_side, _ch, name _u, _text, "", _key] call NF_fnc_radioEmit;
+            [_u, "wh", _text, [], objNull] call SX_fnc_pmcNet;
+            [true, format ["передано группе ГУР «Warhammer», %1 МГц. Ответ придёт на этой же частоте.", _f call NF_fnc_netMHz]] call _receipt;
         };
         if (_ch == "sqd" && {_fs == _side}) exitWith {
             private _lis = (units group _u) select { _x != _u && {alive _x} && {isPlayer _x} && {_band in ((NF_netDevices get (_x call NF_fnc_netDevice)) select 4)} };

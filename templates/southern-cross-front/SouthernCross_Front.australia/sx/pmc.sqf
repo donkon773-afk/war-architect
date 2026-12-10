@@ -229,6 +229,8 @@ if (isServer) then {
         while { count _log > 20 } do { _log deleteAt 0 };
         private _to = call SX_fnc_pmcTo;
         if (_to isEqualTo []) exitWith {};
+        // ГУР слышно и в рации, на частоте W_gur (nf\net.sqf)
+        if (_key == "wh" && {!isNil "NF_fnc_radioEmit"}) then { ["WEST", "gur", _who, _text, "", "W_gur"] call NF_fnc_radioEmit };
         private _ch = missionNamespace getVariable [["SX_pmcChan", "SX_gurChan"] select (_key == "wh"), 0];
         if (!isNull _u && {alive _u} && {_ch > 0}) then {
             [_u, [_ch, _text]] remoteExecCall ["customChat", _to];      // customChat — номер канала; +5 только в чате и setCurrentChannel

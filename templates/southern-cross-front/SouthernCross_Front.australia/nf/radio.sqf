@@ -63,7 +63,7 @@ NF_radioChannels = [
     ["art", "Артиллерия"], ["log", "Снабжение"], ["civ", "Гражданский"], ["int", "Перехват"],
     ["bcast", "Вещание"], ["ham", "Любительский"], ["svc", "Службы"],
     ["civ2", "Новости"], ["guard", "Аварийный"], ["atc", "Диспетчер"], ["mar", "Морской"], ["pol", "Полиция"],
-    ["res", "Спасатели"], ["cb", "Си-Би"], ["rc", "Красный Крест"], ["pmr", "PMR"], ["sqd", "Группа"]
+    ["res", "Спасатели"], ["cb", "Си-Би"], ["rc", "Красный Крест"], ["pmr", "PMR"], ["sqd", "Группа"], ["gur", "ГУР"]
 ];
 // гражданские каналы: слышны всем, не перехватываются
 NF_radioCivil = ["civ", "bcast", "ham", "svc", "civ2", "guard", "atc", "mar", "pol", "res", "cb", "rc", "pmr"];
@@ -89,6 +89,16 @@ NF_fnc_radioChName = {
     private _k = _this;
     private _i = NF_radioChannels findIf { (_x select 0) == _k };
     if (_i < 0) then { _k } else { (NF_radioChannels select _i) select 1 }
+};
+
+// [сторона, канал] → «Командный», 46,250 МГц — для текстов, которые отсылают игрока на другую сеть
+NF_fnc_radioFreqText = {
+    params [["_side", "WEST", [""]], ["_ch", "cmd", [""]]];
+    private _name = _ch call NF_fnc_radioChName;
+    if (isNil "NF_fnc_netKeyOf" || {isNil "NF_fnc_netMHz"}) exitWith { format ["«%1»", _name] };
+    private _k = [_side, _ch] call NF_fnc_netKeyOf;
+    if (_k == "") exitWith { format ["«%1»", _name] };
+    format ["«%1», %2 МГц", _name, ((_k call NF_fnc_netFreq) select 1) call NF_fnc_netMHz]
 };
 
 // [текст, число символов] → текст не длиннее (режем по символам, а не по байтам: кириллица двухбайтовая)
@@ -369,7 +379,8 @@ if (isServer) then {
         if (_text == "") exitWith {};
         [dayTime, _side, _ch, _from, _text, _exact,_ticket] call NF_fnc_radioLogAdd;
         // гражданский канал слышен всем и не «перехватывается»; запись перехвата не перехватывается повторно
-        if (_ch == "int" || {_ch in NF_radioCivil} || {!(_side in ["WEST", "EAST"])}) exitWith {};
+        // канал ГУР шифрованный: его не перехватывают (иначе сюжетные реплики уходили бы генералам противника)
+        if (_ch in ["int", "gur"] || {_ch in NF_radioCivil} || {!(_side in ["WEST", "EAST"])}) exitWith {};
         private _b = _side call NF_fnc_enemyOf;
         private _p = _b call NF_fnc_interceptChance;
         if ((random 1) >= _p) exitWith {};
@@ -531,7 +542,7 @@ if (isServer) then {
         [_dst, format ["ДОНЕСЕНИЕ группы %1 (%2): %3. Если отвечаешь этой группе, начни текст команды say с %4.", _call, _where, _text,_tag]] call A3W_fnc_event;
         private _toName = if (count _dst > 1) then { "Всем" } else { (_dst select 0) call NF_fnc_radioGenName };
         [_side, "cmd", _call, format ["%1, я %2: %3", _toName, _call, _text], _where] call NF_fnc_radioEmit;
-        [true, format ["передано (%1). Ответ придёт в командный канал, обычно в течение пары минут.", _toName]] call _receipt;
+        [true, format ["передано (%1). Ответ придёт в командный канал (%2), обычно в течение пары минут.", _toName, [_side, "cmd"] call NF_fnc_radioFreqText]] call _receipt;
         ["RADIO", format ["донесение игрока %1 → %2: %3", _call, _dst joinString ",", _text]] call NF_fnc_log;
     };
 
