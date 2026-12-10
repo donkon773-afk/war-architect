@@ -1,0 +1,56 @@
+[
+  {
+    "id": "Chernarus_Summer",
+    "ok": true,
+    "mb": 2.9,
+    "counts": {
+      "main": 20,
+      "road": 0,
+      "track": 1,
+      "house": 8772,
+      "building": 241,
+      "poi": 129,
+      "wall": 46482,
+      "rail": 1092,
+      "power": 866,
+      "roadline": 527
+    },
+    "s": 13
+  },
+  {
+    "id": "cup_Zargabad_a3",
+    "ok": true,
+    "mb": 0.5,
+    "counts": {
+      "main": 15,
+      "road": 6,
+      "track": 0,
+      "house": 1501,
+      "building": 63,
+      "poi": 46,
+      "wall": 8290,
+      "rail": 0,
+      "power": 605,
+      "roadline": 115
+    },
+    "s": 6
+  },
+  {
+    "id": "tem_anizay",
+    "ok": true,
+    "mb": 2.3,
+    "counts": {
+      "main": 0,
+      "road": 123,
+      "track": 0,
+      "house": 3763,
+      "building": 44,
+      "poi": 15,
+      "wall": 42376,
+      "rail": 0,
+      "power": 0,
+      "roadline": 547
+    },
+    "s": 4
+  }
+]
