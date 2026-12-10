@@ -25,7 +25,7 @@ async function verifyA3UELocalHostSession(manifest){
   const env={...process.env,WA_A3UE_EXPECTED_PID:String(manifest.clientPid),WA_A3UE_EXPECTED_EXE:manifest.clientExe,WA_A3UE_EXPECTED_PROFILE:manifest.profileRoot,WA_A3UE_EXPECTED_NAME:nameArg.slice(6),WA_A3UE_EXPECTED_CANDIDATE:manifest.candidateDirectory};
   try{const result=await run(shell,["-NoProfile","-Command",script],{windowsHide:true,timeout:10000,env});return result.stdout.trim()==="WA_A3UE_SESSION_OK";}catch{return false;}
 }
-async function installed(scenario=core.load().selected.scenario){return require('./addon-package').installed(scenario,core);}
+async function installed(scenario=core.load().selected.scenario){try{return await require('./addon-package').installed(scenario,core);}catch{return false;}}// без проекта Antistasi на диске /api/state не должен падать целиком
 async function prepareAndLaunch(selection,gate=null){
   // 30.10 (A19): an Antistasi launch needs the ScenarioDocument gate passed by launchRoute; without it nothing is built or started.
   const antistasiGate=selection?.scenario==="antistasi";if(antistasiGate)await require('./antistasi-launch-gate').assertGateCurrent(gate,selection);
