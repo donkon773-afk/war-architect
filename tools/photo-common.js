@@ -5,7 +5,7 @@ const USER_AGENT = 'ArchitectWar-vehicle-photos/1.0 (local game tool)';
 const MAX_BYTES = 3 * 1024 * 1024;
 const PHOTO_RELATIVE = /^[A-Za-z0-9_-]{1,128}(?:\/[A-Za-z0-9_-]{1,128})?\.(?:jpg|png)$/;
 function allowedFile(name) {
-  return typeof name === 'string' && !/flag|coat|map|logo|emblem|insignia|\.svg/i.test(name) && /\.(jpe?g|png)$/i.test(name);
+  return typeof name === 'string' && !/flag|coat|map|logo|emblem|insignia|\.svg/i.test(name) && /\.(jpe?g|png)$/i.test(name) && !require('./photo-blocklist').blockedFile(name);
 }
 function safeUrl(value, host) {
   try { const u = new URL(value); return u.protocol === 'https:' && u.hostname === host && !u.username && !u.password && !u.port ? u.href : null; } catch { return null; }
@@ -38,10 +38,10 @@ function parseCommons(json) {
   if (/non.free|fair.use|non.?commercial|no.?derivatives|copyrighted/i.test(meta?.Restrictions?.value || '')) return null;
   return { license, artist: plainText(meta?.Artist?.value) || null, commonsUrl: url };
 }
-function commonsSearchUrl(query, titles = null) {
+function commonsSearchUrl(query, titles = null, limit = 5) {
   const params = { action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'extmetadata|url|size', iiurlwidth: '1024' };
   Object.assign(params, titles ? { titles: titles.map(n => 'File:' + n.replace(/^File:/i, '')).join('|') }
-    : { generator: 'search', gsrsearch: query, gsrnamespace: '6', gsrlimit: '5' });
+    : { generator: 'search', gsrsearch: query, gsrnamespace: '6', gsrlimit: String(limit) });
   return 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams(params);
 }
 function allowedInfantryFile(name) {
@@ -65,7 +65,8 @@ function commonsCandidates(json, infantry = false, lowQuality = false) {
     const thumbnail = safeUrl(info?.thumburl, 'upload.wikimedia.org')
       || (lowQuality && info?.width >= 640 && info.width < 800 ? safeUrl(info.url, 'upload.wikimedia.org') : null);
     if (score === null || !credit || !thumbnail) continue;
-    candidates.push({ ...credit, name, thumbnail, width: info.width, height: info.height, score, ...(info.width < 800 ? { quality: 'low' } : {}) });
+    const taken = Number(plainText(info?.extmetadata?.DateTimeOriginal?.value).match(/\b(1[6-9]\d\d|20\d\d)\b/)?.[1]) || null;
+    candidates.push({ ...credit, name, thumbnail, width: info.width, height: info.height, score, ...(taken ? { year: taken } : {}), ...(info.width < 800 ? { quality: 'low' } : {}) });
   }
   return candidates.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 }

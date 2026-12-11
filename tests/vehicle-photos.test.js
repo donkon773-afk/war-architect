@@ -427,7 +427,7 @@ test('Commons category evaluates files beyond the first five and shares a labell
 });
 
 test('infantry tries army alone last and only then uses an original of at least 640 px', async t => {
-  const f = fixture(t, [response(candidate('Medic.jpg', 640)), response(candidate('Soldiers.jpg', 639)), response(candidate('museum.jpg')), jpeg()]);
+  const f = fixture(t, [response(candidate('Afghan_National_Army_medic.jpg', 640)), response(candidate('Afghan_soldiers.jpg', 639)), response(candidate('museum.jpg')), jpeg()]);
   const stats = await runReference({ ...f.options, mode: 'infantry', jobs: [{ id: 'afghanistan|medic', country: 'afghanistan', role: 'medic', query: 'legacy' }] });
   assert.equal(stats.errors, 0); assert.equal(stats.saved, 1);
   assert.equal(f.calls[2].searchParams.get('gsrsearch'), 'Afghan National Army');
@@ -436,7 +436,7 @@ test('infantry tries army alone last and only then uses an original of at least 
 });
 
 test('later infantry high-quality fallback wins over a low-quality role photo', async t => {
-  const f = fixture(t, [response(candidate('Medic.jpg', 640)), response(), response(candidate('Soldiers.jpg', 1024)), jpeg()]);
+  const f = fixture(t, [response(candidate('Afghan_National_Army_medic.jpg', 640)), response(), response(candidate('Afghan_soldiers.jpg', 1024)), jpeg()]);
   const stats = await runReference({ ...f.options, mode: 'infantry', jobs: [{ id: 'afghanistan|medic', country: 'afghanistan', role: 'medic', query: 'legacy' }] });
   assert.equal(stats.errors, 0);
   const row = JSON.parse(fs.readFileSync(path.join(f.outDir, 'index.json')))['afghanistan|medic'];

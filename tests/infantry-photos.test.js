@@ -116,14 +116,14 @@ test('dry-run infantry, realworld and force vehicle plans never fetch or write a
 
 test('infantry downloader saves attribution, resumes, forces refresh and shares a general fallback per army', async t => {
   const jobs = [job('us', 'medic'), job('us', 'sniper')];
-  const f = fixture(t, jobs, [response(), response(), response(candidate()), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } }), response()]);
+  const f = fixture(t, jobs, [response(), response(), response(candidate('US_Army_soldier.jpg')), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } }), response()]);
   const stats = await runReference(f.options);
   assert.equal(stats.saved, 2); assert.equal(stats.errors, 0); assert.equal(stats.reused, 2); assert.equal(f.calls.length, 5);
   const index = JSON.parse(fs.readFileSync(path.join(f.directory, 'index.json')));
   assert.equal(index['us|medic'].file, 'us/general.jpg'); assert.equal(index['us|sniper'].role, 'general');
   assert.equal(index['us|general'].artist, 'Author');
   assert.equal((await runReference(f.options)).skipped, 2);
-  const forced = fixture(t, [job('us', 'medic')], [response(), response(candidate('Medic.jpg')), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } })], { outDir: f.directory, force: true });
+  const forced = fixture(t, [job('us', 'medic')], [response(), response(candidate('US_Army_medic.jpg')), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } })], { outDir: f.directory, force: true });
   assert.equal((await runReference(forced.options)).saved, 1); assert.equal(forced.calls.length, 3);
   assert.equal(JSON.parse(fs.readFileSync(path.join(f.directory, 'index.json')))['us|medic'].file, 'us/medic.jpg');
 });
@@ -207,4 +207,27 @@ test('known static weapons and radar domains have exact article plans and are av
   }
   assert.equal(fetcher.plan(real.BY_ID.get('a3_spartan')).title, 'RIM-116 Rolling Airframe Missile');
   assert.equal(fetcher.plan(real.BY_ID.get('a3_centurion')).title, 'RIM-162 ESSM');
+});
+
+test('infantry search keeps only photos of the right army and era (11.12.2026 review)', () => {
+  const { fitsArmy } = require('../tools/photo-infantry');
+  const ok = (country, name, year) => fitsArmy({ name: 'File:' + name, ...(year ? { year } : {}) }, country);
+  assert.equal(ok('greece', 'Circassian_or_Turkish_volunteers_in_the_Greek_Army_during_the_Greco-Turkish_War_(1919-1922).jpg'), false);
+  assert.equal(ok('uk', 'The_British_Army_in_the_United_Kingdom_1939-45_H20818.jpg'), false);
+  assert.equal(ok('usmc', 'An_Australian_soldier_with_a_F89_light_machine_gun_in_2010.jpg'), false);
+  assert.equal(ok('uganda', "Uganda_People's_Defence_Force_Air_Wing_Sukhoi_Su-30MK2.jpg"), false);
+  assert.equal(ok('iraq', 'Iraqi_Army_soldiers_patrol.jpg', 1985), false);
+  assert.equal(ok('china', 'Republic_of_China_Army_soldiers.jpg'), false);
+  assert.equal(ok('sudan', 'South_Sudan_soldiers.jpg'), false);
+  assert.equal(ok('ussr', 'Soviet_Army_soldiers_1989.jpg'), true);
+  assert.equal(ok('australia', 'Australian_Army_soldiers_observe_North_Korea_(9408421).jpg'), true);
+  assert.equal(ok('ukraine', 'Day_of_the_Armed_Forces_of_Ukraine_2023.jpg'), true);
+});
+
+test('blocklisted Commons files are refused by every photo path', () => {
+  const { blockedFile } = require('../tools/photo-blocklist');
+  for (const name of ['Stamp_of_Belarus_-_2000_-_Colnect_862059_-_Su_25_Attack_Aircraft.jpg', 'Arleigh_Burke-class_destroyer_Mess.jpg', 'Lockheed_Martin_F-35A_Lightning_II_3-view_drawing.png', 'Levasseur_PL.12_Annuaire_de_L%27A%C3%A9ronautique_1931.jpg'.replace('%27',"'"), 'Circassian_or_Turkish_volunteers_in_the_Greek_Army.jpg']) {
+    assert.equal(blockedFile(name), true, name); assert.equal(common.allowedFile(name), false, name);
+  }
+  assert.equal(blockedFile('T-90M.jpg'), false);
 });
