@@ -699,13 +699,13 @@ NF_fnc_saveRestore = {
         _t call NF_fnc_radioTowerMark;
     } forEach (_body getOrDefault ["towerStates",[]]);
     private _front = _body get "front";
-    if (count _front == count NF_gOwner && {_front findIf {!(_x in [0,1,2])} < 0}) then {
+    if (count _front == count NF_gOwner && {_front findIf {!(_x in [0,1,2,3])} < 0}) then {
         NF_gOwner = +_front;
         call NF_fnc_frontRefresh;
         publicVariable "NF_frontShare";
     } else {NF_saveReductions = NF_saveReductions + 1};
     {
-        if (_y in ["WEST","EAST"]) then {NF_frontTowns set [_x,_y]};
+        if (_y in ["WEST","EAST","GUER"]) then {NF_frontTowns set [_x,_y]};
     } forEach createHashMapFromArray (_body getOrDefault ["towns",[]]);
     NF_gWarT0 = -1;
     {

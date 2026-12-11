@@ -91,7 +91,7 @@ function fill(){
   $('startDialog').checked=draft.startDialog;$('naval').checked=draft.naval;$('remove').disabled=!record;
   loadImage();drawTools();drawSides();fit();draw();counts();
 }
-function counts(){const c=r=>draft.towns.filter(t=>t.owner===r).length,s=r=>draft.towns.filter(t=>t.owner===r&&t.sector).length;$('counts').textContent=draft.sides.map(x=>`${x.name}: ${c(x.role)} точек${x.role==='GUER'?'':', секторов '+s(x.role)}`).join(' · ');}
+function counts(){const c=r=>draft.towns.filter(t=>t.owner===r).length,s=r=>draft.towns.filter(t=>t.owner===r&&t.sector).length;$('counts').textContent=draft.sides.map(x=>`${x.name}: ${c(x.role)} точек${', секторов '+s(x.role)}`).join(' · ');}
 function drawTools(){
   const list=[...draft.sides.map(s=>['owner:'+s.role,'Владелец: '+s.name]),['sector','Сектор'],...draft.sides.map(s=>['base:'+s.role,'База: '+s.name]),['add','Точка'],['del','Удалить точку']];
   $('tools').replaceChildren(...list.map(([id,t])=>{const b=el('button',{textContent:t});b.setAttribute('aria-pressed',tool===id);b.onclick=()=>{tool=id;drawTools();};return b;}));
@@ -112,7 +112,7 @@ function drawSides(){
       el('h3',{},el('span',{textContent:ROLE_NAME[s.role]}),el('span',{className:'count',textContent:s.base?`база ${s.base.join(', ')}`:'база не задана'})),
       el('label',{},'Название',name),el('div',{className:'grid2'},el('label',{},'Сторона Arma',side),el('label',{},s.role==='GUER'?'Сила ячеек':'Доход (рейсы)',income)),
       el('label',{},'Пресет армии (вкладка «Армии»)',army),el('label',{},'Фракция (если без пресета)',fac),
-      s.role==='GUER'?el('p',{className:'count',textContent:'Третья сила держит свои города и действует там ячейками и налётами; фронт идёт между игроками и противником.'}):el('details',{},el('summary',{textContent:'Стартовые ресурсы (пулы экономики)'}),mult,pools)));
+      s.role==='GUER'?el('p',{className:'count',textContent:'Третья сторона — полноценный участник фронта: свои клетки, секторы и база, воюет против обеих сторон. В её городах ещё действуют ячейки и налёты. Генералов ИИ для неё в ядре пока нет.'}):el('details',{},el('summary',{textContent:'Стартовые ресурсы (пулы экономики)'}),mult,pools)));
   }
 }
 // ---- карта ----
@@ -139,8 +139,8 @@ addEventListener('mouseup',e=>{const d=drag;drag=null;if(!d||d.moved||!draft||e.
 function click(e){
   const r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,p=toWorld(sx,sy).map(Math.round),s=world()?.size||0;
   if(p[0]<0||p[1]<0||p[0]>s||p[1]>s)return;const i=nearest(sx,sy);
-  if(tool.startsWith('owner:')&&i>=0){const t=draft.towns[i];t.owner=tool.slice(6);if(t.owner==='GUER')t.sector=false;}
-  else if(tool==='sector'&&i>=0){const t=draft.towns[i];if(t.owner==='GUER')return note('Секторы фронта — только у игроков и противника.','bad');t.sector=!t.sector;}
+  if(tool.startsWith('owner:')&&i>=0){const t=draft.towns[i];t.owner=tool.slice(6);}
+  else if(tool==='sector'&&i>=0){const t=draft.towns[i];t.sector=!t.sector;}
   else if(tool.startsWith('base:')){draft.sides.find(x=>x.role===tool.slice(5)).base=p;drawSides();}
   else if(tool==='add'){const name=prompt('Название точки');if(!name)return;draft.towns.push({name:name.trim().slice(0,60),position:p,owner:draft.sides[0].role,sector:false});}
   else if(tool==='del'&&i>=0)draft.towns.splice(i,1);
@@ -157,7 +157,7 @@ $('sideCount').onchange=async e=>{const n=Number(e.target.value);if(n===draft.si
   if(n===3){const b=await api(`/api/napf/blank?world=${encodeURIComponent(draft.world)}&sides=3`);draft.sides.push(b.sides.find(s=>s.role==='GUER'));draft.towns=(await api('/api/napf/auto-towns',{scenario:draft})).towns;note('Третья сила добавлена: города поделены заново по трём базам. Базу и территории можно поправить на карте.','ok');}
   else{draft.sides=draft.sides.filter(s=>s.role!=='GUER');for(const t of draft.towns)if(t.owner==='GUER')t.owner='EAST';}
   draft.sideCount=n;mark();fill();};
-$('auto').onclick=async()=>{try{const {towns}=await api('/api/napf/auto-towns',{scenario:draft});draft.towns=towns;mark();draw();counts();note('Города поделены по ближайшей базе, секторы — по 8 крупнейших у игроков и противника.','ok');}catch(e){note(e.message,'bad');}};
+$('auto').onclick=async()=>{try{const {towns}=await api('/api/napf/auto-towns',{scenario:draft});draft.towns=towns;mark();draw();counts();note('Города поделены по ближайшей базе, секторы — по 8 крупнейших у каждой стороны.','ok');}catch(e){note(e.message,'bad');}};
 async function save(){record=await api('/api/napf/scenario',{scenario:draft});draft=structuredClone(record);dirty=false;await refreshList();$('remove').disabled=false;return record;}
 $('save').onclick=async()=>{try{await save();note('Сценарий «'+record.title+'» сохранён.','ok');}catch(e){note(e.message,'bad');}};
 $('build').onclick=async()=>{try{if(dirty||!record)await save();const r=await api('/api/napf/build',{id:record.id});note(`Миссия собрана: ${r.path} · территорий ${r.towns}, секторов ${r.sectors}, сторон ${r.sideCount}. Упакуйте папку в PBO и запускайте на выделенном сервере с HC (вкладка «Сервер»).`,'ok');}catch(e){note(e.message,'bad');}};

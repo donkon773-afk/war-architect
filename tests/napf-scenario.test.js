@@ -26,17 +26,20 @@ test('черновик: 2 стороны, города поделены, сек�
   assert.strictEqual(v.sideCount, 2);
 });
 
-test('3 стороны: у третьей силы свои территории, секторов у неё нет', () => {
+test('3 стороны: третья — участник фронта со своими секторами и базой', () => {
   const b = napf.blank(altis, 3);
-  b.towns.find(t => t.name === 'София').owner = 'GUER';
-  b.towns.find(t => t.name === 'София').sector = false;
+  for (const t of b.towns) if (t.owner === 'GUER') { t.owner = 'EAST'; t.sector = false; }
+  assert.throws(() => napf.validate(b, {worlds}), /нет ни одной территории/);
+  Object.assign(b.towns.find(t => t.name === 'София'), {owner: 'GUER', sector: true});
   const v = napf.validate(b, {worlds});
   const sqf = napf.scenarioSqf(v, altis);
-  assert.match(sqf, /AW_thirdForce = true;/);
-  assert.match(sqf, /\["София", \[25700, 21300\], "GUER", false\]/);
+  assert.match(sqf, /AW_frontSides = \["WEST", "EAST", "GUER"\];/);
+  assert.match(sqf, /NF_mcfg set \["base", createHashMapFromArray \[\["WEST", .*\["GUER", \[15360, 24576\]\]\]\];/);
+  assert.match(sqf, /\["София", \[25700, 21300\], "GUER", true\]/);
   assert.match(sqf, /SX_airports = \[\];/);
-  b.towns.find(t => t.name === 'София').sector = true;
-  assert.throws(() => napf.validate(b, {worlds}), /секторы фронта есть только/);
+  assert.deepStrictEqual(napf.layout(v, altis).frontSides, ['WEST', 'EAST', 'GUER']);
+  b.towns.find(t => t.name === 'София').sector = false;
+  assert.throws(() => napf.validate(b, {worlds}), /нет сектора фронта/);
 });
 
 test('проверки: одинаковые стороны Arma, базы рядом, армия чужой стороны', () => {
@@ -89,8 +92,7 @@ test('API: черновик, сохранение с ревизией, сбор�
   assert.strictEqual(meta.pools.length, 12);
   const draft = await call('GET', '/api/napf/blank?world=Altis&sides=3');
   assert.strictEqual(draft.sides.length, 3);
-  draft.towns.find(t => t.name === 'София').owner = 'GUER';
-  draft.towns.find(t => t.name === 'София').sector = false;
+  Object.assign(draft.towns.find(t => t.name === 'София'), {owner: 'GUER', sector: true});
   const saved = await call('POST', '/api/napf/scenario', {scenario: draft});
   assert.strictEqual(saved.revision, 1);
   const again = await call('POST', '/api/napf/scenario', {scenario: {...saved, title: 'Второй'}});

@@ -13,8 +13,8 @@
  *    sides: [{role:'WEST'|'EAST'|'GUER', armaSide:'west'|'east'|'resistance', name, faction, armyId|null,
  *             base:[x,y]|null, income:0.25..4, start:{pool:очки}}],
  *    towns: [{name, position:[x,y], owner:'WEST'|'EAST'|'GUER', sector:bool}]}
- * WEST — всегда лагерь игроков, EAST — их противник, GUER — третья сила (только при sideCount = 3).
- * Фронт (клетки, мёртвая зона, победа) — между WEST и EAST; города GUER — зоны третьей силы (ячейки, налёты). */
+ * WEST — всегда лагерь игроков, EAST — их противник, GUER — третья сторона (только при sideCount = 3).
+ * При трёх сторонах GUER — полноценный участник фронта (nf\front.sqf, AW_frontSides): свои клетки, секторы, база, захват и выбывание. */
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -98,7 +98,7 @@ function nearestSide(p, sides) {
 /* Секторы ядра — поровну у сторон фронта (WEST, EAST): самые крупные города, ближе к линии соприкосновения. */
 function markSectors(towns, sides, perSide) {
   for (const t of towns) t.sector = false;
-  for (const role of ['WEST', 'EAST']) {
+  for (const role of sides.map(s => s.role)) {
     const own = towns.filter(t => t.owner === role).sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
     for (const t of own.slice(0, perSide)) t.sector = true;
   }
@@ -154,14 +154,12 @@ function validate(input, {worlds = [], armies = null} = {}) {
     names.add(name.toLowerCase());
     if (!roles.includes(t.owner)) throw Error(`${name}: владелец — одна из сторон сценария.`);
     const sector = t.sector === true;
-    if (sector && t.owner === 'GUER') throw Error(`${name}: секторы фронта есть только у игроков и противника.`);
     return {name, position: point(t.position, size, name), owner: t.owner, sector};
   });
-  for (const role of ['WEST', 'EAST']) {
+  for (const role of roles) {
     if (!v.towns.some(t => t.owner === role)) throw Error(`У стороны «${v.sides.find(s => s.role === role).name}» нет ни одной территории.`);
     if (!v.towns.some(t => t.owner === role && t.sector)) throw Error(`У стороны «${v.sides.find(s => s.role === role).name}» нет сектора фронта.`);
   }
-  if (v.sideCount === 3 && !v.towns.some(t => t.owner === 'GUER')) throw Error('У третьей силы нет ни одной территории.');
   if (v.towns.filter(t => t.sector).length > MAX_SECTORS) throw Error(`Секторов фронта не больше ${MAX_SECTORS}.`);
   return v;
 }
@@ -192,7 +190,7 @@ function scenarioSqf(v, world, {armies = null} = {}) {
     '',
     '// ---- карта и базы ----',
     `NF_mcfg set ["sides", ["WEST", "EAST"]];`,
-    `NF_mcfg set ["base", ${hashmap({WEST: sqf(by.WEST.base), EAST: sqf(by.EAST.base)})}];`,
+    `NF_mcfg set ["base", ${hashmap(Object.fromEntries(v.sides.map(s => [s.role, sqf(s.base)])))}];`,
     `NF_mcfg set ["playerStart", ${sqf([by.WEST.base[0] - 36, by.WEST.base[1] + 60])}];`,
     `NF_mcfg set ["cell", ${Math.max(200, Math.ceil(size / 32))}];          // сетка фронта 32×32, как на Напфе`,
     `NF_mcfg set ["townPush", ${Math.max(1200, round(5000 * scale))}];`,
@@ -210,7 +208,8 @@ function scenarioSqf(v, world, {armies = null} = {}) {
   }
   lines.push('', '// ---- стороны ----',
     `AW_sideCount = ${v.sideCount};`,
-    `AW_thirdForce = ${v.sideCount === 3};`,
+    `AW_thirdForce = ${v.sideCount === 3};          // ячейки и налёты третьей стороны в её городах`,
+    `AW_frontSides = ${sqf(v.sides.map(s => s.role))};   // участники линии фронта (nf\\front.sqf)`,
     `AW_sideNames = ${hashmap(Object.fromEntries(v.sides.map(s => [s.role, sqfString(s.name)])))};`);
   const def = [['sideW', ARMA_SIDES[by.WEST.armaSide]], ['sideE', ARMA_SIDES[by.EAST.armaSide]], ['mode', 'army'], ['origin', '']];
   const fac = {WEST: 'facP', EAST: 'facE', GUER: 'facG'};
@@ -221,20 +220,18 @@ function scenarioSqf(v, world, {armies = null} = {}) {
   lines.push('', '// ---- ресурсы сторон: стартовые очки пулов и множитель рейсов снабжения ----',
     `NF_econSide = ${hashmap(Object.fromEntries(v.sides.filter(s => s.role !== 'GUER').map(s => [s.role, hashmap(Object.fromEntries(POOL_KEYS.map(k => [k, s.start[k]])))])))};`,
     `NF_econIncome = ${hashmap(Object.fromEntries(v.sides.filter(s => s.role !== 'GUER').map(s => [s.role, sqf(s.income)])))};`);
-  if (v.sideCount === 3) lines.push(`AW_guerStrength = ${sqf(by.GUER.income)};   // сила третьей силы (множитель ячеек)`);
   lines.push('', 'diag_log text format ["AW|SCENARIO|%1: карта %2, сторон %3, территорий %4 (секторов %5)", AW_scenarioTitle, worldName, AW_sideCount, count NF_towns, {_x select 3} count NF_towns];', '');
   return lines.join('\n');
 }
 
 /* aw_layout.json — раскладка для ядра генералов (Arma3_MCP). Формат war_maps.py здесь не известен: файл — данные для переноса. */
 function layout(v, world) {
-  const by = Object.fromEntries(v.sides.map(s => [s.role, s]));
   return {
     format: 'war-architect-napf-layout/1', title: v.title, world: armaWorld(world), worldSize: world.size, sideCount: v.sideCount,
     sides: v.sides.map(s => ({role: s.role, armaSide: s.armaSide, name: s.name, base: s.base, income: s.income})),
     sectors: v.towns.filter(t => t.sector).map(t => ({name: t.name, position: t.position, owner: t.owner})),
-    thirdForceZones: v.towns.filter(t => t.owner === 'GUER').map(t => ({name: t.name, position: t.position})),
-    playerRole: 'WEST', enemyRole: 'EAST', bases: {WEST: by.WEST.base, EAST: by.EAST.base}
+    frontSides: v.sides.map(s => s.role), playerRole: 'WEST',
+    bases: Object.fromEntries(v.sides.map(s => [s.role, s.base]))
   };
 }
 
