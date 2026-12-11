@@ -1,0 +1,287 @@
+'use strict';
+/* Конструктор «Фронт (движок Напфа)»: сценарий → миссия на движке «Напф: линия фронта» + слой «Южного креста».
+ *
+ * Движок берётся целиком из шаблона templates/southern-cross-front/SouthernCross_Front.australia (одна копия кода
+ * на все миссии). Конструктор только копирует его в missions/<папка>.<карта> и дописывает данные сценария:
+ *   aw_scenario.sqf   — карта, базы, города и их владельцы, ресурсы сторон, армии (init.sqf грузит его сразу после nf\world.sqf);
+ *   aw_layout.json    — то же для ядра генералов (Arma3_MCP, war_maps.py): секторы, базы, стороны;
+ *   mission.sqm       — стартовая группа игрока переносится к базе его стороны;
+ *   description.ext   — название, стартовое окно выбора сторон и флот по умолчанию.
+ *
+ * Сценарий (JSON, хранится в data/napf-scenarios):
+ *   {version:1, id, title, folder, world, sides: 2|3, startDialog, naval,
+ *    sides: [{role:'WEST'|'EAST'|'GUER', armaSide:'west'|'east'|'resistance', name, faction, armyId|null,
+ *             base:[x,y]|null, income:0.25..4, start:{pool:очки}}],
+ *    towns: [{name, position:[x,y], owner:'WEST'|'EAST'|'GUER', sector:bool}]}
+ * WEST — всегда лагерь игроков, EAST — их противник, GUER — третья сила (только при sideCount = 3).
+ * Фронт (клетки, мёртвая зона, победа) — между WEST и EAST; города GUER — зоны третьей силы (ячейки, налёты). */
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const ENGINE_DIR = path.join(ROOT, 'templates', 'southern-cross-front', 'SouthernCross_Front.australia');
+const ENGINE_WORLD = 'australia';
+const ENGINE_PLAYER_START = [6860, 18240];   // где стоит группа игрока в mission.sqm шаблона
+
+const ROLES = ['WEST', 'EAST', 'GUER'];
+const ROLE_LABEL = {WEST: 'Игроки', EAST: 'Противник', GUER: 'Третья сила'};
+const ARMA_SIDES = {west: 1, east: 0, resistance: 2};
+const ARMY_SIDE = {west: 'west', east: 'east', resistance: 'green'};
+// пулы экономики движка (nf\config.sqf, NF_econ) и их стартовые очки по умолчанию
+const POOLS = [
+  ['man', 'Живая сила', 900], ['light', 'Лёгкая бронетехника', 1800], ['heavy', 'Тяжёлая бронетехника', 2400],
+  ['arty', 'Артиллерия', 2000], ['mlrs', 'РСЗО и ракеты', 2000], ['eng', 'Инженерные машины', 800],
+  ['air', 'Авиация', 3000], ['static', 'Стационарные ПВО и орудия', 2200],
+  ['a_ground', 'БК наземной техники', 500], ['a_ad', 'БК ПВО', 500], ['a_arty', 'БК артиллерии', 700], ['a_air', 'БК авиации', 700]
+];
+const POOL_KEYS = POOLS.map(p => p[0]);
+const MAX_TOWNS = 400, MAX_SECTORS = 40;
+const LOC_RANK = {NameCityCapital: 0, NameCity: 1, Airport: 2, NameVillage: 3, NameLocal: 4, Hill: 5, NameMarine: 9};
+
+const sqfString = s => '"' + String(s).replace(/[\r\n]+/g, ' ').replace(/"/g, '""') + '"';
+const sqf = v => Array.isArray(v) ? '[' + v.map(sqf).join(', ') + ']' : typeof v === 'string' ? sqfString(v) : typeof v === 'boolean' ? String(v) : String(Math.round(v * 1000) / 1000);
+const hashmap = obj => 'createHashMapFromArray [' + Object.entries(obj).map(([k, v]) => `[${sqfString(k)}, ${v}]`).join(', ') + ']';
+const round = n => Math.round(n);
+const isClass = id => typeof id === 'string' && /^[A-Za-z0-9_]{1,128}$/.test(id);
+
+function text(value, name, max) {
+  if (typeof value !== 'string' || /[\u0000-\u001f\u007f]/.test(value)) throw Error(name + ': некорректный текст.');
+  const s = value.trim();
+  if (!s || s.length > max) throw Error(`${name}: от 1 до ${max} знаков.`);
+  return s;
+}
+function point(p, size, name) {
+  if (!Array.isArray(p) || p.length !== 2 || p.some(n => !Number.isFinite(n) || n < 0 || n > size)) throw Error(name + ': точка за пределами карты.');
+  return [round(p[0]), round(p[1])];
+}
+function worldOf(worlds, id) {
+  const w = worlds.find(x => x.id === id) || worlds.find(x => typeof id === 'string' && x.id.toLowerCase() === id.toLowerCase());
+  if (!w) throw Error('Карта не найдена среди установленных: ' + id);
+  return w;
+}
+const armaWorld = w => w.world || w.id;
+
+/* Черновик для карты: две стороны, базы у краёв, города карты поделены по ближайшей базе. */
+function blank(world, sideCount = 2) {
+  const size = world.size, mid = size / 2;
+  const bases = {WEST: [round(size * 0.2), round(mid)], EAST: [round(size * 0.8), round(mid)], GUER: [round(mid), round(size * 0.8)]};
+  const roles = sideCount === 3 ? ROLES : ROLES.slice(0, 2);
+  const sides = roles.map(role => ({
+    role, armaSide: {WEST: 'west', EAST: 'east', GUER: 'resistance'}[role],
+    name: {WEST: 'Синие', EAST: 'Красные', GUER: 'Зелёные'}[role], faction: '', armyId: null,
+    base: bases[role], income: 1, start: Object.fromEntries(POOLS.map(([k, , v]) => [k, v]))
+  }));
+  const towns = autoTowns(world, sides);
+  return {version: 1, title: 'Фронт · ' + (world.label || world.id), folder: 'AW_Front_' + String(world.id).replace(/[^A-Za-z0-9_]/g, ''),
+    world: world.id, sideCount, startDialog: false, naval: String(world.id).toLowerCase() === ENGINE_WORLD, sides, towns};
+}
+
+/* Города карты (dist/worlds.json → locations) → территории: владелец — сторона ближайшей базы, секторы — крупнейшие. */
+function autoTowns(world, sides, {sectorsPerSide = 8} = {}) {
+  const locs = (world.locations || []).filter(l => l && typeof l.name === 'string' && l.name.trim() && Array.isArray(l.position) && (LOC_RANK[l.type] ?? 9) <= 4);
+  const seen = new Set(), rows = [];
+  for (const l of locs.sort((a, b) => (LOC_RANK[a.type] ?? 9) - (LOC_RANK[b.type] ?? 9))) {
+    const name = l.name.trim().slice(0, 60), key = name.toLowerCase();
+    if (seen.has(key) || rows.length >= MAX_TOWNS) continue;
+    seen.add(key);
+    const position = [round(l.position[0]), round(l.position[1])];
+    rows.push({name, position, owner: nearestSide(position, sides), sector: false, rank: LOC_RANK[l.type] ?? 9});
+  }
+  markSectors(rows, sides, sectorsPerSide);
+  return rows.map(({rank, ...t}) => t);
+}
+function nearestSide(p, sides) {
+  let best = sides[0].role, d = Infinity;
+  for (const s of sides) if (s.base) { const dd = Math.hypot(p[0] - s.base[0], p[1] - s.base[1]); if (dd < d) { d = dd; best = s.role; } }
+  return best;
+}
+/* Секторы ядра — поровну у сторон фронта (WEST, EAST): самые крупные города, ближе к линии соприкосновения. */
+function markSectors(towns, sides, perSide) {
+  for (const t of towns) t.sector = false;
+  for (const role of ['WEST', 'EAST']) {
+    const own = towns.filter(t => t.owner === role).sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
+    for (const t of own.slice(0, perSide)) t.sector = true;
+  }
+}
+
+/* Проверка и приведение сценария. armies — {get(id)} из armies-store (может быть null: тогда armyId не проверяется). */
+function validate(input, {worlds = [], armies = null} = {}) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error('Некорректный сценарий.');
+  const w = worldOf(worlds, input.world), size = w.size;
+  const v = {version: 1, world: w.id};
+  if (input.id !== undefined) v.id = input.id;
+  if (input.revision !== undefined) v.revision = input.revision;
+  v.title = text(input.title, 'Название', 80);
+  v.folder = String(input.folder || '').trim();
+  if (!/^[A-Za-z0-9_]{3,60}$/.test(v.folder)) throw Error('Папка миссии: латиница, цифры и _, от 3 до 60 знаков.');
+  v.sideCount = input.sideCount === 3 ? 3 : input.sideCount === 2 ? 2 : (() => { throw Error('Сторон может быть 2 или 3.'); })();
+  v.startDialog = input.startDialog === true;
+  v.naval = input.naval === true;
+  if (!Array.isArray(input.sides)) throw Error('Нет списка сторон.');
+  const roles = ROLES.slice(0, v.sideCount);
+  v.sides = roles.map(role => {
+    const s = input.sides.find(x => x && x.role === role);
+    if (!s) throw Error(`Не задана сторона «${ROLE_LABEL[role]}».`);
+    if (!(s.armaSide in ARMA_SIDES)) throw Error(`${ROLE_LABEL[role]}: неизвестная сторона Arma.`);
+    const out = {role, armaSide: s.armaSide, name: text(s.name, ROLE_LABEL[role] + ': название', 40)};
+    out.faction = s.faction ? String(s.faction).trim() : '';
+    if (out.faction && !isClass(out.faction)) throw Error(`${ROLE_LABEL[role]}: некорректный класс фракции.`);
+    out.armyId = s.armyId || null;
+    if (out.armyId && armies) {
+      const army = armies.get(out.armyId);
+      if (army.side !== ARMY_SIDE[out.armaSide]) throw Error(`${ROLE_LABEL[role]}: армия «${army.name}» собрана для другой стороны.`);
+    }
+    out.base = point(s.base, size, ROLE_LABEL[role] + ': база');
+    const income = Number(s.income ?? 1);
+    if (!Number.isFinite(income) || income < 0.25 || income > 4) throw Error(`${ROLE_LABEL[role]}: доход — от 0,25 до 4.`);
+    out.income = Math.round(income * 100) / 100;
+    out.start = {};
+    for (const [k, , def] of POOLS) {
+      const n = s.start?.[k] ?? def;
+      if (!Number.isInteger(n) || n < 0 || n > 50000) throw Error(`${ROLE_LABEL[role]}: ресурс «${k}» — целое от 0 до 50000.`);
+      out.start[k] = n;
+    }
+    return out;
+  });
+  const used = v.sides.map(s => s.armaSide);
+  if (new Set(used).size !== used.length) throw Error('У сторон сценария должны быть разные стороны Arma.');
+  if (Math.hypot(v.sides[0].base[0] - v.sides[1].base[0], v.sides[0].base[1] - v.sides[1].base[1]) < 3000) throw Error('Базы игроков и противника ближе 3 км друг к другу.');
+  if (!Array.isArray(input.towns) || input.towns.length > MAX_TOWNS) throw Error(`Территории: до ${MAX_TOWNS} точек.`);
+  const names = new Set();
+  v.towns = input.towns.map((t, i) => {
+    const name = text(t?.name, `Точка ${i + 1}`, 60);
+    if (names.has(name.toLowerCase())) throw Error('Повтор имени точки: ' + name);
+    names.add(name.toLowerCase());
+    if (!roles.includes(t.owner)) throw Error(`${name}: владелец — одна из сторон сценария.`);
+    const sector = t.sector === true;
+    if (sector && t.owner === 'GUER') throw Error(`${name}: секторы фронта есть только у игроков и противника.`);
+    return {name, position: point(t.position, size, name), owner: t.owner, sector};
+  });
+  for (const role of ['WEST', 'EAST']) {
+    if (!v.towns.some(t => t.owner === role)) throw Error(`У стороны «${v.sides.find(s => s.role === role).name}» нет ни одной территории.`);
+    if (!v.towns.some(t => t.owner === role && t.sector)) throw Error(`У стороны «${v.sides.find(s => s.role === role).name}» нет сектора фронта.`);
+  }
+  if (v.sideCount === 3 && !v.towns.some(t => t.owner === 'GUER')) throw Error('У третьей силы нет ни одной территории.');
+  if (v.towns.filter(t => t.sector).length > MAX_SECTORS) throw Error(`Секторов фронта не больше ${MAX_SECTORS}.`);
+  return v;
+}
+
+/* Классы армии стороны (пехота + техника + стационарное) для состава миссии. */
+function armyClasses(side, armies) {
+  if (!side.armyId || !armies) return [];
+  const a = armies.get(side.armyId);
+  return [...(a.infantry || []), ...(a.vehicles || []), ...(a.statics || [])].filter(isClass);
+}
+function armyFaction(side, armies) {
+  if (side.faction) return side.faction;
+  if (!side.armyId || !armies) return '';
+  const f = armies.get(side.armyId).faction;
+  return isClass(f) ? f : '';
+}
+
+/* Текст aw_scenario.sqf. Грузится на сервере и клиентах после nf\config.sqf и nf\world.sqf и заменяет их данные. */
+function scenarioSqf(v, world, {armies = null} = {}) {
+  const size = world.size, scale = size / 40960;
+  const by = Object.fromEntries(v.sides.map(s => [s.role, s]));
+  const towns = [...v.towns].sort((a, b) => (b.sector - a.sector));   // движок: секторы ядра — первыми
+  const lines = [
+    `// Сценарий конструктора Architect War: «${v.title.replace(/[\r\n]/g, ' ')}». Создано автоматически — правьте сценарий в панели, а не этот файл.`,
+    `// Карта ${armaWorld(world)} (${size} м), сторон ${v.sideCount}. Грузится init.sqf сразу после nf\\config.sqf и nf\\world.sqf.`,
+    `AW_scenarioTitle = ${sqfString(v.title)};`,
+    `if (toLower worldName != ${sqfString(String(armaWorld(world)).toLowerCase())}) then { diag_log text format ["AW|SCENARIO|миссия собрана для карты %1, а запущена на %2", ${sqfString(armaWorld(world))}, worldName] };`,
+    '',
+    '// ---- карта и базы ----',
+    `NF_mcfg set ["sides", ["WEST", "EAST"]];`,
+    `NF_mcfg set ["base", ${hashmap({WEST: sqf(by.WEST.base), EAST: sqf(by.EAST.base)})}];`,
+    `NF_mcfg set ["playerStart", ${sqf([by.WEST.base[0] - 36, by.WEST.base[1] + 60])}];`,
+    `NF_mcfg set ["cell", ${Math.max(200, Math.ceil(size / 32))}];          // сетка фронта 32×32, как на Напфе`,
+    `NF_mcfg set ["townPush", ${Math.max(1200, round(5000 * scale))}];`,
+    `NF_mcfg set ["baseRadius", ${Math.max(400, round(900 * Math.sqrt(scale)))}];`,
+    `AW_bases = ${hashmap(Object.fromEntries(v.sides.map(s => [s.role, sqf(s.base)])))};`,
+    '',
+    '// ---- территории: [имя, [x, y], владелец на старте, сектор ядра]; секторы — первыми ----',
+    'NF_towns = [',
+    towns.map(t => `    [${sqfString(t.name)}, ${sqf(t.position)}, ${sqfString(t.owner)}, ${t.sector}]`).join(',\n'),
+    '];'
+  ];
+  if (String(world.id).toLowerCase() !== ENGINE_WORLD) {
+    lines.push('', '// другая карта: точки «Южного креста» (аэродромы, моря, ВМБ, места событий) не годятся — аэродромы движок читает из конфига карты',
+      'SX_airports = [];', 'SX_seas = [];', 'SX_navalBases = [];', 'SX_poi = [];');
+  }
+  lines.push('', '// ---- стороны ----',
+    `AW_sideCount = ${v.sideCount};`,
+    `AW_thirdForce = ${v.sideCount === 3};`,
+    `AW_sideNames = ${hashmap(Object.fromEntries(v.sides.map(s => [s.role, sqfString(s.name)])))};`);
+  const def = [['sideW', ARMA_SIDES[by.WEST.armaSide]], ['sideE', ARMA_SIDES[by.EAST.armaSide]], ['mode', 'army'], ['origin', '']];
+  const fac = {WEST: 'facP', EAST: 'facE', GUER: 'facG'};
+  for (const s of v.sides) { const f = armyFaction(s, armies); if (f) def.push([fac[s.role], f]); }
+  lines.push(`AW_setupDefault = ${sqf(def)};`);
+  const arm = Object.fromEntries(v.sides.map(s => [s.role, armyClasses(s, armies)]).filter(([, c]) => c.length));
+  lines.push(`AW_armies = ${hashmap(Object.fromEntries(Object.entries(arm).map(([k, c]) => [k, sqf(c)])))};`);
+  lines.push('', '// ---- ресурсы сторон: стартовые очки пулов и множитель рейсов снабжения ----',
+    `NF_econSide = ${hashmap(Object.fromEntries(v.sides.filter(s => s.role !== 'GUER').map(s => [s.role, hashmap(Object.fromEntries(POOL_KEYS.map(k => [k, s.start[k]])))])))};`,
+    `NF_econIncome = ${hashmap(Object.fromEntries(v.sides.filter(s => s.role !== 'GUER').map(s => [s.role, sqf(s.income)])))};`);
+  if (v.sideCount === 3) lines.push(`AW_guerStrength = ${sqf(by.GUER.income)};   // сила третьей силы (множитель ячеек)`);
+  lines.push('', 'diag_log text format ["AW|SCENARIO|%1: карта %2, сторон %3, территорий %4 (секторов %5)", AW_scenarioTitle, worldName, AW_sideCount, count NF_towns, {_x select 3} count NF_towns];', '');
+  return lines.join('\n');
+}
+
+/* aw_layout.json — раскладка для ядра генералов (Arma3_MCP). Формат war_maps.py здесь не известен: файл — данные для переноса. */
+function layout(v, world) {
+  const by = Object.fromEntries(v.sides.map(s => [s.role, s]));
+  return {
+    format: 'war-architect-napf-layout/1', title: v.title, world: armaWorld(world), worldSize: world.size, sideCount: v.sideCount,
+    sides: v.sides.map(s => ({role: s.role, armaSide: s.armaSide, name: s.name, base: s.base, income: s.income})),
+    sectors: v.towns.filter(t => t.sector).map(t => ({name: t.name, position: t.position, owner: t.owner})),
+    thirdForceZones: v.towns.filter(t => t.owner === 'GUER').map(t => ({name: t.name, position: t.position})),
+    playerRole: 'WEST', enemyRole: 'EAST', bases: {WEST: by.WEST.base, EAST: by.EAST.base}
+  };
+}
+
+function copyDir(from, to) {
+  fs.mkdirSync(to, {recursive: true});
+  for (const e of fs.readdirSync(from, {withFileTypes: true})) {
+    const a = path.join(from, e.name), b = path.join(to, e.name);
+    if (e.isDirectory()) copyDir(a, b); else fs.copyFileSync(a, b, fs.constants.COPYFILE_EXCL);
+  }
+}
+
+/* mission.sqm: всё, что стоит в шаблоне у Перта, переносится к базе игроков (сдвиг x и y, высота как есть). */
+function moveSqm(textSqm, to) {
+  const dx = to[0] - ENGINE_PLAYER_START[0], dy = to[1] - ENGINE_PLAYER_START[1];
+  return textSqm.replace(/position\[\]=\{([-\d.]+),([-\d.]+),([-\d.]+)\};/g, (m, x, z, y) =>
+    `position[]={${Math.round((Number(x) + dx) * 1000) / 1000},${z},${Math.round((Number(y) + dy) * 1000) / 1000}};`);
+}
+
+function setParamDefault(ext, cls, value) {
+  const re = new RegExp(`(class ${cls}\\s*\\{[\\s\\S]*?default\\s*=\\s*)-?\\d+(\\s*;)`);
+  if (!re.test(ext)) throw Error('В description.ext шаблона нет параметра ' + cls);
+  return ext.replace(re, `$1${value}$2`);
+}
+
+/* Собрать миссию. Существующую папку не перезаписывает. */
+function build(input, {worlds, armies = null, missionsDir = path.join(ROOT, 'missions'), engineDir = ENGINE_DIR} = {}) {
+  const v = validate(input, {worlds, armies}), world = worldOf(worlds, v.world);
+  if (!fs.existsSync(path.join(engineDir, 'init.sqf'))) throw Error('Нет движка Напфа: ' + engineDir);
+  const target = path.join(path.resolve(missionsDir), v.folder + '.' + armaWorld(world));
+  if (path.dirname(target) !== path.resolve(missionsDir)) throw Error('Недопустимое имя папки.');
+  if (fs.existsSync(target)) throw Error('Папка уже есть: ' + target + '. Выберите другое имя.');
+  copyDir(engineDir, target);
+  const by = Object.fromEntries(v.sides.map(s => [s.role, s]));
+  fs.writeFileSync(path.join(target, 'aw_scenario.sqf'), '﻿' + scenarioSqf(v, world, {armies}));
+  fs.writeFileSync(path.join(target, 'aw_layout.json'), JSON.stringify(layout(v, world), null, 2) + '\n');
+  const sqmFile = path.join(target, 'mission.sqm');
+  fs.writeFileSync(sqmFile, moveSqm(fs.readFileSync(sqmFile, 'utf8'), [by.WEST.base[0] - 36, by.WEST.base[1] + 60]));
+  const descFile = path.join(target, 'description.ext');
+  const name = sqfString(v.title);
+  let ext = fs.readFileSync(descFile, 'utf8')
+    .replace(/^(\s*onLoadName\s*=\s*)"(?:[^"]|"")*"/m, `$1${name}`)
+    .replace(/^(\s*briefingName\s*=\s*)"(?:[^"]|"")*"/m, `$1${name}`)
+    .replace(/^(\s*onLoadMission\s*=\s*)"(?:[^"]|"")*"/m, `$1${sqfString(v.sides.map(s => s.name).join(' · ') + '. Фронт на движке Напфа, сценарий Architect War.')}`);
+  ext = setParamDefault(ext, 'SX_setup', v.startDialog ? 1 : 0);
+  ext = setParamDefault(ext, 'SX_naval', v.naval ? 1 : 0);
+  fs.writeFileSync(descFile, ext);
+  return {path: target, folder: path.basename(target), world: armaWorld(world), towns: v.towns.length, sectors: v.towns.filter(t => t.sector).length, sideCount: v.sideCount};
+}
+
+module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};

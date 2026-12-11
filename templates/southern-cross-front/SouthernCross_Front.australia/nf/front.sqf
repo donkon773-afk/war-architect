@@ -39,7 +39,7 @@ NF_front_cfg = createHashMapFromArray [
     ["baseHold",    180],    // с: клетка базы у противника и рядом нет своих наземных сил столько подряд — база потеряна
     ["endDelay",    20],     // с от объявления победы до конца миссии
     ["playerSide",  "WEST"], // сторона игрока: её победа — победа в миссии
-    ["sideNames",   createHashMapFromArray [["WEST", "Коалиция"], ["EAST", "Восточный блок"]]],
+    ["sideNames",   missionNamespace getVariable ["AW_sideNames", createHashMapFromArray [["WEST", "Коалиция"], ["EAST", "Восточный блок"]]]],
     // оружие, которое не делает машину боевой (подстроки имён классов оружия в нижнем регистре)
     ["noWeapon",    ["horn", "smoke", "flare", "laserdesignator", "fake", "dummy"]]
 ];
