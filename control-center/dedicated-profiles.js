@@ -8,6 +8,7 @@ const path = require('node:path');
 const {normalize, defaults} = require('./dedicated-settings');
 
 const MODES = [
+  ['napf', 'Фронт (движок Напфа)'],
   ['becti', 'BECTI — противостояние'],
   ['frontline', 'Линия фронта'],
   ['warlords', 'Warlords'],

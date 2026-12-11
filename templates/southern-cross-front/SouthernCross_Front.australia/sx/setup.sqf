@@ -175,10 +175,17 @@ SX_fnc_setupRoster = {
 // ---------------- сервер ----------------
 // [фракция] → [[роль, [классы]], …]: пехота по ролям отделения NF_nationRoles, техника по ролям патрулей NF_amb_cls,
 // "heli" — транспортные вертолёты, "men" — все бойцы (для гражданских — все жители). Пусто, если фракции нет.
+// Вместо фракции можно передать список классов (армия из конструктора Architect War): роли считаются так же.
 SX_fnc_facRoster = {
-    params [["_fac", "", [""]]];
-    if (_fac == "" || {!isClass (configFile >> "CfgFactionClasses" >> _fac)}) exitWith { [] };
-    private _cond = format ["getNumber (_x >> 'scope') == 2 && {getText (_x >> 'faction') == '%1'}", _fac];
+    params [["_fac", "", ["", []]]];
+    private _cfgs = [];
+    if (_fac isEqualType []) then {
+        _cfgs = (_fac select { _x isEqualType "" && {isClass (configFile >> "CfgVehicles" >> _x)} }) apply { configFile >> "CfgVehicles" >> _x };
+    } else {
+        if (_fac == "" || {!isClass (configFile >> "CfgFactionClasses" >> _fac)}) exitWith {};
+        _cfgs = (format ["getNumber (_x >> 'scope') == 2 && {getText (_x >> 'faction') == '%1'}", _fac]) configClasses (configFile >> "CfgVehicles");
+    };
+    if (_cfgs isEqualTo []) exitWith { [] };
     private _r = createHashMap;
     private _add = { params ["_k", "_c"]; private _l = _r getOrDefault [_k, []]; _l pushBack _c; _r set [_k, _l] };
     private _has = { params ["_s", "_words"]; (_words findIf { (_s find _x) >= 0 }) >= 0 };
@@ -212,7 +219,7 @@ SX_fnc_facRoster = {
                 if (_armed) then { ["light", _c] call _add };
             };
         };
-    } forEach (_cond configClasses (configFile >> "CfgVehicles"));
+    } forEach _cfgs;
     _r toArray false
 };
 
@@ -232,8 +239,11 @@ SX_fnc_setupCommit = {
     private _e = ["sideE", 0, 0, 2] call _num;
     if (_w == _e) then { _e = [0, 1] select (_w == 0) };
     private _g = ([0, 1, 2] - [_w, _e]) select 0;
+    // сценарий конструктора задаёт фракции по умолчанию (AW_setupDefault): «как в миссии» в окне = фракция сценария
+    private _awDef = createHashMapFromArray (missionNamespace getVariable ["AW_setupDefault", []]);
     private _facs = ["facP", "facA", "facE", "facC"] apply {
         private _f = [_x] call _str;
+        if (_f == "") then { _f = _awDef getOrDefault [_x, ""] };
         if (_f != "" && {!isClass (configFile >> "CfgFactionClasses" >> _f)}) then { "" } else { _f }
     };
     _facs params ["_fP", "_fA", "_fE", "_fC"];
@@ -260,8 +270,29 @@ SX_fnc_setupCommit = {
         ["mode", _mode], ["origin", _origin], ["rosterO", _rO], ["occ", ["occ", 5, 0, 50] call _num],
         ["base", if (_base isEqualTo []) then { [] } else { [_base select 0, _base select 1] }],
         ["rosterP", [_fP] call SX_fnc_facRoster], ["rosterA", [_fA] call SX_fnc_facRoster],
-        ["rosterE", [_fE] call SX_fnc_facRoster], ["rosterC", [_fC] call SX_fnc_facRoster]
+        ["rosterE", [_fE] call SX_fnc_facRoster], ["rosterC", [_fC] call SX_fnc_facRoster],
+        // третья сила: фракция только из сценария конструктора (в окне выбора её нет)
+        ["rosterG", [_awDef getOrDefault ["facG", ""]] call SX_fnc_facRoster]
     ];
+    // армии из пресетов конструктора (AW_armies: роль лагеря "WEST"/"EAST"/"GUER" → классы) заменяют состав фракции,
+    // если на сторону лагеря пришлась та же настоящая сторона, что задумана в сценарии
+    private _armies = missionNamespace getVariable ["AW_armies", createHashMap];
+    if ((_awDef getOrDefault ["sideW", _w]) != _w || {(_awDef getOrDefault ["sideE", _e]) != _e}) then {
+        diag_log text "SX|SETUP|стороны выбраны не как в сценарии: армии конструктора не применяются, составы — по фракциям";
+        _armies = createHashMap;
+    };
+    {
+        _x params ["_role", "_key"];
+        private _cls = _armies getOrDefault [_role, []];
+        if (_cls isNotEqualTo []) then {
+            private _ro = [_cls] call SX_fnc_facRoster;
+            if (_ro isNotEqualTo []) then {
+                private _i = SX_setupArr findIf { (_x select 0) == _key };
+                (SX_setupArr select _i) set [1, _ro];
+                diag_log text format ["SX|SETUP|%1: состав из армии конструктора (%2 классов)", _role, count _cls];
+            };
+        };
+    } forEach [["WEST", "rosterP"], ["EAST", "rosterE"], ["GUER", "rosterG"]];
     publicVariable "SX_setupArr";
     SX_setupDone = true;
     publicVariable "SX_setupDone";
@@ -352,6 +383,18 @@ SX_fnc_setupApply = {
     private _rA = "rosterA" call SX_fnc_setupRoster;
     private _rE = "rosterE" call SX_fnc_setupRoster;
     private _rC = "rosterC" call SX_fnc_setupRoster;
+    // третья сила (ячейки nf\cells.sqf): роли бойцов из состава сценария конструктора
+    private _rG = "rosterG" call SX_fnc_setupRoster;
+    if (isServer && {count _rG > 0} && {!isNil "NF_cell_cls"}) then {
+        {
+            _x params ["_cellRole", "_roles"];
+            private _c = "";
+            { if (_c == "") then { _c = [_rG, _x] call _pick } } forEach _roles;
+            if (_c != "") then { NF_cell_cls set [_cellRole, _c] };
+        } forEach [["sl", ["sl", "rifle"]], ["rifle", ["rifle", "gl"]], ["mg", ["mg", "rifle"]], ["at", ["at", "rifle"]],
+                   ["medic", ["medic", "rifle"]], ["marksman", ["marksman", "rifle"]], ["sapper", ["rifle"]]];
+        diag_log text "SX|SETUP|третья сила: бойцы из состава сценария";
+    };
     if (isServer && {!isNil "NF_amb_cls"} && {!isNil "NF_ambWestNations"}) then {
         if (count _rE > 0) then {
             { if !(_x in NF_ambWestNations) then { NF_amb_cls set [_x, [NF_amb_cls get _x, _rE] call _over] } } forEach (keys NF_amb_cls);
@@ -401,7 +444,7 @@ if (isServer) then {
     };
     if (isNil "SX_setupDone") then {
         if ((["SX_setup", 1] call SX_fnc_param) == 0) then {
-            [[["sideW", 1], ["sideE", 0]]] call SX_fnc_setupCommit;
+            [missionNamespace getVariable ["AW_setupDefault", [["sideW", 1], ["sideE", 0]]]] call SX_fnc_setupCommit;
         } else {
             [] spawn {
                 while { !(missionNamespace getVariable ["SX_setupDone", false]) } do {

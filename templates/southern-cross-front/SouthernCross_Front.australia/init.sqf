@@ -14,7 +14,9 @@ private _load = {
 
 // 1. Общие данные, ядро SX, заглушки и облик сторон
 { [_x] call _load } forEach [
-    "nf\config.sqf", "nf\world.sqf", "nf\util.sqf",
+    "nf\config.sqf", "nf\world.sqf",
+    "aw_scenario.sqf",      // сценарий конструктора Architect War (карта, стороны, ресурсы, территории, армии); нет файла — как есть
+    "nf\util.sqf",
     "sx\core.sqf", "nf\stubs.sqf",
     "nf\coalition.sqf", "nf\appearance.sqf"
 ];
