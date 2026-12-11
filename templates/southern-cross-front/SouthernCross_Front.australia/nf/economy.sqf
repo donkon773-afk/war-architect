@@ -39,7 +39,9 @@ NF_pools = createHashMap;
 {
     private _sideKey = _x;
     private _m = createHashMap;
-    { _m set [_x, _y + (NF_econ get "bonus")] } forEach (NF_econ get "start");
+    // своя стартовая раскладка стороны из сценария конструктора (NF_econSide: сторона → пул → очки), иначе общая
+    private _own = (missionNamespace getVariable ["NF_econSide", createHashMap]) getOrDefault [_sideKey, createHashMap];
+    { _m set [_x, (_own getOrDefault [_x, _y]) + (NF_econ get "bonus")] } forEach (NF_econ get "start");
     NF_pools set [_sideKey, _m];
 } forEach (NF_mcfg get "sides");
 NF_poolCache = createHashMap;                // "класс|категория" → пул лимитов

@@ -245,7 +245,7 @@ NF_fnc_supplyRequest = {
     _q pushBack [_gen, _key];
     private _ahead = (count _q) - 1 + ([0, 1] select _busy);
     private _eta = NF_supply_cfg get "etaMin";
-    private _add = (NF_econ get "delivery") getOrDefault [_key, 0];
+    private _add = round (((NF_econ get "delivery") getOrDefault [_key, 0]) * ((missionNamespace getVariable ["NF_econIncome", createHashMap]) getOrDefault [_side, 1]));
     ["SUPPLY", format ["%1: заявка %2 на «%3» (%4), впереди %5", _side, _gen, _name, _key, _ahead]] call NF_fnc_log;
     if (_ahead == 0) exitWith {
         ["ok", format ["supply: заявка принята, рейс №%1 (%2, +%3 очков), ожидаемое время ~%4 мин", (_s get "count") + 1, _name, _add, _eta]]
@@ -425,7 +425,7 @@ NF_fnc_supplyDeliver = {
     _f set ["state","outbound"];
     private _key = _f get "key";
     private _name = (NF_econ get "names") getOrDefault [_key, _key];
-    private _amt = (NF_econ get "delivery") getOrDefault [_key, 0];
+    private _amt = round (((NF_econ get "delivery") getOrDefault [_key, 0]) * ((missionNamespace getVariable ["NF_econIncome", createHashMap]) getOrDefault [_side, 1]));
     private _new = -1;
     if (!isNil "NF_fnc_poolAdd") then {
         private _r = [_side, _key, _amt, "рейс снабжения"] call NF_fnc_poolAdd;
