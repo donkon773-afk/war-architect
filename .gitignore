@@ -4,3 +4,10 @@ logs/
 research/native/
 node_modules/
 .hemttout/
+
+# Map presets ship in git (tiles and 10K overviews are built locally or downloaded separately)
+!dist/
+dist/*
+!dist/worlds.json
+control-center/data/map-tiles/*/tiles/
+control-center/data/map-tiles/*/overview8k.jpg
