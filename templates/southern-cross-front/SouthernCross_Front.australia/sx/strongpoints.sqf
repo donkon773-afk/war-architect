@@ -16,7 +16,7 @@
 //   SX_spHooks (сервер) — { params ["_id", "_title", "_pos"]; } — зовётся после захвата
 // Выключатель: параметр лобби SX_strongpoints (0 — выкл).
 
-SX_feat set ["strongpoints", (["SX_strongpoints", 1] call SX_fnc_param) > 0];
+SX_feat set ["strongpoints", (["SX_strongpoints", 1] call SX_fnc_param) > 0 && {!(missionNamespace getVariable ["AW_warOnly", false])}];   // «только война» — без них
 // гарнизонов одновременно (0 HC, 1 HC, 2 HC, 3+ HC)
 SX_budgetTable set ["spGarrison", [2, 3, 4, 5]];
 

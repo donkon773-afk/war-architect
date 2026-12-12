@@ -67,7 +67,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
   <h2>Территории</h2>
   <button id="auto" style="width:100%">Разделить города по базам</button>
   <p class="count" id="counts"></p>
-  <p class="count">Инструмент «Владелец» — щелчок по точке отдаёт её стороне. «Сектор» — секторы фронта (их захват двигает линию). «База» — щелчок по карте ставит базу стороны. «Точка» — новая точка. Колесо — масштаб, перетаскивание — сдвиг.</p>
+  <p class="count">Инструмент «Двигать» — зажмите левую кнопку на точке или базе и перетащите её (пустое место — сдвиг карты). «Владелец» — щелчок по точке отдаёт её стороне. «Сектор» — секторы фронта (их захват двигает линию). «База» — щелчок по карте ставит базу стороны. «Точка» — новая точка. Колесо — масштаб, перетаскивание — сдвиг.</p>
 </aside>
 <div class="stage" id="stage">
   <div class="tools" id="tools"></div>
@@ -108,7 +108,7 @@ function fill(){
 }
 function counts(){const c=r=>draft.towns.filter(t=>t.owner===r).length,s=r=>draft.towns.filter(t=>t.owner===r&&t.sector).length;$('counts').textContent=draft.sides.map(x=>`${x.name}: ${c(x.role)} точек${', секторов '+s(x.role)}`).join(' · ');}
 function drawTools(){
-  const list=[...draft.sides.map(s=>['paint:'+s.role,'Фронт: '+s.name]),['paint:','Фронт: стереть'],...draft.sides.map(s=>['owner:'+s.role,'Владелец: '+s.name]),['sector','Сектор'],...draft.sides.map(s=>['base:'+s.role,'База: '+s.name]),['add','Точка'],['del','Удалить точку']];
+  const list=[['move','Двигать точки и базы'],...draft.sides.map(s=>['paint:'+s.role,'Фронт: '+s.name]),['paint:','Фронт: стереть'],...draft.sides.map(s=>['owner:'+s.role,'Владелец: '+s.name]),['sector','Сектор'],...draft.sides.map(s=>['base:'+s.role,'База: '+s.name]),['add','Точка'],['del','Удалить точку']];
   $('tools').replaceChildren(...list.map(([id,t])=>{const b=el('button',{textContent:t});b.setAttribute('aria-pressed',tool===id);b.onclick=()=>{tool=id;drawTools();};return b;}));
   $('legend').replaceChildren(...draft.sides.flatMap(s=>[el('span',{textContent:'● ',style:'color:'+color(s.role)}),el('span',{textContent:s.name+'  '})]),el('span',{textContent:'◎ сектор  ■ база'}));
 }
@@ -211,9 +211,17 @@ function paintAt(e){const r=cv.getBoundingClientRect(),p=toWorld(e.clientX-r.lef
 function nearest(sx,sy){let best=-1,d=14;draft.towns.forEach((t,i)=>{const [x,y]=toScreen(t.position),dd=Math.hypot(x-sx,y-sy);if(dd<d){d=dd;best=i;}});return best;}
 cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?1.2:1/1.2,r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;view.x=mx-(mx-view.x)*k;view.y=my-(my-view.y)*k;view.k*=k;draw();},{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('mousedown',e=>{if(draft&&tool.startsWith('paint:')&&e.button===0){painting=true;paintAt(e);return;}drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false,button:e.button};});
-addEventListener('mousemove',e=>{if(painting){paintAt(e);return;}if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){view.x=drag.vx+dx;view.y=drag.vy+dy;draw();}});
-addEventListener('mouseup',e=>{if(painting){painting=false;return;}const d=drag;drag=null;if(!d||d.moved||d.button!==0||!draft||e.target!==cv)return;click(e);});
+/* Инструмент «Двигать»: зажать левую кнопку на точке или базе и перетащить. База ближе точки, если обе под курсором. */
+function nearestBase(sx,sy){let best=null,d=16;for(const sd of draft.sides)if(sd.base){const [x,y]=toScreen(sd.base),dd=Math.hypot(x-sx,y-sy);if(dd<d){d=dd;best=sd;}}return best;}
+function grabAt(e){const r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,b=nearestBase(sx,sy);if(b)return {base:b};const i=nearest(sx,sy);return i>=0?{town:draft.towns[i]}:null;}
+function moveTo(e){const r=cv.getBoundingClientRect(),s=world()?.size||0,p=toWorld(e.clientX-r.left,e.clientY-r.top).map(v=>Math.round(Math.min(s,Math.max(0,v))));
+  if(grab.base)grab.base.base=p;else grab.town.position=p;grab.moved=true;mark();redraw();}
+let grab=null;
+cv.addEventListener('mousemove',e=>{if(!draft||tool!=='move'||grab||drag)return;cv.style.cursor=grabAt(e)?'grab':'';});
+cv.addEventListener('mousedown',e=>{if(draft&&tool==='move'&&e.button===0){const g=grabAt(e);if(g){grab=g;cv.style.cursor='grabbing';return;}}
+  if(draft&&tool.startsWith('paint:')&&e.button===0){painting=true;paintAt(e);return;}drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false,button:e.button};});
+addEventListener('mousemove',e=>{if(grab){moveTo(e);return;}if(painting){paintAt(e);return;}if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){view.x=drag.vx+dx;view.y=drag.vy+dy;draw();}});
+addEventListener('mouseup',e=>{if(grab){const g=grab;grab=null;cv.style.cursor='';if(g.base&&g.moved)drawSides();counts();return;}if(painting){painting=false;return;}const d=drag;drag=null;if(!d||d.moved||d.button!==0||!draft||e.target!==cv)return;click(e);});
 function click(e){
   const r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,p=toWorld(sx,sy).map(Math.round),s=world()?.size||0;
   if(p[0]<0||p[1]<0||p[0]>s||p[1]>s)return;const i=nearest(sx,sy);

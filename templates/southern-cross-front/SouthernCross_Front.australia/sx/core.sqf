@@ -40,6 +40,14 @@ SX_feat = createHashMapFromArray [
 SX_worldLevel = (["SX_worldsim", 2] call SX_fnc_param) max 0;
 // "naval" call SX_fnc_on → подсистема включена?
 SX_fnc_on = { SX_feat getOrDefault [_this, false] };
+
+// Режим и снабжение из лобби (Architect War): 0 — как в сценарии конструктора (aw_scenario.sqf), иначе параметр важнее.
+// Грузится после aw_scenario.sqf и раньше модулей, которые читают AW_warOnly и AW_supplyMode.
+private _jobs = ["SX_jobs", 0] call SX_fnc_param;
+if (_jobs == 1) then { AW_warOnly = false };
+if (_jobs == 2) then { AW_warOnly = true };
+private _sup = ["SX_supply", 0] call SX_fnc_param;
+if (_sup in [1, 2, 3]) then { AW_supplyMode = ["auto", "air", "ground"] select (_sup - 1) };
 // Стартовая пауза (sx\hold.sqf): пока ведущий выбирает стороны и снаряжение, мир стоит. Ударные циклы проверяют её сами.
 SX_fnc_held = { missionNamespace getVariable ["SX_hold", false] };
 
