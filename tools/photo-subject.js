@@ -49,7 +49,9 @@ const ALIASES = {
   'Black Eagle (tank)': ['BlackEagle', 'Object640'], 'Namer': ['Namer'], 'KamAZ Typhoon': ['Typhoon', 'Taifun'],
   'Bell Boeing Quad TiltRotor': ['QuadTiltRotor', 'QTR'], 'Kurganets-25': ['Kurganets'], 'Polaris DAGOR': ['DAGOR'],
   'THeMIS': ['THeMIS'], 'Nebo radar': ['Nebo'], 'Type 09 self-propelled anti-aircraft gun': ['PGZ09', 'PGZ07', 'Type09'],
-  'Sukhoi S-70 Okhotnik-B': ['Okhotnik', 'S70']
+  'Sukhoi S-70 Okhotnik-B': ['Okhotnik', 'S70'], 'BAIC BJ2022': ['BJ2022', 'BJ40'], 'Desert Patrol Vehicle': ['DesertPatrolVehicle', 'DPV', 'LSV'],
+  'Kawasaki KLR650': ['KLR650', 'M1030'], 'International MXT-MV': ['MXT', 'Husky'], 'KrAZ Shrek One': ['Shrek'], 'Nurol Ejder': ['Ejder'],
+  'P-18 radar': ['P18', 'Terek'], 'Dongfeng Mengshi': ['Mengshi', 'CSK181', 'EQ2050']
 };
 function subjectTokens(job) {
   if (job.tokens?.length) return job.tokens.map(normalize).filter(Boolean);

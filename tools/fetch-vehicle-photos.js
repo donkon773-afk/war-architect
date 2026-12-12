@@ -185,6 +185,8 @@ for (const [id, title] of [
   ['a3_ifrit', 'KamAZ Typhoon'], ['a3_kajman', 'Mil Mi-28'], ['a3_blackfish', 'Bell Boeing Quad TiltRotor'],
   ['a3_xian', 'Bell Boeing V-22 Osprey'], ['a3_taru', 'Mil Mi-26'], ['a3_kamysh', 'Kurganets-25'], ['a3_qilin', 'Polaris DAGOR'],
   ['a3_zamak_mrl', 'BM-21 Grad'], ['a3_stomper', 'THeMIS'], ['a3_fenghuang', 'CASC Rainbow'], ['a3_titan_aa', 'FIM-92 Stinger'],
+  ['bj2022', 'BAIC BJ2022'], ['dpv', 'Desert Patrol Vehicle'], ['m1030', 'Kawasaki KLR650'], ['husky_tsv', 'International MXT-MV'],
+  ['kraz_shrek', 'KrAZ Shrek One'], ['ejder', 'Nurol Ejder'], ['radar_p', 'P-18 radar'], ['csk181', 'Dongfeng Mengshi'],
   ['a3_mk6', '2B14 Podnos'], ['a3_cronus', 'Nebo radar'], ['a3_speedboat', 'CB90-class fast assault craft'], ['a3_mora', 'Warrior tracked armoured vehicle']
 ]) if (real.BY_ID.has(id)) TITLES[id] = title;
 
