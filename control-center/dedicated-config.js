@@ -27,6 +27,9 @@ function buildServerCfg(input, mission) {
   out.push(`password = ${q(s.password)};`);
   out.push(`passwordAdmin = ${q(s.passwordAdmin)};`);
   out.push(`serverCommandPassword = ${q(s.serverCommandPassword)};`);
+  // admins[]: эти Steam ID получают права администратора по #login без пароля (вики BI, server.cfg)
+  const admins = lines(s.adminUids).filter(uid => /^\d{17}$/.test(uid));
+  if (admins.length) out.push(`admins[] = {${admins.map(q).join(', ')}};`);
   // Each headless client occupies a player slot.
   out.push(`maxPlayers = ${s.maxPlayers + s.hcCount};`);
   out.push(`motd[] = {${lines(s.motd).map(q).join(', ')}};`);
@@ -174,8 +177,23 @@ function buildLaunchPlan(input, options) {
     clients.push({name, exe: serverExe, args, priority: s.hcPriority, affinity: affinity.clients[i], delaySeconds: s.hcWaitServer + i * s.hcDelay});
   }
 
+  // ваша игра: те же моды, сразу подключается к серверу
+  let game = null;
+  if (s.clientLaunch) {
+    const args = ['-connect=127.0.0.1', `-port=${s.port}`, '-skipIntro', '-noSplash'];
+    if (s.password) args.push(`-password=${s.password}`);
+    if (mods.length) args.push(`-mod=${modArg(mods)}`);
+    if (s.clientName) args.push(`-name=${s.clientName}`);
+    if (s.clientWindowed) args.push('-window');
+    if (s.enableHT) args.push('-enableHT');
+    if (s.allowedFilePatching === '2') args.push('-filePatching');
+    const after = clients.length ? clients[0].delaySeconds : 0;
+    game = {name: 'game', exe: path.join(o.gameDir, 'arma3_x64.exe'), args, priority: 'Normal', affinity: affinity.game, delaySeconds: Math.max(s.clientDelay, after + (clients.length ? s.hcDelay : 0))};
+  }
+
   return {
     runDir: o.runDir,
+    game,
     files: [
       {path: cfgPath, text: buildServerCfg(s, o.mission)},
       {path: basicPath, text: buildBasicCfg(s)},
@@ -194,7 +212,7 @@ function buildLaunchPlan(input, options) {
 function describePlan(plan) {
   const hide = arg => (/^-password=/.test(arg) ? '-password=***' : arg);
   const line = p => [p.exe].concat(p.args.map(hide)).map(a => (/\s/.test(a) ? '"' + a + '"' : a)).join(' ');
-  return [plan.server].concat(plan.clients).map(p => ({name: p.name, priority: p.priority, affinity: p.affinity === null || p.affinity === undefined ? null : '0x' + p.affinity.toString(16), delaySeconds: p.delaySeconds || 0, command: line(p)}));
+  return [plan.server].concat(plan.clients, plan.game ? [plan.game] : []).map(p => ({name: p.name, priority: p.priority, affinity: p.affinity === null || p.affinity === undefined ? null : '0x' + p.affinity.toString(16), delaySeconds: p.delaySeconds || 0, command: line(p)}));
 }
 
 module.exports = {MAX_HC, missionTemplate, buildServerCfg, buildBasicCfg, buildServerProfile, planAffinity, buildLaunchPlan, describePlan};

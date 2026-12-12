@@ -8,7 +8,10 @@ const settings = require('./dedicated-settings');
 const config = require('./dedicated-config');
 const {MODES, ProfileStore} = require('./dedicated-profiles');
 const launch = require('./dedicated-launch');
+const warkit = require('./warkit-server');
 
+// 2026-12-12: на вкладке «Сервер» только режимы WarKit; профили прежних режимов остаются в файле
+const SHOWN = new Set(['napf', 'antistasi']);
 const store = new ProfileStore(path.join(__dirname, 'data', 'dedicated-profiles.json'));
 const hideSecrets = text => text.replace(/^(password|passwordAdmin|serverCommandPassword) = "(.+)";$/gm, '$1 = "***";');
 
@@ -32,7 +35,7 @@ async function api(method, url, data) {
   const route = url.pathname;
   if (!route.startsWith('/api/dedicated/')) return undefined;
   if (method === 'GET') {
-    if (route === '/api/dedicated/schema') return {modes: MODES, sections: settings.SECTIONS, fields: settings.FIELDS, presets: launch.listPresets(), missions: launch.listMissions(), gameDir: launch.gameDir(), logicalCpus: os.cpus().length, maxHc: config.MAX_HC};
+    if (route === '/api/dedicated/schema') return {modes: MODES.filter(m => SHOWN.has(m[0])), sections: settings.SECTIONS, fields: settings.FIELDS, presets: launch.listPresets(), missions: launch.listMissions(), scenarios: warkit.scenarios(), installedMods: warkit.installed(), gameDir: launch.gameDir(), logicalCpus: os.cpus().length, maxHc: config.MAX_HC};
     if (route === '/api/dedicated/profiles') return store.list(url.searchParams.get('mode'));
     if (route === '/api/dedicated/status') return launch.status();
     throw new Error('Не найдено.');
@@ -43,7 +46,7 @@ async function api(method, url, data) {
   if (route === '/api/dedicated/profile-delete') return store.remove(body.mode, body.name);
   if (route === '/api/dedicated/preview') {
     const result = await launch.preview(body.mode, body.settings, body);
-    return {commands: config.describePlan(result.plan), files: result.plan.files.map(file => ({path: file.path, text: hideSecrets(file.text)})), slots: result.plan.slots, pinned: result.plan.pinned, gameAffinity: result.plan.gameAffinity === null ? null : '0x' + result.plan.gameAffinity.toString(16), modCount: result.modCount, missingMods: result.missingMods, balancer: result.balancer};
+    return {commands: config.describePlan(result.plan), files: result.plan.files.map(file => ({path: file.path, text: hideSecrets(file.text)})), slots: result.plan.slots, pinned: result.plan.pinned, gameAffinity: result.plan.gameAffinity === null ? null : '0x' + result.plan.gameAffinity.toString(16), modCount: result.modCount, missingMods: result.missingMods, balancer: result.balancer, mods: result.mods, required: result.required, scenario: result.scenario, missingClasses: result.missingClasses, missingPatches: result.missingPatches};
   }
   if (route === '/api/dedicated/start') return launch.start(body.mode, body.settings, body);
   if (route === '/api/dedicated/stop') return launch.stop();

@@ -98,7 +98,9 @@ NF_fnc_cellTowns = {
     private _core = NF_towns select { _x select 3 };
     {
         private _town = _x;
-        if !(_town select 3) then {
+        // зоны третьей силы из сценария конструктора: её города всегда годятся для ячеек
+        if ((_town select 2) == "GUER") then { _out pushBack _town };
+        if (!(_town select 3) && {(_town select 2) != "GUER"}) then {
             private _side = _town select 2;
             if (_side in ["WEST", "EAST"]) then {
                 private _p = _town select 1;
@@ -224,6 +226,7 @@ NF_fnc_cellStart = {
     private _menNow = 0;
     { private _g = _x getOrDefault ["grp", grpNull]; if (!isNull _g) then { _menNow = _menNow + ({ alive _x } count units _g) } } forEach NF_cells;
     private _roles = (NF_cellTypes get _type) select 1;
+    if !(missionNamespace getVariable ["AW_thirdForce", true]) exitWith { "" };   // сценарий на 2 стороны: третьей силы нет
     if (count _aliveCells >= ((_budget min (NF_cell_cfg get "maxLive")) max 1)) exitWith { "" };
     if (_menNow + count _roles > _actorBudget) exitWith { "" };
 

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фронт (движок Напфа) — Архитектор войны</title>
+<style>
+:root{--bg:#0a0f15;--card:#101922;--panel:#0d151d;--border:#223244;--accent:#46c8dc;--on-accent:#03161b;--muted:#8d9db0;--text:#e3e9ef;--ok:#45c27c;--warn:#f3b94d;--danger:#f05a52;--WEST:#3f8cff;--EAST:#ff4d4d;--GUER:#3fd17a}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:var(--text);background:#070b10;border:1px solid var(--border);border-radius:6px;min-height:32px;padding:4px 9px}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}.danger{border-color:var(--danger);color:var(--danger)}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--border);background:var(--panel)}
+header h1{font-size:16px;margin:0 8px 0 0;font-weight:600}
+#note{flex-basis:100%;font-size:13px;min-height:18px;color:var(--muted)}#note.ok{color:var(--ok)}#note.bad{color:var(--danger)}
+aside{background:var(--panel);overflow:auto;padding:10px 12px}aside.left{border-right:1px solid var(--border)}aside.right{border-left:1px solid var(--border)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:14px 0 6px}
+label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);margin-bottom:8px}label input,label select{color:var(--text)}
+label.check{flex-direction:row;align-items:center;gap:8px;color:var(--text);font-size:13px}label.check input{min-height:auto}
+.list button{display:block;width:100%;text-align:left;margin-bottom:4px}.list button[aria-pressed=true]{border-color:var(--accent)}
+.side{border:1px solid var(--border);border-left:4px solid var(--c);border-radius:8px;padding:8px 10px;margin-bottom:10px;background:var(--card)}
+.side h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.pools{display:grid;grid-template-columns:1fr 80px;gap:2px 6px;font-size:12px;align-items:center}.pools input{min-height:26px;padding:2px 6px;width:80px}
+details summary{cursor:pointer;color:var(--muted);font-size:12px;margin:4px 0}
+.stage{position:relative;overflow:hidden;background:#05080c}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.tools{position:absolute;left:10px;top:10px;display:flex;gap:4px;flex-wrap:wrap;z-index:2;max-width:calc(100% - 20px)}
+.tools button{background:rgba(7,11,16,.88)}.tools button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.legend{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(7,11,16,.88);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.count{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Фронт · WarKit</h1>
+  <button id="new">Новый сценарий</button>
+  <button id="save" class="primary">Сохранить</button>
+  <button id="build">Собрать миссию</button>
+  <button id="remove" class="danger">Удалить</button>
+  <div id="note">Миссия собирается на архитектуре WarKit (движок «Напфа» и «Южного креста»): фронт по клеткам, секторы, экономика пулов, снабжение, HC.</div>
+</header>
+<aside class="left">
+  <h2>Сценарии</h2>
+  <div class="list" id="scenarios"></div>
+  <h2>Сценарий</h2>
+  <label>Название<input id="title" maxlength="80"></label>
+  <label>Папка миссии (латиница)<input id="folder" maxlength="60"></label>
+  <label>Карта<select id="world"></select></label>
+  <label>Сторон<select id="sideCount"><option value="2">2 — игроки и противник</option><option value="3">3 — плюс третья сила</option></select></label>
+  <label class="check"><input type="checkbox" id="startDialog">Стартовое окно выбора сторон в игре</label>
+  <label class="check"><input type="checkbox" id="naval">Флот сторон (нужны ВМБ карты, сейчас только Австралия)</label>
+  <h2>Режим</h2>
+  <label class="check"><input type="checkbox" id="warOnly">Только война: без побочных заданий и операций — захват территории и победа</label>
+  <label>Снабжение<select id="supplyMode">
+    <option value="auto">Авто: самолёт на большой карте с аэродромом у базы, иначе грузовик</option>
+    <option value="air">Самолёт на аэродром базы (как на «Австралии»)</option>
+    <option value="ground">Грузовик: от края карты за базой → база → обратно</option>
+  </select></label>
+  <details><summary style="cursor:pointer;margin:10px 0 4px;font-weight:600">Параметры WarKit (лобби миссии)</summary>
+    <p class="count">Значения по умолчанию в лобби сервера; на месте их можно сменить без пересборки.</p>
+    <div id="params"></div>
+  </details>
+  <h2>Линия фронта на старте</h2>
+  <p class="count">Инструмент «Фронт» — зажмите левую кнопку и закрашивайте клетки сетки движка; города в клетке переходят к её хозяину. Незакрашенные клетки — по ближайшему городу (видно бледным). Двигать карту при этом — правой кнопкой.</p>
+  <label>Кисть, клеток<select id="brush"><option value="0">1</option><option value="1">3×3</option><option value="2">5×5</option></select></label>
+  <button id="frontReset" style="width:100%">Сбросить нарисованный фронт</button>
+  <h2>Территории</h2>
+  <button id="auto" style="width:100%">Разделить города по базам</button>
+  <p class="count" id="counts"></p>
+  <p class="count">Инструмент «Двигать» — зажмите левую кнопку на точке или базе и перетащите её (пустое место — сдвиг карты). «Владелец» — щелчок по точке отдаёт её стороне. «Сектор» — секторы фронта (их захват двигает линию). «База» — щелчок по карте ставит базу стороны. «Точка» — новая точка. Колесо — масштаб, перетаскивание — сдвиг.</p>
+</aside>
+<div class="stage" id="stage">
+  <div class="tools" id="tools"></div>
+  <canvas id="map"></canvas>
+  <div class="legend" id="legend"></div>
+</div>
+<aside class="right">
+  <h2>Стороны, армии и ресурсы</h2>
+  <div id="sides"></div>
+</aside>
+</div>
+<script>
+const SESSION='__SESSION_TOKEN__';
+const $=id=>document.getElementById(id);
+const ROLE_NAME={WEST:'Игроки',EAST:'Противник',GUER:'Третья сила'};
+const ARMA={west:'BLUFOR (west)',east:'OPFOR (east)',resistance:'Независимые (resistance)'};
+const ARMY_SIDE={west:'west',east:'east',resistance:'green'};
+let meta=null,draft=null,record=null,dirty=false,tool='owner:WEST',view={x:0,y:0,k:1},img=null,drag=null,painting=false;
+/* Сетка фронта движка — как frontGrid в napf-scenario.js: клетка max(200, size/32) м, индекс ix + iy·n (y — на север). */
+const grid=()=>{const s=world()?.size||0,cell=Math.max(200,Math.ceil(s/32));return {s,cell,n:Math.ceil(s/cell)};};
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'x-nero-session':SESSION,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({error:'Ответ сервера не читается.'}));if(!r.ok||j.error)throw Error(j.error||('Ошибка '+r.status));return j;}
+function note(t,cls=''){$('note').textContent=t;$('note').className=cls;}
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e;}
+function mark(){dirty=true;}
+const color=r=>getComputedStyle(document.documentElement).getPropertyValue('--'+r).trim();
+const world=()=>meta.worlds.find(w=>w.id===draft?.world);
+
+async function loadMeta(){meta=await api('/api/napf/meta');$('world').replaceChildren(...meta.worlds.map(w=>el('option',{value:w.id,textContent:`${w.label} (${Math.round(w.size/1000)} км${w.towns?'':', без списка городов'})`})));}
+async function refreshList(){const {scenarios}=await api('/api/napf/scenarios');$('scenarios').replaceChildren(...(scenarios.length?scenarios.map(s=>{const b=el('button',{textContent:`${s.title} · ${s.world} · ${s.sideCount} ст.`});b.setAttribute('aria-pressed',record?.id===s.id);b.onclick=()=>open(s.id);return b;}):[el('p',{className:'count',textContent:'Сохранённых сценариев нет.'})]));return scenarios;}
+async function open(id){if(dirty&&!confirm('Есть несохранённые изменения. Открыть другой сценарий?'))return;record=await api('/api/napf/scenario?id='+encodeURIComponent(id));draft=structuredClone(record);dirty=false;fill();await refreshList();}
+async function fresh(worldId,sides=2){draft=await api(`/api/napf/blank?world=${encodeURIComponent(worldId)}&sides=${sides}`);record=null;dirty=true;fill();}
+function fill(){
+  $('title').value=draft.title;$('folder').value=draft.folder;$('world').value=draft.world;$('sideCount').value=String(draft.sideCount);
+  $('startDialog').checked=draft.startDialog;$('naval').checked=draft.naval;$('remove').disabled=!record;
+  draft.frontCells=draft.frontCells||[];draft.supplyMode=draft.supplyMode||'auto';draft.warOnly=draft.warOnly===true;draft.frontN=grid().n;
+  $('warOnly').checked=draft.warOnly;$('supplyMode').value=draft.supplyMode;draft.params=draft.params||{};drawParams();
+  loadImage();drawTools();drawSides();fit();draw();counts();
+}
+function drawParams(){const box=$('params');box.replaceChildren(...(meta.params||[]).map(p=>{const sel=el('select',{onchange:e=>{const v=Number(e.target.value);if(v===p.default)delete draft.params[p.name];else draft.params[p.name]=v;mark();}},...p.values.map((v,i)=>el('option',{value:String(v),textContent:(p.texts[i]||String(v))+(v===p.default?' (по умолчанию)':''),selected:(draft.params[p.name]??p.default)===v})));return el('label',{},p.title,sel);}));}
+function counts(){const c=r=>draft.towns.filter(t=>t.owner===r).length,s=r=>draft.towns.filter(t=>t.owner===r&&t.sector).length;$('counts').textContent=draft.sides.map(x=>`${x.name}: ${c(x.role)} точек${', секторов '+s(x.role)}`).join(' · ');}
+function drawTools(){
+  const list=[['move','Двигать точки и базы'],...draft.sides.map(s=>['paint:'+s.role,'Фронт: '+s.name]),['paint:','Фронт: стереть'],...draft.sides.map(s=>['owner:'+s.role,'Владелец: '+s.name]),['sector','Сектор'],...draft.sides.map(s=>['base:'+s.role,'База: '+s.name]),['add','Точка'],['del','Удалить точку']];
+  $('tools').replaceChildren(...list.map(([id,t])=>{const b=el('button',{textContent:t});b.setAttribute('aria-pressed',tool===id);b.onclick=()=>{tool=id;drawTools();};return b;}));
+  $('legend').replaceChildren(...draft.sides.flatMap(s=>[el('span',{textContent:'● ',style:'color:'+color(s.role)}),el('span',{textContent:s.name+'  '})]),el('span',{textContent:'◎ сектор  ■ база'}));
+}
+function drawSides(){
+  const box=$('sides');box.replaceChildren();
+  for(const s of draft.sides){
+    const armies=meta.armies.filter(a=>a.side===ARMY_SIDE[s.armaSide]);
+    const name=el('input',{value:s.name,maxLength:40,oninput:e=>{s.name=e.target.value;mark();drawTools();counts();}});
+    const side=el('select',{onchange:e=>{s.armaSide=e.target.value;s.armyId=null;mark();drawSides();}},...Object.entries(ARMA).map(([v,t])=>el('option',{value:v,textContent:t,selected:v===s.armaSide})));
+    const army=el('select',{onchange:e=>{s.armyId=e.target.value||null;mark();}},el('option',{value:'',textContent:armies.length?'— фракция целиком —':'нет армий этой стороны'}),...armies.map(a=>el('option',{value:a.id,textContent:`${a.name} (${a.faction||'без фракции'})`,selected:a.id===s.armyId})));
+    const fac=el('input',{value:s.faction||'',placeholder:'класс CfgFactionClasses, напр. BLU_F',oninput:e=>{s.faction=e.target.value.trim();mark();}});
+    const income=el('input',{type:'number',min:0.25,max:4,step:0.25,value:s.income,oninput:e=>{s.income=Number(e.target.value);mark();}});
+    const pools=el('div',{className:'pools'},...meta.pools.flatMap(p=>[el('span',{textContent:p.name}),el('input',{type:'number',min:0,max:50000,step:100,value:s.start[p.key],oninput:e=>{s.start[p.key]=Math.round(Number(e.target.value)||0);mark();}})]));
+    const mult=el('div',{style:'display:flex;gap:4px;margin:4px 0'},...[0.5,1,1.5,2].map(k=>el('button',{textContent:'×'+k,title:'Стартовые очки от стандартных',onclick:()=>{for(const p of meta.pools)s.start[p.key]=Math.round(p.start*k);mark();drawSides();}})));
+    box.append(el('div',{className:'side',style:'--c:'+color(s.role)},
+      el('h3',{},el('span',{textContent:ROLE_NAME[s.role]}),el('span',{className:'count',textContent:s.base?`база ${s.base.join(', ')}`:'база не задана'})),
+      el('label',{},'Название',name),el('div',{className:'grid2'},el('label',{},'Сторона Arma',side),el('label',{},s.role==='GUER'?'Сила ячеек':'Доход (рейсы)',income)),
+      el('label',{},'Пресет армии (вкладка «Армии»)',army),el('label',{},'Фракция (если без пресета)',fac),
+      s.role==='GUER'?el('p',{className:'count',textContent:'Третья сторона — полноценный участник фронта: свои клетки, секторы и база, воюет против обеих сторон. В её городах ещё действуют ячейки и налёты. Генералов ИИ для неё в ядре пока нет.'}):el('details',{},el('summary',{textContent:'Стартовые ресурсы (пулы экономики)'}),mult,pools)));
+  }
+}
+// ---- карта ----
+const cv=$('map'),ctx=cv.getContext('2d');
+/* Детальные тайлы: обзор 10K на большой карте — 2–4 м/пиксель, при приближении он мылится.
+   Как во вкладке «Карта», поверх него рисуются спутниковые тайлы (≈1 м/пиксель), только видимые. */
+let bg=null,tiles=new Map(),frame=0;
+function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
+function tile(x,y){const key=x+'_'+y;let t=tiles.get(key);if(t){tiles.delete(key);tiles.set(key,t);return t;}
+  t=new Image();t.onload=redraw;t.src='/map-tile/'+encodeURIComponent(draft.world)+'/'+x+'/'+y+'.jpg';tiles.set(key,t);
+  if(tiles.size>600)tiles.delete(tiles.keys().next().value);return t;}
+function drawTiles(r,s,ox,oy){
+  if(!bg||!img)return;const ovw=bg.overviewWidth||img.naturalWidth,dpr=devicePixelRatio||1;
+  if(s*view.k*dpr/ovw<1.1)return; // обзора ещё хватает
+  const dx=bg.strideX,dy=bg.strideY,u0=-view.x/view.k,v0=-view.y/view.k,u1=(r.width-view.x)/view.k,v1=(r.height-view.y)/view.k;
+  const x0=Math.max(0,Math.floor(u0/dx)),x1=Math.min(bg.columns-1,Math.floor(u1/dx)),y0=Math.max(0,Math.floor(v0/dy)),y1=Math.min(bg.rows-1,Math.floor(v1/dy));
+  if((x1-x0+1)*(y1-y0+1)>160)return;const miss=new Set(bg.missingTiles||[]);
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(miss.has(x+'_'+y))continue;const t=tile(x,y);if(!t.complete||!t.naturalWidth)continue;
+    ctx.drawImage(t,ox+x*dx*view.k,oy+y*dy*view.k,Math.min(dx,s-x*dx)*view.k,Math.min(dy,s-y*dy)*view.k);}
+}
+/* Векторный слой из файла рельефа (дороги, здания, стены, ЛЭП, ЖД) — как во вкладке «Карта»: при приближении
+   резкий на любом масштабе. Грузится один раз на карту, только когда видимая область меньше 8 км. */
+const VSPAN=8000,VCELL=2560,VSTYLE=[['track','#b0966a',null],['road','#dedbd2',null],['main','#ecca78',null],['wall','#d7d7d2',null],['building','#804e40','#3c221c'],['house','#4a4c56','#1c1d22']];
+let vec=null,vgrid=null,vworld=null;
+async function loadVector(id){if(vworld===id)return;vworld=id;vec=null;vgrid=null;try{const r=await fetch('/map-vector/'+encodeURIComponent(id)+'.json');if(!r.ok||vworld!==id)return;const v=await r.json();if(vworld!==id||v.world!==id)return;const g=new Map(),cell=k=>{let c=g.get(k);if(!c){c={};g.set(k,c);}return c;};
+  const rl=v.layers.roadline||[];for(let i=0;i<rl.length;){const n=rl[i];let ax=1/0,ay=1/0,bx=-1/0,by=-1/0;for(let k=0;k<n;k++){const x=rl[i+3+2*k],y=rl[i+4+2*k];ax=Math.min(ax,x);bx=Math.max(bx,x);ay=Math.min(ay,y);by=Math.max(by,y);}for(let gx=Math.floor(ax/VCELL);gx<=Math.floor(bx/VCELL);gx++)for(let gy=Math.floor(ay/VCELL);gy<=Math.floor(by/VCELL);gy++){const c=cell(gx+'_'+gy);(c.roadline||(c.roadline=[])).push(i);}i+=3+2*n;}
+  for(const [name,flat] of Object.entries(v.layers)){if(name==='roadline'||name==='poi')continue;const step={rail:6,power:4}[name]||8;for(let i=0;i<flat.length;i+=step){const c=cell(Math.floor(flat[i]/VCELL)+'_'+Math.floor(flat[i+1]/VCELL));(c[name]||(c[name]=[])).push(i);}}
+  vec=v;vgrid=g;redraw();}catch{}}
+function drawVector(r,s){
+  if(!bg?.vector||Math.max(r.width,r.height)/view.k>VSPAN)return;if(vworld!==draft.world){loadVector(draft.world);return;}if(!vec)return;
+  const k=view.k,X=v=>view.x+v/10*k,Y=v=>view.y+(s-v/10)*k,cm=VCELL/10,u0=-view.x/k,u1=(r.width-view.x)/k,n0=s-(r.height-view.y)/k,n1=s+view.y/k;
+  const xa=Math.floor(u0/cm)-1,xb=Math.floor(u1/cm)+1,ya=Math.floor(n0/cm)-1,yb=Math.floor(n1/cm)+1,paths={},roads={},seen=new Set();
+  for(let gx=xa;gx<=xb;gx++)for(let gy=ya;gy<=yb;gy++){const c=vgrid.get(gx+'_'+gy);if(!c)continue;for(const [name,idx] of Object.entries(c)){
+    if(name==='roadline'){const f=vec.layers.roadline;for(const i of idx){if(seen.has(i))continue;seen.add(i);const key=f[i+2]+'_'+f[i+1],p=roads[key]||(roads[key]=new Path2D()),n=f[i];p.moveTo(X(f[i+3]),Y(f[i+4]));for(let q=1;q<n;q++)p.lineTo(X(f[i+3+2*q]),Y(f[i+4+2*q]));}continue;}
+    const f=vec.layers[name],p=paths[name]||(paths[name]=new Path2D());for(const i of idx){p.moveTo(X(f[i]),Y(f[i+1]));p.lineTo(X(f[i+2]),Y(f[i+3]));
+      if(name==='rail')p.lineTo(X(f[i+4]),Y(f[i+5]));else if(name!=='power'){p.lineTo(X(f[i+6]),Y(f[i+7]));p.lineTo(X(f[i+4]),Y(f[i+5]));p.closePath();}}}}
+  ctx.lineCap='round';ctx.lineJoin='round';const span=r.width/k;
+  for(const kind of [2,1,0])for(const [key,p] of Object.entries(roads))if(key.startsWith(kind+'_')){ctx.strokeStyle=['#ecca78','#dedbd2','#b0966a'][kind];ctx.lineWidth=Math.max(Number(key.split('_')[1])/10*k,span/900*k);ctx.stroke(p);}
+  for(const [name,fill,stroke] of VSTYLE)if(paths[name]){ctx.globalAlpha=name==='wall'?.85:.95;ctx.fillStyle=fill;ctx.fill(paths[name]);if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=span/2500*k;ctx.stroke(paths[name]);}ctx.globalAlpha=1;}
+  if(paths.rail){ctx.strokeStyle='#3c2828';ctx.lineWidth=span/700*k;ctx.stroke(paths.rail);}if(paths.power){ctx.strokeStyle='#e6d23c';ctx.lineWidth=span/1400*k;ctx.stroke(paths.power);}
+}
+function loadImage(){img=null;bg=world()?.background||null;tiles.clear();const i=new Image();i.onload=()=>{img=i;draw();};i.onerror=()=>{img=null;draw();};i.src='/map-background/'+encodeURIComponent(draft.world)+'.jpg';}
+function fit(){const r=cv.getBoundingClientRect(),s=world()?.size||10000;view.k=Math.min(r.width,r.height)/s;view.x=(r.width-s*view.k)/2;view.y=(r.height-s*view.k)/2;}
+const toScreen=p=>[view.x+p[0]*view.k,view.y+((world()?.size||0)-p[1])*view.k];
+const toWorld=(sx,sy)=>[(sx-view.x)/view.k,(world()?.size||0)-(sy-view.y)/view.k];
+function draw(){
+  if(!draft)return;const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle='#05080c';ctx.fillRect(0,0,r.width,r.height);const s=world()?.size||0,[ox,oy]=toScreen([0,s]);
+  ctx.imageSmoothingQuality='high';
+  if(img){ctx.drawImage(img,ox,oy,s*view.k,s*view.k);drawTiles(r,s,ox,oy);drawVector(r,s);}else{ctx.strokeStyle='#223244';ctx.strokeRect(ox,oy,s*view.k,s*view.k);}
+  drawFront(s);
+  for(const t of draft.towns){const [x,y]=toScreen(t.position);ctx.fillStyle=color(t.owner);ctx.beginPath();ctx.arc(x,y,t.sector?6:3.5,0,7);ctx.fill();if(t.sector){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.stroke();}
+    if(view.k*(s/32)>28||t.sector){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='11px Segoe UI, sans-serif';ctx.fillText(t.name,x+8,y-6);}}
+  for(const sd of draft.sides)if(sd.base){const [x,y]=toScreen(sd.base);ctx.fillStyle=color(sd.role);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.fillRect(x-8,y-8,16,16);ctx.strokeRect(x-8,y-8,16,16);ctx.fillStyle='#fff';ctx.font='bold 12px Segoe UI, sans-serif';ctx.fillText('База: '+sd.name,x+12,y+4);}
+}
+/* Стартовый фронт как его построит движок (nf\front.sqf): нарисованная клетка — её хозяин, иначе ближайший город,
+   клетка базы — сторона базы. Воду здесь не видно — в игре морские клетки ничьи. */
+function frontOwners(){const {cell,n}=grid(),painted=new Map(draft.frontCells),roles=draft.sides.map(x=>x.role),own=new Array(n*n),auto=new Array(n*n);
+  const towns=draft.towns.filter(t=>roles.includes(t.owner));
+  for(let iy=0;iy<n;iy++)for(let ix=0;ix<n;ix++){const i=ix+iy*n,cx=(ix+.5)*cell,cy=(iy+.5)*cell;let best=1/0,o='';
+    for(const t of towns){const d=(t.position[0]-cx)**2+(t.position[1]-cy)**2;if(d<best){best=d;o=t.owner;}}
+    if(painted.has(i)){o=painted.get(i);auto[i]=false;}else auto[i]=true;own[i]=o;}
+  for(const sd of draft.sides)if(sd.base){const ix=Math.floor(sd.base[0]/cell),iy=Math.floor(sd.base[1]/cell);if(ix>=0&&iy>=0&&ix<n&&iy<n){own[ix+iy*n]=sd.role;auto[ix+iy*n]=false;}}
+  return {own,auto};}
+function drawFront(s){const {cell,n}=grid();if(!n)return;const {own,auto}=frontOwners(),k=view.k,[ox,oy]=toScreen([0,s]),c=cell*k;
+  for(let iy=0;iy<n;iy++)for(let ix=0;ix<n;ix++){const i=ix+iy*n;if(!own[i])continue;ctx.globalAlpha=auto[i]?.14:.32;ctx.fillStyle=color(own[i]);ctx.fillRect(ox+ix*c,oy+s*k-(iy+1)*c,c,c);}
+  ctx.globalAlpha=1;ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<n;i++){ctx.moveTo(ox+i*c,oy);ctx.lineTo(ox+i*c,oy+s*k);ctx.moveTo(ox,oy+s*k-i*c);ctx.lineTo(ox+s*k,oy+s*k-i*c);}ctx.stroke();
+  // линия фронта: граница клеток разных хозяев
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();
+  for(let iy=0;iy<n;iy++)for(let ix=0;ix<n;ix++){const i=ix+iy*n,x=ox+ix*c,y=oy+s*k-iy*c;
+    if(ix+1<n&&own[i]!==own[i+1]){ctx.moveTo(x+c,y);ctx.lineTo(x+c,y-c);}
+    if(iy+1<n&&own[i]!==own[i+n]){ctx.moveTo(x,y-c);ctx.lineTo(x+c,y-c);}}
+  ctx.stroke();}
+function paintAt(e){const r=cv.getBoundingClientRect(),p=toWorld(e.clientX-r.left,e.clientY-r.top),{cell,n}=grid(),role=tool.slice(6),b=Number($('brush').value)||0;
+  const cx=Math.floor(p[0]/cell),cy=Math.floor(p[1]/cell);if(cx<0||cy<0||cx>=n||cy>=n)return;
+  const m=new Map(draft.frontCells);let changed=false;
+  for(let dy=-b;dy<=b;dy++)for(let dx=-b;dx<=b;dx++){const ix=cx+dx,iy=cy+dy;if(ix<0||iy<0||ix>=n||iy>=n)continue;const i=ix+iy*n;
+    if(role){if(m.get(i)!==role){m.set(i,role);changed=true;}for(const t of draft.towns)if(Math.floor(t.position[0]/cell)===ix&&Math.floor(t.position[1]/cell)===iy&&t.owner!==role){t.owner=role;changed=true;}}
+    else if(m.delete(i))changed=true;}
+  if(!changed)return;draft.frontCells=[...m].sort((a,b)=>a[0]-b[0]);draft.frontN=n;mark();redraw();counts();}
+function nearest(sx,sy){let best=-1,d=14;draft.towns.forEach((t,i)=>{const [x,y]=toScreen(t.position),dd=Math.hypot(x-sx,y-sy);if(dd<d){d=dd;best=i;}});return best;}
+cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?1.2:1/1.2,r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;view.x=mx-(mx-view.x)*k;view.y=my-(my-view.y)*k;view.k*=k;draw();},{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+/* Инструмент «Двигать»: зажать левую кнопку на точке или базе и перетащить. База ближе точки, если обе под курсором. */
+function nearestBase(sx,sy){let best=null,d=16;for(const sd of draft.sides)if(sd.base){const [x,y]=toScreen(sd.base),dd=Math.hypot(x-sx,y-sy);if(dd<d){d=dd;best=sd;}}return best;}
+function grabAt(e){const r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,b=nearestBase(sx,sy);if(b)return {base:b};const i=nearest(sx,sy);return i>=0?{town:draft.towns[i]}:null;}
+function moveTo(e){const r=cv.getBoundingClientRect(),s=world()?.size||0,p=toWorld(e.clientX-r.left,e.clientY-r.top).map(v=>Math.round(Math.min(s,Math.max(0,v))));
+  if(grab.base)grab.base.base=p;else grab.town.position=p;grab.moved=true;mark();redraw();}
+let grab=null;
+cv.addEventListener('mousemove',e=>{if(!draft||tool!=='move'||grab||drag)return;cv.style.cursor=grabAt(e)?'grab':'';});
+cv.addEventListener('mousedown',e=>{if(draft&&tool==='move'&&e.button===0){const g=grabAt(e);if(g){grab=g;cv.style.cursor='grabbing';return;}}
+  if(draft&&tool.startsWith('paint:')&&e.button===0){painting=true;paintAt(e);return;}drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false,button:e.button};});
+addEventListener('mousemove',e=>{if(grab){moveTo(e);return;}if(painting){paintAt(e);return;}if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.moved){view.x=drag.vx+dx;view.y=drag.vy+dy;draw();}});
+addEventListener('mouseup',e=>{if(grab){const g=grab;grab=null;cv.style.cursor='';if(g.base&&g.moved)drawSides();counts();return;}if(painting){painting=false;return;}const d=drag;drag=null;if(!d||d.moved||d.button!==0||!draft||e.target!==cv)return;click(e);});
+function click(e){
+  const r=cv.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,p=toWorld(sx,sy).map(Math.round),s=world()?.size||0;
+  if(p[0]<0||p[1]<0||p[0]>s||p[1]>s)return;const i=nearest(sx,sy);
+  if(tool.startsWith('owner:')&&i>=0){const t=draft.towns[i];t.owner=tool.slice(6);}
+  else if(tool==='sector'&&i>=0){const t=draft.towns[i];t.sector=!t.sector;}
+  else if(tool.startsWith('base:')){draft.sides.find(x=>x.role===tool.slice(5)).base=p;drawSides();}
+  else if(tool==='add'){const name=prompt('Название точки');if(!name)return;draft.towns.push({name:name.trim().slice(0,60),position:p,owner:draft.sides[0].role,sector:false});}
+  else if(tool==='del'&&i>=0)draft.towns.splice(i,1);
+  else return;mark();draw();counts();
+}
+addEventListener('resize',()=>{if(draft){draw();}});
+// ---- поля ----
+$('title').oninput=e=>{draft.title=e.target.value;mark();};
+$('folder').oninput=e=>{draft.folder=e.target.value.trim();mark();};
+$('startDialog').onchange=e=>{draft.startDialog=e.target.checked;mark();};
+$('naval').onchange=e=>{draft.naval=e.target.checked;mark();};
+$('warOnly').onchange=e=>{draft.warOnly=e.target.checked;mark();};
+$('supplyMode').onchange=e=>{draft.supplyMode=e.target.value;mark();};
+$('frontReset').onclick=()=>{if(!draft.frontCells.length)return;draft.frontCells=[];mark();draw();note('Нарисованный фронт сброшен: клетки снова по ближайшим городам.','ok');};
+$('world').onchange=async e=>{if(draft.towns.length&&!confirm('Сменить карту? Территории и базы будут заданы заново по городам новой карты.')){$('world').value=draft.world;return;}const keep={title:draft.title,sides:draft.sides,warOnly:draft.warOnly,supplyMode:draft.supplyMode};await fresh(e.target.value,draft.sideCount);if(record){draft.id=record.id;draft.revision=record.revision;}draft.warOnly=keep.warOnly;draft.supplyMode=keep.supplyMode;for(const s of draft.sides){const o=keep.sides.find(x=>x.role===s.role);if(o)Object.assign(s,{name:o.name,armaSide:o.armaSide,armyId:o.armyId,faction:o.faction,income:o.income,start:o.start});}fill();};
+$('sideCount').onchange=async e=>{const n=Number(e.target.value);if(n===draft.sideCount)return;
+  if(n===3){const b=await api(`/api/napf/blank?world=${encodeURIComponent(draft.world)}&sides=3`);draft.sides.push(b.sides.find(s=>s.role==='GUER'));draft.towns=(await api('/api/napf/auto-towns',{scenario:draft})).towns;note('Третья сила добавлена: города поделены заново по трём базам. Базу и территории можно поправить на карте.','ok');}
+  else{draft.sides=draft.sides.filter(s=>s.role!=='GUER');for(const t of draft.towns)if(t.owner==='GUER')t.owner='EAST';draft.frontCells=(draft.frontCells||[]).filter(x=>x[1]!=='GUER');if(tool.endsWith('GUER'))tool='owner:WEST';}
+  draft.sideCount=n;mark();fill();};
+$('auto').onclick=async()=>{try{const {towns}=await api('/api/napf/auto-towns',{scenario:draft});draft.towns=towns;mark();draw();counts();note('Города поделены по ближайшей базе, секторы — по 8 крупнейших у каждой стороны.','ok');}catch(e){note(e.message,'bad');}};
+async function save(){record=await api('/api/napf/scenario',{scenario:draft});draft=structuredClone(record);dirty=false;await refreshList();$('remove').disabled=false;return record;}
+$('save').onclick=async()=>{try{await save();note('Сценарий «'+record.title+'» сохранён.','ok');}catch(e){note(e.message,'bad');}};
+$('build').onclick=async()=>{try{if(dirty||!record)await save();const r=await api('/api/napf/build',{id:record.id});note(`Миссия собрана: ${r.path} · территорий ${r.towns}, секторов ${r.sectors}, сторон ${r.sideCount}. Чтобы играть, выберите этот сценарий на вкладке «Сервер»: миссия сама соберётся, упакуется и встанет на сервер.`,'ok');}catch(e){note(e.message,'bad');}};
+$('remove').onclick=async()=>{if(!record||!confirm('Удалить сценарий «'+record.title+'»? Собранные миссии останутся.'))return;try{await api('/api/napf/scenario-delete',{id:record.id,revision:record.revision});record=null;await refreshList();await fresh(draft.world,draft.sideCount);note('Сценарий удалён.','ok');}catch(e){note(e.message,'bad');}};
+$('new').onclick=async()=>{if(dirty&&!confirm('Есть несохранённые изменения. Начать новый сценарий?'))return;await fresh($('world').value||meta.worlds[0].id,2);await refreshList();};
+// ---- профили оболочки (общая строка «Сохранить профиль» наверху панели) ----
+if(parent!==window&&document.referrer){const origin=new URL(document.referrer).origin;
+  addEventListener('message',async ev=>{const m=ev.data;if(ev.source!==parent||ev.origin!==origin||m?.type!=='aw-mode-profile-request'||m.mode!=='napf')return;
+    const reply=v=>parent.postMessage({type:'aw-mode-profile-response',id:m.id,mode:'napf',...v},origin);
+    try{if(!meta||!draft)throw Error('Конструктор ещё загружается.');
+      if(m.action==='list'){const {scenarios}=await api('/api/napf/scenarios');return reply({result:{profiles:scenarios.map(s=>({id:s.id,name:s.title})),selected:record?.id||null}});}
+      if(m.action==='load'){dirty=false;await open(m.profileId);return reply({result:{id:record.id,name:record.title}});}
+      if(m.action==='save'){draft.title=String(m.name||'').trim();$('title').value=draft.title;await save();return reply({result:{id:record.id,name:record.title}});}
+      throw Error('Неизвестное действие.');}catch(e){reply({error:e.message});}});
+  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyS'){e.preventDefault();parent.postMessage({type:'aw-mode-profile-shortcut',mode:'napf'},origin);}},true);}
+(async()=>{try{await loadMeta();if(!meta.worlds.length)return note('Нет списка карт (dist/worlds.json). Обновите карты во вкладке «Карта».','bad');const list=await refreshList();if(list.length)await open(list[0].id);else await fresh(meta.worlds.find(w=>w.id.toLowerCase()==='australia')?.id||meta.worlds[0].id,2);}catch(e){note(e.message,'bad');}})();
+</script>
+</body>
+</html>

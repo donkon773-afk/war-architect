@@ -57,28 +57,23 @@ iframe[hidden]{display:none}
 <script>
 const SESSION="__SESSION_TOKEN__";
 // Each constructor keeps its native store and revision checks.
+// 2026-12-11: остались два конструктора — «Фронт» (миссии по логике «Напфа» и «Южного креста») и Antistasi.
+// Прежние режимы (BECTI, Линия фронта, Warlords, Штурм и оборона, Воздушное сражение) убраны из меню; их файлы и сохранения не удалены.
 const MODES=[
-  {id:'becti',title:'BECTI — противостояние',ops:'becti'},
-  {id:'frontline',title:'Линия фронта',ops:'campaign'},
-  {id:'warlords',title:'Warlords',src:'/classic?shell=1&tab=launch'},
-  {id:'antistasi',title:'Antistasi',src:'/antistasi-awx?embedded=1'},
-  {id:'ground',title:'Штурм и оборона',ops:'ground',server:'operations'},
-  {id:'air',title:'Воздушное сражение',ops:'operations',server:'operations'}
+  {id:'napf',title:'Фронт · WarKit',src:'/napf?embedded=1',server:'napf'},
+  {id:'antistasi',title:'Antistasi',src:'/antistasi-awx?embedded=1'}
 ];
+// 2026-12-12: остались три вкладки — «Режимы», «Армии», «Сервер». «Карта», «Миссии», MACS и «Эксперименты» убраны из меню
+// (страницы и данные не удалены: карты готовит конструктор режима, миссию — кнопка запуска на вкладке «Сервер»).
 const TABS=[
   {id:'modes',title:'Режимы'},
   {id:'armies',title:'Армии',src:'/armies?embedded=1'},
-  {id:'map',title:'Карта',src:'/designer?embedded=1&workspace=1'},
-  {id:'server',title:'Сервер'},
-  {id:'missions',title:'Миссии',src:'/classic?shell=1&tab=missions'}
+  {id:'server',title:'Сервер'}
 ];
-const MORE=[
-  {id:'macs',title:'MACS',src:'/classic?shell=1&tab=jevluna'},
-  {id:'lab',title:'Эксперименты',src:'/classic?shell=1&tab=devmode'}
-];
+const MORE=[];
 const $=id=>document.getElementById(id),frames=new Map();
 const query=new URLSearchParams(location.search);
-let tab='modes',mode=localStorage.getItem('aw-shell-mode')||'becti',opsOrigin=null;
+let tab='modes',mode=localStorage.getItem('aw-shell-mode')||'napf',opsOrigin=null;
 const profileStates=new Map(),pendingProfiles=new Map();let profileRequest=0;
 function profileState(id){if(!profileStates.has(id))profileStates.set(id,{name:'',selected:null,profiles:[],ready:false,busy:false,status:'Загрузка конструктора…',error:false});return profileStates.get(id);}
 function renderProfiles(){
@@ -187,11 +182,11 @@ function build(){
   const go=document.createElement('button');go.className='to-server';go.textContent='Сервер для этого режима →';go.onclick=()=>{tab='server';show();};sub.append(go);
 }
 // Old links keep working: ?tab=launch|maps|setups|operations&operation=…
-const legacy={launch:['modes','warlords'],maps:['map'],setups:['armies'],presets:['missions'],missions:['missions'],antistasi:['modes','antistasi'],jevluna:['macs'],devmode:['lab'],operations:['modes',{ground:'ground',campaign:'frontline',becti:'becti'}[query.get('operation')]||'air']};
+const legacy={launch:['modes','napf'],maps:['modes','napf'],map:['modes','napf'],setups:['armies'],presets:['server'],missions:['server'],antistasi:['modes','antistasi'],jevluna:['modes'],macs:['modes'],devmode:['modes'],lab:['modes'],operations:['modes','napf'],napf:['modes','napf']};
 const asked=query.get('tab');
 if(asked&&TABS.concat(MORE).some(t=>t.id===asked)){tab=asked;if(MODES.some(m=>m.id===query.get('mode')))mode=query.get('mode');}
 else if(legacy[asked]){tab=legacy[asked][0];if(legacy[asked][1])mode=legacy[asked][1];}
-if(!MODES.some(m=>m.id===mode))mode='becti';
+if(!MODES.some(m=>m.id===mode))mode='napf';
 build();show();
 </script>
 </body>

@@ -11,6 +11,8 @@ const {promisify} = require('node:util');
 const run = promisify(execFile);
 const config = require('./dedicated-config');
 const {MODE_IDS} = require('./dedicated-profiles');
+const warkit = require('./warkit-server');
+const modsLib = require('./warkit-mods');
 
 const DATA = path.join(__dirname, 'data', 'dedicated');
 const STATE = path.join(DATA, 'state.json');
@@ -84,10 +86,12 @@ async function ps(script, env) {
   return result.stdout.trim();
 }
 
-async function alive(pid) {
+// exe: arma3server_x64 (сервер и headless-клиенты) или arma3_x64 (игра, запущенная панелью)
+async function alive(pid, exe = 'arma3server_x64') {
   if (!Number.isSafeInteger(pid) || pid < 1) return false;
-  try { return (await ps("$p=Get-Process -Id ([int]$env:AW_PID) -ErrorAction SilentlyContinue; if($p -and $p.ProcessName -eq 'arma3server_x64'){'1'}else{'0'}", {AW_PID: String(pid)})) === '1'; } catch { return false; }
+  try { return (await ps("$p=Get-Process -Id ([int]$env:AW_PID) -ErrorAction SilentlyContinue; if($p -and $p.ProcessName -eq $env:AW_EXE){'1'}else{'0'}", {AW_PID: String(pid), AW_EXE: exe})) === '1'; } catch { return false; }
 }
+const exeOf = proc => (proc.name === 'game' ? 'arma3_x64' : 'arma3server_x64');
 
 async function tune(pid, priority, affinity) {
   const mask = affinity === null || affinity === undefined ? '' : affinity.toString();
@@ -114,28 +118,39 @@ async function preview(mode, settings, choice) {
   if (!dir) throw new Error('Не найден arma3server_x64.exe. Укажите папку игры в переменной ARMA3_DIR.');
   const selected = choice || {};
   const preset = resolvePreset(selected.preset || '');
-  if (selected.mission && !listMissions().includes(config.missionTemplate(selected.mission))) throw new Error('Миссии нет в папке MPMissions игры: ' + selected.mission);
+  // WarKit: сценарий режима → его миссия (собирается при запуске) и обязательные моды карты и армий
+  const kit = warkit.plan(selected, {gameDir: dir});
+  const mission = kit.template || selected.mission || '';
+  if (!kit.template && selected.mission && !listMissions().includes(config.missionTemplate(selected.mission))) throw new Error('Миссии нет в папке MPMissions игры: ' + selected.mission);
+  const extra = (Array.isArray(selected.extraMods) ? selected.extraMods : []).filter(p => typeof p === 'string' && fs.existsSync(p));
+  const off = new Set((Array.isArray(selected.disabledMods) ? selected.disabledMods : []).map(modsLib.norm));
+  const allMods = modsLib.merge(preset.mods, kit.required.map(m => m.path).filter(p => fs.existsSync(p)), extra).filter(p => !off.has(modsLib.norm(p)));
+  const missingRequired = kit.required.filter(m => !fs.existsSync(m.path)).map(m => m.name + ' (' + m.path + ')');
   const modeDir = path.join(DATA, mode);
   fs.mkdirSync(modeDir, {recursive: true});
   const runDir = await shortPath(modeDir);
   const serverMods = selected.balancer !== false && fs.existsSync(path.join(BALANCER, 'addons', 'a3opt_hc.pbo')) && Number(settings && settings.hcCount) > 0 ? [BALANCER] : [];
-  const plan = config.buildLaunchPlan(settings, {gameDir: dir, runDir, profileName: 'server', mission: selected.mission || '', mods: preset.mods, serverMods, logicalCpus: os.cpus().length});
-  return {plan, missingMods: preset.missing, modCount: preset.mods.length, balancer: serverMods.length > 0};
+  const plan = config.buildLaunchPlan(settings, {gameDir: dir, runDir, profileName: 'server', mission, mods: allMods, serverMods, logicalCpus: os.cpus().length});
+  return {plan, missingMods: preset.missing.concat(missingRequired), modCount: allMods.length, mods: allMods, required: kit.required, scenario: kit.scenario, missingClasses: kit.missingClasses, missingPatches: kit.missingPatches, balancer: serverMods.length > 0};
 }
 
 async function status() {
   const state = readState();
   if (!state) return {running: false, processes: [], journal};
   const processes = [];
-  for (const proc of state.processes) processes.push({name: proc.name, pid: proc.pid, alive: await alive(proc.pid)});
-  const running = processes.some(proc => proc.alive) || timers.size > 0;
+  for (const proc of state.processes) processes.push({name: proc.name, pid: proc.pid, alive: await alive(proc.pid, exeOf(proc))});
+  const running = processes.some(proc => proc.alive && proc.name !== 'game') || timers.size > 0;
   if (!running) { try { fs.unlinkSync(STATE); } catch {} }
   return {running, mode: state.mode, port: state.port, startedAt: state.startedAt, pending: timers.size, processes, journal};
 }
 
 async function start(mode, settings, choice) {
   if ((await status()).running) throw new Error('Сервер уже запущен из панели. Сначала остановите его.');
-  const {plan, missingMods} = await preview(mode, settings, choice);
+  const {plan, missingMods, scenario} = await preview(mode, settings, choice);
+  if (scenario) {
+    const out = warkit.deploy(choice, {gameDir: gameDir()});
+    note(`Миссия сценария «${scenario.title}» собрана и установлена: ${out.pbo}.`);
+  }
   if (missingMods.length) throw new Error('В наборе есть моды, которых нет на диске: ' + missingMods.slice(0, 5).join(', ') + (missingMods.length > 5 ? ` и ещё ${missingMods.length - 5}` : ''));
   if (await portOpen(plan.server.port)) throw new Error(`Порт ${plan.server.port} уже занят. Выберите другой порт в разделе «Основное».`);
   journal = [];
@@ -148,26 +163,27 @@ async function start(mode, settings, choice) {
   note(`Сервер запущен (PID ${pid}), порт ${plan.server.port}.`);
   try { await tune(pid, plan.server.priority, plan.server.affinity); } catch (error) { note('Не удалось задать приоритет и ядра серверу: ' + error.message); }
 
-  if (plan.clients.length) {
+  const later = plan.clients.concat(plan.game ? [plan.game] : []);
+  if (later.length) {
     // Clients wait until the server owns its UDP port, then start one by one.
     const began = Date.now();
     const waitPort = setInterval(async () => {
       const up = await portOpen(plan.server.port);
       if (!up && Date.now() - began < 300000 && await alive(pid)) return;
       clearInterval(waitPort); timers.delete(waitPort);
-      if (!up) return note('Сервер не открыл порт за 5 минут — headless-клиенты не запущены. Смотрите журнал сервера.');
-      note('Сервер открыл порт, запускаю headless-клиенты по очереди.');
-      for (const client of plan.clients) {
+      if (!up) return note('Сервер не открыл порт за 5 минут — headless-клиенты и игра не запущены. Смотрите журнал сервера.');
+      note(plan.game ? 'Сервер открыл порт, запускаю headless-клиенты и игру по очереди.' : 'Сервер открыл порт, запускаю headless-клиенты по очереди.');
+      for (const client of later) {
         const timer = setTimeout(async () => {
           timers.delete(timer);
           try {
             if (!await alive(pid)) return note(`${client.name} не запущен: сервер уже не работает.`);
-            const hcPid = await startProcess(client, plan.env, cwd);
+            const hcPid = await startProcess(client, plan.env, client.name === 'game' ? path.dirname(client.exe) : cwd);
             const current = readState() || state;
             current.processes.push({name: client.name, pid: hcPid});
             writeState(current);
-            note(`${client.name} запущен (PID ${hcPid}).`);
-            await tune(hcPid, client.priority, client.affinity);
+            note(client.name === 'game' ? `Игра запущена (PID ${hcPid}) и подключается к серверу.` : `${client.name} запущен (PID ${hcPid}).`);
+            if (client.name !== 'game') await tune(hcPid, client.priority, client.affinity);
           } catch (error) { note(`${client.name}: ${error.message}`); }
         }, client.delaySeconds * 1000);
         timers.add(timer);
@@ -185,8 +201,9 @@ async function stop() {
   if (!state) return {stopped: 0};
   let stopped = 0;
   // Clients first, the server last; only our own arma3server_x64 PIDs are touched.
+  // The game client started by the panel is left running: the player closes it.
   for (const proc of state.processes.slice().reverse()) {
-    if (!await alive(proc.pid)) continue;
+    if (proc.name === 'game' || !await alive(proc.pid)) continue;
     try { await ps('Stop-Process -Id ([int]$env:AW_PID) -Force', {AW_PID: String(proc.pid)}); stopped++; } catch (error) { note(`Не удалось остановить ${proc.name}: ${error.message}`); }
   }
   try { fs.unlinkSync(STATE); } catch {}

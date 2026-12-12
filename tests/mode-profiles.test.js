@@ -170,7 +170,7 @@ function shellPage() {
   const context = {
     URL, URLSearchParams, Map, Promise, Error,
     document: {getElementById(id) { if (!elements.has(id)) elements.set(id, element()); return elements.get(id); }, createElement: element, querySelectorAll: () => []},
-    location: {search: '?tab=modes&mode=ground', href: 'http://127.0.0.1:18780/'}, history: {replaceState() {}},
+    location: {search: '?tab=modes&mode=napf', href: 'http://127.0.0.1:18780/'}, history: {replaceState() {}},
     localStorage: {getItem: () => null, setItem() {}}, addEventListener(name, fn) { listeners[name] = fn; },
     setTimeout(fn) { timers.set(++timerId, fn); return timerId; }, clearTimeout(id) { timers.delete(id); },
     fetch: async url => { assert.equal(url, '/api/operations-panel'); return {ok: true, json: async () => ({origin: 'http://127.0.0.1:18786'})}; }
@@ -188,20 +188,21 @@ function shellPage() {
 
 test('shell saves the originating mode even when tabs switch; dropdowns and names remain separate', async () => {
   const shell = shellPage(); await shell.tick();
-  const groundFrame = shell.run("frames.get('mode:ground')");
-  groundFrame.onload(); await shell.reply({profiles: [{id: 'g1', name: 'Штурм'}], selected: 'g1'});
+  // 2026-12-11: в меню два конструктора — «Фронт (движок Напфа)» и Antistasi
+  const napfFrame = shell.run("frames.get('mode:napf')");
+  napfFrame.onload(); await shell.reply({profiles: [{id: 'g1', name: 'Штурм'}], selected: 'g1'});
   assert.equal(shell.elements.get('profileName').value, 'Штурм');
   shell.elements.get('profileName').value = 'Новый штурм'; shell.elements.get('profileName').oninput();
   const saving = shell.run('saveProfile()');
   assert.equal(shell.posts.at(-1).message.name, 'Новый штурм');
-  assert.equal(shell.posts.at(-1).origin, 'http://127.0.0.1:18786');
-  shell.run("mode='air';show()"); await shell.tick();
+  assert.equal(shell.posts.at(-1).origin, 'http://127.0.0.1:18780');
+  shell.run("mode='antistasi';show()"); await shell.tick();
   assert.equal(shell.elements.get('profileName').value, '');
   await shell.reply({id: 'g2', name: 'Новый штурм'});
-  assert.equal(shell.posts.at(-1).message.mode, 'ground', 'post-save refresh stays with the saved frame');
+  assert.equal(shell.posts.at(-1).message.mode, 'napf', 'post-save refresh stays with the saved frame');
   await shell.reply({profiles: [{id: 'g2', name: 'Новый штурм'}], selected: 'g2'}); await saving;
   assert.equal(shell.elements.get('profileName').value, '');
-  shell.run("mode='ground';show()");
+  shell.run("mode='napf';show()");
   assert.equal(shell.elements.get('profileName').value, 'Новый штурм');
   assert.equal(shell.elements.get('savedProfiles').children[1].value, 'g2');
   const loading = shell.run("loadProfile('g2')");
@@ -212,12 +213,12 @@ test('shell saves the originating mode even when tabs switch; dropdowns and name
 
 test('shell ignores forged responses and reports a missing iframe receiver on timeout', async () => {
   const shell = shellPage(); await shell.tick();
-  const request = shell.run("profileCall('ground','list')");
+  const request = shell.run("profileCall('napf','list')");
   await shell.reply({profiles: [], selected: null}, {origin: 'http://127.0.0.1:19999'});
   assert.equal(shell.run('pendingProfiles.size'), 1);
   await shell.reply({profiles: [], selected: null}); await request;
   assert.equal(shell.run('pendingProfiles.size'), 0);
-  const timedOut = shell.run("profileCall('ground','save',{name:'Тест'})");
+  const timedOut = shell.run("profileCall('napf','save',{name:'Тест'})");
   const rejected = assert.rejects(timedOut, /не ответил/);
   [...shell.timers.values()].at(-1)(); await rejected;
   assert.equal(shell.run('pendingProfiles.size'), 0);
