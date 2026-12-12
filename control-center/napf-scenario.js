@@ -62,6 +62,35 @@ function worldOf(worlds, id) {
 }
 const armaWorld = w => w.world || w.id;
 const SUPPLY_MODES = ['auto', 'air', 'ground'];
+/* Параметры WarKit (лобби миссии, class Params в description.ext движка): их значения по умолчанию задаёт сценарий.
+ * Те, что уже настраиваются отдельными полями конструктора, сюда не входят. */
+const OWN_PARAMS = new Set(['SX_setup', 'SX_naval', 'SX_jobs', 'SX_supply']);
+let paramsCache = null;
+function engineParams(engineDir = ENGINE_DIR) {
+  if (paramsCache && engineDir === ENGINE_DIR) return paramsCache;
+  const ext = fs.readFileSync(path.join(engineDir, 'description.ext'), 'utf8').replace(/\r/g, '');
+  const start = ext.search(/class Params\s*\{/);
+  const out = [];
+  if (start >= 0) {
+    const re = /class (\w+)\s*\{([\s\S]*?)\n\s*\};/g;
+    re.lastIndex = ext.indexOf('{', start) + 1;
+    let m;
+    while ((m = re.exec(ext))) {
+      const body = m[2];
+      const title = (body.match(/title\s*=\s*"((?:[^"]|"")*)"/) || [])[1];
+      const values = (body.match(/values\[\]\s*=\s*\{([^}]*)\}/) || [])[1];
+      const texts = (body.match(/texts\[\]\s*=\s*\{([^}]*)\}/) || [])[1];
+      const def = (body.match(/default\s*=\s*(-?\d+)/) || [])[1];
+      if (!title || values === undefined || def === undefined) break;   // вышли за class Params
+      if (OWN_PARAMS.has(m[1])) continue;
+      out.push({name: m[1], title: title.replace(/""/g, '"'), values: values.split(',').map(x => Number(x.trim())),
+        texts: texts ? [...texts.matchAll(/"((?:[^"]|"")*)"/g)].map(x => x[1].replace(/""/g, '"')) : [], default: Number(def)});
+    }
+  }
+  if (engineDir === ENGINE_DIR) paramsCache = out;
+  return out;
+}
+
 /* Сетка фронта движка для карты: размер клетки (как NF_mcfg "cell" в aw_scenario.sqf) и клеток по стороне (NF_gN). */
 function frontGrid(size) {
   const cell = Math.max(200, Math.ceil(size / 32));
@@ -127,6 +156,16 @@ function validate(input, {worlds = [], armies = null} = {}) {
   v.naval = input.naval === true;
   v.supplyMode = SUPPLY_MODES.includes(input.supplyMode) ? input.supplyMode : 'auto';
   v.warOnly = input.warOnly === true;
+  // параметры WarKit: только известные имена и допустимые значения
+  v.params = {};
+  if (input.params && typeof input.params === 'object' && !Array.isArray(input.params)) {
+    for (const p of engineParams()) {
+      const x = input.params[p.name];
+      if (x === undefined || x === null || x === '') continue;
+      if (!p.values.includes(Number(x))) throw Error(`Параметр «${p.title}»: недопустимое значение ${x}.`);
+      v.params[p.name] = Number(x);
+    }
+  }
   if (!Array.isArray(input.sides)) throw Error('Нет списка сторон.');
   const roles = ROLES.slice(0, v.sideCount);
   v.sides = roles.map(role => {
@@ -312,8 +351,9 @@ function build(input, {worlds, armies = null, missionsDir = path.join(ROOT, 'mis
   ext = setParamDefault(ext, 'SX_naval', v.naval ? 1 : 0);
   ext = setParamDefault(ext, 'SX_jobs', v.warOnly ? 0 : 1);
   ext = setParamDefault(ext, 'SX_supply', SUPPLY_MODES.indexOf(v.supplyMode || 'auto'));
+  for (const [name, value] of Object.entries(v.params || {})) ext = setParamDefault(ext, name, value);
   fs.writeFileSync(descFile, ext);
   return {path: target, folder: path.basename(target), world: armaWorld(world), towns: v.towns.length, sectors: v.towns.filter(t => t.sector).length, sideCount: v.sideCount};
 }
 
-module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, SUPPLY_MODES, frontGrid, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};
+module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, SUPPLY_MODES, frontGrid, engineParams, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};

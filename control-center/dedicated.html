@@ -66,6 +66,10 @@ pre{white-space:pre-wrap;word-break:break-all;font:12px/1.4 Consolas,monospace;b
 .legend{font-size:12px;color:var(--muted);margin-top:4px}
 @media (max-width:1100px){.app{grid-template-columns:200px minmax(0,1fr)}.run{grid-column:1/-1;border-left:0;border-top:1px solid var(--border)}}
 @media (prefers-reduced-motion:no-preference){button{transition:border-color .12s}}
+.modlist{max-height:260px;overflow:auto;display:grid;gap:2px;margin:6px 0}
+.modlist .mod{display:flex;gap:6px;align-items:center;font-size:12px}
+.modlist .mod.need span{font-weight:600}
+.modlist .mod small{color:var(--muted, #8a9)}
 </style>
 </head>
 <body>
@@ -88,10 +92,19 @@ pre{white-space:pre-wrap;word-break:break-all;font:12px/1.4 Consolas,monospace;b
   <main id="main"></main>
   <section class="run">
     <h2>Запуск</h2>
+    <label for="scenario">Сценарий режима (WarKit)</label>
+    <select id="scenario"></select>
+    <p class="hint" id="scenarioHint">Выбранный сценарий при запуске сам собирается в миссию, упаковывается и ставится на сервер; моды карты и армий добавляются автоматически.</p>
     <label for="preset">Набор модов (из лаунчера Arma 3)</label>
     <select id="preset"></select>
-    <label for="mission">Миссия (из папки MPMissions игры)</label>
+    <label for="mission" id="missionLabel">Миссия (из папки MPMissions игры)</label>
     <select id="mission"></select>
+    <details id="modsBox"><summary id="modsSum">Моды запуска</summary>
+      <p class="hint">Галочка снята — мод не запускается. Обязательные для сценария отмечены «нужен». Внизу можно добавить любой установленный мод.</p>
+      <div id="modsList" class="modlist"></div>
+      <label for="modAdd">Добавить мод</label>
+      <select id="modAdd"></select>
+    </details>
     <div class="cores" id="cores" aria-hidden="true"></div>
     <div class="legend" id="coresLegend"></div>
     <div class="row">
@@ -193,7 +206,21 @@ function drawCores(){
   for(const k of kind)box.append(el('i',{className:k}));
   legend.textContent=`Ядра процессора (${cores}): синие — ваша игра, бирюзовые — сервер, жёлтые — headless-клиенты.`+(hc>hcCores?' Клиентов больше, чем свободных ядер: часть делит ядро.':'');
 }
-function launchBody(){return {mode,settings,preset:$('preset').value,mission:$('mission').value};}
+let extraMods=[],disabledMods=[],modsTimer=0;
+function launchBody(){return {mode,settings,preset:$('preset').value,mission:$('scenario').value?'':$('mission').value,scenario:$('scenario').value,extraMods,disabledMods};}
+/* Список модов запуска: набор лаунчера + обязательные для сценария (карта, армии, зависимости) + добавленные вручную. */
+async function refreshMods(){
+  const box=$('modsList');
+  try{const p=await call('/api/dedicated/preview',{...launchBody(),disabledMods:[]});
+    const need=new Map((p.required||[]).map(m=>[m.path.toLowerCase(),m]));box.replaceChildren();
+    for(const path of p.mods){const r=need.get(path.toLowerCase()),off=disabledMods.includes(path),name=path.split(/[\\/]/).pop();
+      const cb=el('input',{type:'checkbox',checked:!off,onchange:()=>{disabledMods=cb.checked?disabledMods.filter(x=>x!==path):disabledMods.concat(path);}});
+      box.append(el('label',{className:'mod'+(r?' need':''),title:r?('Нужен: '+r.reasons.join('; ')):path},cb,el('span',{textContent:name}),r?el('small',{textContent:' нужен: '+r.reasons[0]}):''));}
+    $('modsSum').textContent=`Моды запуска: ${p.mods.length}`+(p.required&&p.required.length?`, из них для сценария ${p.required.length}`:'')+(p.missingMods.length?` · нет на диске: ${p.missingMods.length}`:'');
+    if(p.missingPatches&&p.missingPatches.length)box.append(el('p',{className:'hint',textContent:'Не найдены моды для зависимостей: '+p.missingPatches.slice(0,8).join(', ')}));
+  }catch(e){box.replaceChildren(el('p',{className:'hint',textContent:e.message}));}
+}
+function modsLater(){clearTimeout(modsTimer);modsTimer=setTimeout(refreshMods,300);}
 async function preview(){
   say('Собираю план…');
   try{const p=await call('/api/dedicated/preview',launchBody());
@@ -202,9 +229,9 @@ async function preview(){
   }catch(e){say(e.message,'err');}
 }
 async function start(){
-  if(!confirm(`Запустить выделенный сервер${settings.hcCount?` и ${settings.hcCount} headless-клиент(ов)`:''}?`))return;
-  say('Запускаю…');$('start').disabled=true;
-  try{await call('/api/dedicated/start',launchBody());say('Сервер запускается. Клиенты подключатся по очереди.','ok');pollStatus();}
+  if(!confirm(`Запустить выделенный сервер${settings.hcCount?` и ${settings.hcCount} headless-клиент(ов)`:''}${settings.clientLaunch?' и вашу игру':''}?`))return;
+  say($('scenario').value?'Собираю миссию сценария и запускаю…':'Запускаю…');$('start').disabled=true;
+  try{await call('/api/dedicated/start',launchBody());say('Сервер запускается.'+(settings.hcCount?' Клиенты подключатся по очереди.':'')+(settings.clientLaunch?' Игра запустится и подключится сама.':''),'ok');pollStatus();}
   catch(e){say(e.message,'err');}
   finally{$('start').disabled=false;}
 }
@@ -225,6 +252,12 @@ async function pollStatus(){
     if(!schema.modes.some(m=>m[0]===mode))mode=schema.modes[0][0];
     $('preset').append(el('option',{value:'',textContent:'Без модов'}));for(const p of schema.presets)$('preset').append(el('option',{value:p,textContent:p}));
     $('mission').append(el('option',{value:'',textContent:'Выбрать на сервере (без автозапуска)'}));for(const m of schema.missions)$('mission').append(el('option',{value:m,textContent:m}));
+    $('scenario').append(el('option',{value:'',textContent:'— без сценария: миссия из MPMissions —'}));for(const s of schema.scenarios||[])$('scenario').append(el('option',{value:s.id,textContent:`${s.title} · ${s.world}`}));
+    $('modAdd').append(el('option',{value:'',textContent:'— выбрать установленный мод —'}));for(const m of schema.installedMods||[])$('modAdd').append(el('option',{value:m.path,textContent:m.name}));
+    const sc=new URLSearchParams(location.search).get('scenario');if(sc&&(schema.scenarios||[]).some(s=>s.id===sc))$('scenario').value=sc;
+    const sync=()=>{const on=!!$('scenario').value;$('mission').disabled=on;$('missionLabel').style.opacity=on?.5:1;modsLater();};
+    $('scenario').onchange=sync;$('preset').onchange=modsLater;$('modAdd').onchange=()=>{const v=$('modAdd').value;if(v&&!extraMods.includes(v)){extraMods.push(v);disabledMods=disabledMods.filter(x=>x!==v);}$('modAdd').value='';modsLater();};
+    $('modsBox').ontoggle=()=>{if($('modsBox').open)refreshMods();};sync();
     drawModes();drawSections();await switchMode(mode);
     if(!schema.gameDir)say('Не найден arma3server_x64.exe — запуск недоступен, профили сохранять можно.','err');
     pollStatus();setInterval(pollStatus,5000);

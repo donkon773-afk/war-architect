@@ -36,12 +36,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 <body>
 <div class="app">
 <header>
-  <h1>Фронт · движок Напфа</h1>
+  <h1>Фронт · WarKit</h1>
   <button id="new">Новый сценарий</button>
   <button id="save" class="primary">Сохранить</button>
   <button id="build">Собрать миссию</button>
   <button id="remove" class="danger">Удалить</button>
-  <div id="note">Миссия собирается по логике «Напфа» и «Южного креста»: фронт по клеткам, секторы, экономика пулов, снабжение, HC.</div>
+  <div id="note">Миссия собирается на архитектуре WarKit (движок «Напфа» и «Южного креста»): фронт по клеткам, секторы, экономика пулов, снабжение, HC.</div>
 </header>
 <aside class="left">
   <h2>Сценарии</h2>
@@ -60,6 +60,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
     <option value="air">Самолёт на аэродром базы (как на «Австралии»)</option>
     <option value="ground">Грузовик: от края карты за базой → база → обратно</option>
   </select></label>
+  <details><summary style="cursor:pointer;margin:10px 0 4px;font-weight:600">Параметры WarKit (лобби миссии)</summary>
+    <p class="count">Значения по умолчанию в лобби сервера; на месте их можно сменить без пересборки.</p>
+    <div id="params"></div>
+  </details>
   <h2>Линия фронта на старте</h2>
   <p class="count">Инструмент «Фронт» — зажмите левую кнопку и закрашивайте клетки сетки движка; города в клетке переходят к её хозяину. Незакрашенные клетки — по ближайшему городу (видно бледным). Двигать карту при этом — правой кнопкой.</p>
   <label>Кисть, клеток<select id="brush"><option value="0">1</option><option value="1">3×3</option><option value="2">5×5</option></select></label>
@@ -103,9 +107,10 @@ function fill(){
   $('title').value=draft.title;$('folder').value=draft.folder;$('world').value=draft.world;$('sideCount').value=String(draft.sideCount);
   $('startDialog').checked=draft.startDialog;$('naval').checked=draft.naval;$('remove').disabled=!record;
   draft.frontCells=draft.frontCells||[];draft.supplyMode=draft.supplyMode||'auto';draft.warOnly=draft.warOnly===true;draft.frontN=grid().n;
-  $('warOnly').checked=draft.warOnly;$('supplyMode').value=draft.supplyMode;
+  $('warOnly').checked=draft.warOnly;$('supplyMode').value=draft.supplyMode;draft.params=draft.params||{};drawParams();
   loadImage();drawTools();drawSides();fit();draw();counts();
 }
+function drawParams(){const box=$('params');box.replaceChildren(...(meta.params||[]).map(p=>{const sel=el('select',{onchange:e=>{const v=Number(e.target.value);if(v===p.default)delete draft.params[p.name];else draft.params[p.name]=v;mark();}},...p.values.map((v,i)=>el('option',{value:String(v),textContent:(p.texts[i]||String(v))+(v===p.default?' (по умолчанию)':''),selected:(draft.params[p.name]??p.default)===v})));return el('label',{},p.title,sel);}));}
 function counts(){const c=r=>draft.towns.filter(t=>t.owner===r).length,s=r=>draft.towns.filter(t=>t.owner===r&&t.sector).length;$('counts').textContent=draft.sides.map(x=>`${x.name}: ${c(x.role)} точек${', секторов '+s(x.role)}`).join(' · ');}
 function drawTools(){
   const list=[['move','Двигать точки и базы'],...draft.sides.map(s=>['paint:'+s.role,'Фронт: '+s.name]),['paint:','Фронт: стереть'],...draft.sides.map(s=>['owner:'+s.role,'Владелец: '+s.name]),['sector','Сектор'],...draft.sides.map(s=>['base:'+s.role,'База: '+s.name]),['add','Точка'],['del','Удалить точку']];
@@ -249,7 +254,7 @@ $('sideCount').onchange=async e=>{const n=Number(e.target.value);if(n===draft.si
 $('auto').onclick=async()=>{try{const {towns}=await api('/api/napf/auto-towns',{scenario:draft});draft.towns=towns;mark();draw();counts();note('Города поделены по ближайшей базе, секторы — по 8 крупнейших у каждой стороны.','ok');}catch(e){note(e.message,'bad');}};
 async function save(){record=await api('/api/napf/scenario',{scenario:draft});draft=structuredClone(record);dirty=false;await refreshList();$('remove').disabled=false;return record;}
 $('save').onclick=async()=>{try{await save();note('Сценарий «'+record.title+'» сохранён.','ok');}catch(e){note(e.message,'bad');}};
-$('build').onclick=async()=>{try{if(dirty||!record)await save();const r=await api('/api/napf/build',{id:record.id});note(`Миссия собрана: ${r.path} · территорий ${r.towns}, секторов ${r.sectors}, сторон ${r.sideCount}. Упакуйте папку в PBO и запускайте на выделенном сервере с HC (вкладка «Сервер»).`,'ok');}catch(e){note(e.message,'bad');}};
+$('build').onclick=async()=>{try{if(dirty||!record)await save();const r=await api('/api/napf/build',{id:record.id});note(`Миссия собрана: ${r.path} · территорий ${r.towns}, секторов ${r.sectors}, сторон ${r.sideCount}. Чтобы играть, выберите этот сценарий на вкладке «Сервер»: миссия сама соберётся, упакуется и встанет на сервер.`,'ok');}catch(e){note(e.message,'bad');}};
 $('remove').onclick=async()=>{if(!record||!confirm('Удалить сценарий «'+record.title+'»? Собранные миссии останутся.'))return;try{await api('/api/napf/scenario-delete',{id:record.id,revision:record.revision});record=null;await refreshList();await fresh(draft.world,draft.sideCount);note('Сценарий удалён.','ok');}catch(e){note(e.message,'bad');}};
 $('new').onclick=async()=>{if(dirty&&!confirm('Есть несохранённые изменения. Начать новый сценарий?'))return;await fresh($('world').value||meta.worlds[0].id,2);await refreshList();};
 // ---- профили оболочки (общая строка «Сохранить профиль» наверху панели) ----

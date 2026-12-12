@@ -77,7 +77,7 @@ async function handle(method, url, data, {store = defaultStore || (defaultStore 
   if (method === 'GET' && route === 'meta') {
     let armies = [];
     try { armies = ctx.armies ? ctx.armies.list() : []; } catch {}
-    return {pools: napf.POOLS.map(([key, name, start]) => ({key, name, start})), roles: napf.ROLES.map(r => ({role: r, label: napf.ROLE_LABEL[r]})),
+    return {params: napf.engineParams(), pools: napf.POOLS.map(([key, name, start]) => ({key, name, start})), roles: napf.ROLES.map(r => ({role: r, label: napf.ROLE_LABEL[r]})),
       armaSides: Object.keys(napf.ARMA_SIDES), armies,
       worlds: ctx.worlds.map(w => ({id: w.id, label: w.label || w.id, size: w.size, mod: w.mod || '', towns: (w.locations || []).length, background: background(w)}))};
   }
