@@ -104,3 +104,23 @@ test('API: черновик, сохранение с ревизией, сбор�
   await call('POST', '/api/napf/scenario-delete', {id: saved.id, revision: 2});
   assert.strictEqual((await call('GET', '/api/napf/scenarios')).scenarios.length, 0);
 });
+
+test('режим «только война», снабжение и нарисованный фронт попадают в aw_scenario.sqf', () => {
+  const b = napf.blank(altis, 2);
+  assert.strictEqual(b.supplyMode, 'auto');
+  assert.strictEqual(b.warOnly, false);
+  assert.deepStrictEqual(napf.frontGrid(altis.size), {cell: 960, n: 32});
+  assert.deepStrictEqual(napf.frontGrid(6400), {cell: 200, n: 32});
+  const v = napf.validate({...b, warOnly: true, supplyMode: 'ground', frontCells: [[40, 'EAST'], [5, 'WEST'], [40, 'EAST']]}, {worlds});
+  assert.deepStrictEqual(v.frontCells, [[5, 'WEST'], [40, 'EAST']]);
+  const sqf = napf.scenarioSqf(v, altis);
+  assert.match(sqf, /AW_warOnly = true;/);
+  assert.match(sqf, /AW_supplyMode = "ground";/);
+  assert.match(sqf, /AW_frontN = 32;/);
+  assert.match(sqf, /AW_frontCells = \[\[5,1\],\[40,2\]\];/);
+  assert.deepStrictEqual(napf.layout(v, altis).front.cells, [[5, 'WEST'], [40, 'EAST']]);
+  assert.strictEqual(napf.validate({...b, supplyMode: 'x'}, {worlds}).supplyMode, 'auto');
+  assert.throws(() => napf.validate({...b, frontCells: [[32 * 32, 'WEST']]}, {worlds}), /за пределами сетки/);
+  assert.throws(() => napf.validate({...b, frontCells: [[1, 'GUER']]}, {worlds}), /одна из сторон/);
+  assert.throws(() => napf.validate({...b, frontN: 16, frontCells: []}, {worlds}), /сетки 16×16/);
+});

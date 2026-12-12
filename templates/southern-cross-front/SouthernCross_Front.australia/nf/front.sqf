@@ -117,6 +117,16 @@ NF_fnc_frontBuild = {
     private _c = NF_gCell;
     private _d = NF_front_cfg get "landProbe";
     private _probe = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+    // Architect War: стартовая линия фронта, нарисованная в конструкторе (AW_frontCells = [[индекс клетки, код стороны], ...];
+    // AW_frontN — размер сетки, для которой рисовали). Ненарисованные клетки — по ближайшему городу, как раньше.
+    private _paint = createHashMap;
+    if ((missionNamespace getVariable ["AW_frontN", -1]) == _n) then {
+        { if ((_x select 1) in NF_gCodes) then { _paint set [_x select 0, _x select 1] } } forEach (missionNamespace getVariable ["AW_frontCells", []]);
+    } else {
+        if ((missionNamespace getVariable ["AW_frontCells", []]) isNotEqualTo []) then {
+            diag_log text format ["NF|FRONT|нарисованный фронт пропущен: сетка конструктора %1, сетка карты %2", missionNamespace getVariable ["AW_frontN", -1], _n];
+        };
+    };
     // У прибрежного аэродрома точка штаба может быть сухой, хотя большая часть клетки покрыта водой.
     private _baseCells = createHashMap;
     {
@@ -141,6 +151,7 @@ NF_fnc_frontBuild = {
                     private _dd = (_x select 0) distance2D [_cx, _cy];
                     if (_dd < _best) then { _best = _dd; _own = _x select 1 };
                 } forEach _towns;
+                _own = _paint getOrDefault [_ix + _iy * _n, _own];
                 if (_baseOwner > 0) then { _own = _baseOwner };
                 NF_gLandIdx pushBack (_ix + _iy * _n);
             };
@@ -153,6 +164,13 @@ NF_fnc_frontBuild = {
             NF_gMk pushBack -1;
             NF_gZero pushBack 0;
         };
+    };
+    // города в нарисованных клетках принадлежат хозяину клетки
+    if (count _paint > 0) then {
+        {
+            private _i = (_x select 1) call NF_fnc_frontIdx;
+            if (_i >= 0 && {(NF_gOwner select _i) > 0}) then { NF_frontTowns set [_x select 0, NF_gSides select (NF_gOwner select _i)] };
+        } forEach NF_towns;
     };
     NF_gHold = +NF_gZero;
     NF_gPress = +NF_gZero;

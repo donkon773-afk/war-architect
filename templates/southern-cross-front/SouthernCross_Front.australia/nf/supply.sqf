@@ -3,6 +3,10 @@
 // EAST — с востока), садится на аэродром базы, стоит unloadTime секунд (в это время уязвим), после чего очки начисляются, а самолёт улетает.
 // Один рейс и один пул на сторону одновременно; остальные заявки — в очереди.
 // Состояния рейса: inbound → landing → unloading → outbound. Очки начисляются только за физическую доставку.
+// Наземное снабжение (Architect War, AW_supplyMode): на картах без аэродрома у базы или маленьких грузовик появляется у края карты
+// за своей базой, едет к базе, стоит truckUnload секунд (уязвим), очки начисляются, и он уезжает обратно к краю.
+// AW_supplyMode: "air" (по умолчанию, как на «Австралии») | "ground" | "auto" (наземное, если карта меньше groundMinWorld
+// или у базы нет аэродрома).
 if (!isServer) exitWith {};
 
 // ---------------------------------------------------------------- настройки
@@ -23,6 +27,18 @@ NF_supply_cfg = createHashMapFromArray [
     ["deleteTimeout", 420],           // с после разгрузки: самолёт убирается в любом случае («ушёл за горизонт»)
     ["markerEvery",   30],            // с: обновление подписи маркера разгрузки
     ["etaMin",        14],            // мин: ожидаемое время рейса с разгрузкой (для текста)
+    // наземное снабжение
+    ["groundMinWorld", 12000],        // м: при AW_supplyMode "auto" карта меньше этого — снабжение грузовиками
+    ["truckUnload",   120],           // с: грузовик стоит у базы (уязвим), затем очки начисляются
+    ["truckArrive",   90],            // м от базы: грузовик прибыл
+    ["truckStuck",    120],           // с без движения: приказ заново; второй раз — грузовик ставится у базы
+    ["truckEtaSpeed", 8],             // м/с: средняя скорость для текста о сроке
+    ["edgeMargin",    150],           // м от края карты: точка появления
+    ["trucks", createHashMapFromArray [
+        ["WEST", ["CUP_B_MTVR_Ammo_USMC", "CUP_B_MTVR_USMC", "rhsusf_M1078A1P2_B_WD_fmtv_usarmy", "B_Truck_01_ammo_F", "B_Truck_01_box_F", "B_Truck_01_transport_F"]],
+        ["EAST", ["CUP_O_Ural_Reammo_RU", "CUP_O_Ural_RU", "rhs_gaz66_ammo_msv", "O_Truck_03_ammo_F", "O_Truck_02_box_F", "O_Truck_02_transport_F"]],
+        ["GUER", ["I_Truck_02_ammo_F", "I_Truck_02_box_F", "I_Truck_02_transport_F"]]
+    ]],
     ["landShield",    true],         // на выравнивании и пробеге (ниже 60 м, до стоянки) самолёт не получает урон:
                                      // техника на полосе и ошибки ИИ не должны срывать рейс; на стоянке он уязвим
     // классы самолётов: первый существующий (NF_fnc_firstClass)
@@ -160,6 +176,92 @@ NF_fnc_supplyAirportOf = {
 
 NF_supplyAirports = call NF_fnc_supplyScanAirports;
 
+// ---------------------------------------------------------------- наземное снабжение (Architect War)
+// сторона → снабжение грузовиком?
+NF_fnc_supplyGround = {
+    private _side = _this;
+    private _m = toLower (missionNamespace getVariable ["AW_supplyMode", "air"]);
+    if (_m == "ground") exitWith { true };
+    if (_m != "auto") exitWith { false };
+    if (worldSize < (NF_supply_cfg get "groundMinWorld")) exitWith { true };
+    (_side call NF_fnc_supplyAirportOf) isEqualTo []
+};
+// рейс → секунды разгрузки
+NF_fnc_supplyUnload = {
+    if (_this getOrDefault ["ground", false]) then { NF_supply_cfg get "truckUnload" } else { NF_econ get "unloadTime" }
+};
+// сторона → точка на суше у края карты за базой (на луче «от противника через свою базу»), по возможности на дороге
+NF_fnc_supplyEdgePos = {
+    private _side = _this;
+    private _base = _side call NF_fnc_basePos;
+    private _foes = (NF_mcfg get "sides") select { _x != _side };
+    private _dir = if (_foes isEqualTo []) then { _side call NF_fnc_supplyRearDir } else { ((_foes select 0) call NF_fnc_basePos) getDir _base };
+    private _m = NF_supply_cfg get "edgeMargin";
+    private _ws = worldSize;
+    private _bx = _base select 0;
+    private _by = _base select 1;
+    private _dx = sin _dir;
+    private _dy = cos _dir;
+    private _t = 1e9;
+    if (_dx > 0.001) then { _t = _t min ((_ws - _m - _bx) / _dx) };
+    if (_dx < -0.001) then { _t = _t min ((_m - _bx) / _dx) };
+    if (_dy > 0.001) then { _t = _t min ((_ws - _m - _by) / _dy) };
+    if (_dy < -0.001) then { _t = _t min ((_m - _by) / _dy) };
+    if (_t > 1e8) then { _t = 2000 };
+    private _pos = [];
+    for "_k" from 0 to 60 do {
+        private _d = _t - _k * 150;
+        if (_d < 300) exitWith {};
+        {
+            private _c = _base getPos [_d, _dir + _x];
+            _c = [((_c select 0) max _m) min (_ws - _m), ((_c select 1) max _m) min (_ws - _m)];
+            private _own = if (isNil "NF_fnc_ownerAt") then { _side } else { _c call NF_fnc_ownerAt };
+            if (!(surfaceIsWater _c) && {_own in ["", _side]}) exitWith { _pos = _c };
+        } forEach [0, 15, -15, 30, -30, 50, -50];
+        if (_pos isNotEqualTo []) exitWith {};
+    };
+    if (_pos isEqualTo []) then { _pos = _base getPos [300, _dir] };
+    private _roads = (_pos nearRoads 400) apply { [_x distance2D _pos, _x] };
+    if (_roads isNotEqualTo []) then {
+        _roads sort true;
+        private _rp = getPosATL ((_roads select 0) select 1);
+        _pos = [_rp select 0, _rp select 1];
+    };
+    _pos
+};
+// шаг наземного рейса в состоянии inbound
+NF_fnc_supplyGroundTick = {
+    params ["_side", "_f"];
+    private _veh = _f get "plane";
+    if (isNull _veh || {!alive _veh}) exitWith { [_side, _f, "уничтожена в пути"] call NF_fnc_supplyLost };
+    if (!canMove _veh || {isNull driver _veh} || {!alive driver _veh}) exitWith { [_side, _f, "подбита в пути"] call NF_fnc_supplyLost };
+    private _base = _side call NF_fnc_basePos;
+    private _d = _veh distance2D _base;
+    if (_d < 40 || {_d < (NF_supply_cfg get "truckArrive") && {abs (speed _veh) < 4}}) exitWith {
+        [_veh, "setVelocity", [0, 0, 0]] call NF_fnc_netCall;
+        _f set ["forced", false];
+        [_side, _f] call NF_fnc_supplyPark;
+    };
+    private _lp = _f getOrDefault ["lastPos", []];
+    if (_lp isEqualTo [] || {(_veh distance2D _lp) > 15}) exitWith {
+        _f set ["lastPos", getPosATL _veh];
+        _f set ["tMove", time];
+    };
+    if (time - (_f get "tMove") < (NF_supply_cfg get "truckStuck")) exitWith {};
+    private _st = (_f getOrDefault ["stuck", 0]) + 1;
+    _f set ["stuck", _st];
+    _f set ["tMove", time];
+    ["SUPPLY", format ["%1: рейс №%2 — грузовик стоит (%3 раз), до базы %4 м", _side, _f get "n", _st, round _d]] call NF_fnc_log;
+    if (_st < 2) exitWith { [_f get "grp", _base] call NF_fnc_supplyWp };
+    // застрял окончательно: ставим у базы, груз не теряется
+    private _p = [_base, 20, 250, 8, 0, 0.3, 0, [], [_base, _base]] call BIS_fnc_findSafePos;
+    if (count _p < 2 || {surfaceIsWater [_p select 0, _p select 1]}) then { _p = _base };
+    [_veh, "setVelocity", [0, 0, 0]] call NF_fnc_netCall;
+    [_veh, "setPosATL", [_p select 0, _p select 1, 0.3]] call NF_fnc_netCall;
+    _f set ["forced", false];
+    [_side, _f] call NF_fnc_supplyPark;
+};
+
 // ---------------------------------------------------------------- разбор заявки
 // строка → строчные буквы (в том числе кириллица), «ё» → «е»
 NF_fnc_supplyNorm = {
@@ -245,6 +347,9 @@ NF_fnc_supplyRequest = {
     _q pushBack [_gen, _key];
     private _ahead = (count _q) - 1 + ([0, 1] select _busy);
     private _eta = NF_supply_cfg get "etaMin";
+    if (_side call NF_fnc_supplyGround) then {
+        _eta = ceil (((((_side call NF_fnc_supplyEdgePos) distance2D (_side call NF_fnc_basePos)) / (NF_supply_cfg get "truckEtaSpeed")) + (NF_supply_cfg get "truckUnload")) / 60) max 2;
+    };
     private _add = round (((NF_econ get "delivery") getOrDefault [_key, 0]) * ((missionNamespace getVariable ["NF_econIncome", createHashMap]) getOrDefault [_side, 1]));
     ["SUPPLY", format ["%1: заявка %2 на «%3» (%4), впереди %5", _side, _gen, _name, _key, _ahead]] call NF_fnc_log;
     if (_ahead == 0) exitWith {
@@ -306,12 +411,12 @@ NF_fnc_supplyMark = {
     if (_mk == "") then {
         _mk = format ["nf_supply_%1_%2", _side, _f get "n"];
         createMarker [_mk, getPosATL _plane];
-        _mk setMarkerType (["o_plane", "b_plane"] select (_side == "WEST"));
+        _mk setMarkerType ((([["o_plane", "b_plane"], ["o_support", "b_support"]] select (_f getOrDefault ["ground", false]))) select (_side == "WEST"));
         _mk setMarkerColor (["ColorEAST", "ColorWEST"] select (_side == "WEST"));
         _mk setMarkerSize [0.8, 0.8];
         _f set ["marker", _mk];
     };
-    private _left = ((NF_econ get "unloadTime") - (time - (_f get "tPark"))) max 0;
+    private _left = ((_f call NF_fnc_supplyUnload) - (time - (_f get "tPark"))) max 0;
     _mk setMarkerPos (getPosATL _plane);
     _mk setMarkerText format ["Снабжение: %1, осталось %2 мин", (NF_econ get "names") getOrDefault [_f get "key", _f get "key"], ceil (_left / 60)];
     _f set ["tMark", time];
@@ -322,13 +427,14 @@ NF_fnc_supplyMark = {
 NF_fnc_supplyLost = {
     params ["_side", "_f", "_how"];
     private _name = (NF_econ get "names") getOrDefault [_f get "key", _f get "key"];
-    private _txt = format ["Снабжение: самолёт рейса №%1 с грузом «%2» %3 — очки не получены, заявку нужно подать заново", _f get "n", _name, _how];
+    private _gr = _f getOrDefault ["ground", false];
+    private _txt = format ["Снабжение: %4 рейса №%1 с грузом «%2» %3 — очки не получены, заявку нужно подать заново", _f get "n", _name, _how, ["самолёт", "машина"] select _gr];
     [_side, _txt] call NF_fnc_eventSide;
-    if (_how in ["сбит","уничтожен на аэродроме"]) then {
-        [_side call NF_fnc_enemyOf, format ["Уничтожен самолёт снабжения противника (вёз «%1»)", _name]] call NF_fnc_eventSide;
+    if (_how in ["сбит", "уничтожен на аэродроме", "уничтожена в пути", "подбита в пути", "уничтожена на базе"]) then {
+        [_side call NF_fnc_enemyOf, format ["Уничтожен%2 противника (вёз «%1»)", _name, [" самолёт снабжения", "а машина снабжения"] select _gr]] call NF_fnc_eventSide;
     };
-    if (_side == "WEST") then { ["Снабжение", format ["Наш самолёт снабжения (%1) %2. Очки не получены.", _name, _how]] call NF_fnc_notify }
-    else { ["Снабжение противника", format ["Самолёт снабжения противника (%1) %2.", _name, _how]] call NF_fnc_notify };
+    if (_side == "WEST") then { ["Снабжение", format ["%3 (%1) %2. Очки не получены.", _name, _how, ["Наш самолёт снабжения", "Наша машина снабжения"] select _gr]] call NF_fnc_notify }
+    else { ["Снабжение противника", format ["%3 (%1) %2.", _name, _how, ["Самолёт снабжения противника", "Машина снабжения противника"] select _gr]] call NF_fnc_notify };
     ["SUPPLY", format ["%1: рейс №%2 (%3) потерян — %4", _side, _f get "n", _f get "key", _how]] call NF_fnc_log;
     private _mk = _f get "marker";
     if (_mk != "") then { deleteMarker _mk };
@@ -411,16 +517,17 @@ NF_fnc_supplyPark = {
     private _name = (NF_econ get "names") getOrDefault [_f get "key", _f get "key"];
     private _pp = getPosATL _plane;
     private _where = if (!isNil "SX_fnc_placeText") then { [_pp] call SX_fnc_placeText } else { _pp call NF_fnc_placeName };
-    private _min = ceil ((NF_econ get "unloadTime") / 60);
-    [_side, format ["Снабжение: рейс №%1 («%2») сел (%3), разгрузка %4 мин — до её конца самолёт уязвим", _f get "n", _name, _where, _min]] call NF_fnc_eventSide;
-    if (_side == "WEST") then { ["Снабжение", format ["Самолёт снабжения (%1) сел (%2). Разгрузка %3 мин.", _name, _where, _min]] call NF_fnc_notify };
-    ["SUPPLY", format ["%1: рейс №%2 (%3) на стоянке [%4,%5] (%6), разгрузка %7 с", _side, _f get "n", _f get "key", round (_pp select 0), round (_pp select 1), _where, NF_econ get "unloadTime"]] call NF_fnc_log;
+    private _min = ceil ((_f call NF_fnc_supplyUnload) / 60);
+    private _gr = _f getOrDefault ["ground", false];
+    [_side, format ["Снабжение: рейс №%1 («%2») %5 (%3), разгрузка %4 мин — до её конца %6", _f get "n", _name, _where, _min, ["сел", "прибыл на базу"] select _gr, ["самолёт уязвим", "машина уязвима"] select _gr]] call NF_fnc_eventSide;
+    if (_side == "WEST") then { ["Снабжение", format ["%4 (%1) %5 (%2). Разгрузка %3 мин.", _name, _where, _min, ["Самолёт снабжения", "Машина снабжения"] select _gr, ["сел", "прибыла"] select _gr]] call NF_fnc_notify };
+    ["SUPPLY", format ["%1: рейс №%2 (%3) на стоянке [%4,%5] (%6), разгрузка %7 с", _side, _f get "n", _f get "key", round (_pp select 0), round (_pp select 1), _where, _f call NF_fnc_supplyUnload]] call NF_fnc_log;
 };
 
 // разгрузка окончена: начислить очки и отправить самолёт обратно
 NF_fnc_supplyDeliver = {
     params ["_side", "_f"];
-    if ((_f get "state") != "unloading" || {time - (_f get "tPark") < (NF_econ get "unloadTime")} ||
+    if ((_f get "state") != "unloading" || {time - (_f get "tPark") < (_f call NF_fnc_supplyUnload)} ||
         {!([_side, _f get "plane"] call NF_fnc_supplyOnApron)}) exitWith {};
     _f set ["state","outbound"];
     private _key = _f get "key";
@@ -447,9 +554,13 @@ NF_fnc_supplyDeliver = {
     if (!isNull _drv) then { [_drv, "enableAI", "MOVE"] call NF_fnc_netCall };
     [_plane, "engineOn", true] call NF_fnc_netCall;
     private _base = _side call NF_fnc_basePos;
-    private _out = _base getPos [NF_supply_cfg get "leaveDist", _side call NF_fnc_supplyRearDir];
-    [_f get "grp", _out] call NF_fnc_supplyWp;
-    [_plane, "flyInHeight", (NF_supply_cfg get "leaveAlt")] call NF_fnc_netCall;
+    if (_f getOrDefault ["ground", false]) then {
+        [_f get "grp", _f get "home"] call NF_fnc_supplyWp;
+    } else {
+        private _out = _base getPos [NF_supply_cfg get "leaveDist", _side call NF_fnc_supplyRearDir];
+        [_f get "grp", _out] call NF_fnc_supplyWp;
+        [_plane, "flyInHeight", (NF_supply_cfg get "leaveAlt")] call NF_fnc_netCall;
+    };
     _f set ["state", "outbound"];
     _f set ["tState", time];
 };
@@ -465,7 +576,9 @@ NF_fnc_supplyLaunch = {
         ["plane", objNull], ["grp", grpNull], ["airport", -1], ["landCmd", false], ["shield", false], ["still", 0], ["marker", ""], ["tMark", 0], ["tPark", 0]];
     _s set ["flight", _f];
     private _base = _side call NF_fnc_basePos;
-    private _cls = [(NF_supply_cfg get "planes") getOrDefault [_side, []]] call NF_fnc_firstClass;
+    private _ground = _side call NF_fnc_supplyGround;
+    _f set ["ground", _ground];
+    private _cls = [(NF_supply_cfg get (["planes", "trucks"] select _ground)) getOrDefault [_side, []]] call NF_fnc_firstClass;
     if (_cls == "") exitWith {
         [_side,_f,"отменён: отсутствует класс транспорта"] call NF_fnc_supplyLost;
     };
@@ -474,34 +587,46 @@ NF_fnc_supplyLaunch = {
     private _enemy = _side call NF_fnc_enemyOf;
     (NF_supply_cfg get "spawnDist") params ["_d0", "_d1"];
     private _dist = _d0 + random (_d1 - _d0);
-    private _ws = worldSize max 40960;
-    private _clamp = {
-        params ["_pt"];
-        [((_pt select 0) max 600) min (_ws - 600), ((_pt select 1) max 600) min (_ws - 600)]
-    };
-    private _pos = [_base getPos [_dist, _rear]] call _clamp;
-    if (!isNil "NF_fnc_ownerAt") then {
-        {
-            private _c = [_base getPos [_dist, _rear + _x]] call _clamp;
-            if ((surfaceIsWater _c) || {(_c call NF_fnc_ownerAt) != _enemy}) exitWith { _pos = _c };
-        } forEach [0, 20, -20, 40, -40, 65, -65, 90, -90];
-    };
     private _alt = NF_supply_cfg get "spawnAlt";
     private _spd = NF_supply_cfg get "speed";
-    private _plane = createVehicle [_cls, [_pos select 0, _pos select 1, _alt], [], 0, "FLY"];
+    private _plane = objNull;
+    private _pos = [];
+    if (_ground) then {
+        _pos = _side call NF_fnc_supplyEdgePos;
+        _dist = _pos distance2D _base;
+        _f set ["home", _pos];
+        _plane = createVehicle [_cls, [_pos select 0, _pos select 1, 0], [], 0, "NONE"];
+        if (!isNull _plane) then { [_plane, "setDir", (_pos getDir _base)] call NF_fnc_netCall };
+    } else {
+        private _ws = worldSize max 40960;
+        private _clamp = {
+            params ["_pt"];
+            [((_pt select 0) max 600) min (_ws - 600), ((_pt select 1) max 600) min (_ws - 600)]
+        };
+        _pos = [_base getPos [_dist, _rear]] call _clamp;
+        if (!isNil "NF_fnc_ownerAt") then {
+            {
+                private _c = [_base getPos [_dist, _rear + _x]] call _clamp;
+                if ((surfaceIsWater _c) || {(_c call NF_fnc_ownerAt) != _enemy}) exitWith { _pos = _c };
+            } forEach [0, 20, -20, 40, -40, 65, -65, 90, -90];
+        };
+        _plane = createVehicle [_cls, [_pos select 0, _pos select 1, _alt], [], 0, "FLY"];
+        if (!isNull _plane) then {
+            [_plane, "setDir", (_pos getDir _base)] call NF_fnc_netCall;
+            [_plane, "setPosASL", [_pos select 0, _pos select 1, ((getTerrainHeightASL _pos) max 0) + _alt]] call NF_fnc_netCall;
+            [_plane, "setVelocityModelSpace", [0, _spd, 0]] call NF_fnc_netCall;
+        };
+    };
     if (isNull _plane) exitWith {
         [_side,_f,"отменён: транспорт не создан"] call NF_fnc_supplyLost;
     };
-    [_plane, "setDir", (_pos getDir _base)] call NF_fnc_netCall;
-    [_plane, "setPosASL", [_pos select 0, _pos select 1, ((getTerrainHeightASL _pos) max 0) + _alt]] call NF_fnc_netCall;
-    [_plane, "setVelocityModelSpace", [0, _spd, 0]] call NF_fnc_netCall;
     // экипаж — в группу нужной стороны; группу оставляем на сервере (не отдаём HC)
     private _grp = createGroup [_side call NF_fnc_sideObj, true];
     if (!isNil "SX_fnc_noHC") then { [_grp] call SX_fnc_noHC };
     createVehicleCrew _plane;
     private _crew = crew _plane;
     if (_crew isEqualTo [] && {!isNull _grp}) then {
-        private _pc = [[["O_Pilot_F", "O_helipilot_F"], ["B_Pilot_F", "B_Helipilot_F"]] select (_side == "WEST")] call NF_fnc_firstClass;
+        private _pc = [([[["O_Pilot_F", "O_helipilot_F"], ["B_Pilot_F", "B_Helipilot_F"]], [["O_Soldier_F"], ["B_Soldier_F"]]] select _ground) select (_side == "WEST")] call NF_fnc_firstClass;
         if (_pc != "") then {
             private _u = [_grp, [_pc, [_pos select 0, _pos select 1, 0], [], 0, "NONE"]] call NF_fnc_utilCreateMan;
             if (!isNull _u) then { [_u, "moveInDriver", _plane] call NF_fnc_netCall };
@@ -533,8 +658,13 @@ NF_fnc_supplyLaunch = {
     } forEach (units _grp);
     [_plane, "setCaptive", false] call NF_fnc_netCall;
     [_plane, "engineOn", true] call NF_fnc_netCall;
-    [_plane, "flyInHeight", _alt] call NF_fnc_netCall;
-    [_plane, "setVelocityModelSpace", [0, _spd, 0]] call NF_fnc_netCall;
+    if (!_ground) then {
+        [_plane, "flyInHeight", _alt] call NF_fnc_netCall;
+        [_plane, "setVelocityModelSpace", [0, _spd, 0]] call NF_fnc_netCall;
+    } else {
+        [_grp, "setSpeedMode", "FULL"] call NF_fnc_netCall;
+        _f set ["tMove", time];
+    };
     _plane setVariable ["NF_supplyPlane", _side, true];
     _plane setVariable ["NF_supplyGrp", _grp];
     _plane lock 2;                                   // экипаж не выходит, игрок не садится
@@ -545,7 +675,11 @@ NF_fnc_supplyLaunch = {
     _f set ["grp", _grp];
     _f set ["airport", if (_ap isEqualTo []) then { -1 } else { _ap select 0 }];
     _f set ["state", "inbound"];
-    [_side, format ["Снабжение: рейс №%1 («%2») вылетел, прибытие через несколько минут — прикройте аэродром", _n, _name]] call NF_fnc_eventSide;
+    if (_ground) then {
+        [_side, format ["Снабжение: машина рейса №%1 («%2») вышла от края карты, %3 км до базы — прикройте дорогу", _n, _name, (round (_dist / 100)) / 10]] call NF_fnc_eventSide;
+    } else {
+        [_side, format ["Снабжение: рейс №%1 («%2») вылетел, прибытие через несколько минут — прикройте аэродром", _n, _name]] call NF_fnc_eventSide;
+    };
     ["SUPPLY", format ["%1: рейс №%2 (%3) вылетел — %4 из [%5,%6], до базы %7 м, аэродром %8", _side, _n, _key, _cls,
         round (_pos select 0), round (_pos select 1), round _dist, _f get "airport"]] call NF_fnc_log;
 };
@@ -567,6 +701,8 @@ NF_fnc_supplyTick = {
     private _base = _side call NF_fnc_basePos;
     private _age = time - (_f get "t0");
     private _cfg = NF_supply_cfg;
+    private _gr = _f getOrDefault ["ground", false];
+    if (_gr && {_state in ["inbound", "landing"]}) exitWith { [_side, _f] call NF_fnc_supplyGroundTick };
     switch (_state) do {
         case "inbound";
         case "landing": {
@@ -634,11 +770,11 @@ NF_fnc_supplyTick = {
             };
         };
         case "unloading": {
-            if (isNull _plane || {!alive _plane}) exitWith { [_side, _f, "уничтожен на аэродроме"] call NF_fnc_supplyLost };
+            if (isNull _plane || {!alive _plane}) exitWith { [_side, _f, ["уничтожен на аэродроме", "уничтожена на базе"] select _gr] call NF_fnc_supplyLost };
             if (isEngineOn _plane) then { [_plane, "engineOn", false] call NF_fnc_netCall };
             if (fuel _plane > 0) then { [_plane, "setFuel", 0] call NF_fnc_netCall };
             if !([_side,_plane] call NF_fnc_supplyOnApron) exitWith { _f set ["tPark",time] };
-            private _left = (NF_econ get "unloadTime") - (time - (_f get "tPark"));
+            private _left = (_f call NF_fnc_supplyUnload) - (time - (_f get "tPark"));
             if (_left <= 0) exitWith { [_side, _f] call NF_fnc_supplyDeliver };
             if (time - (_f get "tMark") >= (_cfg get "markerEvery")) then { [_side, _f] call NF_fnc_supplyMark };
         };
@@ -652,9 +788,17 @@ NF_fnc_supplyTick = {
             };
             private _up = false;
             if (!_gone) then { _up = !(isTouchingGround _plane) && {((getPosATL _plane) select 2) > 40} };
+            if (!_gone && {_gr}) then { _up = (_plane distance2D _base) > 300 };
             if (_gone || {_up}) then {
-                // слот стороны свободен; улетающий самолёт уберёт сторож NF_supplyLeaving
-                if (!_gone) then { NF_supplyLeaving pushBack [_plane, (_f get "tState") + (_cfg get "deleteTimeout"), _base] };
+                // слот стороны свободен; улетающий самолёт (уезжающую машину) уберёт сторож NF_supplyLeaving
+                if (!_gone) then {
+                    if (_gr) then {
+                        private _home = _f get "home";
+                        NF_supplyLeaving pushBack [_plane, time + ((_home distance2D _base) / 4) + 120, _base, _home];
+                    } else {
+                        NF_supplyLeaving pushBack [_plane, (_f get "tState") + (_cfg get "deleteTimeout"), _base];
+                    };
+                };
                 _s deleteAt "flight";
                 ["SUPPLY", format ["%1: рейс №%2 завершён (%3), слот свободен, в очереди %4", _side, _f get "n", ["самолёта нет", "самолёт взлетел"] select _up, count (_s get "queue")]] call NF_fnc_log;
             };
@@ -668,9 +812,10 @@ NF_fnc_supplyLeavingTick = {
     private _keep = [];
     private _far = (NF_supply_cfg get "leaveDist") - 800;
     {
-        _x params ["_plane", "_tDel", "_base"];
+        _x params ["_plane", "_tDel", "_base", ["_home", []]];
         if (!isNull _plane && {alive _plane}) then {
-            if (time > _tDel || {(_plane distance2D _base) > _far}) then { _plane call NF_fnc_supplyRemove } else { _keep pushBack _x };
+            private _arrived = if (_home isEqualTo []) then { (_plane distance2D _base) > _far } else { (_plane distance2D _home) < 120 };
+            if (time > _tDel || {_arrived}) then { _plane call NF_fnc_supplyRemove } else { _keep pushBack _x };
         };
     } forEach NF_supplyLeaving;
     NF_supplyLeaving = _keep;
@@ -687,11 +832,12 @@ NF_fnc_supplyText = {
     private _txt = "";
     if ("flight" in _s) then {
         private _f = _s get "flight";
+        _un = _f call NF_fnc_supplyUnload;
         private _what = switch (_f get "state") do {
             case "inbound": { format ["в пути, очки через ~%1 мин", ceil (((_un + 240 - (time - (_f get "t0"))) max 120) / 60)] };
             case "landing": { format ["садится, очки через ~%1 мин", ceil ((_un + 90) / 60)] };
             case "unloading": { format ["на разгрузке, ещё %1 мин", ceil (((_un - (time - (_f get "tPark"))) max 0) / 60)] };
-            default { "разгружен, улетает" };
+            default { ["разгружен, улетает", "разгружен, машина уезжает"] select (_f getOrDefault ["ground", false]) };
         };
         _txt = format ["Снабжение: рейс №%1 (%2) %3", _f get "n", _names getOrDefault [_f get "key", _f get "key"], _what];
     } else {
@@ -727,6 +873,7 @@ NF_fnc_supplyState = {
 ["SUPPLY", format ["аэродромы карты %1: %2", worldName, NF_supplyAirports apply { [_x select 0, (_x select 1) apply { round _x }] }]] call NF_fnc_log;
 {
     private _ap = _x call NF_fnc_supplyAirportOf;
+    ["SUPPLY", format ["%1: снабжение — %2", _x, ["самолётом", "грузовиком от края карты"] select (_x call NF_fnc_supplyGround)]] call NF_fnc_log;
     ["SUPPLY", format ["%1: аэродром базы — %2", _x, if (_ap isEqualTo []) then { "нет ВПП рядом (будет запасная посадка у базы)" } else { format ["ID %1, %2 м от базы", _ap select 0, round ((_ap select 1) distance2D (_x call NF_fnc_basePos))] }]] call NF_fnc_log;
 } forEach (NF_mcfg get "sides");
 

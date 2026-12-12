@@ -10,6 +10,7 @@
  *
  * Сценарий (JSON, хранится в data/napf-scenarios):
  *   {version:1, id, title, folder, world, sides: 2|3, startDialog, naval,
+ *    supplyMode:'auto'|'air'|'ground', warOnly:bool, frontN, frontCells:[[индекс клетки, 'WEST'|'EAST'|'GUER'], ...],
  *    sides: [{role:'WEST'|'EAST'|'GUER', armaSide:'west'|'east'|'resistance', name, faction, armyId|null,
  *             base:[x,y]|null, income:0.25..4, start:{pool:очки}}],
  *    towns: [{name, position:[x,y], owner:'WEST'|'EAST'|'GUER', sector:bool}]}
@@ -60,6 +61,12 @@ function worldOf(worlds, id) {
   return w;
 }
 const armaWorld = w => w.world || w.id;
+const SUPPLY_MODES = ['auto', 'air', 'ground'];
+/* Сетка фронта движка для карты: размер клетки (как NF_mcfg "cell" в aw_scenario.sqf) и клеток по стороне (NF_gN). */
+function frontGrid(size) {
+  const cell = Math.max(200, Math.ceil(size / 32));
+  return {cell, n: Math.ceil(size / cell)};
+}
 
 /* Черновик для карты: две стороны, базы у краёв, города карты поделены по ближайшей базе. */
 function blank(world, sideCount = 2) {
@@ -73,7 +80,8 @@ function blank(world, sideCount = 2) {
   }));
   const towns = autoTowns(world, sides);
   return {version: 1, title: 'Фронт · ' + (world.label || world.id), folder: 'AW_Front_' + String(world.id).replace(/[^A-Za-z0-9_]/g, ''),
-    world: world.id, sideCount, startDialog: false, naval: String(world.id).toLowerCase() === ENGINE_WORLD, sides, towns};
+    world: world.id, sideCount, startDialog: false, naval: String(world.id).toLowerCase() === ENGINE_WORLD,
+    supplyMode: 'auto', warOnly: false, frontN: frontGrid(world.size).n, frontCells: [], sides, towns};
 }
 
 /* Города карты (dist/worlds.json → locations) → территории: владелец — сторона ближайшей базы, секторы — крупнейшие. */
@@ -117,6 +125,8 @@ function validate(input, {worlds = [], armies = null} = {}) {
   v.sideCount = input.sideCount === 3 ? 3 : input.sideCount === 2 ? 2 : (() => { throw Error('Сторон может быть 2 или 3.'); })();
   v.startDialog = input.startDialog === true;
   v.naval = input.naval === true;
+  v.supplyMode = SUPPLY_MODES.includes(input.supplyMode) ? input.supplyMode : 'auto';
+  v.warOnly = input.warOnly === true;
   if (!Array.isArray(input.sides)) throw Error('Нет списка сторон.');
   const roles = ROLES.slice(0, v.sideCount);
   v.sides = roles.map(role => {
@@ -161,6 +171,20 @@ function validate(input, {worlds = [], armies = null} = {}) {
     if (!v.towns.some(t => t.owner === role && t.sector)) throw Error(`У стороны «${v.sides.find(s => s.role === role).name}» нет сектора фронта.`);
   }
   if (v.towns.filter(t => t.sector).length > MAX_SECTORS) throw Error(`Секторов фронта не больше ${MAX_SECTORS}.`);
+  // нарисованный стартовый фронт: клетки сетки движка и их хозяева; остальные клетки — по ближайшей территории
+  const grid = frontGrid(size);
+  v.frontN = grid.n;
+  const cells = new Map();
+  if (input.frontCells !== undefined) {
+    if (!Array.isArray(input.frontCells)) throw Error('Фронт: некорректный список клеток.');
+    if (input.frontN !== undefined && input.frontN !== grid.n) throw Error(`Фронт нарисован для сетки ${input.frontN}×${input.frontN}, а у карты ${grid.n}×${grid.n}.`);
+    for (const x of input.frontCells) {
+      if (!Array.isArray(x) || x.length !== 2 || !Number.isInteger(x[0]) || x[0] < 0 || x[0] >= grid.n * grid.n) throw Error('Фронт: клетка за пределами сетки.');
+      if (!roles.includes(x[1])) throw Error('Фронт: хозяин клетки — одна из сторон сценария.');
+      cells.set(x[0], x[1]);
+    }
+  }
+  v.frontCells = [...cells].sort((a, b) => a[0] - b[0]);
   return v;
 }
 
@@ -211,6 +235,14 @@ function scenarioSqf(v, world, {armies = null} = {}) {
     `AW_thirdForce = ${v.sideCount === 3};          // ячейки и налёты третьей стороны в её городах`,
     `AW_frontSides = ${sqf(v.sides.map(s => s.role))};   // участники линии фронта (nf\\front.sqf)`,
     `AW_sideNames = ${hashmap(Object.fromEntries(v.sides.map(s => [s.role, sqfString(s.name)])))};`);
+  const code = {WEST: 1, EAST: 2, GUER: 3};
+  const cells = v.frontCells || [];
+  lines.push('', '// ---- режим и снабжение ----',
+    `AW_warOnly = ${v.warOnly === true};          // true — «только война»: без побочных заданий и операций`,
+    `AW_supplyMode = ${sqfString(v.supplyMode || 'auto')};   // auto — грузовик от края карты, если карта меньше 12 км или у базы нет аэродрома`,
+    '', `// ---- стартовая линия фронта, нарисованная в конструкторе: [индекс клетки, код стороны 1 WEST / 2 EAST / 3 GUER] (${cells.length} клеток) ----`,
+    `AW_frontN = ${v.frontN || frontGrid(size).n};`,
+    `AW_frontCells = [${cells.map(([i, r]) => `[${i},${code[r]}]`).join(',')}];`);
   const def = [['sideW', ARMA_SIDES[by.WEST.armaSide]], ['sideE', ARMA_SIDES[by.EAST.armaSide]], ['mode', 'army'], ['origin', '']];
   const fac = {WEST: 'facP', EAST: 'facE', GUER: 'facG'};
   for (const s of v.sides) { const f = armyFaction(s, armies); if (f) def.push([fac[s.role], f]); }
@@ -230,7 +262,8 @@ function layout(v, world) {
     format: 'war-architect-napf-layout/1', title: v.title, world: armaWorld(world), worldSize: world.size, sideCount: v.sideCount,
     sides: v.sides.map(s => ({role: s.role, armaSide: s.armaSide, name: s.name, base: s.base, income: s.income})),
     sectors: v.towns.filter(t => t.sector).map(t => ({name: t.name, position: t.position, owner: t.owner})),
-    frontSides: v.sides.map(s => s.role), playerRole: 'WEST',
+    frontSides: v.sides.map(s => s.role), playerRole: 'WEST', warOnly: v.warOnly === true, supplyMode: v.supplyMode || 'auto',
+    front: {n: v.frontN || frontGrid(world.size).n, cell: frontGrid(world.size).cell, cells: v.frontCells || []},
     bases: Object.fromEntries(v.sides.map(s => [s.role, s.base]))
   };
 }
@@ -281,4 +314,4 @@ function build(input, {worlds, armies = null, missionsDir = path.join(ROOT, 'mis
   return {path: target, folder: path.basename(target), world: armaWorld(world), towns: v.towns.length, sectors: v.towns.filter(t => t.sector).length, sideCount: v.sideCount};
 }
 
-module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};
+module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, SUPPLY_MODES, frontGrid, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};
