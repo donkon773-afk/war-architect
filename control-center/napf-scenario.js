@@ -310,6 +310,8 @@ function build(input, {worlds, armies = null, missionsDir = path.join(ROOT, 'mis
     .replace(/^(\s*onLoadMission\s*=\s*)"(?:[^"]|"")*"/m, `$1${sqfString(v.sides.map(s => s.name).join(' · ') + '. Фронт на движке Напфа, сценарий Architect War.')}`);
   ext = setParamDefault(ext, 'SX_setup', v.startDialog ? 1 : 0);
   ext = setParamDefault(ext, 'SX_naval', v.naval ? 1 : 0);
+  ext = setParamDefault(ext, 'SX_jobs', v.warOnly ? 0 : 1);
+  ext = setParamDefault(ext, 'SX_supply', SUPPLY_MODES.indexOf(v.supplyMode || 'auto'));
   fs.writeFileSync(descFile, ext);
   return {path: target, folder: path.basename(target), world: armaWorld(world), towns: v.towns.length, sectors: v.towns.filter(t => t.sector).length, sideCount: v.sideCount};
 }

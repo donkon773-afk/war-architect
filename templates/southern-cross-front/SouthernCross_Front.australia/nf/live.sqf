@@ -107,8 +107,10 @@ NF_fnc_liveWar = {
             if (_st != _old) then {
                 NF_liveFlight set [_x, _st];
                 private _who = ["коалиции", "восточного блока"] select (_x == "EAST");
-                if (_st == "unloading") then { ["supply", format ["Транспортный борт %1 сел и разгружается на своей главной базе.", _who]] call NF_fnc_liveAdd };
-                if (_old in ["inbound", "landing"] && {_st == ""}) then { ["supply", format ["Транспортный борт %1 не дошёл до базы.", _who]] call NF_fnc_liveAdd };
+                // наземное снабжение (nf\supply.sqf, AW_supplyMode) — грузовик, а не борт
+                private _gnd = !isNil "NF_fnc_supplyGround" && {_x call NF_fnc_supplyGround};
+                if (_st == "unloading") then { ["supply", format [["Транспортный борт %1 сел и разгружается на своей главной базе.", "Грузовик снабжения %1 добрался до своей главной базы и разгружается."] select _gnd, _who]] call NF_fnc_liveAdd };
+                if (_old in ["inbound", "landing"] && {_st == ""}) then { ["supply", format [["Транспортный борт %1 не дошёл до базы.", "Грузовик снабжения %1 не доехал до базы."] select _gnd, _who]] call NF_fnc_liveAdd };
             };
         } forEach ["WEST", "EAST"];
     };
@@ -251,7 +253,7 @@ NF_fnc_liveMinor = {
         };
         if (_x == "WEST" && {_st in ["inbound", "landing"]}) then { _l pushBack ["atc", _tw, format ["Транспортному: ветер %1 градусов, %2 метров в секунду, полоса свободна.", round ((windDir + 180) mod 360), round (vectorMagnitude wind)]] };
         if (_x == "WEST" && {_st == "unloading"}) then { _l pushBack ["atc", _tw, "На перроне транспортный борт под разгрузкой, рулёжку не занимать."] };
-    } forEach (if (isNil "NF_fnc_supplyState") then { [] } else { ["WEST"] });
+    } forEach (if (isNil "NF_fnc_supplyState" || {!isNil "NF_fnc_supplyGround" && {"WEST" call NF_fnc_supplyGround}}) then { [] } else { ["WEST"] });   // у грузовика нет вышки
     {
         if ((_x get "type") in ["motor", "armor"]) then {
             private _g = (_x get "grps") select { !isNull _x && {units _x findIf { alive _x } >= 0} };

@@ -186,6 +186,12 @@ NF_fnc_supplyGround = {
     if (worldSize < (NF_supply_cfg get "groundMinWorld")) exitWith { true };
     (_side call NF_fnc_supplyAirportOf) isEqualTo []
 };
+// параметр лобби SX_supply (0 авто, 1 самолёт, 2 грузовик) — по умолчанию то, что задал сценарий конструктора
+if (!isNil "SX_fnc_param") then {
+    private _modes = ["auto", "air", "ground"];
+    private _def = (_modes find toLower (missionNamespace getVariable ["AW_supplyMode", "air"])) max 0;
+    AW_supplyMode = _modes select (((["SX_supply", _def] call SX_fnc_param) max 0) min 2);
+};
 // рейс → секунды разгрузки
 NF_fnc_supplyUnload = {
     if (_this getOrDefault ["ground", false]) then { NF_supply_cfg get "truckUnload" } else { NF_econ get "unloadTime" }

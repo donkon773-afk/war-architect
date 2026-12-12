@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "mac",
+      "label": "MacBook",
+      "baseUrl": "http://127.0.0.1:1234/v1",
+      "model": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+      "apiKey": "lm-studio"
+    }
+  ],
+  "selected": {
+    "scenario": "warlords",
+    "mode": "single",
+    "primaryNode": "mac",
+    "primaryModel": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+    "secondaryNode": "mac",
+    "secondaryModel": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+    "temperature": 0.9,
+    "maxTokens": 900,
+    "profile": "donko",
+    "map": "Australia",
+    "dev": true,
+    "ace": true,
+    "parameters": {}
+  },
+  "presets": {
+    "Warlords · Mac": {
+      "scenario": "warlords",
+      "mode": "single",
+      "primaryNode": "mac",
+      "primaryModel": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+      "secondaryNode": "mac",
+      "secondaryModel": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+      "temperature": 0.9,
+      "maxTokens": 900,
+      "profile": "donko",
+      "map": "Australia",
+      "dev": true,
+      "ace": true,
+      "parameters": {}
+    },
+    "Antistasi · Mac": {
+      "scenario": "antistasi",
+      "mode": "single",
+      "primaryNode": "mac",
+      "primaryModel": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+      "secondaryNode": "mac",
+      "secondaryModel": "qwen3.5-9b-uncensored-hauhaucs-aggressive@q4_k_m",
+      "temperature": 0.9,
+      "maxTokens": 900,
+      "profile": "donko",
+      "map": "Australia",
+      "dev": true,
+      "ace": true,
+      "parameters": {}
+    }
+  }
+}

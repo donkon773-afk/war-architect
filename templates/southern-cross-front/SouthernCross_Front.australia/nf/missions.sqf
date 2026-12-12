@@ -158,6 +158,10 @@ NF_fnc_jobIntel = {
 };
 
 if (isServer) then {
+    // параметр лобби SX_jobs: 0 — «только война» (AW_warOnly); по умолчанию то, что задал сценарий конструктора
+    if (!isNil "SX_fnc_param") then {
+        AW_warOnly = (["SX_jobs", [1, 0] select (missionNamespace getVariable ["AW_warOnly", false])] call SX_fnc_param) == 0;
+    };
     NF_jobBoard = [];
     NF_jobOpen = createHashMap;
     NF_jobSerial = 0;
