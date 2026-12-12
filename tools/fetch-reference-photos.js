@@ -69,7 +69,7 @@ async function runReference(options) {
     common.savePhoto(directory, relative, image.bytes);
     const { license, artist, commonsUrl, width, height } = found;
     const row = { file: relative, commonsUrl, license, artist, query: found.query || job.query, width, height, role: fallback ? 'general' : keyParts(id)[1],
-      photoOwner: id, matchedBy: found.matchedBy, ...(found.quality ? { quality: found.quality } : {}),
+      photoOwner: id, matchedBy: found.matchedBy, ...(found.quality ? { quality: found.quality } : {}), ...(found.thematic ? { thematic: true } : {}),
       ...(!isInfantry ? { article: found.article, articleUrl: found.articleUrl, subject: subject.subjectKey(job) } : {}) };
     if (fallback) { general.set(id, row); stats.reused++; }
     index[id] = row; persist(); return row;

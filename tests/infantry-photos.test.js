@@ -38,7 +38,7 @@ const job = (country, role) => ({ id: country + '|' + role, country, role, query
 test('infantry roles cover specialist names, Russian labels, weapon hints and a rifleman fallback', () => {
   for (const [unit, expected] of [
     [{ class: 'B_Soldier_AR_F' }, 'machine_gunner'], [{ classname: 'rhs_msv_emr_machinegunner' }, 'machine_gunner'],
-    [{ class: 'B_soldier_M_F' }, 'sniper'], [{ displayName: 'Снайпер' }, 'sniper'],
+    [{ class: 'B_soldier_M_F' }, 'marksman'], [{ class: 'B_sniper_F' }, 'sniper'], [{ class: 'B_Fighter_Pilot_F' }, 'jet_pilot'], [{ displayName: 'Марксман' }, 'marksman'], [{ displayName: 'Снайпер' }, 'sniper'],
     [{ class: 'CUP_B_US_Soldier_LAT' }, 'antitank'], [{ label: 'Гранатомётчик' }, 'antitank'],
     [{ class: 'B_medic_F', weapons: ['M4', 'M136'] }, 'medic'], [{ label: 'Сапёр' }, 'engineer'],
     [{ class: 'B_soldier_SL_F' }, 'commander'], [{ label: 'Офицер' }, 'commander'],
@@ -46,7 +46,7 @@ test('infantry roles cover specialist names, Russian labels, weapon hints and a 
     [{ class: 'B_recon_F' }, 'recon'], [{ label: 'Спецназ' }, 'recon'],
     [{ class: 'Flex_CUP_IAF_antiair' }, 'air_defense'], [{ weapons: ['launch_B_Titan_F'] }, 'rifleman'],
     [{ weapons: ['rhs_weap_igla'] }, 'air_defense'], [{ weapons: ['rhs_weap_rpg7'] }, 'antitank'],
-    [{ weapons: ['rhs_weap_m110'] }, 'sniper'], [{ weapons: ['rhs_weap_pkm'] }, 'machine_gunner'],
+    [{ weapons: ['rhs_weap_m110'] }, 'marksman'], [{ weapons: ['rhs_weap_m24'] }, 'sniper'], [{ weapons: ['rhs_weap_pkm'] }, 'machine_gunner'],
     [{ role: 'machine_gunner', class: 'Unknown' }, 'machine_gunner'], [{ role: 'air_defense' }, 'air_defense'],
     [{ class: 'Unknown' }, 'rifleman'], [{}, 'rifleman']
   ]) assert.equal(infantry.infantryRole(unit), expected, JSON.stringify(unit));
@@ -120,9 +120,9 @@ test('dry-run infantry, realworld and force vehicle plans never fetch or write a
 
 test('infantry downloader saves attribution, resumes, forces refresh and shares a general fallback per army', async t => {
   const jobs = [job('us', 'medic'), job('us', 'sniper')];
-  const f = fixture(t, jobs, [response(), response(), response(candidate('US_Army_soldier.jpg')), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } }), response()]);
+  const f = fixture(t, jobs, [response(), response(), response(), response(candidate('US_Army_soldier.jpg')), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } }), response(), response()]);
   const stats = await runReference(f.options);
-  assert.equal(stats.saved, 2); assert.equal(stats.errors, 0); assert.equal(stats.reused, 2); assert.equal(f.calls.length, 5);
+  assert.equal(stats.saved, 2); assert.equal(stats.errors, 0); assert.equal(stats.reused, 2); assert.equal(f.calls.length, 7);
   const index = JSON.parse(fs.readFileSync(path.join(f.directory, 'index.json')));
   assert.equal(index['us|medic'].file, 'us/general.jpg'); assert.equal(index['us|sniper'].role, 'general');
   assert.equal(index['us|general'].artist, 'Author');
@@ -133,7 +133,7 @@ test('infantry downloader saves attribution, resumes, forces refresh and shares 
 });
 
 test('no acceptable infantry candidate leaves a null photo, not another army or a fabricated image', async t => {
-  const f = fixture(t, [job('us', 'medic')], [response(), response(candidate('parade.jpg')), response(candidate('small.jpg', { width: 639 })), response()]);
+  const f = fixture(t, [job('us', 'medic')], [response(), response(candidate('parade.jpg')), response(), response(candidate('small.jpg', { width: 639 })), response()]);
   assert.equal((await runReference(f.options)).notFound, 1);
   assert.equal(library.infantryPhotos(f.directory).get('us|medic'), null);
   assert.deepEqual(fs.readdirSync(f.directory), []);
@@ -241,7 +241,8 @@ test('catalog jobs search role-specific queries first; Ukraine takes only modern
   const queries = infantrySteps({ ...job('uk', 'medic'), extended: true }).map(s => s.query);
   assert.deepEqual(queries.slice(0, 2), ['British Army combat medic', 'British Army medic']);
   assert(infantrySteps({ ...job('ukraine', 'air_defense'), extended: true }).some(s => s.query === 'Ukrainian soldier Stinger'));
-  assert.equal(infantrySteps(job('uk', 'medic')).length, 3);
+  assert.equal(infantrySteps(job('uk', 'medic')).length, 4);
+  assert.deepEqual(infantrySteps(job('ukraine', 'air_defense')).find(s => s.thematic), { query: 'Igla MANPADS soldier', role: 'air_defense', thematic: true });
   assert(!fitsArmy({ name: 'Ukrainian soldiers 2008.jpg' }, 'ukraine'));
   assert(fitsArmy({ name: 'Ukrainian soldiers 2023.jpg' }, 'ukraine'));
 });

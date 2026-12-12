@@ -2,9 +2,10 @@
 // Ключи ASCII стабильны для URL и файлов; подписи — для интерфейса.
 const ROLES = {
   rifleman: ['Стрелок', 'rifleman'], machine_gunner: ['Пулемётчик', 'machine gunner'],
-  sniper: ['Снайпер', 'sniper'], antitank: ['Гранатомётчик / ПТ', 'anti tank gunner'],
+  sniper: ['Снайпер', 'sniper'], marksman: ['Марксман', 'designated marksman'], antitank: ['Гранатомётчик / ПТ', 'anti tank gunner'],
   medic: ['Медик', 'combat medic'], engineer: ['Сапёр / инженер', 'combat engineer'],
-  commander: ['Командир / офицер', 'officer'], pilot: ['Пилот', 'pilot'],
+  commander: ['Командир / офицер', 'officer'], pilot: ['Пилот вертолёта', 'helicopter pilot'],
+  jet_pilot: ['Лётчик (реактивный)', 'fighter pilot'],
   crew: ['Экипаж', 'tank crew'], recon: ['Разведчик / спецназ', 'reconnaissance special forces'],
   air_defense: ['ПВО-оператор', 'MANPADS operator'], general: ['Общий', '']
 };
@@ -126,18 +127,21 @@ function infantryRole(unit = {}) {
   const has = value => new RegExp(word + '(?:' + value + ')' + end, 'i').test(text);
   if (has('medic|corpsman') || /медик|санитар/.test(text)) return 'medic';
   if (has('engineer|sapper|explosive|exp|repair|eod|demo') || /сап[её]р|инженер/.test(text)) return 'engineer';
-  if (has('pilot|helipilot|helicrew|fighterpilot') || /пилот|л[её]тчик/.test(text)) return 'pilot';
+  if (has('fighter_?pilot|jet_?pilot|pilot_?jet|airpilot') || /л[её]тчик/.test(text)) return 'jet_pilot';
+  if (has('pilot|helipilot|helicrew') || /пилот/.test(text)) return 'pilot';
   if (has('crew|crewman|tankcrew') || /экипаж/.test(text)) return 'crew';
   if (has('officer|commander|leader|squadleader|teamleader|sl|tl|sql|ftl|nco|sergeant') || /командир|офицер/.test(text)) return 'commander';
   if (has('aa|aaa|antiair|manpads|igla|stinger') || /пво|зенит/.test(text)) return 'air_defense';
   if (has('at|aat|lat|hat|antitank|rpg|grenadier|gl') || /гранатом[её]т|противотанк/.test(text)) return 'antitank';
-  if (has('sniper|marksman|sharpshooter|dmr|m') || /снайпер/.test(text)) return 'sniper';
+  if (has('sniper|ghillie|spotter') || /снайпер/.test(text)) return 'sniper';
+  if (has('marksman|sharpshooter|dmr|m') || /марксман|меткий/.test(text)) return 'marksman';
   if (has('ar|aar|mg|mmg|hmg|machinegunner|machinegun|autorifleman|lmg') || /machine gunner|пулем[её]т/.test(text)) return 'machine_gunner';
   if (has('recon|scout|sf|sof|spetsnaz|diver|seal') || /развед|спецназ/.test(text)) return 'recon';
   const weapons = JSON.stringify(unit.weapons || unit.weapon || unit.primaryWeapon || '').toLowerCase();
   if (/igla|stinger|strela|titan_aa/.test(weapons)) return 'air_defense';
   if (/rpg|javelin|maaws|nlaw|titan_at|m136|m203|m320|gp25/.test(weapons)) return 'antitank';
-  if (/svd|m110|m107|m24\b|m40\b|l115|g22|dmr/.test(weapons)) return 'sniper';
+  if (/m107|m24\b|m40\b|l115|g22|m2010|ksvk|asvk|orsis|t5000|barrett/.test(weapons)) return 'sniper';
+  if (/svd|m110|m14\b|mk11|mk12|m21\b|sr25|g28|l129|dmr|vss/.test(weapons)) return 'marksman';
   if (/pkm|pecheneg|m240|m249|mg3\b|negev|minimi/.test(weapons)) return 'machine_gunner';
   return 'rifleman';
 }
@@ -149,6 +153,22 @@ function describeInfantry(unit) {
     photoCountry: country?.id || null, photoArmy: country?.army || null,
     photoCaption: country ? (country.analog ? 'аналог: ' : '') + country.army : null,
     photoAnalog: country?.analog || false, analogOf: country?.analogOf || null };
+}
+// Армии с советским/российским вооружением: ПЗРК «Игла», РПГ; остальные — Stinger, Javelin.
+const EASTERN = new Set(['russia', 'ussr', 'ukraine', 'serbia', 'iran', 'iraq', 'syria', 'sudan', 'south_sudan', 'north_korea', 'afghanistan', 'china', 'mali', 'chad', 'uganda', 'kenya', 'nigeria', 'croatia']);
+// Тематический поиск без страны: если у армии нет фото роли, лучше показать
+// бойца той же специальности (с отметкой «по тематике»), чем общее фото армии.
+function thematicQuery(country, role) {
+  const east = EASTERN.has(typeof country === 'string' ? country : country?.id);
+  return {
+    rifleman: 'infantry soldier with assault rifle', machine_gunner: 'soldier machine gunner firing',
+    sniper: 'military sniper rifle', marksman: east ? 'SVD Dragunov marksman soldier' : 'designated marksman rifle soldier',
+    antitank: east ? 'soldier RPG-7 firing' : 'soldier Javelin anti-tank missile',
+    medic: 'combat medic soldier', engineer: 'combat engineer soldier', commander: 'army officer field',
+    pilot: 'military helicopter pilot', jet_pilot: 'fighter pilot cockpit', crew: 'tank crew soldiers',
+    recon: 'special forces reconnaissance soldier',
+    air_defense: east ? 'Igla MANPADS soldier' : 'Stinger MANPADS soldier'
+  }[role] || null;
 }
 function infantryQuery(country, role) {
   const army = typeof country === 'string' ? ARMIES[country] : country;
@@ -165,4 +185,4 @@ function infantryJobs(units) {
   }
   return [...jobs.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
-module.exports = { ARMIES, ROLES, factionCountry, infantryRole, describeInfantry, infantryQuery, infantryJobs };
+module.exports = { EASTERN, thematicQuery, ARMIES, ROLES, factionCountry, infantryRole, describeInfantry, infantryQuery, infantryJobs };
