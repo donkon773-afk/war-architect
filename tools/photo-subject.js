@@ -36,7 +36,20 @@ const ALIASES = {
   'Precision Strike Missile': ['PrSM', 'PrecisionStrikeMissile'], 'Scud missile': ['Scud', 'R17'],
   'Tomahawk (missile)': ['Tomahawk', 'BGM109'], 'Harpoon (missile)': ['Harpoon', 'AGM84', 'RGM84'],
   'Naval Strike Missile': ['NavalStrikeMissile', 'NSM'], 'Sky Sabre': ['SkySabre', 'CAMM'],
-  'S-300VM missile system': ['S300V'], 'Alvis Stormer': ['Stormer']
+  'S-300VM missile system': ['S300V'], 'Alvis Stormer': ['Stormer'],
+  // Длинные названия статей без номера: подтверждаем по короткому имени.
+  'M6 Linebacker': ['Linebacker'], 'Warrior tracked armoured vehicle': ['Warrior', 'FV510', 'FV512'],
+  'Wiesel AWC': ['Wiesel'], 'GAZ Vodnik': ['Vodnik', 'GAZ3937'], 'Jackal (vehicle)': ['Jackal', 'MWMIK'],
+  'Ocelot (vehicle)': ['Foxhound', 'Ocelot'], 'Black Hornet Nano': ['BlackHornet', 'PD100'],
+  'AN/MPQ-64 Sentinel': ['Sentinel', 'MPQ64'], 'AgustaWestland AW159 Wildcat': ['Wildcat', 'AW159'],
+  'Land Rover Wolf': ['WMIK', 'LandRoverWolf'], 'Snatch Land Rover': ['Snatch'], 'MAN HX range of tactical trucks': ['MANHX', 'HX58', 'HX60', 'HX77'],
+  'CASC Rainbow': ['CH3', 'CH4', 'CH5', 'Rainbow'], 'CAIG Wing Loong II': ['WingLoong', 'GJ2'], 'NESCOM Burraq': ['Burraq'],
+  'Roussen-class fast attack craft': ['Roussen'], 'Soviet aircraft carrier Ulyanovsk': ['Ulyanovsk'],
+  'Offshore raiding craft': ['OffshoreRaidingCraft', 'ORC'], 'Landing Craft Utility': ['LCU'], 'PUAZO': ['PUAZO'],
+  'Black Eagle (tank)': ['BlackEagle', 'Object640'], 'Namer': ['Namer'], 'KamAZ Typhoon': ['Typhoon', 'Taifun'],
+  'Bell Boeing Quad TiltRotor': ['QuadTiltRotor', 'QTR'], 'Kurganets-25': ['Kurganets'], 'Polaris DAGOR': ['DAGOR'],
+  'THeMIS': ['THeMIS'], 'Nebo radar': ['Nebo'], 'Type 09 self-propelled anti-aircraft gun': ['PGZ09', 'PGZ07', 'Type09'],
+  'Sukhoi S-70 Okhotnik-B': ['Okhotnik', 'S70']
 };
 function subjectTokens(job) {
   if (job.tokens?.length) return job.tokens.map(normalize).filter(Boolean);

@@ -170,6 +170,23 @@ for (const [ids, title] of [
 ]) for (const id of ids.split(' ')) TITLES[id] = title;
 for (const [id, title] of Object.entries(require('./photo-articles').AIR_DEFENSE)) if (real.BY_ID.has(id)) TITLES[id] = title;
 TITLES.ka52 = 'Kamov Ka-52';
+// 12.12.2026: образцы без фото после полного прогона. Русские названия не находились
+// поиском, у вымышленных a3_* аналог был записан по-русски — даём английскую статью.
+for (const [id, title] of [
+  ['rubezh', '4K51 Rubezh'], ['bereg', 'A-222 Bereg'], ['2s5', '2S5 Giatsint-S'], ['2s7', '2S7 Pion'], ['2s9', '2S9 Nona'],
+  ['pll09', 'PLL-09'], ['pcl181', 'PCL-181'], ['khrizantema', '9M123 Khrizantema'], ['shturm', '9K114 Shturm'],
+  ['9p148', '9M113 Konkurs'], ['9p133', '9M14 Malyutka'], ['kornet_d', '9M133 Kornet'], ['lr_wmik', 'Land Rover Wolf'],
+  ['lr_snatch', 'Snatch Land Rover'], ['man_hx', 'MAN HX range of tactical trucks'], ['s70', 'Sukhoi S-70 Okhotnik-B'],
+  ['il38', 'Ilyushin Il-38'], ['an148', 'Antonov An-148'], ['ch_uav', 'CASC Rainbow'], ['gj2', 'CAIG Wing Loong II'],
+  ['burraq', 'NESCOM Burraq'], ['type052', 'Type 052D destroyer'], ['roussen', 'Roussen-class fast attack craft'],
+  ['ulyanovsk', 'Soviet aircraft carrier Ulyanovsk'], ['submarine', 'Type 214 submarine'], ['lcu', 'Landing Craft Utility'],
+  ['orc', 'Offshore raiding craft'], ['puazo', 'PUAZO'], ['pgz', 'Type 09 self-propelled anti-aircraft gun'],
+  ['a3_varsuk', 'Black Eagle (tank)'], ['a3_cheetah', 'Namer'], ['a3_bobcat', 'Namer'], ['a3_tigris', '2K22 Tunguska'],
+  ['a3_ifrit', 'KamAZ Typhoon'], ['a3_kajman', 'Mil Mi-28'], ['a3_blackfish', 'Bell Boeing Quad TiltRotor'],
+  ['a3_xian', 'Bell Boeing V-22 Osprey'], ['a3_taru', 'Mil Mi-26'], ['a3_kamysh', 'Kurganets-25'], ['a3_qilin', 'Polaris DAGOR'],
+  ['a3_zamak_mrl', 'BM-21 Grad'], ['a3_stomper', 'THeMIS'], ['a3_fenghuang', 'CASC Rainbow'], ['a3_titan_aa', 'FIM-92 Stinger'],
+  ['a3_mk6', '2B14 Podnos'], ['a3_cronus', 'Nebo radar'], ['a3_speedboat', 'CB90-class fast assault craft'], ['a3_mora', 'Warrior tracked armoured vehicle']
+]) if (real.BY_ID.has(id)) TITLES[id] = title;
 
 /* 12.12.2026: модификации одного семейства (Т-72А/Б/Б3, Ми-24Д/В/П, M1A1/M1A2 SEP…) брали одну иллюстрацию
  * статьи о семействе. Теперь сначала ищется снимок Commons, в имени которого названа именно эта модификация
