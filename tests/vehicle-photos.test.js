@@ -528,6 +528,18 @@ test('Russian-named samples also search ru.wikipedia and are confirmed by the Ru
   assert.equal(photos.plan(real.BY_ID.get('a3_varsuk')).ruQuery, undefined);
 });
 
+test('manually picked photos survive verification; the hunt list names only known samples', () => {
+  const hunt = require('../tools/photo-hunt');
+  for (const id of Object.keys(hunt.QUERIES)) assert(real.BY_ID.has(id), id);
+  const row = { file: 'x.jpg', license: 'CC BY 4.0', commonsUrl: 'https://commons.wikimedia.org/wiki/File:Unrelated.jpg', article: null, matchedBy: 'manual', subject: 'manual:linebacker', photoOwner: 'linebacker' };
+  const jobs = [{ id: 'linebacker', ...photos.plan(real.BY_ID.get('linebacker')) }];
+  const reasons = dir => subject.inspectIndex({ linebacker: row }, jobs, dir).suspicious.flatMap(r => r.reasons);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aw-manual-')); fs.writeFileSync(path.join(dir, 'x.jpg'), Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+  assert.deepEqual(reasons(dir), []);
+  assert(subject.inspectIndex({ linebacker: { ...row, matchedBy: 'search' } }, jobs, dir).suspicious.length);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 }
 
 test('a modification takes a Commons photo naming it; thumb.wikimedia.org previews are accepted', async t => {

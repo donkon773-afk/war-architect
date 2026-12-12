@@ -143,9 +143,11 @@ function inspectIndex(index, jobs, directory) {
   const flag = (id, reason) => reasons.set(id, [...(reasons.get(id) || []), reason]);
   for (const [id, row] of Object.entries(index)) {
     const job = byId.get(id);
-    if (!job || !matchesSubject(job, row?.article, commonsName(row))) flag(id, 'статья/Commons не содержат обозначение образца');
+    // Снимок, выбранный вручную после просмотра (tools/photo-hunt.js), не проверяется по имени файла.
+    const manual = row?.matchedBy === 'manual' && row.subject === 'manual:' + id && row.photoOwner === id;
+    if (!job || (!manual && !matchesSubject(job, row?.article, commonsName(row)))) flag(id, 'статья/Commons не содержат обозначение образца');
     if (!common.indexedPhoto(index, id, directory)) flag(id, 'файл или атрибуция недействительны');
-    if (job && row?.subject && row.subject !== subjectKey(job)) flag(id, 'чужой образец-аналог');
+    if (job && !manual && row?.subject && row.subject !== subjectKey(job)) flag(id, 'чужой образец-аналог');
     if (row?.file) files.set(row.file, [...(files.get(row.file) || []), id]);
   }
   for (const ids of files.values()) {
