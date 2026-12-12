@@ -13,7 +13,7 @@
 //   SX_ktHooks (сервер) — { params ["_kind", "_obj", "_byPlayers"]; } после уничтожения
 // Выключатель: параметр лобби SX_keytargets (0 — выкл).
 
-SX_feat set ["keytargets", (["SX_keytargets", 1] call SX_fnc_param) > 0 && {!(missionNamespace getVariable ["AW_warOnly", false])}];   // «только война» — без них
+SX_feat set ["keytargets", (["SX_keytargets", 1] call SX_fnc_param) > 0];
 
 if (isNil "SX_kt_cfg") then {
     SX_kt_cfg = createHashMapFromArray [

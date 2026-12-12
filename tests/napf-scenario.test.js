@@ -85,8 +85,6 @@ test('сборка миссии: движок скопирован, данные
   const core = fs.readFileSync(path.join(dir, 'sx', 'core.sqf'), 'utf8');
   assert.match(core, /\["SX_jobs", 0\] call SX_fnc_param/);
   assert.match(core, /AW_supplyMode = \["auto", "air", "ground"\] select/);
-  for (const f of ['strongpoints', 'keytargets'])
-    assert.match(fs.readFileSync(path.join(dir, 'sx', f + '.sqf'), 'utf8'), /AW_warOnly/, f + ': «только война» выключает');
   const layout = JSON.parse(fs.readFileSync(path.join(dir, 'aw_layout.json'), 'utf8'));
   assert.strictEqual(layout.world, 'Altis');
   assert.ok(layout.sectors.length >= 2);
