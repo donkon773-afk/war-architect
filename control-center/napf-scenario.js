@@ -224,9 +224,26 @@ function scenarioSqf(v, world, {armies = null} = {}) {
   return lines.join('\n');
 }
 
-/* aw_layout.json — раскладка для ядра генералов (Arma3_MCP). Формат war_maps.py здесь не известен: файл — данные для переноса. */
+/* Раскладка сценария в формате записи MAPS из Arma3_MCP/arma_mcp/war_maps.py — для ядра генералов (режим войны хаба).
+ * war_maps читает такие файлы из state/war/aw_layouts/<key>.json; конфиг партии выбирает её полем "map": key.
+ *   {key, world, title, about, sectors: [[название, x, y]], bases: {WEST|EAST|GUER: [x, y]}}
+ * Стороны ядра — стороны Arma (west → WEST, east → EAST, resistance → GUER), а не роли конструктора. */
+const CORE_SIDE = {west: 'WEST', east: 'EAST', resistance: 'GUER'};
+function warMapsKey(v) { return 'aw_' + String(v.id || 'draft').replace(/[^0-9a-f]/gi, '').slice(0, 8).toLowerCase(); }
+function warMapsLayout(v, world) {
+  const sectors = v.towns.filter(t => t.sector).map(t => [String(t.name), round(t.position[0]), round(t.position[1])]);
+  const bases = {};
+  for (const s of v.sides) if (Array.isArray(s.base)) bases[CORE_SIDE[s.armaSide]] = [round(s.base[0]), round(s.base[1])];
+  return {format: 'war_maps/1', key: warMapsKey(v), world: String(armaWorld(world)).toLowerCase(),
+    title: `${v.title} (Architect War)`, about: '', sectors, bases,
+    sides: v.sides.map(s => ({side: CORE_SIDE[s.armaSide], role: s.role, name: s.name, armyId: s.armyId || null})),
+    scenarioId: v.id || null, revision: v.revision || null};
+}
+
+/* aw_layout.json — раскладка для ядра генералов (Arma3_MCP): данные сценария и готовая запись war_maps (поле warMaps). */
 function layout(v, world) {
   return {
+    warMaps: warMapsLayout(v, world),
     format: 'war-architect-napf-layout/1', title: v.title, world: armaWorld(world), worldSize: world.size, sideCount: v.sideCount,
     sides: v.sides.map(s => ({role: s.role, armaSide: s.armaSide, name: s.name, base: s.base, income: s.income})),
     sectors: v.towns.filter(t => t.sector).map(t => ({name: t.name, position: t.position, owner: t.owner})),
@@ -281,4 +298,4 @@ function build(input, {worlds, armies = null, missionsDir = path.join(ROOT, 'mis
   return {path: target, folder: path.basename(target), world: armaWorld(world), towns: v.towns.length, sectors: v.towns.filter(t => t.sector).length, sideCount: v.sideCount};
 }
 
-module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};
+module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, CORE_SIDE, blank, autoTowns, validate, scenarioSqf, layout, warMapsLayout, warMapsKey, moveSqm, build};

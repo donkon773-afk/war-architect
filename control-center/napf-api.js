@@ -4,6 +4,9 @@
  *   GET  /api/napf/scenario?id=…        → сценарий
  *   GET  /api/napf/blank?world=…&sides=2|3 → черновик для карты (города карты поделены по базам)
  *   GET  /api/napf/meta                 → пулы ресурсов, роли, стороны Arma, армии из вкладки «Армии»
+ *   GET  /api/napf/armies               → {armies: [...]} сохранённые армии + встроенные пресеты с aiBrief, без списков классов
+ *   GET  /api/napf/army?id=…            → армия или пресет целиком (со списками классов)
+ *   GET  /api/napf/layout?id=…          → раскладка сценария в формате war_maps.py (ядро генералов, режим войны хаба)
  *   POST /api/napf/auto-towns           {scenario} → территории заново по базам сторон
  *   POST /api/napf/scenario             {scenario} → сохранить (новый — без id; правка — с id и revision)
  *   POST /api/napf/scenario-delete      {id, revision}
@@ -80,6 +83,13 @@ async function handle(method, url, data, {store = defaultStore || (defaultStore 
     return {pools: napf.POOLS.map(([key, name, start]) => ({key, name, start})), roles: napf.ROLES.map(r => ({role: r, label: napf.ROLE_LABEL[r]})),
       armaSides: Object.keys(napf.ARMA_SIDES), armies,
       worlds: ctx.worlds.map(w => ({id: w.id, label: w.label || w.id, size: w.size, mod: w.mod || '', towns: (w.locations || []).length, background: background(w)}))};
+  }
+  if (method === 'GET' && route === 'armies') return {armies: require('./army-presets').list({armies: ctx.armies})};
+  if (method === 'GET' && route === 'army') return require('./army-presets').get(url.searchParams.get('id'), {armies: ctx.armies});
+  if (method === 'GET' && route === 'layout') {
+    const s = store.get(url.searchParams.get('id'));
+    const w = ctx.worlds.find(x => x.id === s.world) || {id: s.world};
+    return napf.warMapsLayout(s, w);
   }
   if (method === 'POST' && route === 'auto-towns') {
     const s = data?.scenario, w = ctx.worlds.find(x => x.id === s?.world);

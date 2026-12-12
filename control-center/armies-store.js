@@ -3,7 +3,7 @@
  *
  * Армия — это сетап стороны, разложенный по трём разделам:
  *   {version, id, name, side, faction, infantry: [классы] | null, vehicles: [классы],
- *    statics: [классы], infantryCosts: {класс: цена}, origin, exportedSetupId,
+ *    statics: [классы], infantryCosts: {класс: цена}, origin, aiBrief?, exportedSetupId,
  *    revision, createdAt, updatedAt}
  * infantry === null значит «автоматический состав пехоты фракции» — как в сетапах сторон.
  *
@@ -32,6 +32,17 @@ function cleanName(raw) {
   if (!name) throw new Error('Введите название армии.');
   if (name.length > 80) throw new Error('Название армии — не длиннее 80 символов.');
   return name;
+}
+
+/* aiBrief — описание армии для нейросети-генерала (режим войны хаба): кто это, доктрина, сильные и слабые стороны.
+ * Необязательное; страница армий его не присылает, поэтому при пересохранении берётся прежнее. */
+const AI_BRIEF_MAX = 3000;
+function cleanBrief(raw) {
+  if (raw === undefined || raw === null) return '';
+  if (typeof raw !== 'string') throw new Error('Описание для ИИ должно быть текстом.');
+  const text = raw.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim();
+  if (text.length > AI_BRIEF_MAX) throw new Error(`Описание для ИИ — не длиннее ${AI_BRIEF_MAX} символов.`);
+  return text;
 }
 
 function classList(value, section) {
@@ -74,7 +85,8 @@ function validate(value, options = {}) {
     }
   }
   const origin = value.origin && typeof value.origin === 'object' && !Array.isArray(value.origin) ? { type: ['setup', 'faction', 'blank', 'army'].includes(value.origin.type) ? value.origin.type : 'blank', ref: typeof value.origin.ref === 'string' ? value.origin.ref.slice(0, 200) : '' } : { type: 'blank', ref: '' };
-  return { name, side: value.side, faction: value.faction, infantry, vehicles, statics, infantryCosts, origin };
+  const aiBrief = cleanBrief(value.aiBrief);
+  return { name, side: value.side, faction: value.faction, infantry, vehicles, statics, infantryCosts, origin, ...(aiBrief ? { aiBrief } : {}) };
 }
 
 // Армия → сетап стороны (формат side-setups.js). Проверяется его же валидатором.
@@ -114,7 +126,7 @@ function createStore(dir = path.join(__dirname, '..', 'data', 'armies'), options
     }
     return out;
   }
-  const summary = record => ({ id: record.id, name: record.name, side: record.side, faction: record.faction, infantry: record.infantry === null ? 'auto' : record.infantry.length, vehicles: record.vehicles.length, statics: record.statics.length, revision: record.revision, updatedAt: record.updatedAt, exportedSetupId: record.exportedSetupId || null });
+  const summary = record => ({ id: record.id, name: record.name, side: record.side, faction: record.faction, hasAiBrief: !!record.aiBrief, infantry: record.infantry === null ? 'auto' : record.infantry.length, vehicles: record.vehicles.length, statics: record.statics.length, revision: record.revision, updatedAt: record.updatedAt, exportedSetupId: record.exportedSetupId || null });
   const list = () => records().map(summary).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
 
   /* Единственная кнопка «Сохранить армию».
@@ -135,6 +147,7 @@ function createStore(dir = path.join(__dirname, '..', 'data', 'armies'), options
     }
     if (!old && all.length >= MAX_ARMIES) throw new Error(`Сохранено уже ${MAX_ARMIES} армий — удалите ненужные.`);
     const now = new Date().toISOString();
+    if (!army.aiBrief && old && old.aiBrief) army.aiBrief = old.aiBrief;   // страница армий описание не присылает — не теряем его
     const record = { version: 1, id: old ? old.id : crypto.randomUUID(), ...army, exportedSetupId: old ? old.exportedSetupId || null : null, revision: (old ? old.revision : 0) + 1, createdAt: old ? old.createdAt : now, updatedAt: now };
     return durable.write(file(record.id), record);
   }
