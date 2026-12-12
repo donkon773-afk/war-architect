@@ -31,7 +31,9 @@ function plainText(value) {
 }
 // Fail closed: только явные свободные лицензии. NC / ND / fair use запрещены.
 function freeLicense(value) {
-  return /^(?:CC BY(?:-SA)? \d\.\d(?: [A-Z]{2,3})?|CC0(?: 1\.0)?|Public domain|PDM(?: 1\.0)?|GFDL(?:[ -]\d\.\d)?(?:\+)?|FAL|Free Art License(?: \d\.\d)?)$/i.test(value);
+  // OGL — британская Open Government Licence (снимки Минобороны Великобритании: Jackal, Warrior, L118);
+  // «Attribution», «Copyrighted free use», «No restrictions» — свободные шаблоны Commons.
+  return /^(?:CC BY(?:-SA)? \d\.\d(?: [A-Z]{2,3})?|CC0(?: 1\.0)?|Public domain|PDM(?: 1\.0)?|GFDL(?:[ -]\d\.\d)?(?:\+)?|FAL|Free Art License(?: \d\.\d)?|OGL(?: v?\d(?:\.\d)?)?|Attribution|Copyrighted free use|No restrictions)$/i.test(value);
 }
 function parseCommons(json) {
   const info = pages(json).find(p => !Object.hasOwn(p, 'missing'))?.imageinfo?.[0];

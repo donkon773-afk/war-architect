@@ -36,7 +36,22 @@ const ALIASES = {
   'Precision Strike Missile': ['PrSM', 'PrecisionStrikeMissile'], 'Scud missile': ['Scud', 'R17'],
   'Tomahawk (missile)': ['Tomahawk', 'BGM109'], 'Harpoon (missile)': ['Harpoon', 'AGM84', 'RGM84'],
   'Naval Strike Missile': ['NavalStrikeMissile', 'NSM'], 'Sky Sabre': ['SkySabre', 'CAMM'],
-  'S-300VM missile system': ['S300V'], 'Alvis Stormer': ['Stormer']
+  'S-300VM missile system': ['S300V'], 'Alvis Stormer': ['Stormer'],
+  // Длинные названия статей без номера: подтверждаем по короткому имени.
+  'M6 Linebacker': ['Linebacker'], 'Warrior tracked armoured vehicle': ['Warrior', 'FV510', 'FV512'],
+  'Wiesel AWC': ['Wiesel'], 'GAZ Vodnik': ['Vodnik', 'GAZ3937'], 'Jackal (vehicle)': ['Jackal', 'MWMIK'],
+  'Ocelot (vehicle)': ['Foxhound', 'Ocelot'], 'Black Hornet Nano': ['BlackHornet', 'PD100'],
+  'AN/MPQ-64 Sentinel': ['Sentinel', 'MPQ64'], 'AgustaWestland AW159 Wildcat': ['Wildcat', 'AW159'],
+  'Land Rover Wolf': ['WMIK', 'LandRoverWolf'], 'Snatch Land Rover': ['Snatch'], 'MAN HX range of tactical trucks': ['MANHX', 'HX58', 'HX60', 'HX77'],
+  'CASC Rainbow': ['CH3', 'CH4', 'CH5', 'Rainbow'], 'CAIG Wing Loong II': ['WingLoong', 'GJ2'], 'NESCOM Burraq': ['Burraq'],
+  'Roussen-class fast attack craft': ['Roussen'], 'Soviet aircraft carrier Ulyanovsk': ['Ulyanovsk'],
+  'Offshore raiding craft': ['OffshoreRaidingCraft', 'ORC'], 'Landing Craft Utility': ['LCU'], 'PUAZO': ['PUAZO'],
+  'Black Eagle (tank)': ['BlackEagle', 'Object640'], 'Namer': ['Namer'], 'KamAZ Typhoon': ['Typhoon', 'Taifun'],
+  'Bell Boeing Quad TiltRotor': ['QuadTiltRotor', 'QTR'], 'Kurganets-25': ['Kurganets'], 'Polaris DAGOR': ['DAGOR'],
+  'THeMIS': ['THeMIS'], 'Nebo radar': ['Nebo'], 'Type 09 self-propelled anti-aircraft gun': ['PGZ09', 'PGZ07', 'Type09'],
+  'Sukhoi S-70 Okhotnik-B': ['Okhotnik', 'S70'], 'BAIC BJ2022': ['BJ2022', 'BJ40'], 'Desert Patrol Vehicle': ['DesertPatrolVehicle', 'DPV', 'LSV'],
+  'Kawasaki KLR650': ['KLR650', 'M1030'], 'International MXT-MV': ['MXT', 'Husky'], 'KrAZ Shrek One': ['Shrek'], 'Nurol Ejder': ['Ejder'],
+  'P-18 radar': ['P18', 'Terek'], 'Dongfeng Mengshi': ['Mengshi', 'CSK181', 'EQ2050']
 };
 function subjectTokens(job) {
   if (job.tokens?.length) return job.tokens.map(normalize).filter(Boolean);
@@ -66,7 +81,9 @@ function containsToken(value, token) {
   return false;
 }
 function matchesSubject(job, article, fileName) {
-  return subjectTokens(job).some(token => [article, fileName].some(value => containsToken(value, token)));
+  // Статья ru.wikipedia подтверждается русским названием («Хризантема», «Рубеж»).
+  return subjectTokens(job).some(token => [article, fileName].some(value => containsToken(value, token)))
+    || (job.ruTokens || []).some(token => containsToken(article, token));
 }
 function commonsName(row) {
   try {
@@ -83,10 +100,10 @@ async function findVariantPhoto(client, job) {
     .map(c => ({ ...c, article: null, articleUrl: null, matchedBy: 'variant' }));
   return values.find(c => c.quality !== 'low') || values[0] || null;
 }
-function wikipediaUrl(job, search = false) {
+function wikipediaUrl(job, search = false, lang = 'en') {
   const params = { action: 'query', format: 'json', prop: 'pageimages|info', piprop: 'thumbnail|name', pithumbsize: '1024', inprop: 'url', redirects: '1' };
   Object.assign(params, search || !job.title ? { generator: 'search', gsrsearch: job.query, gsrlimit: '5', gsrnamespace: '0' } : { titles: job.title });
-  return 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams(params);
+  return 'https://' + (lang === 'ru' ? 'ru' : 'en') + '.wikipedia.org/w/api.php?' + new URLSearchParams(params);
 }
 async function findSubjectPhoto(client, job, rejected = () => {}) {
   const low = [];
@@ -100,8 +117,8 @@ async function findSubjectPhoto(client, job, rejected = () => {}) {
     low.push(...values.filter(c => c.quality === 'low'));
     return values.find(c => c.quality !== 'low');
   };
-  const fromWikipedia = async search => {
-    const json = await client.request(wikipediaUrl(job, search));
+  const fromWikipedia = async (search, lang = 'en') => {
+    const json = await client.request(lang === 'ru' ? wikipediaUrl({ query: job.ruQuery }, true, 'ru') : wikipediaUrl(job, search));
     const articles = common.pages(json).map(p => common.parseWikipedia({ query: { pages: { p } } })).filter(Boolean)
       .filter(p => matchesSubject(job, p.article, p.name));
     if (!search) exactArticle = articles.length > 0;
@@ -112,6 +129,8 @@ async function findSubjectPhoto(client, job, rejected = () => {}) {
   if (!job.commonsFirst) {
     if (job.title) { const credit = await fromWikipedia(false); if (credit) return credit; }
     if (!exactArticle) { const credit = await fromWikipedia(true); if (credit) return credit; }
+    // Русская Википедия: советская и российская техника часто описана только там.
+    if (job.ruQuery) { const credit = await fromWikipedia(true, 'ru'); if (credit) return credit; }
   }
   const credit = evaluate(await client.request(common.commonsSearchUrl(job.query)), [], 'search');
   return credit || low.sort((a, b) => b.score - a.score)[0] || null;
@@ -124,9 +143,11 @@ function inspectIndex(index, jobs, directory) {
   const flag = (id, reason) => reasons.set(id, [...(reasons.get(id) || []), reason]);
   for (const [id, row] of Object.entries(index)) {
     const job = byId.get(id);
-    if (!job || !matchesSubject(job, row?.article, commonsName(row))) flag(id, 'статья/Commons не содержат обозначение образца');
+    // Снимок, выбранный вручную после просмотра (tools/photo-hunt.js), не проверяется по имени файла.
+    const manual = row?.matchedBy === 'manual' && row.subject === 'manual:' + id && row.photoOwner === id;
+    if (!job || (!manual && !matchesSubject(job, row?.article, commonsName(row)))) flag(id, 'статья/Commons не содержат обозначение образца');
     if (!common.indexedPhoto(index, id, directory)) flag(id, 'файл или атрибуция недействительны');
-    if (job && row?.subject && row.subject !== subjectKey(job)) flag(id, 'чужой образец-аналог');
+    if (job && !manual && row?.subject && row.subject !== subjectKey(job)) flag(id, 'чужой образец-аналог');
     if (row?.file) files.set(row.file, [...(files.get(row.file) || []), id]);
   }
   for (const ids of files.values()) {
