@@ -254,7 +254,9 @@ function picture(unit) {
     photo: unit.photo, fict: unit.photoAnalog, analog: unit.photoArmy,
     route: '/api/armies/' + (unit.section === 'infantry' ? 'infantry-photo/' : 'realworld-photo/') + unit.photoKey.split('|').map(encodeURIComponent).join('/')
   } : unit.real ? samples.get(unit.real) : null;
-  box.photo = sample && sample.photo ? sample : null;
+  // Вымышленная техника Arma: картинка из самой игры (editorPreview) точнее фото реального аналога.
+  const fictionalVehicle = unit.section !== 'infantry' && sample && sample.fict && unit.preview;
+  box.photo = sample && sample.photo && !fictionalVehicle ? sample : null;
   box.preview = unit.preview;
   if (box.photo) { box.credit = photoCredit(sample); box.credit.hidden = true; }
   if (box.photo || unit.preview) watcher.observe(box);

@@ -237,7 +237,20 @@ function cleanName(value) {
   return String(value || '').replace(/\([^()]*\)|\[[^\]]*\]/g, ' ').replace(/[«»“”"]/g, '')
     .replace(/\s+[—–]\s+.*$/, '').replace(/\s+/g, ' ').trim();
 }
+// Русское название образца → запрос и опорное слово для ru.wikipedia.
+const RU_STOP = new Set(['пушка', 'комплекс', 'машина', 'самоходный', 'самоходная', 'шасси', 'катер', 'миномёт', 'опытный', 'тяжёлый', 'лёгкий', 'колёсная', 'вымышленный', 'вымышленная']);
+function russian(sample) {
+  const name = cleanName(sample.name);
+  if (sample.fict || !/[а-яё]/i.test(name)) return {};
+  const words = (name.match(/[а-яё]{4,}/gi) || []).filter(w => !RU_STOP.has(w.toLowerCase()));
+  const word = words.sort((a, b) => b.length - a.length)[0];
+  return word ? { ruQuery: name.replace(/\s*\/.*$/, ''), ruTokens: [word.toLowerCase()] } : {};
+}
 function plan(sample) {
+  const job = planBase(sample);
+  return job ? { ...job, ...russian(sample) } : job;
+}
+function planBase(sample) {
   const name = sample.fict ? sample.analog : sample.en || sample.name;
   if (!name || sample.generic) return null;
   const title = sample.wiki || TITLES[sample.id] || null;

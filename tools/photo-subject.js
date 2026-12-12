@@ -79,7 +79,9 @@ function containsToken(value, token) {
   return false;
 }
 function matchesSubject(job, article, fileName) {
-  return subjectTokens(job).some(token => [article, fileName].some(value => containsToken(value, token)));
+  // Статья ru.wikipedia подтверждается русским названием («Хризантема», «Рубеж»).
+  return subjectTokens(job).some(token => [article, fileName].some(value => containsToken(value, token)))
+    || (job.ruTokens || []).some(token => containsToken(article, token));
 }
 function commonsName(row) {
   try {
@@ -96,10 +98,10 @@ async function findVariantPhoto(client, job) {
     .map(c => ({ ...c, article: null, articleUrl: null, matchedBy: 'variant' }));
   return values.find(c => c.quality !== 'low') || values[0] || null;
 }
-function wikipediaUrl(job, search = false) {
+function wikipediaUrl(job, search = false, lang = 'en') {
   const params = { action: 'query', format: 'json', prop: 'pageimages|info', piprop: 'thumbnail|name', pithumbsize: '1024', inprop: 'url', redirects: '1' };
   Object.assign(params, search || !job.title ? { generator: 'search', gsrsearch: job.query, gsrlimit: '5', gsrnamespace: '0' } : { titles: job.title });
-  return 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams(params);
+  return 'https://' + (lang === 'ru' ? 'ru' : 'en') + '.wikipedia.org/w/api.php?' + new URLSearchParams(params);
 }
 async function findSubjectPhoto(client, job, rejected = () => {}) {
   const low = [];
@@ -113,8 +115,8 @@ async function findSubjectPhoto(client, job, rejected = () => {}) {
     low.push(...values.filter(c => c.quality === 'low'));
     return values.find(c => c.quality !== 'low');
   };
-  const fromWikipedia = async search => {
-    const json = await client.request(wikipediaUrl(job, search));
+  const fromWikipedia = async (search, lang = 'en') => {
+    const json = await client.request(lang === 'ru' ? wikipediaUrl({ query: job.ruQuery }, true, 'ru') : wikipediaUrl(job, search));
     const articles = common.pages(json).map(p => common.parseWikipedia({ query: { pages: { p } } })).filter(Boolean)
       .filter(p => matchesSubject(job, p.article, p.name));
     if (!search) exactArticle = articles.length > 0;
@@ -125,6 +127,8 @@ async function findSubjectPhoto(client, job, rejected = () => {}) {
   if (!job.commonsFirst) {
     if (job.title) { const credit = await fromWikipedia(false); if (credit) return credit; }
     if (!exactArticle) { const credit = await fromWikipedia(true); if (credit) return credit; }
+    // Русская Википедия: советская и российская техника часто описана только там.
+    if (job.ruQuery) { const credit = await fromWikipedia(true, 'ru'); if (credit) return credit; }
   }
   const credit = evaluate(await client.request(common.commonsSearchUrl(job.query)), [], 'search');
   return credit || low.sort((a, b) => b.score - a.score)[0] || null;

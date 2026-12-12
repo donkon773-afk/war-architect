@@ -253,7 +253,9 @@ test('cards use authenticated photo fetch, safe text attribution and an accessib
   const page = ui(async (url, init) => { calls.push({ url, init }); return new Response(jpeg); });
   const record = { ...real.publicSample(sample('a3_slammer')), photo: { artist: '<img onerror=bad()>', license: 'CC BY-SA 4.0', commonsUrl: 'https://commons.wikimedia.org/wiki/File:Test.jpg', analogOf: 'Merkava Mk 4' } };
   page.setSamples([record]);
-  const box = page.picture({ real: record.id, realClass: 'MBT', section: 'vehicles', class: 'B_MBT_01_cannon_F', preview: true });
+  // С превью из игры вымышленная техника показывает его, а не фото аналога.
+  assert.equal(page.picture({ real: record.id, realClass: 'MBT', section: 'vehicles', class: 'B_MBT_01_cannon_F', preview: true }).photo, null);
+  const box = page.picture({ real: record.id, realClass: 'MBT', section: 'vehicles', class: 'B_MBT_01_cannon_F', preview: false });
   assert.equal(box.credit.hidden, true);
   await page.loadPicture(box);
   assert.equal(calls[0].url, '/api/armies/photo/a3_slammer');
@@ -515,6 +517,15 @@ test('thematic role photo of any army is tried before the general army photo and
   assert.equal(f.calls[1].searchParams.get('gsrsearch'), 'Igla MANPADS soldier');
   const row = JSON.parse(fs.readFileSync(path.join(f.outDir, 'index.json')))['afghanistan|air_defense'];
   assert.equal(row.role, 'air_defense'); assert.equal(row.thematic, true);
+});
+
+test('Russian-named samples also search ru.wikipedia and are confirmed by the Russian word', () => {
+  const job = photos.plan(real.BY_ID.get('khrizantema'));
+  assert.equal(job.ruTokens[0], 'хризантема');
+  assert(subject.matchesSubject(job, 'Хризантема (противотанковый ракетный комплекс)', 'File:X.jpg'));
+  assert.equal(subject.matchesSubject(job, 'Корнет (противотанковый ракетный комплекс)', 'File:X.jpg'), false);
+  assert.match(subject.wikipediaUrl({ query: job.ruQuery }, true, 'ru'), /^https:\/\/ru\.wikipedia\.org\//);
+  assert.equal(photos.plan(real.BY_ID.get('a3_varsuk')).ruQuery, undefined);
 });
 
 }
