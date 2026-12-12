@@ -24,10 +24,18 @@ function listFiles(dir) {
   return out.sort((a, b) => (a.rel.toLowerCase() < b.rel.toLowerCase() ? -1 : a.rel.toLowerCase() > b.rel.toLowerCase() ? 1 : 0));
 }
 
-/* Папка → Buffer PBO миссии. */
-function pbo(dir) {
-  const files = listFiles(dir);
+const VERS = 0x56657273;                                    // «Vers»: запись свойств PBO (prefix аддона)
+
+/* Папка → Buffer PBO. Без prefix — миссия (как pack-pbo.ps1 -Mission); с prefix — аддон: в начале запись свойств
+ * с prefix, файл $PBOPREFIX$ в архив не кладётся. */
+function pbo(dir, {prefix = ''} = {}) {
+  const files = listFiles(dir).filter(f => !prefix || f.rel.toLowerCase() !== '$pboprefix$');
   const head = [], data = [];
+  if (prefix) {
+    const h = Buffer.alloc(20);
+    h.writeUInt32LE(VERS, 0);
+    head.push(Buffer.from([0]), h, Buffer.from('prefix', 'utf8'), Buffer.from([0]), Buffer.from(prefix, 'utf8'), Buffer.from([0, 0]));
+  }
   for (const f of files) {
     const body = fs.readFileSync(f.abs);
     const st = fs.statSync(f.abs);
@@ -46,15 +54,17 @@ function pbo(dir) {
   return Buffer.concat([content, Buffer.from([0]), sha]);
 }
 
-/* Разобрать PBO миссии обратно (для проверки упаковки): [{name, size}] */
+/* Разобрать PBO обратно (для проверки упаковки): [{name, size}]; свойства (prefix) — в out.props */
 function entries(buf) {
   const out = [];
+  out.props = {};
   let i = 0;
+  const str = () => { const z = buf.indexOf(0, i); const v = buf.toString('utf8', i, z); i = z + 1; return v; };
   for (;;) {
-    const z = buf.indexOf(0, i);
-    const name = buf.toString('utf8', i, z);
-    const size = buf.readUInt32LE(z + 1 + 16);
-    i = z + 21;
+    const name = str();
+    const method = buf.readUInt32LE(i), size = buf.readUInt32LE(i + 16);
+    i += 20;
+    if (!name && method === VERS) { for (;;) { const k = str(); if (!k) break; out.props[k] = str(); } continue; }
     if (!name) break;
     out.push({name, size});
   }
@@ -80,4 +90,33 @@ function deployFront(scenario, {gameDir, worlds, armies = null, runtimeDir = RUN
   return {template: name, pbo: file, mission: built};
 }
 
-module.exports = {pbo, entries, deployFront, RUNTIME};
+/* Сценарий Antistasi (AWX) → MPMissions/<имя>.pbo и аддон @WarArchitect_AWX в папке игры.
+ * build — tools/build-awx-mission.js build(scenario, outRoot) (нужен установленный шаблон A3U); addonSource — исходники
+ * awx_core с файлом $PBOPREFIX$. Возвращает {template, pbo, mod, mission}. */
+function deployAwx(scenario, {gameDir, runtimeDir = path.join(__dirname, 'data', 'runtime', 'warkit-awx'), build, addonSource, modName = '@WarArchitect_AWX', modCpp = ''} = {}) {
+  if (!gameDir) throw Error('Не найдена папка игры с arma3server_x64.exe.');
+  if (typeof build !== 'function') build = require('../tools/build-awx-mission').build;
+  fs.mkdirSync(runtimeDir, {recursive: true});
+  const built = build(scenario, runtimeDir);
+  if (path.dirname(path.resolve(built.output)) !== path.resolve(runtimeDir)) throw Error('Недопустимое имя папки миссии.');
+  const out = path.join(gameDir, 'MPMissions');
+  fs.mkdirSync(out, {recursive: true});
+  const file = path.join(out, built.name + '.pbo');
+  fs.writeFileSync(file + '.tmp', pbo(built.output));
+  fs.renameSync(file + '.tmp', file);
+  let mod = null;
+  if (addonSource && fs.existsSync(path.join(addonSource, 'config.cpp'))) {
+    const prefix = fs.readFileSync(path.join(addonSource, '$PBOPREFIX$'), 'utf8').trim();
+    if (!prefix) throw Error('В исходниках аддона AWX пустой $PBOPREFIX$.');
+    const dir = path.join(gameDir, modName, 'addons');
+    fs.mkdirSync(dir, {recursive: true});
+    const addon = path.join(dir, path.basename(addonSource) + '.pbo');
+    fs.writeFileSync(addon + '.tmp', pbo(addonSource, {prefix}));
+    fs.renameSync(addon + '.tmp', addon);
+    if (modCpp && fs.existsSync(modCpp)) fs.copyFileSync(modCpp, path.join(gameDir, modName, 'mod.cpp'));
+    mod = {dir: path.join(gameDir, modName), pbo: addon, prefix};
+  }
+  return {template: built.name, pbo: file, mod, mission: built};
+}
+
+module.exports = {pbo, entries, deployFront, deployAwx, RUNTIME};

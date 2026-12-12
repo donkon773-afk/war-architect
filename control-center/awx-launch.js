@@ -268,4 +268,4 @@ async function commandStatus() {
   return out;
 }
 
-module.exports = { prepare, launch, buildMod, modStatus, commandStatus, commandWanted, commandMods, modline, strategicMods, assetIndex, NERO_STRATEGIC, MOD_NAME, copyVerified };
+module.exports = { prepare, launch, buildMod, modStatus, commandStatus, commandWanted, commandMods, modline, strategicMods, assetIndex, NERO_STRATEGIC, MOD_NAME, copyVerified, worldMods, factionMods, launcherSettings, ADDON_SOURCE };

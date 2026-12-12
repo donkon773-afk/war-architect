@@ -246,7 +246,7 @@ NF_fnc_liveMinor = {
     {
         private _st = _x call NF_fnc_supplyState;
         private _bp = _x call NF_fnc_basePos;
-        private _tw = "Перт-вышка";
+        private _tw = missionNamespace getVariable ["WK_civTower", "Перт-вышка"];
         if (!isNil "SX_airports") then {
             private _best = 1e9;
             { if ((_x select 2) distance2D _bp < _best) then { _best = (_x select 2) distance2D _bp; _tw = format ["%1-вышка", _x select 3] } } forEach SX_airports;

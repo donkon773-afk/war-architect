@@ -57,7 +57,9 @@ if (isServer) then {
 };
 
 // 3. Модули движка (сервер и клиент)
-{ [_x] call _load } forEach ["nf\net.sqf", "nf\wk_radio.sqf", "nf\radio.sqf", "nf\wk_comms.sqf"];
+// wk_civradio — сразу после net.sqf (переименует гражданские частоты до копии WK_baseFreqs в wk_comms);
+// wk_ew — после wk_comms (оборачивает NF_fnc_netJam из net.sqf, его меню — в «Южный крест»)
+{ [_x] call _load } forEach ["nf\net.sqf", "nf\wk_civradio.sqf", "nf\wk_radio.sqf", "nf\radio.sqf", "nf\wk_comms.sqf", "nf\wk_ew.sqf"];
 
 if (isServer) then {
     { [_x] call _load } forEach ["nf\orders.sqf"];
@@ -71,7 +73,9 @@ if (isServer) then {
     "nf\hq.sqf", "nf\save.sqf", "nf\cells.sqf",
     "nf\missions.sqf", "nf\ops.sqf", "nf\live.sqf",
     "nf\shop.sqf", "nf\catalog.sqf", "nf\smooth.sqf",
-    "nf\client.sqf", "nf\repair.sqf", "nf\squad.sqf"
+    "nf\client.sqf", "nf\repair.sqf", "nf\squad.sqf",
+    // WarKit: службы (скорая, полиция, народная милиция; только сервер, после live.sqf) и просьбы жителей (после talk.sqf)
+    "nf\wk_services.sqf", "nf\wk_events.sqf"
 ];
 
 // 4. Надстройки «Южного креста» (на всех машинах: функции клиента, HC и сервера)

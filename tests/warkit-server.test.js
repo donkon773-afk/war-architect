@@ -75,3 +75,51 @@ test('сервер с вашей игрой: те же моды, автопод�
   assert.ok(config.describePlan(plan).some(c => c.name === 'game' && c.command.includes('-password=***')));
   assert.strictEqual(config.buildLaunchPlan({clientLaunch: false}, {gameDir: 'C:\\A', runDir: 'C:\\r'}).game, null);
 });
+
+test('PBO аддона: запись свойств с prefix, $PBOPREFIX$ в архив не попадает', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wk-addon-'));
+  fs.writeFileSync(path.join(dir, 'config.cpp'), 'class CfgPatches {};');
+  fs.writeFileSync(path.join(dir, '$PBOPREFIX$'), 'x\\awx\\addons\\awx_core');
+  const e = deploy.entries(deploy.pbo(dir, {prefix: 'x\\awx\\addons\\awx_core'}));
+  assert.strictEqual(e.props.prefix, 'x\\awx\\addons\\awx_core');
+  assert.deepStrictEqual(e.map(f => f.name), ['config.cpp']);
+  const m = deploy.entries(deploy.pbo(dir));
+  assert.deepStrictEqual(m.props, {});
+  assert.strictEqual(m.length, 2);
+});
+
+test('сценарий Antistasi сам ставится: миссия в MPMissions, аддон @WarArchitect_AWX в папку игры', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wk-awx-'));
+  const gameDir = path.join(tmp, 'game'), runtimeDir = path.join(tmp, 'rt');
+  const build = (s, out) => {
+    const name = `WA_AWX_${s.id}.${s.worldId}`;
+    fs.mkdirSync(path.join(out, name), {recursive: true});
+    fs.writeFileSync(path.join(out, name, 'mission.sqm'), 'version=54;');
+    return {output: path.join(out, name), name, world: s.worldId, title: s.title};
+  };
+  const root = path.join(__dirname, '..');
+  const r = deploy.deployAwx({id: 'test01', worldId: 'Altis', title: 'Т'}, {gameDir, runtimeDir, build,
+    addonSource: path.join(root, 'awx', 'addons', 'awx_core'), modCpp: path.join(root, 'awx', 'mod.cpp')});
+  assert.strictEqual(r.template, 'WA_AWX_test01.Altis');
+  assert.ok(fs.existsSync(path.join(gameDir, 'MPMissions', 'WA_AWX_test01.Altis.pbo')));
+  assert.ok(r.mod && fs.existsSync(r.mod.pbo));
+  assert.ok(fs.existsSync(path.join(gameDir, '@WarArchitect_AWX', 'mod.cpp')));
+  assert.strictEqual(deploy.entries(fs.readFileSync(r.mod.pbo)).props.prefix, r.mod.prefix);
+  assert.throws(() => deploy.deployAwx({id: 'x'}, {build}), /папка игры/);
+});
+
+test('вкладка «Сервер» видит сценарии Antistasi с префиксом awx:', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wk-awxstore-'));
+  fs.writeFileSync(path.join(dir, 'abcd1.json'), JSON.stringify({id: 'abcd1', title: 'Остров', worldId: 'Altis', zones: [], savedAt: '2026-12-01'}));
+  const old = process.env.AWX_STORE_DIR;
+  process.env.AWX_STORE_DIR = dir;
+  try {
+    const ws = require('../control-center/warkit-server');
+    const s = ws.scenarios().find(x => x.mode === 'awx');
+    assert.deepStrictEqual(s, {id: 'awx:abcd1', title: 'Antistasi: Остров', world: 'Altis', mode: 'awx'});
+    const p = ws.plan({scenario: 'awx:abcd1'}, {gameDir: path.join(dir, 'game')});
+    assert.strictEqual(p.scenario.id, 'awx:abcd1');
+    assert.ok(/^WA_AWX_abcd1\./.test(p.template));
+    assert.ok(p.required.some(m => m.name === '@WarArchitect_AWX'));
+  } finally { if (old === undefined) delete process.env.AWX_STORE_DIR; else process.env.AWX_STORE_DIR = old; }
+});
