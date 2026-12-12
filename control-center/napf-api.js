@@ -52,6 +52,11 @@ function createStore(dir = path.join(__dirname, '..', 'data', 'napf-scenarios'))
   return {dir, get, list, save, remove};
 }
 
+/* Сетка детальных спутниковых тайлов карты (≈1 м/пиксель): конструктор подгружает их при приближении поверх обзора 10K. */
+function background(w) {
+  try { return require('./map-background').metadata(w); } catch { return null; }
+}
+
 let defaultStore = null, defaultArmies = null;
 function context() {
   if (!defaultArmies) {
@@ -74,7 +79,7 @@ async function handle(method, url, data, {store = defaultStore || (defaultStore 
     try { armies = ctx.armies ? ctx.armies.list() : []; } catch {}
     return {pools: napf.POOLS.map(([key, name, start]) => ({key, name, start})), roles: napf.ROLES.map(r => ({role: r, label: napf.ROLE_LABEL[r]})),
       armaSides: Object.keys(napf.ARMA_SIDES), armies,
-      worlds: ctx.worlds.map(w => ({id: w.id, label: w.label || w.id, size: w.size, mod: w.mod || '', towns: (w.locations || []).length}))};
+      worlds: ctx.worlds.map(w => ({id: w.id, label: w.label || w.id, size: w.size, mod: w.mod || '', towns: (w.locations || []).length, background: background(w)}))};
   }
   if (method === 'POST' && route === 'auto-towns') {
     const s = data?.scenario, w = ctx.worlds.find(x => x.id === s?.world);

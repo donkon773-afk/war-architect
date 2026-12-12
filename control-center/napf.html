@@ -117,14 +117,52 @@ function drawSides(){
 }
 // ---- карта ----
 const cv=$('map'),ctx=cv.getContext('2d');
-function loadImage(){img=null;const i=new Image();i.onload=()=>{img=i;draw();};i.onerror=()=>{img=null;draw();};i.src='/map-background/'+encodeURIComponent(draft.world)+'.jpg';}
+/* Детальные тайлы: обзор 10K на большой карте — 2–4 м/пиксель, при приближении он мылится.
+   Как во вкладке «Карта», поверх него рисуются спутниковые тайлы (≈1 м/пиксель), только видимые. */
+let bg=null,tiles=new Map(),frame=0;
+function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
+function tile(x,y){const key=x+'_'+y;let t=tiles.get(key);if(t){tiles.delete(key);tiles.set(key,t);return t;}
+  t=new Image();t.onload=redraw;t.src='/map-tile/'+encodeURIComponent(draft.world)+'/'+x+'/'+y+'.jpg';tiles.set(key,t);
+  if(tiles.size>600)tiles.delete(tiles.keys().next().value);return t;}
+function drawTiles(r,s,ox,oy){
+  if(!bg||!img)return;const ovw=bg.overviewWidth||img.naturalWidth,dpr=devicePixelRatio||1;
+  if(s*view.k*dpr/ovw<1.1)return; // обзора ещё хватает
+  const dx=bg.strideX,dy=bg.strideY,u0=-view.x/view.k,v0=-view.y/view.k,u1=(r.width-view.x)/view.k,v1=(r.height-view.y)/view.k;
+  const x0=Math.max(0,Math.floor(u0/dx)),x1=Math.min(bg.columns-1,Math.floor(u1/dx)),y0=Math.max(0,Math.floor(v0/dy)),y1=Math.min(bg.rows-1,Math.floor(v1/dy));
+  if((x1-x0+1)*(y1-y0+1)>160)return;const miss=new Set(bg.missingTiles||[]);
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(miss.has(x+'_'+y))continue;const t=tile(x,y);if(!t.complete||!t.naturalWidth)continue;
+    ctx.drawImage(t,ox+x*dx*view.k,oy+y*dy*view.k,Math.min(dx,s-x*dx)*view.k,Math.min(dy,s-y*dy)*view.k);}
+}
+/* Векторный слой из файла рельефа (дороги, здания, стены, ЛЭП, ЖД) — как во вкладке «Карта»: при приближении
+   резкий на любом масштабе. Грузится один раз на карту, только когда видимая область меньше 8 км. */
+const VSPAN=8000,VCELL=2560,VSTYLE=[['track','#b0966a',null],['road','#dedbd2',null],['main','#ecca78',null],['wall','#d7d7d2',null],['building','#804e40','#3c221c'],['house','#4a4c56','#1c1d22']];
+let vec=null,vgrid=null,vworld=null;
+async function loadVector(id){if(vworld===id)return;vworld=id;vec=null;vgrid=null;try{const r=await fetch('/map-vector/'+encodeURIComponent(id)+'.json');if(!r.ok||vworld!==id)return;const v=await r.json();if(vworld!==id||v.world!==id)return;const g=new Map(),cell=k=>{let c=g.get(k);if(!c){c={};g.set(k,c);}return c;};
+  const rl=v.layers.roadline||[];for(let i=0;i<rl.length;){const n=rl[i];let ax=1/0,ay=1/0,bx=-1/0,by=-1/0;for(let k=0;k<n;k++){const x=rl[i+3+2*k],y=rl[i+4+2*k];ax=Math.min(ax,x);bx=Math.max(bx,x);ay=Math.min(ay,y);by=Math.max(by,y);}for(let gx=Math.floor(ax/VCELL);gx<=Math.floor(bx/VCELL);gx++)for(let gy=Math.floor(ay/VCELL);gy<=Math.floor(by/VCELL);gy++){const c=cell(gx+'_'+gy);(c.roadline||(c.roadline=[])).push(i);}i+=3+2*n;}
+  for(const [name,flat] of Object.entries(v.layers)){if(name==='roadline'||name==='poi')continue;const step={rail:6,power:4}[name]||8;for(let i=0;i<flat.length;i+=step){const c=cell(Math.floor(flat[i]/VCELL)+'_'+Math.floor(flat[i+1]/VCELL));(c[name]||(c[name]=[])).push(i);}}
+  vec=v;vgrid=g;redraw();}catch{}}
+function drawVector(r,s){
+  if(!bg?.vector||Math.max(r.width,r.height)/view.k>VSPAN)return;if(vworld!==draft.world){loadVector(draft.world);return;}if(!vec)return;
+  const k=view.k,X=v=>view.x+v/10*k,Y=v=>view.y+(s-v/10)*k,cm=VCELL/10,u0=-view.x/k,u1=(r.width-view.x)/k,n0=s-(r.height-view.y)/k,n1=s+view.y/k;
+  const xa=Math.floor(u0/cm)-1,xb=Math.floor(u1/cm)+1,ya=Math.floor(n0/cm)-1,yb=Math.floor(n1/cm)+1,paths={},roads={},seen=new Set();
+  for(let gx=xa;gx<=xb;gx++)for(let gy=ya;gy<=yb;gy++){const c=vgrid.get(gx+'_'+gy);if(!c)continue;for(const [name,idx] of Object.entries(c)){
+    if(name==='roadline'){const f=vec.layers.roadline;for(const i of idx){if(seen.has(i))continue;seen.add(i);const key=f[i+2]+'_'+f[i+1],p=roads[key]||(roads[key]=new Path2D()),n=f[i];p.moveTo(X(f[i+3]),Y(f[i+4]));for(let q=1;q<n;q++)p.lineTo(X(f[i+3+2*q]),Y(f[i+4+2*q]));}continue;}
+    const f=vec.layers[name],p=paths[name]||(paths[name]=new Path2D());for(const i of idx){p.moveTo(X(f[i]),Y(f[i+1]));p.lineTo(X(f[i+2]),Y(f[i+3]));
+      if(name==='rail')p.lineTo(X(f[i+4]),Y(f[i+5]));else if(name!=='power'){p.lineTo(X(f[i+6]),Y(f[i+7]));p.lineTo(X(f[i+4]),Y(f[i+5]));p.closePath();}}}}
+  ctx.lineCap='round';ctx.lineJoin='round';const span=r.width/k;
+  for(const kind of [2,1,0])for(const [key,p] of Object.entries(roads))if(key.startsWith(kind+'_')){ctx.strokeStyle=['#ecca78','#dedbd2','#b0966a'][kind];ctx.lineWidth=Math.max(Number(key.split('_')[1])/10*k,span/900*k);ctx.stroke(p);}
+  for(const [name,fill,stroke] of VSTYLE)if(paths[name]){ctx.globalAlpha=name==='wall'?.85:.95;ctx.fillStyle=fill;ctx.fill(paths[name]);if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=span/2500*k;ctx.stroke(paths[name]);}ctx.globalAlpha=1;}
+  if(paths.rail){ctx.strokeStyle='#3c2828';ctx.lineWidth=span/700*k;ctx.stroke(paths.rail);}if(paths.power){ctx.strokeStyle='#e6d23c';ctx.lineWidth=span/1400*k;ctx.stroke(paths.power);}
+}
+function loadImage(){img=null;bg=world()?.background||null;tiles.clear();const i=new Image();i.onload=()=>{img=i;draw();};i.onerror=()=>{img=null;draw();};i.src='/map-background/'+encodeURIComponent(draft.world)+'.jpg';}
 function fit(){const r=cv.getBoundingClientRect(),s=world()?.size||10000;view.k=Math.min(r.width,r.height)/s;view.x=(r.width-s*view.k)/2;view.y=(r.height-s*view.k)/2;}
 const toScreen=p=>[view.x+p[0]*view.k,view.y+((world()?.size||0)-p[1])*view.k];
 const toWorld=(sx,sy)=>[(sx-view.x)/view.k,(world()?.size||0)-(sy-view.y)/view.k];
 function draw(){
   if(!draft)return;const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#05080c';ctx.fillRect(0,0,r.width,r.height);const s=world()?.size||0,[ox,oy]=toScreen([0,s]);
-  if(img)ctx.drawImage(img,ox,oy,s*view.k,s*view.k);else{ctx.strokeStyle='#223244';ctx.strokeRect(ox,oy,s*view.k,s*view.k);}
+  ctx.imageSmoothingQuality='high';
+  if(img){ctx.drawImage(img,ox,oy,s*view.k,s*view.k);drawTiles(r,s,ox,oy);drawVector(r,s);}else{ctx.strokeStyle='#223244';ctx.strokeRect(ox,oy,s*view.k,s*view.k);}
   // сетка фронта 32×32
   ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;for(let i=1;i<32;i++){const d=i*s/32*view.k;ctx.beginPath();ctx.moveTo(ox+d,oy);ctx.lineTo(ox+d,oy+s*view.k);ctx.moveTo(ox,oy+d);ctx.lineTo(ox+s*view.k,oy+d);ctx.stroke();}
   for(const t of draft.towns){const [x,y]=toScreen(t.position);ctx.fillStyle=color(t.owner);ctx.beginPath();ctx.arc(x,y,t.sector?6:3.5,0,7);ctx.fill();if(t.sector){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.stroke();}
