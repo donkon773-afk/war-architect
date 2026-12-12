@@ -512,6 +512,10 @@ NF_fnc_netBest = {
         } else {
             [_pos, _dev select 1, _dev select 2, _dev select 3, _sp, _g, _h, _f, _band, _cl] call NF_fnc_netQ
         };
+        // WarKit (nf\wk_radio.sqf): связь со своими узлами считается по дальности рации 3/6/9/12 км
+        if (!isNil "WK_fnc_radioOn" && {call WK_fnc_radioOn} && {_side == (_u call NF_fnc_sideStr)}) then {
+            _q = [_u, _sp, _kind, _h] call WK_fnc_linkQ;
+        };
         if (_q > _best) then { _best = _q; _st = _rec };
     } forEach _cands;
     [_best, _st]
