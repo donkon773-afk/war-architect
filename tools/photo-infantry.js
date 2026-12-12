@@ -69,6 +69,9 @@ function infantrySteps(job) {
   if (job.extended) for (const query of ROLE_QUERIES[job.country]?.[job.role] || []) steps.push({ query, role: job.role });
   if (job.extended && !ROLE_QUERIES[job.country] && ADJECTIVE[job.country]) for (const word of ROLE_WORDS[job.role] || []) steps.push({ query: ADJECTIVE[job.country] + ' ' + word, role: job.role });
   if (role) steps.push({ query: army + ' soldier ' + role, role: job.role });
+  // Боец той же специальности без привязки к армии — раньше общего фото армии.
+  const thematic = infantry.thematicQuery(job.country, job.role);
+  if (thematic) steps.push({ query: thematic, role: job.role, thematic: true });
   steps.push({ query: army + ' soldiers', role: 'general' }, { query: army, role: 'general' });
   return steps;
 }
@@ -84,10 +87,10 @@ async function findInfantryPhoto(client, job, cache = new Map()) {
         if (!names.length) { cache.set(step.query, []); continue; }
         url = common.commonsSearchUrl('', names);
       }
-      values = common.commonsCandidates(await client.request(url), true, true).filter(c => step.category || fitsArmy(c, job.country));
+      values = common.commonsCandidates(await client.request(url), true, true).filter(c => step.category || step.thematic || fitsArmy(c, job.country));
       if (step.role === 'general') cache.set(step.query, values);
     }
-    const decorate = c => ({ ...c, query: step.query, role: step.role, matchedBy: step.category ? 'category' : 'search' });
+    const decorate = c => ({ ...c, query: step.query, role: step.role, matchedBy: step.category ? 'category' : 'search', ...(step.thematic ? { thematic: true } : {}) });
     // Одна армия — разные снимки для разных ролей: уже занятые другими ролями файлы пропускаются.
     const free = job.exclude ? values.filter(c => !job.exclude.has(c.commonsUrl)) : values;
     const high = free.find(c => c.quality !== 'low');

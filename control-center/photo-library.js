@@ -22,7 +22,7 @@ function library(directory, type) {
   }
   return { file: key => entry(key)?.file || null, get: key => {
     const row = entry(key)?.row;
-    return row ? { artist: typeof row.artist === 'string' ? row.artist : null, license: row.license, commonsUrl: row.commonsUrl, role: row.role || null } : null;
+    return row ? { artist: typeof row.artist === 'string' ? row.artist : null, license: row.license, commonsUrl: row.commonsUrl, role: row.role || null, thematic: row.thematic === true } : null;
   } };
 }
 const infantryPhotos = (directory = INFANTRY_DIR) => library(directory, 'infantry');

@@ -367,11 +367,12 @@ test('unrelated search results for Osa never download a Patriot image', async t 
 });
 
 test('infantry cascade reaches a shorter army soldiers search', async t => {
-  const f = fixture(t, [response(), response(candidate('Afghan_soldiers.jpg')), jpeg()]);
+  const f = fixture(t, [response(), response(), response(candidate('Afghan_soldiers.jpg')), jpeg()]);
   const stats = await runReference({ ...f.options, mode: 'infantry', jobs: [{ id: 'afghanistan|medic', country: 'afghanistan', role: 'medic', query: 'old narrow query' }] });
   assert.equal(stats.errors, 0); assert.equal(stats.saved, 1);
   assert.equal(f.calls[0].searchParams.get('gsrsearch'), 'Afghan National Army soldier combat medic');
-  assert.equal(f.calls[1].searchParams.get('gsrsearch'), 'Afghan National Army soldiers');
+  assert.equal(f.calls[1].searchParams.get('gsrsearch'), 'combat medic soldier');
+  assert.equal(f.calls[2].searchParams.get('gsrsearch'), 'Afghan National Army soldiers');
   assert.equal(JSON.parse(fs.readFileSync(path.join(f.outDir, 'index.json')))['afghanistan|medic'].role, 'general');
 });
 
@@ -428,10 +429,10 @@ test('Commons category evaluates files beyond the first five and shares a labell
 });
 
 test('infantry tries army alone last and only then uses an original of at least 640 px', async t => {
-  const f = fixture(t, [response(candidate('Afghan_National_Army_medic.jpg', 640)), response(candidate('Afghan_soldiers.jpg', 639)), response(candidate('museum.jpg')), jpeg()]);
+  const f = fixture(t, [response(candidate('Afghan_National_Army_medic.jpg', 640)), response(), response(candidate('Afghan_soldiers.jpg', 639)), response(candidate('museum.jpg')), jpeg()]);
   const stats = await runReference({ ...f.options, mode: 'infantry', jobs: [{ id: 'afghanistan|medic', country: 'afghanistan', role: 'medic', query: 'legacy' }] });
   assert.equal(stats.errors, 0); assert.equal(stats.saved, 1);
-  assert.equal(f.calls[2].searchParams.get('gsrsearch'), 'Afghan National Army');
+  assert.equal(f.calls[3].searchParams.get('gsrsearch'), 'Afghan National Army');
   const row = JSON.parse(fs.readFileSync(path.join(f.outDir, 'index.json')))['afghanistan|medic'];
   assert.equal(row.quality, 'low'); assert.equal(row.width, 640); assert.equal(row.role, 'medic');
 });
@@ -505,6 +506,15 @@ test('progress is printed after every 25 samples even when no sample has a photo
   await photos.run({ ...f.options, samples: Array.from({ length: 51 }, (_, i) => ({ id: 'generic_' + i, generic: true })) });
   assert.deepEqual(f.lines.filter(s => s.startsWith('Прогресс:')).map(s => s.match(/\d+\/\d+/)[0]), ['25/51', '50/51']);
   assert.equal(f.calls.length, 0);
+});
+
+test('thematic role photo of any army is tried before the general army photo and is marked', async t => {
+  const f = fixture(t, [response(), response(candidate('Stinger_MANPADS_soldier.jpg')), jpeg()]);
+  const stats = await runReference({ ...f.options, mode: 'infantry', jobs: [{ id: 'afghanistan|air_defense', country: 'afghanistan', role: 'air_defense', query: 'legacy' }] });
+  assert.equal(stats.errors, 0); assert.equal(stats.saved, 1);
+  assert.equal(f.calls[1].searchParams.get('gsrsearch'), 'Igla MANPADS soldier');
+  const row = JSON.parse(fs.readFileSync(path.join(f.outDir, 'index.json')))['afghanistan|air_defense'];
+  assert.equal(row.role, 'air_defense'); assert.equal(row.thematic, true);
 });
 
 }

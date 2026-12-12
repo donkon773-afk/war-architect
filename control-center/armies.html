@@ -288,6 +288,7 @@ function card(unit, mode) {
     badges.append(el('span', { class: 'badge', text: unit.roleLabel || 'Стрелок' }));
     if (unit.photoCaption) badges.append(el('span', { class: 'badge', text: unit.photoCaption }));
     if (unit.photo && unit.photo.role === 'general') badges.append(el('span', { class: 'badge', text: 'общее фото армии' }));
+    else if (unit.photo && unit.photo.thematic) badges.append(el('span', { class: 'badge', text: 'фото по тематике роли' }));
   }
   if (unit.missing) badges.append(el('span', { class: 'badge warn', text: 'нет в каталоге', title: 'Мод с этим классом не установлен или каталог модов давно не обновлялся. Класс сохранится в армии как есть.' }));
   else if (unit.section !== 'infantry' && REC[unit.rec]) badges.append(el('span', { class: 'badge warn', text: REC[unit.rec][0], title: REC[unit.rec][1] }));
