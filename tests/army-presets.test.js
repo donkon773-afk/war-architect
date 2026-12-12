@@ -33,7 +33,7 @@ test('built-in presets have briefs; the light list carries no class lists', () =
   assert.ok(presets.get('preset-ua').supply.length > 0);
 });
 
-test('war_maps layout keys bases by the Arma side, not by the constructor role', () => {
+test('war_maps layout keys bases by the camp role and maps roles to Arma sides', () => {
   const v = {id: 'ed1200c2-a2d1-4c91-ad64-bafcb5ac2cd8', title: 'Т', sideCount: 2,
     sides: [{role: 'WEST', armaSide: 'east', name: 'А', base: [100, 200]}, {role: 'EAST', armaSide: 'west', name: 'Б', base: [9000, 9000]}],
     towns: [{name: 'Город', position: [500.4, 600.6], owner: 'WEST', sector: true}, {name: 'Село', position: [1, 2], owner: 'EAST', sector: false}]};
@@ -41,5 +41,6 @@ test('war_maps layout keys bases by the Arma side, not by the constructor role',
   assert.equal(l.key, 'aw_ed1200c2');
   assert.equal(l.world, 'altis');
   assert.deepEqual(l.sectors, [['Город', 500, 601]]);
-  assert.deepEqual(l.bases, {EAST: [100, 200], WEST: [9000, 9000]});
+  assert.deepEqual(l.bases, {WEST: [100, 200], EAST: [9000, 9000]});
+  assert.deepEqual(l.sideMap, {WEST: 'EAST', EAST: 'WEST'});
 });
