@@ -149,21 +149,22 @@ test('downloader saves verified JPEG and attribution, shares analogs, resumes an
 
 test('missing title falls back to search; nonfree Commons image is never downloaded', async t => {
   const absent = { query: { pages: { '-1': { missing: '', title: 'Absent' } } } };
-  const f = fakeRun(t, [sample('t72b3')], [absent, wikipedia(), commons('Fair use'), commons('Fair use')]);
+  const noVariant = { query: { pages: {} } }; // поиск снимка именно T-72B3 на Commons ничего не дал
+  const f = fakeRun(t, [sample('t72b3')], [noVariant, absent, wikipedia(), commons('Fair use'), commons('Fair use')]);
   const result = await photos.run(f.options);
   assert.equal(result.notFound, 1); assert.equal(result.errors, 0);
-  assert.equal(f.calls[1].url.searchParams.get('generator'), 'search');
+  assert.equal(f.calls[2].url.searchParams.get('generator'), 'search');
   assert.deepEqual(fs.readdirSync(f.dir), []);
-  const search = fakeRun(t, [sample('t72b3')], [absent, wikipedia(), commons(), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } })]);
+  const search = fakeRun(t, [sample('t72b3')], [noVariant, absent, wikipedia(), commons(), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } })]);
   assert.equal((await photos.run(search.options)).search, 1);
   assert.equal(JSON.parse(fs.readFileSync(path.join(search.dir, 'index.json'))).t72b3.matchedBy, 'search');
-  const missing = fakeRun(t, [sample('t72b3')], [absent, absent, absent]);
+  const missing = fakeRun(t, [sample('t72b3')], [noVariant, absent, absent, absent]);
   assert.equal((await photos.run(missing.options)).notFound, 1);
 });
 
 test('bad bytes and oversized downloads leave no photo or index entry', async t => {
   for (const response of [new Response('<html>', { headers: { 'content-type': 'image/jpeg' } }), new Response(jpeg, { headers: { 'content-type': 'image/jpeg', 'content-length': String(4 * 1024 * 1024) } }), new Response(Buffer.alloc(3 * 1024 * 1024 + 1), { headers: { 'content-type': 'image/jpeg' } })]) {
-    const f = fakeRun(t, [sample('t72b3')], [wikipedia(), commons(), response]);
+    const f = fakeRun(t, [sample('t72b3')], [{ query: { pages: {} } }, wikipedia(), commons(), response]);
     assert.equal((await photos.run(f.options)).errors, 1);
     assert.deepEqual(fs.readdirSync(f.dir), []);
   }
@@ -507,3 +508,21 @@ test('progress is printed after every 25 samples even when no sample has a photo
 });
 
 }
+
+test('a modification takes a Commons photo naming it; thumb.wikimedia.org previews are accepted', async t => {
+  const re = id => new RegExp(photos.plan(sample(id)).variant.re, 'i');
+  assert(re('t72b').test('T-72B tank 2014') && !re('t72b').test('T-72B3 2015') && !re('t72b').test('T-72BA'));
+  assert(re('mi24p').test('Mil Mi-24P Hind') && !re('mi24p').test('Mi-24PN'));
+  assert.notEqual(photos.plan(sample('t72a')).key, photos.plan(sample('t72b')).key);
+  const name = 'T-72B3_-_Tankbiathlon.jpg';
+  const found = { query: { pages: { 9: { title: 'File:' + name, imageinfo: [{
+    url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/' + name, width: 2400, height: 1600,
+    thumburl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/' + name + '/1280px-' + name,
+    descriptionurl: 'https://commons.wikimedia.org/wiki/File:' + name, extmetadata: { LicenseShortName: { value: 'CC BY-SA 4.0' } }
+  }] } } } };
+  const f = fakeRun(t, [sample('t72b3')], [found, new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } })]);
+  await photos.run(f.options);
+  assert.equal(f.calls[1].url.hostname, 'thumb.wikimedia.org');
+  const row = JSON.parse(fs.readFileSync(path.join(f.dir, 'index.json'))).t72b3;
+  assert.equal(row.matchedBy, 'variant'); assert.equal(row.commonsUrl, 'https://commons.wikimedia.org/wiki/File:' + name);
+});

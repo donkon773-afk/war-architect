@@ -74,7 +74,15 @@ function commonsName(row) {
     return url ? decodeURIComponent(new URL(url).pathname).split('/wiki/')[1] || '' : '';
   } catch { return ''; }
 }
-function subjectKey(job) { return normalize(job.title || job.designation || job.name) + (job.commonsFirst ? 'mounted' : ''); }
+function subjectKey(job) { return normalize(job.title || job.designation || job.name) + (job.commonsFirst ? 'mounted' : '') + (job.variant ? ':' + job.variant.id : ''); }
+// Снимок Commons, в имени которого названа именно эта модификация (см. VARIANTS в fetch-vehicle-photos.js).
+async function findVariantPhoto(client, job) {
+  const re = new RegExp(job.variant.re, 'i');
+  const values = common.commonsCandidates(await client.request(common.commonsSearchUrl(job.variant.query, null, 20)), false, true)
+    .filter(c => re.test(c.name.replace(/^File:/i, '').replace(/_/g, ' ')))
+    .map(c => ({ ...c, article: null, articleUrl: null, matchedBy: 'variant' }));
+  return values.find(c => c.quality !== 'low') || values[0] || null;
+}
 function wikipediaUrl(job, search = false) {
   const params = { action: 'query', format: 'json', prop: 'pageimages|info', piprop: 'thumbnail|name', pithumbsize: '1024', inprop: 'url', redirects: '1' };
   Object.assign(params, search || !job.title ? { generator: 'search', gsrsearch: job.query, gsrlimit: '5', gsrnamespace: '0' } : { titles: job.title });
@@ -100,6 +108,7 @@ async function findSubjectPhoto(client, job, rejected = () => {}) {
     if (!articles.length) return null;
     return evaluate(await client.request(common.commonsSearchUrl('', articles.map(p => p.name))), articles, search ? 'search' : 'title');
   };
+  if (job.variant) { const credit = await findVariantPhoto(client, job); if (credit) return credit; }
   if (!job.commonsFirst) {
     if (job.title) { const credit = await fromWikipedia(false); if (credit) return credit; }
     if (!exactArticle) { const credit = await fromWikipedia(true); if (credit) return credit; }

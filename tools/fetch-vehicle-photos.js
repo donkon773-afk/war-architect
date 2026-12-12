@@ -171,6 +171,51 @@ for (const [ids, title] of [
 for (const [id, title] of Object.entries(require('./photo-articles').AIR_DEFENSE)) if (real.BY_ID.has(id)) TITLES[id] = title;
 TITLES.ka52 = 'Kamov Ka-52';
 
+/* 12.12.2026: модификации одного семейства (Т-72А/Б/Б3, Ми-24Д/В/П, M1A1/M1A2 SEP…) брали одну иллюстрацию
+ * статьи о семействе. Теперь сначала ищется снимок Commons, в имени которого названа именно эта модификация
+ * (регулярное выражение по имени файла, «_» = пробел); статья семейства — только запасной вариант.
+ * [id, запрос Commons, обязательное обозначение в имени файла, токены сверки для inspectIndex] */
+const VARIANTS = {};
+for (const [id, query, re, tokens] of [
+  ['t72b3', 'T-72B3 tank', 'T-?72 ?B3', ['T72B3']],
+  ['t72b', 'T-72B tank', 'T-?72 ?B(?![0-9A-Z])', ['T72B']],
+  ['t72a', 'T-72A tank', 'T-?72 ?A(?![0-9A-Z])', ['T72A']],
+  ['t90m', 'T-90M Proryv tank', 'T-?90 ?M(?![0-9A-Z])|proryv', ['T90M']],
+  ['t90a', 'T-90A tank', 'T-?90 ?[AS](?![0-9A-Z])', ['T90A', 'T90S']],
+  ['t84_yatagan', 'T-84 Yatagan', 'yatagan', ['Yatagan']],
+  ['t84', 'T-84 Oplot tank', 'oplot', ['Oplot']],
+  ['t80bvm', 'T-80BVM tank', 'T-?80 ?BVM', ['T80BVM']],
+  ['t80u', 'T-80U tank', 'T-?80 ?U(?![0-9A-Z])', ['T80U']],
+  ['t80bv', 'T-80BV tank', 'T-?80 ?BV(?![0-9A-Z])', ['T80BV']],
+  ['t80b', 'T-80B tank', 'T-?80 ?B(?![0-9A-Z])', ['T80B']],
+  ['t64bm', 'T-64BM Bulat', 'T-?64 ?BM|bulat', ['T64BM', 'Bulat']],
+  ['t64bv', 'T-64BV tank', 'T-?64 ?BV(?![0-9A-Z])', ['T64BV']],
+  ['m1a2sepv3', 'M1A2 SEPv3 Abrams', 'SEP ?v ?3|M1A2C', ['SEPv3', 'M1A2C']],
+  ['m1a2sepv2', 'M1A2 SEPv2 Abrams', 'SEP ?v ?2', ['SEPv2']],
+  ['m1a2sepv1', 'M1A2 SEP Abrams', 'M1A2 ?SEP(?! ?v ?[23])', ['M1A2SEP']],
+  ['m1a2', 'M1A2 Abrams tank', 'M1A2(?! ?SEP|C)', ['M1A2']],
+  ['m1a1', 'M1A1 Abrams tank', 'M1A1', ['M1A1']],
+  ['leo2a7', 'Leopard 2A7', 'Leopard ?2 ?A7', ['Leopard2A7', '2A7']],
+  ['leo2a6', 'Leopard 2A6', 'Leopard ?2 ?A6', ['Leopard2A6', '2A6']],
+  ['leo2a5', 'Leopard 2A5', 'Leopard ?2 ?A5', ['Leopard2A5', '2A5']],
+  ['leo2a4', 'Leopard 2A4', 'Leopard ?2 ?A4', ['Leopard2A4', '2A4']],
+  ['brm1k', 'BRM-1K', 'BRM-? ?1 ?K', ['BRM1K']],
+  ['m2a3', 'M2A3 Bradley', 'M2A3', ['M2A3']],
+  ['m2a2', 'M2A2 Bradley', 'M2A2', ['M2A2']],
+  ['btr82a', 'BTR-82A', 'BTR-? ?82', ['BTR82A', 'BTR82']],
+  ['btr80a', 'BTR-80A', 'BTR-? ?80 ?A(?![0-9A-Z])', ['BTR80A']],
+  ['mi35', 'Mi-35M helicopter', 'Mi-? ?35', ['Mi35']],
+  ['mi24p', 'Mi-24P helicopter', 'Mi-? ?24 ?P(?![0-9A-Z])', ['Mi24P']],
+  ['mi24v', 'Mi-24V helicopter', 'Mi-? ?24 ?V(?![0-9A-Z])', ['Mi24V']],
+  ['mi24d', 'Mi-24D helicopter', 'Mi-? ?24 ?D(?![0-9A-Z])', ['Mi24D']],
+  ['mi8amtsh', 'Mi-8AMTSh helicopter', 'Mi-? ?8 ?AMTSh', ['Mi8AMTSh']],
+  ['f35b', 'F-35B Lightning II', 'F-? ?35 ?B(?![0-9A-Z])', ['F35B']],
+  ['m1151', 'M1151 HMMWV', 'M1151', ['M1151']],
+  ['m1025', 'M1025 HMMWV', 'M1025|M1043', ['M1025', 'M1043']],
+  ['m998', 'M998 HMMWV', 'M998', ['M998']],
+  ['linebacker', 'M6 Linebacker', 'Linebacker|\\bM6\\b.*Bradley|Bradley.*\\bM6\\b', ['Linebacker', 'M6']]
+]) VARIANTS[id] = { id, query, re, tokens };
+
 function cleanName(value) {
   return String(value || '').replace(/\([^()]*\)|\[[^\]]*\]/g, ' ').replace(/[«»“”"]/g, '')
     .replace(/\s+[—–]\s+.*$/, '').replace(/\s+/g, ' ').trim();
@@ -184,6 +229,11 @@ function plan(sample) {
   const query = mounted || cleanName(searchName) + ' ' + (CLASS_WORD[sample.cls] || 'military vehicle');
   // Иллюстрация статьи о ПЗРК обычно показывает стрельбу с плеча.
   // Для станковых вариантов ищем именно установку, не подменяем её бойцом.
+  const variant = !sample.fict && VARIANTS[sample.id];
+  if (variant) {
+    const base = { query, title, designation: cleanName(searchName) };
+    return { ...base, variant, tokens: [...variant.tokens, ...subject.subjectTokens(base)], key: 'variant:' + sample.id };
+  }
   return { query, title, designation: cleanName(searchName), key: mounted ? 'mounted:' + sample.id : title ? 'title:' + title.toLowerCase() : sample.fict ? 'analog:' + cleanName(name).toLowerCase() : 'query:' + query.toLowerCase(), ...(mounted ? { commonsFirst: true } : {}) };
 }
 function wikipediaUrl(job, search = false) {
@@ -202,6 +252,7 @@ function parseArgs(args) {
     if (arg === '--force') out.force = true;
     else if (arg === '--dry-run') out.dryRun = true;
     else if (arg === '--verify') out.verify = true;
+    else if (arg === '--retry-general') out.retryGeneral = true;
     else if (arg === '--time-limit') {
       const value = args[++i];
       if (!/^(?:\d+\.?\d*|\.\d+)$/.test(value || '') || !Number.isFinite(Number(value) * 60000) || Number(value) <= 0) throw Error('--time-limit: ожидается положительное число минут');

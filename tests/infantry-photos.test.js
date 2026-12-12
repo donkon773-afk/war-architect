@@ -185,12 +185,12 @@ test('realworld photo API serves indexed references and new routes are wired int
 test('a small or nonfree Wikipedia illustration falls back to the best quality Commons candidate for vehicles', async t => {
   const wikipedia = { query: { pages: { 1: { title: 'T-72', fullurl: 'https://en.wikipedia.org/wiki/T-72', pageimage: 'Small.jpg', thumbnail: { source: 'https://upload.wikimedia.org/wikipedia/commons/Small.jpg' } } } } };
   const replies = [wikipedia, response(candidate('Small.jpg', { width: 640 })), response(candidate('T-72_drawing.jpg'), candidate('T-72_landscape.jpg', { width: 3000, height: 2000 })), new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } })];
-  const f = fixture(t, [], replies, { mode: undefined, samples: [real.BY_ID.get('t72b3')] });
+  const f = fixture(t, [], replies, { mode: undefined, samples: [real.BY_ID.get('t72')] });
   const stats = await fetcher.run(f.options); assert.equal(stats.errors, 0); assert.equal(stats.search, 1);
   assert.equal(f.calls[1].searchParams.get('iiurlwidth'), '1024'); assert.equal(f.calls[2].searchParams.get('gsrlimit'), '5');
   const index = JSON.parse(fs.readFileSync(path.join(f.directory, 'index.json')));
-  assert.equal(index.t72b3.commonsUrl, 'https://commons.wikimedia.org/wiki/File:T-72_landscape.jpg');
-  assert.equal(index.t72b3.width, 3000); assert.equal(index.t72b3.article, null);
+  assert.equal(index.t72.commonsUrl, 'https://commons.wikimedia.org/wiki/File:T-72_landscape.jpg');
+  assert.equal(index.t72.width, 3000); assert.equal(index.t72.article, null);
 });
 
 test('catalog exposes role, country/role photo key and analog caption without inventing unknown numbers', () => {
@@ -230,4 +230,14 @@ test('blocklisted Commons files are refused by every photo path', () => {
     assert.equal(blockedFile(name), true, name); assert.equal(common.allowedFile(name), false, name);
   }
   assert.equal(blockedFile('T-90M.jpg'), false);
+});
+
+test('catalog jobs search role-specific queries first; Ukraine takes only modern photos', () => {
+  const { infantrySteps, fitsArmy } = require('../tools/photo-infantry');
+  const queries = infantrySteps({ ...job('uk', 'medic'), extended: true }).map(s => s.query);
+  assert.deepEqual(queries.slice(0, 2), ['British Army combat medic', 'British Army medic']);
+  assert(infantrySteps({ ...job('ukraine', 'air_defense'), extended: true }).some(s => s.query === 'Ukrainian soldier Stinger'));
+  assert.equal(infantrySteps(job('uk', 'medic')).length, 3);
+  assert(!fitsArmy({ name: 'Ukrainian soldiers 2008.jpg' }, 'ukraine'));
+  assert(fitsArmy({ name: 'Ukrainian soldiers 2023.jpg' }, 'ukraine'));
 });

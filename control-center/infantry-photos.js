@@ -137,7 +137,7 @@ function infantryJobs(units) {
     if (unit.section !== 'infantry' && unit.kind !== 'INFANTRY') continue;
     const info = describeInfantry(unit);
     if (!info.photoKey) continue;
-    jobs.set(info.photoKey, { id: info.photoKey, country: info.photoCountry, role: info.role, query: infantryQuery(info.photoCountry, info.role) });
+    jobs.set(info.photoKey, { id: info.photoKey, country: info.photoCountry, role: info.role, query: infantryQuery(info.photoCountry, info.role), extended: true });
   }
   return [...jobs.values()].sort((a, b) => a.id.localeCompare(b.id));
 }

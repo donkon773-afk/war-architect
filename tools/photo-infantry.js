@@ -23,12 +23,35 @@ const NATION = {
   nigeria: /nigeria/i, mali: /\bmali(?:an)?\b/i, chad: /\bchad(?:ian)?\b/i
 };
 const MACHINE = /\bSu-\d|\bMiG\b|helicopter|\bUH-1|\bAH-64|apache|\bMi-\d|aircraft|\bjet\b|tank unit|howitzer|priest|vehicle|ambassador|embassy|magazine|portrait|jetranger|\bBell \d|air wing|boxing|waste-recycle/i;
+/* 12.12.2026: для ВСУ — только современные снимки (с 2014 года), по роли отдельный запрос. */
+/* «Актуальное под фракцию»: современные армии — снимки не старше 2000 года (ВСУ и Россия — с 2014-го). */
+const MODERN = { ukraine: 2014, russia: 2014, us: 2000, usmc: 2000, uk: 2000, germany: 2000, france: 2000, china: 2005, israel: 2000, poland: 2000, czechia: 2000,
+  canada: 2000, australia: 2000, greece: 2000, lithuania: 2004, serbia: 2006, turkey: 2000, croatia: 2000 };
+// Прилагательное армии в именах файлов Commons: «British sniper», «Polish combat medic».
+const ADJECTIVE = { russia: 'Russian', us: 'U.S. Army', usmc: 'U.S. Marine', uk: 'British Army', germany: 'Bundeswehr', france: 'French Army', china: 'PLA', ukraine: 'Ukrainian',
+  israel: 'IDF', poland: 'Polish', czechia: 'Czech Army', canada: 'Canadian Army', australia: 'Australian Army', iran: 'Iranian', greece: 'Hellenic Army', lithuania: 'Lithuanian',
+  serbia: 'Serbian Army', turkey: 'Turkish Army', croatia: 'Croatian Army', afghanistan: 'Afghan National Army', taiwan: 'ROC Army', iraq: 'Iraqi Army', syria: 'Syrian Army',
+  north_korea: 'North Korean', kenya: 'Kenya Defence Forces', uganda: 'UPDF', nigeria: 'Nigerian Army', mali: 'Malian', chad: 'Chadian', sudan: 'Sudanese', south_sudan: 'South Sudanese' };
+const ROLE_WORDS = { rifleman: ['soldier rifle', 'infantryman'], machine_gunner: ['machine gunner'], sniper: ['sniper', 'marksman'], antitank: ['anti-tank', 'rocket launcher'],
+  medic: ['combat medic', 'medic'], engineer: ['combat engineer', 'sapper'], commander: ['officer', 'platoon leader'], pilot: ['pilot', 'fighter pilot'], crew: ['tank crew', 'crewman'],
+  recon: ['special forces', 'reconnaissance'], air_defense: ['Stinger', 'MANPADS', 'Igla'] };
+const yearLimit = country => country === 'ussr' ? 1945 : MODERN[country] || 1990;
+const ROLE_QUERIES = {
+  ukraine: {
+    rifleman: ['Ukrainian soldier assault rifle', 'Armed Forces of Ukraine soldier'], machine_gunner: ['Ukrainian machine gunner'],
+    sniper: ['Ukrainian sniper', 'Ukrainian marksman'], antitank: ['Ukrainian soldier Javelin', 'Ukrainian soldier NLAW', 'Ukrainian soldier RPG-7'],
+    medic: ['Ukrainian combat medic', 'Ukrainian military medic'], engineer: ['Ukrainian sapper', 'Ukrainian deminer'],
+    commander: ['Ukrainian officer commander'], pilot: ['Ukrainian Air Force pilot'], crew: ['Ukrainian tank crew', 'Ukrainian tankman'],
+    recon: ['Ukrainian Special Operations Forces', 'Ukrainian special forces', 'Ukrainian reconnaissance'],
+    air_defense: ['Ukrainian soldier Stinger', 'Ukrainian MANPADS', 'Ukrainian soldier Igla', 'Ukrainian air defense soldier']
+  }
+};
 function oldYear(name, country) {
-  const limit = country === 'ussr' ? 1945 : 1990;
-  return [...String(name).replace(/_/g, ' ').matchAll(/(?:^|[^0-9])(1[6-9]\d\d)(?=[^0-9]|$)/g)].some(m => Number(m[1]) < limit);
+  const limit = yearLimit(country);
+  return [...String(name).replace(/_/g, ' ').matchAll(/(?:^|[^0-9])(1[6-9]\d\d|20\d\d)(?=[^0-9]|$)/g)].some(m => Number(m[1]) < limit);
 }
 function fitsArmy(candidate, country) {
-  const name = String(candidate.name || '').replace(/_/g, ' '), limit = country === 'ussr' ? 1945 : 1990;
+  const name = String(candidate.name || '').replace(/_/g, ' '), limit = yearLimit(country);
   return !!NATION[country]?.test(name) && !oldYear(name, country) && !MACHINE.test(name) && !(candidate.year && candidate.year < limit);
 }
 function categoryUrl(category) {
@@ -39,6 +62,9 @@ function infantrySteps(job) {
   if (!army || role === undefined) throw Error('Неизвестная страна или роль');
   const steps = [];
   if (CATEGORIES[job.country]) steps.push({ category: CATEGORIES[job.country], query: CATEGORIES[job.country], role: 'general' });
+  // extended: каталог просит снимок именно этой роли — сначала узкие запросы «армия + роль».
+  if (job.extended) for (const query of ROLE_QUERIES[job.country]?.[job.role] || []) steps.push({ query, role: job.role });
+  if (job.extended && !ROLE_QUERIES[job.country] && ADJECTIVE[job.country]) for (const word of ROLE_WORDS[job.role] || []) steps.push({ query: ADJECTIVE[job.country] + ' ' + word, role: job.role });
   if (role) steps.push({ query: army + ' soldier ' + role, role: job.role });
   steps.push({ query: army + ' soldiers', role: 'general' }, { query: army, role: 'general' });
   return steps;
@@ -59,10 +85,12 @@ async function findInfantryPhoto(client, job, cache = new Map()) {
       if (step.role === 'general') cache.set(step.query, values);
     }
     const decorate = c => ({ ...c, query: step.query, role: step.role, matchedBy: step.category ? 'category' : 'search' });
-    const high = values.find(c => c.quality !== 'low');
+    // Одна армия — разные снимки для разных ролей: уже занятые другими ролями файлы пропускаются.
+    const free = job.exclude ? values.filter(c => !job.exclude.has(c.commonsUrl)) : values;
+    const high = free.find(c => c.quality !== 'low');
     if (high) return decorate(high);
-    low.push(...values.map(decorate));
+    low.push(...free.map(decorate));
   }
   return low.sort((a, b) => b.score - a.score)[0] || null;
 }
-module.exports = { CATEGORIES, NATION, categoryUrl, infantrySteps, findInfantryPhoto, fitsArmy, oldYear };
+module.exports = { CATEGORIES, NATION, MODERN, ADJECTIVE, ROLE_WORDS, ROLE_QUERIES, yearLimit, categoryUrl, infantrySteps, findInfantryPhoto, fitsArmy, oldYear };

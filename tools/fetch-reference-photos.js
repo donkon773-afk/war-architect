@@ -77,8 +77,11 @@ async function runReference(options) {
   let processed = 0;
   for (const job of selected) {
     try {
-      if (!options.force && !invalid.has(job.id) && common.indexedPhoto(index, job.id, directory)) { stats.skipped++; continue; }
+      // --retry-general: роль, которой досталось лишь общее фото армии, ищется снова.
+      const placeholder = isInfantry && options.retryGeneral && index[job.id]?.role === 'general';
+      if (!options.force && !placeholder && !invalid.has(job.id) && common.indexedPhoto(index, job.id, directory)) { stats.skipped++; continue; }
       if (invalid.has(job.id)) { delete index[job.id]; persist(); }
+      if (isInfantry) job.exclude = new Set(Object.entries(index).filter(([id, row]) => id !== job.id && id.startsWith(job.country + '|') && row?.role !== 'general').map(([, row]) => row.commonsUrl));
       let row = await fetchPhoto(job);
       // Сохранённое общее фото также доступно при пустом каскаде нового запуска.
       if (!row && isInfantry && !options.force) { row = general.get(job.country + '|general'); if (row) stats.reused++; }

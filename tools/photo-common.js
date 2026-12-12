@@ -10,9 +10,13 @@ function allowedFile(name) {
 function safeUrl(value, host) {
   try { const u = new URL(value); return u.protocol === 'https:' && u.hostname === host && !u.username && !u.password && !u.port ? u.href : null; } catch { return null; }
 }
+/* 12.12.2026: Wikimedia отдаёт превью с thumb.wikimedia.org (оригиналы — по-прежнему upload.wikimedia.org).
+ * Проверка только upload.* отбрасывала все найденные фото, поэтому карточки оставались пустыми. */
+const IMAGE_HOSTS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];
+function imageUrl(value) { for (const host of IMAGE_HOSTS) { const u = safeUrl(value, host); if (u) return u; } return null; }
 function pages(json) { return Object.values(json?.query?.pages || {}); }
 function parseWikipedia(json) {
-  const page = pages(json).find(p => !Object.hasOwn(p, 'missing') && !Object.hasOwn(p, 'invalid') && !p.pageprops?.disambiguation && allowedFile(p.pageimage) && safeUrl(p.thumbnail?.source, 'upload.wikimedia.org'));
+  const page = pages(json).find(p => !Object.hasOwn(p, 'missing') && !Object.hasOwn(p, 'invalid') && !p.pageprops?.disambiguation && allowedFile(p.pageimage) && imageUrl(p.thumbnail?.source));
   if (!page) return null;
   return { article: page.title, articleUrl: safeUrl(page.fullurl, 'en.wikipedia.org'), name: page.pageimage, thumbnail: page.thumbnail.source };
 }
@@ -62,8 +66,8 @@ function commonsCandidates(json, infantry = false, lowQuality = false) {
     if (infantry && !allowedInfantryFile(name)) continue;
     const score = candidateScore(name, info, lowQuality ? 640 : 800);
     const credit = parseCommons({ query: { pages: { candidate: page } } });
-    const thumbnail = safeUrl(info?.thumburl, 'upload.wikimedia.org')
-      || (lowQuality && info?.width >= 640 && info.width < 800 ? safeUrl(info.url, 'upload.wikimedia.org') : null);
+    const thumbnail = imageUrl(info?.thumburl)
+      || (lowQuality && info?.width >= 640 && info.width < 800 ? imageUrl(info.url) : null);
     if (score === null || !credit || !thumbnail) continue;
     const taken = Number(plainText(info?.extmetadata?.DateTimeOriginal?.value).match(/\b(1[6-9]\d\d|20\d\d)\b/)?.[1]) || null;
     candidates.push({ ...credit, name, thumbnail, width: info.width, height: info.height, score, ...(taken ? { year: taken } : {}), ...(info.width < 800 ? { quality: 'low' } : {}) });
@@ -180,5 +184,5 @@ function createClient(options = {}) {
   return { request, check };
 }
 
-module.exports = { USER_AGENT, allowedFile, safeUrl, pages, parseWikipedia, plainText, freeLicense, parseCommons, imageExtension, createClient,
+module.exports = { USER_AGENT, IMAGE_HOSTS, imageUrl, allowedFile, safeUrl, pages, parseWikipedia, plainText, freeLicense, parseCommons, imageExtension, createClient,
   commonsSearchUrl, allowedInfantryFile, candidateScore, commonsCandidates, photoFile, readPhotoIndex, indexedPhoto, savePhoto, savePhotoIndex, estimate };
