@@ -63,7 +63,11 @@ test('faction prefixes identify real armies, distinguish USMC and do not guess f
     ['ADFRC_F_MD', 'australia'], ['rhssaf_faction_army', 'serbia'], ['O_SAF', 'serbia'],
     ['CFP_B_CAF', 'chad'], ['UK3CB_CW_SOV_O_EARLY', 'ussr'], ['CFP_O_IQARMY', 'iraq'], ['OPF_R_F', 'russia']
   ]) { const found = infantry.factionCountry(prefix); assert.equal(found?.id, id, prefix); assert.equal(found.analog, false); }
-  for (const prefix of ['unknown', 'UK3CB', 'west', 'CUP_I_PMC_ION', 'CUP_B_CDF']) assert.equal(infantry.factionCountry(prefix), null);
+  for (const prefix of ['unknown', 'UK3CB', 'west', 'CFP_I_IS', 'CFP_O_TBAN', 'UK3CB_TKP_O', 'UK3CB_CHC_B']) assert.equal(infantry.factionCountry(prefix), null);
+  // Выбор владельца: вымышленные армии модов — фото ближайшей реальной армии с пометкой «аналог».
+  for (const [prefix, id] of [['CUP_B_CDF', 'czechia'], ['CUP_I_PMC_ION', 'us'], ['UK3CB_TKA_O', 'afghanistan'], ['CUP_O_SLA', 'serbia'], ['CUP_I_RACS', 'greece'], ['UK3CB_LSM_I', 'lithuania']]) {
+    const found = infantry.factionCountry(prefix); assert.equal(found?.id, id, prefix); assert.equal(found.analog, true); assert.equal(found.analogOf, id);
+  }
   assert.equal(infantry.describeInfantry({ class: 'CUP_B_US_Soldier', faction: 'Unknown' }).photoKey, null);
 });
 

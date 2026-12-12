@@ -58,8 +58,32 @@ const ANALOGS = [
   [/^(?:OPF_F|CSAT|UK3CB_CSAT_)/i, 'iran'],
   [/^(?:IND_F|AAF|UK3CB_AAF_)/i, 'greece'],
   [/^(?:IND_E_(?:F|EMP_F)|LDF|UK3CB_LDF_)/i, 'lithuania'],
-  [/^(?:[BIO](?:LU|PF|ND)_G_F|FIA|UK3CB_FIA_)/i, 'greece']
+  [/^(?:[BIO](?:LU|PF|ND)_G_F|FIA|UK3CB_FIA_)/i, 'greece'],
+  /* 12.12.2026, выбор владельца «сначала аналоги»: вымышленные армии и ополчения модов — фото ближайшей
+   * реальной армии с подписью «аналог». Регион и снаряжение фракции, НЕ её «национальность».
+   * Реальные негосударственные группы (ИГ, «Хезболла», талибы, пешмерга…), полиция, гражданские,
+   * банды и фантастика аналога не получают: подпись «аналог: армия X» для них была бы неправдой. */
+  // Такистан (вымышленная горная страна Ср. Азии), Ардистан → Афганская нац. армия
+  [/^(?:UK3CB_TKA_|UK3CB_TKM_B$|UK3CB_ARD_|CUP_O_TK$)/i, 'afghanistan'],
+  // Чернарусь (вымышленная постсоветская страна, карта — Чехия): CDF, NAPA, ополчения, Ноговa, Колгуев → Чехия
+  [/^(?:CUP_B_CDF|CFP_B_CDF_SNW|rhsgref_faction_cdf_|rhsgref_faction_nationalist$|CUP_I_NAPA|UK3CB_NAP_|UK3CB_CCM_|UK3CB_NFA_|UK3CB_KDF_)/i, 'czechia'],
+  // ChDKZ/ChDSZ/ChDZZ и SLA Сахрани — нерегулярные силы с советским вооружением → Сербия (АК/М70, восточноевроп. снаряжение)
+  [/^(?:CUP_O_ChDKZ|CFP_O_CHDKZ_SNW|rhsgref_faction_chdkz|UK3CB_CHD_|CUP_O_SLA$)/i, 'serbia'],
+  // Королевская армия Сахрани (RACS), Силы обороны Малдена — средиземноморские армии (как AAF) → Греция
+  [/^(?:CUP_I_RACS|UK3CB_MDF_)/i, 'greece'],
+  // Ливония (вымышленная Прибалтика, как LDF) → Литва
+  [/^(?:UK3CB_LFR_|UK3CB_LNM_|UK3CB_LSM_)/i, 'lithuania'],
+  // Грозовия (вымышленная закавказская постсоветская армия) → ВСУ как постсоветская армия западного перевооружения
+  [/^UK3CB_GAF_/i, 'ukraine'],
+  // Карзегистан — вымышленная ближневосточная монархия → Ирак
+  [/^UK3CB_KRG_/i, 'iraq'],
+  // «Африканская пустынная армия» 3CB (Сахель) → Мали
+  [/^UK3CB_AD[ARMG]_/i, 'mali'],
+  // ION — вымышленная западная ЧВК → снаряжение армии США
+  [/^(?:UK3CB_ION_|CUP_I_PMC_ION)/i, 'us']
 ];
+// Вымышленные фракции из ANALOGS: какой реальной армией их фото подменено (поле analogOf, как в ключах nato/csat).
+const ANALOG_OF = 'analogOf';
 const PREFIXES = [
   [/^(?:CUP_B_USMC|rhs_faction_usmc|CFP_B_USMC)/i, 'usmc'],
   [/^(?:CUP_B_US|rhsusf|rhs_faction_(?:us|socom)|CFP_B_US|UK3CB_CW_US_)/i, 'us'],
@@ -73,7 +97,7 @@ const PREFIXES = [
   [/^(?:LWP|WP_|CUP_B_PL|POL_|PL_F)/i, 'poland'],
   [/^(?:CUP_B_CZ|CFP_B_CZ|ACR)/i, 'czechia'],
   [/^(?:CAF_|TFC_|CANSOFCOM|CUP_B_CA)/i, 'canada'],
-  [/^(?:ADF|CUP_B_AUS)/i, 'australia'],
+  [/^(?:ADF|CUP_B_AUS|FGN_fraction_CAG$)/i, 'australia'], // FGN_fraction_CAG — мод «Australian Special Forces - SASR»
   [/^(?:Flex_CUP_IAF|CFP_O_IRARMY)/i, 'iran'],
   [/^(?:Hellas|HAF|Hellenic)/i, 'greece'],
   [/^(?:rhssaf_|[IO]_SAF(?:_|$))/i, 'serbia'], [/^TMT_TR_/i, 'turkey'],
@@ -89,7 +113,7 @@ const PREFIXES = [
 ];
 function factionCountry(faction) {
   const id = String(faction || '');
-  for (const [pattern, key] of ANALOGS) if (pattern.test(id)) return { ...ARMIES[key], analog: true };
+  for (const [pattern, key] of ANALOGS) if (pattern.test(id)) return { ...ARMIES[key], analog: true, [ANALOG_OF]: key };
   for (const [pattern, key] of PREFIXES) if (pattern.test(id)) return { ...ARMIES[key], analog: false };
   // Side и название мода не определяют страну: UK3CB содержит десятки разных армий.
   return null;
@@ -124,7 +148,7 @@ function describeInfantry(unit) {
   return { role, roleLabel: ROLES[role][0], photoKey: country ? country.id + '|' + role : null,
     photoCountry: country?.id || null, photoArmy: country?.army || null,
     photoCaption: country ? (country.analog ? 'аналог: ' : '') + country.army : null,
-    photoAnalog: country?.analog || false };
+    photoAnalog: country?.analog || false, analogOf: country?.analogOf || null };
 }
 function infantryQuery(country, role) {
   const army = typeof country === 'string' ? ARMIES[country] : country;

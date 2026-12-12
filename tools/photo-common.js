@@ -49,7 +49,7 @@ function commonsSearchUrl(query, titles = null, limit = 5) {
   return 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams(params);
 }
 function allowedInfantryFile(name) {
-  return allowedFile(name) && /\.jpe?g$/i.test(name) && !/parade|ceremon|museum|reenact|airsoft|cosplay|wwii|world.war.(?:ii|2)|194\d|diagram|drawing|scheme|\btoy\b|render/i.test(name);
+  return allowedFile(name) && /\.jpe?g$/i.test(name) && !/parade|ceremon|museum|reenact|airsoft|cosplay|wwii|world.war.(?:ii|2)|194\d|diagram|drawing|scheme|\btoy\b|render|colou?r.guard|honou?r.guard|day.of.the|army.day|marching|inspectors|receiving.uniforms/i.test(name);
 }
 function candidateScore(name, info, minimum = 800) {
   if (!allowedFile(name) || !Number.isFinite(info?.width) || info.width < minimum || !Number.isFinite(info.height) || info.height <= 0) return null;

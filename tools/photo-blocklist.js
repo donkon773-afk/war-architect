@@ -18,6 +18,16 @@ const BLOCKED = [
   'British and Indian machine gunners', 'Cpl Gordon C Powell', 'Panoplia Rakowicki Cemetery', 'Colonel Henry Atkinson',
   'Combat Engineer Vehicle, M728', 'M60 machine gunner with rice bundle', 'Marine Barracks at Washington (September 1861)',
   'An Australian soldier with a F89',
+  // 12.12.2026, проверка карточек пехоты глазами: не та армия, не тот класс, церемония или нечитаемо
+  'Red Bull Soldiers train with ANA, ANP', 'give out pencils, crayons and coloring books', 'Australian Army soldiers observe North Korea',
+  'New York City Guard Soldiers Learn Winter Survival Skills', 'Colonel Danielle Ngo, USACE', "People's Liberation Army, Nepal", "People%27s Liberation Army, Nepal",
+  'Czech soldiers train 36 ANP cadets', 'TAG DER BUNDESWEHR (7872786)', 'Bundeswehr and U S Army Soldiers During Cobra Strike',
+  'Islamic Republic of Iran Army Day 2013', 'IRIA soldiers marching in formation', 'Israel Defense Forces - Receiving Uniforms',
+  'US Special Forces Soldiers discuss radio communication techniques with members of the Malian army',
+  'US, Nigeria strengthen partnership', 'North Korean soldiers.jpg', 'Female Guard Soldier (Serbian Army, 2011)',
+  'Sudanese Armed Forces soldier in the town of Habila', 'Day of the Armed Forces of Ukraine 2023 Mykola Oleshchuk',
+  'Russell burnham us army soldier of year2005', 'US Army 52787 Soldiers drop into local town',
+  'United States Marine Corps Color Guard', 'Soviet inspectors at RAA',
   // техника, авиация, ракеты
   'Curatorial Collection Image', '2A33) for 2S3 Akatsiya desc table', 'Rocket from BM-27 Uragan in Babai', 'Inside of a Buk-SAM',
   'Puma 6x6 armored vehicle', 'Mil Mi-8P, Baltic Airlines', 'Colnect 862059 - Su 25', 'Tupolev Tu-16 stamp',

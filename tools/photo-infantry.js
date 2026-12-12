@@ -52,8 +52,11 @@ function oldYear(name, country) {
 }
 function fitsArmy(candidate, country) {
   const name = String(candidate.name || '').replace(/_/g, ' '), limit = yearLimit(country);
+  // 12.12.2026: снимки армии США с «партнёрами» (DVIDS, совместные учения) показывают американцев, а не эту армию.
+  if (!['us', 'usmc'].includes(country) && FOREIGN_US.test(name)) return false;
   return !!NATION[country]?.test(name) && !oldYear(name, country) && !MACHINE.test(name) && !(candidate.year && candidate.year < limit);
 }
+const FOREIGN_US = /(?:^|[^a-z])U\.? ?S\.?(?= |,|_|$)|U\.S\.|DVIDS|seabees|partnership|trains? with|training with|USACE|US Special Forces/i;
 function categoryUrl(category) {
   return 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', list: 'categorymembers', cmtitle: category, cmtype: 'file', cmlimit: '20' });
 }
