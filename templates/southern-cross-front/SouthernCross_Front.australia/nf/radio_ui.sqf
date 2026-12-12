@@ -385,7 +385,7 @@ NF_fnc_radioScan = {
         private _weak = 0;
         {
             _x params ["_k", "_f", "_s", "_band"];
-            if (_band in _bands && {!(_k in NF_rKnown)}) then {
+            if (_band in _bands && {!(_k in NF_rKnown)} && {isNil "WK_fnc_isHidden" || {!([_k, player call NF_fnc_sideStr] call WK_fnc_isHidden)}}) then {
                 private _q = NF_netRx getOrDefault [_k, 0];
                 private _act = (time - (NF_rActive getOrDefault [_k, -1e6])) < (NF_radioUi_cfg get "scanActive");
                 if (_q >= _min && {_act || {_band == "FM"}}) then { NF_rKnown pushBack _k; _new = _new + 1 } else { if (_act) then { _weak = _weak + 1 } };

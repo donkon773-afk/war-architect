@@ -285,6 +285,9 @@ NF_fnc_radioRecv = {
         };
         private _rec = _key call NF_fnc_netFreq;
         if (_rec isEqualTo []) exitWith { _hear = false };
+        // WarKit: каналы противника не слышны, пока не взломаны
+        private _wkOpen = !isNil "WK_fnc_isHacked" && {[_mine, _key] call WK_fnc_isHacked};
+        if (!isNil "WK_fnc_isHidden" && {[_key, _mine] call WK_fnc_isHidden}) exitWith { _hear = false };
         private _q = (missionNamespace getVariable ["NF_netRx", createHashMap]) getOrDefault [_key, 0];
         if (_ch == "sqd") then { _q = 1 };
         if (_q < (NF_net_cfg get "qMin")) exitWith { _hear = false };
@@ -292,7 +295,7 @@ NF_fnc_radioRecv = {
         if (!isNil "NF_rActive") then { NF_rActive set [_key, time] };
         private _on = _key in (missionNamespace getVariable ["NF_rMon", []]) || {_key == (missionNamespace getVariable ["NF_rTuned", "W_cmd"])};
         if (!_on) exitWith { _hear = false };
-        if ((_rec select 2) == (_mine call NF_fnc_enemyOf) && {(_rec select 5) == "enc"}) then {
+        if (!_wkOpen && {(_rec select 2) == (_mine call NF_fnc_enemyOf)} && {(_rec select 5) == "enc"}) then {
             _from = "";
             _out = format ["‹шифрованная передача, %1 с›", 3 + floor ((count (toArray _text)) / 14)];
         } else {
@@ -822,6 +825,7 @@ if (isServer) then {
                         _t call NF_fnc_radioTowerMark;
                         _changed = true;
                         private _los = _new call NF_fnc_enemyOf;
+                        if (!isNil "WK_fnc_onTowerCapture") then { [_t, _new] call WK_fnc_onTowerCapture };
                         [_new, format ["%1 (%2) захвачена нами: связь надёжнее, наш шанс перехвата — %3 %4.",
                             _name, _where, round ((_new call NF_fnc_interceptChance) * 100), "%"]] call NF_fnc_eventSide;
                         [_los, format ["%1 (%2) захвачена противником: он лучше слышит нашу связь (его шанс перехвата — %3 %4, наш — %5 %4). Вышку стоит вернуть.",

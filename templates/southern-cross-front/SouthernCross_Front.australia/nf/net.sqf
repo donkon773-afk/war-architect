@@ -1111,6 +1111,8 @@ if (isServer) then {
         if (_rec isEqualTo []) exitWith { [false, "на этой частоте вас никто не слышит"] call _receipt };
         _text = [trim _text, 200] call NF_fnc_radioCut;
         if (_text == "") exitWith {};
+        // WarKit: канал отряда, блокпоста или НП — разговор с ними (nf\wk_comms.sqf)
+        if ((_key select [0, 2]) == "D_" && {!isNil "WK_fnc_unitTalk"}) exitWith { [_u, _key, _text] call WK_fnc_unitTalk };
         // «Штаб, приём» на внутригрупповой: штаб её не слышит — передаём на командной и предупреждаем
         private _low = _text call NF_fnc_talkLower;
         if (_key == "W_sqd" && {(["штаб", "диспетчер", "эвак"] findIf { (_low find _x) >= 0 }) >= 0} && {"VL" in ((NF_netDevices get (_u call NF_fnc_netDevice)) select 4)}) then {

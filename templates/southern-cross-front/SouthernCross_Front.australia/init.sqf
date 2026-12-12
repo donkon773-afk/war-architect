@@ -57,7 +57,7 @@ if (isServer) then {
 };
 
 // 3. Модули движка (сервер и клиент)
-{ [_x] call _load } forEach ["nf\net.sqf", "nf\wk_radio.sqf", "nf\radio.sqf"];
+{ [_x] call _load } forEach ["nf\net.sqf", "nf\wk_radio.sqf", "nf\radio.sqf", "nf\wk_comms.sqf"];
 
 if (isServer) then {
     { [_x] call _load } forEach ["nf\orders.sqf"];
