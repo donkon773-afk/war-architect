@@ -53,6 +53,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
   <label>Сторон<select id="sideCount"><option value="2">2 — игроки и противник</option><option value="3">3 — плюс третья сила</option></select></label>
   <label class="check"><input type="checkbox" id="startDialog">Стартовое окно выбора сторон в игре</label>
   <label class="check"><input type="checkbox" id="naval">Флот сторон (нужны ВМБ карты, сейчас только Австралия)</label>
+  <label class="check"><input type="checkbox" id="warOnly">Только война: без побочных заданий, опорных пунктов и ключевых целей — победа захватом карты</label>
+  <label>Снабжение<select id="supply"><option value="auto">Авто: самолёт, если у базы аэродром и карта от 10 км, иначе грузовик</option><option value="air">Только самолёт</option><option value="ground">Только грузовик от края карты за базой</option></select></label>
   <h2>Территории</h2>
   <button id="auto" style="width:100%">Разделить города по базам</button>
   <p class="count" id="counts"></p>
@@ -88,7 +90,7 @@ async function open(id){if(dirty&&!confirm('Есть несохранённые 
 async function fresh(worldId,sides=2){draft=await api(`/api/napf/blank?world=${encodeURIComponent(worldId)}&sides=${sides}`);record=null;dirty=true;fill();}
 function fill(){
   $('title').value=draft.title;$('folder').value=draft.folder;$('world').value=draft.world;$('sideCount').value=String(draft.sideCount);
-  $('startDialog').checked=draft.startDialog;$('naval').checked=draft.naval;$('remove').disabled=!record;
+  $('startDialog').checked=draft.startDialog;$('naval').checked=draft.naval;$('warOnly').checked=draft.warOnly===true;$('supply').value=draft.supply||'auto';$('remove').disabled=!record;
   loadImage();drawTools();drawSides();fit();draw();counts();
 }
 function counts(){const c=r=>draft.towns.filter(t=>t.owner===r).length,s=r=>draft.towns.filter(t=>t.owner===r&&t.sector).length;$('counts').textContent=draft.sides.map(x=>`${x.name}: ${c(x.role)} точек${', секторов '+s(x.role)}`).join(' · ');}
@@ -190,6 +192,8 @@ $('title').oninput=e=>{draft.title=e.target.value;mark();};
 $('folder').oninput=e=>{draft.folder=e.target.value.trim();mark();};
 $('startDialog').onchange=e=>{draft.startDialog=e.target.checked;mark();};
 $('naval').onchange=e=>{draft.naval=e.target.checked;mark();};
+$('warOnly').onchange=e=>{draft.warOnly=e.target.checked;mark();};
+$('supply').onchange=e=>{draft.supply=e.target.value;mark();};
 $('world').onchange=async e=>{if(draft.towns.length&&!confirm('Сменить карту? Территории и базы будут заданы заново по городам новой карты.')){$('world').value=draft.world;return;}const keep={title:draft.title,sides:draft.sides};await fresh(e.target.value,draft.sideCount);if(record){draft.id=record.id;draft.revision=record.revision;}for(const s of draft.sides){const o=keep.sides.find(x=>x.role===s.role);if(o)Object.assign(s,{name:o.name,armaSide:o.armaSide,armyId:o.armyId,faction:o.faction,income:o.income,start:o.start});}fill();};
 $('sideCount').onchange=async e=>{const n=Number(e.target.value);if(n===draft.sideCount)return;
   if(n===3){const b=await api(`/api/napf/blank?world=${encodeURIComponent(draft.world)}&sides=3`);draft.sides.push(b.sides.find(s=>s.role==='GUER'));draft.towns=(await api('/api/napf/auto-towns',{scenario:draft})).towns;note('Третья сила добавлена: города поделены заново по трём базам. Базу и территории можно поправить на карте.','ok');}

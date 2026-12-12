@@ -898,12 +898,18 @@ if (isServer) then {
         _marker setMarkerColor "ColorWEST";
         _marker setMarkerText "Оперативный отдел — задания";
 
+        // SX_jobs = 0 («только война»): доски заданий, срочных поручений и запросов коалиции нет — победа только захватом карты
+        private _jobsOn = if (!isNil "SX_fnc_param") then { (["SX_jobs", 1] call SX_fnc_param) > 0 } else { true };
+        if (_jobsOn) then {
         [SX_sideW, "NF_jobDeskTask", [
             "Задания — в командном меню (колёсико мыши, Ctrl+M) при наличии связи со штабом либо у офицера оперативного отдела на базе в Перте (синий флаг на карте). У офицера — пополнение группы, у медика — лечение, в ящике — арсенал.",
             "Взять задание в оперативном отделе",
             "Штаб"
         ], NF_jobHQ, "ASSIGNED", 2, true, "talk", true] call BIS_fnc_taskCreate;
         ["Штаб Перта", "Задания и покупки — в командном меню (колёсико мыши, Ctrl+M). Офицер оперативного отдела отмечен на карте синим флагом."] call NF_fnc_notify;
+        } else {
+            ["Штаб", "Режим «только война»: побочных заданий нет. Захватывайте секторы и вытесните противника с карты. Покупки — в командном меню (Ctrl+M)."] call NF_fnc_notify;
+        };
 
         private _park = [_p, 18, 65] call NF_fnc_misBaseSpot;
         private _carCls = [["B_MRAP_01_F", "C_Offroad_01_F"]] call NF_fnc_firstClass;
@@ -912,14 +918,14 @@ if (isServer) then {
         private _refresh = 0;
         private _urgent = time + 720;
         while { NF_winner == "" } do {
-            if (time >= _refresh) then { [] call NF_fnc_jobOffers; call NF_fnc_jobPostRequests; _refresh = time + 30 };
-            if (time >= _urgent) then {
+            if (_jobsOn && {time >= _refresh}) then { [] call NF_fnc_jobOffers; call NF_fnc_jobPostRequests; _refresh = time + 30 };
+            if (_jobsOn && {time >= _urgent}) then {
                 [true] call NF_fnc_jobOffers;
                 _urgent = time + 720;
                 if (NF_jobBoard findIf { (_x select 8) == "urgent" } >= 0) then { ["Штаб", "На доске появилось срочное поручение у линии фронта."] call NF_fnc_notify };
             };
             [] call NF_fnc_jobTick;
-            if (!isNil "NF_fnc_opBoard") then { [] call NF_fnc_opBoard };
+            if (_jobsOn && {!isNil "NF_fnc_opBoard"}) then { [] call NF_fnc_opBoard };
             if (!alive _car) then {
                 if (_replace < 0) then { _replace = time + 600 };
                 if (time >= _replace) then { _car = createVehicle [_carCls, _park, [], 6, "NONE"]; _replace = -1 };

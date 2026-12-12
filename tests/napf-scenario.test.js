@@ -79,10 +79,35 @@ test('сборка миссии: движок скопирован, данные
   assert.match(ext, /onLoadName = "Тест ""Алтис""";/);
   assert.match(ext, /class SX_setup\s*\{[\s\S]*?default = 0;/);
   assert.match(ext, /class SX_naval\s*\{[\s\S]*?default = 0;/);
+  // по умолчанию: снабжение «авто», побочные задания включены
+  assert.match(ext, /class SX_supply\s*\{[\s\S]*?default = 0;/);
+  assert.match(ext, /class SX_jobs\s*\{[\s\S]*?default = 1;/);
+  assert.match(ext, /class SX_keytargets\s*\{[\s\S]*?default = 1;/);
   const layout = JSON.parse(fs.readFileSync(path.join(dir, 'aw_layout.json'), 'utf8'));
   assert.strictEqual(layout.world, 'Altis');
   assert.ok(layout.sectors.length >= 2);
   assert.throws(() => napf.build(b, {worlds, armies, missionsDir}), /Папка уже есть/);
+});
+
+test('только война и снабжение грузовиком: параметры лобби выключают побочные задания и самолёт', () => {
+  const missionsDir = tmp();
+  const b = napf.blank(altis, 2);
+  assert.strictEqual(b.warOnly, false);
+  assert.strictEqual(b.supply, 'auto');
+  b.folder = 'AW_War_Test'; b.warOnly = true; b.supply = 'ground';
+  napf.build(b, {worlds, armies, missionsDir});
+  const ext = fs.readFileSync(path.join(missionsDir, 'AW_War_Test.Altis', 'description.ext'), 'utf8');
+  assert.match(ext, /class SX_jobs\s*\{[\s\S]*?default = 0;/);
+  assert.match(ext, /class SX_strongpoints\s*\{[\s\S]*?default = 0;/);
+  assert.match(ext, /class SX_keytargets\s*\{[\s\S]*?default = 0;/);
+  assert.match(ext, /class SX_supply\s*\{[\s\S]*?default = 2;/);
+  assert.throws(() => napf.validate({...b, supply: 'boat'}, {worlds}), /Снабжение/);
+  // движок: грузовик от края карты и выключатель доски заданий
+  const supply = fs.readFileSync(path.join(missionsDir, 'AW_War_Test.Altis', 'nf', 'supply.sqf'), 'utf8');
+  assert.match(supply, /NF_fnc_supplyLaunchGround = \{/);
+  assert.match(supply, /NF_fnc_supplyEdgePoint = \{/);
+  const missions = fs.readFileSync(path.join(missionsDir, 'AW_War_Test.Altis', 'nf', 'missions.sqf'), 'utf8');
+  assert.match(missions, /"SX_jobs", 1\] call SX_fnc_param/);
 });
 
 test('API: черновик, сохранение с ревизией, сборка, удаление', async () => {

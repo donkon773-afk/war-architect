@@ -10,6 +10,7 @@
  *
  * Сценарий (JSON, хранится в data/napf-scenarios):
  *   {version:1, id, title, folder, world, sides: 2|3, startDialog, naval,
+ *    warOnly (только война: без побочных заданий), supply: 'auto'|'air'|'ground',
  *    sides: [{role:'WEST'|'EAST'|'GUER', armaSide:'west'|'east'|'resistance', name, faction, armyId|null,
  *             base:[x,y]|null, income:0.25..4, start:{pool:очки}}],
  *    towns: [{name, position:[x,y], owner:'WEST'|'EAST'|'GUER', sector:bool}]}
@@ -36,6 +37,8 @@ const POOLS = [
 ];
 const POOL_KEYS = POOLS.map(p => p[0]);
 const MAX_TOWNS = 400, MAX_SECTORS = 40;
+// снабжение (параметр лобби SX_supply, nf\supply.sqf): авто — самолёт, если у базы аэродром и карта от 10 км, иначе грузовик от края карты
+const SUPPLY_MODES = {auto: 0, air: 1, ground: 2};
 const LOC_RANK = {NameCityCapital: 0, NameCity: 1, Airport: 2, NameVillage: 3, NameLocal: 4, Hill: 5, NameMarine: 9};
 
 const sqfString = s => '"' + String(s).replace(/[\r\n]+/g, ' ').replace(/"/g, '""') + '"';
@@ -73,7 +76,8 @@ function blank(world, sideCount = 2) {
   }));
   const towns = autoTowns(world, sides);
   return {version: 1, title: 'Фронт · ' + (world.label || world.id), folder: 'AW_Front_' + String(world.id).replace(/[^A-Za-z0-9_]/g, ''),
-    world: world.id, sideCount, startDialog: false, naval: String(world.id).toLowerCase() === ENGINE_WORLD, sides, towns};
+    world: world.id, sideCount, startDialog: false, naval: String(world.id).toLowerCase() === ENGINE_WORLD,
+    warOnly: false, supply: 'auto', sides, towns};
 }
 
 /* Города карты (dist/worlds.json → locations) → территории: владелец — сторона ближайшей базы, секторы — крупнейшие. */
@@ -117,6 +121,9 @@ function validate(input, {worlds = [], armies = null} = {}) {
   v.sideCount = input.sideCount === 3 ? 3 : input.sideCount === 2 ? 2 : (() => { throw Error('Сторон может быть 2 или 3.'); })();
   v.startDialog = input.startDialog === true;
   v.naval = input.naval === true;
+  v.warOnly = input.warOnly === true;
+  v.supply = input.supply === undefined || input.supply === null ? 'auto' : input.supply;
+  if (!(v.supply in SUPPLY_MODES)) throw Error('Снабжение: auto, air или ground.');
   if (!Array.isArray(input.sides)) throw Error('Нет списка сторон.');
   const roles = ROLES.slice(0, v.sideCount);
   v.sides = roles.map(role => {
@@ -277,8 +284,13 @@ function build(input, {worlds, armies = null, missionsDir = path.join(ROOT, 'mis
     .replace(/^(\s*onLoadMission\s*=\s*)"(?:[^"]|"")*"/m, `$1${sqfString(v.sides.map(s => s.name).join(' · ') + '. Фронт на движке Напфа, сценарий Architect War.')}`);
   ext = setParamDefault(ext, 'SX_setup', v.startDialog ? 1 : 0);
   ext = setParamDefault(ext, 'SX_naval', v.naval ? 1 : 0);
+  ext = setParamDefault(ext, 'SX_supply', SUPPLY_MODES[v.supply]);
+  // «только война»: без доски заданий (поручения, срочные, запросы коалиции, задания ЮК), опорных пунктов и ключевых целей
+  ext = setParamDefault(ext, 'SX_jobs', v.warOnly ? 0 : 1);
+  ext = setParamDefault(ext, 'SX_strongpoints', v.warOnly ? 0 : 1);
+  ext = setParamDefault(ext, 'SX_keytargets', v.warOnly ? 0 : 1);
   fs.writeFileSync(descFile, ext);
   return {path: target, folder: path.basename(target), world: armaWorld(world), towns: v.towns.length, sectors: v.towns.filter(t => t.sector).length, sideCount: v.sideCount};
 }
 
-module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};
+module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, SUPPLY_MODES, ENGINE_DIR, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};
