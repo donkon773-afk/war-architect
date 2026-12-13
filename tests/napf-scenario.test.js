@@ -126,3 +126,54 @@ test('режим «только война», снабжение и нарисо
   assert.throws(() => napf.validate({...b, frontCells: [[1, 'GUER']]}, {worlds}), /одна из сторон/);
   assert.throws(() => napf.validate({...b, frontN: 16, frontCells: []}, {worlds}), /сетки 16×16/);
 });
+
+test('Антистасис на WarKit: черновик, проверки, aw_scenario.sqf, раскладка и параметры лобби AS_*', () => {
+  const b = napf.blank(altis, 3, 'antistasi');
+  assert.strictEqual(b.mode, 'antistasi');
+  assert.deepStrictEqual(b.sides.map(s => [s.role, s.armaSide]), [['WEST', 'resistance'], ['EAST', 'west'], ['GUER', 'east']]);
+  assert.ok(!b.towns.some(t => t.owner === 'WEST'), 'у повстанцев на старте нет городов');
+  assert.ok(b.sides[0].start.man < b.sides[1].start.man, 'у повстанцев запас меньше');
+  assert.deepStrictEqual(b.antistasi, {aggro: 25, warLevel: 100, hr: 8, undercover: true, recruit: true, qrf: true});
+  b.antistasi.aggro = 75; b.antistasi.qrf = false;
+  const v = napf.validate(b, {worlds});
+  assert.strictEqual(v.mode, 'antistasi');
+  assert.throws(() => napf.validate({...b, antistasi: {aggro: 33}}, {worlds}), /Антистасис/);
+  assert.throws(() => napf.validate({...b, mode: 'warlords'}, {worlds}), /Режим/);
+  // в «Фронте» по-прежнему у каждой стороны должна быть территория
+  assert.throws(() => napf.validate({...b, mode: 'front'}, {worlds}), /нет ни одной территории/);
+  const sqf = napf.scenarioSqf(v, altis);
+  assert.match(sqf, /AW_mode = "antistasi";/);
+  assert.match(sqf, /AW_antistasi = createHashMapFromArray \[\["aggro", 75\], \["warLevel", 100\], \["hr", 8\], \["undercover", true\], \["recruit", true\], \["qrf", false\]\];/);
+  assert.match(sqf, /AW_setupDefault = \[\["sideW", 2\]/, 'лагерь игроков — независимые');
+  const lay = napf.layout(v, altis);
+  assert.strictEqual(lay.mode, 'antistasi');
+  assert.strictEqual(lay.antistasi.aggro, 75);
+  assert.ok(!napf.engineParams().some(p => p.name.startsWith('AS_')), 'AS_* не дублируются в общих параметрах WarKit');
+  assert.deepStrictEqual(napf.antistasiParams().map(p => p.key), ['aggro', 'warLevel', 'hr', 'undercover', 'recruit', 'qrf']);
+  const missionsDir = tmp();
+  const r = napf.build({...b, folder: 'AW_AS_Test'}, {worlds, armies, missionsDir});
+  assert.strictEqual(r.mode, 'antistasi');
+  const ext = fs.readFileSync(path.join(r.path, 'description.ext'), 'utf8');
+  assert.match(ext, /class AS_aggro\s*\{[\s\S]*?default = 75;/);
+  assert.match(ext, /class AS_qrf\s*\{[\s\S]*?default = 0;/);
+  assert.match(ext, /Антистасис на движке WarKit/);
+  assert.ok(fs.existsSync(path.join(r.path, 'nf', 'wk_antistasi.sqf')));
+  // старый сценарий без поля mode — это «Фронт»
+  const old = napf.blank(altis, 2); delete old.mode;
+  assert.strictEqual(napf.validate({...old, folder: 'AW_Old'}, {worlds}).mode, 'front');
+});
+
+test('API: черновик Антистасиса и список с режимом', async () => {
+  const store = createStore(tmp());
+  const ctx = {worlds, armies};
+  const b = await handle('GET', new URL('http://x/api/napf/blank?world=Altis&sides=2&mode=antistasi'), null, {store, ctx});
+  assert.strictEqual(b.mode, 'antistasi');
+  const saved = await handle('POST', new URL('http://x/api/napf/scenario'), {scenario: {...b, folder: 'AW_AS_Api'}}, {store, ctx});
+  const {scenarios} = await handle('GET', new URL('http://x/api/napf/scenarios'), null, {store, ctx});
+  assert.strictEqual(scenarios.find(s => s.id === saved.id).mode, 'antistasi');
+  const meta = await handle('GET', new URL('http://x/api/napf/meta'), null, {store, ctx});
+  assert.strictEqual(meta.antistasiParams.length, 6);
+  assert.strictEqual(meta.modeRoles.antistasi.WEST, 'Повстанцы');
+  const {towns} = await handle('POST', new URL('http://x/api/napf/auto-towns'), {scenario: b}, {store, ctx});
+  assert.ok(!towns.some(t => t.owner === 'WEST'));
+});

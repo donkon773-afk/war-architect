@@ -74,8 +74,8 @@ if (isServer) then {
     "nf\missions.sqf", "nf\ops.sqf", "nf\live.sqf",
     "nf\shop.sqf", "nf\catalog.sqf", "nf\smooth.sqf",
     "nf\client.sqf", "nf\repair.sqf", "nf\squad.sqf",
-    // WarKit: службы (скорая, полиция, народная милиция; только сервер, после live.sqf) и просьбы жителей (после talk.sqf)
-    "nf\wk_services.sqf", "nf\wk_events.sqf"
+    // WarKit: службы (скорая, полиция, народная милиция; только сервер, после live.sqf), просьбы жителей (после talk.sqf) и режим «Антистасис»
+    "nf\wk_services.sqf", "nf\wk_events.sqf", "nf\wk_antistasi.sqf"
 ];
 
 // 4. Надстройки «Южного креста» (на всех машинах: функции клиента, HC и сервера)

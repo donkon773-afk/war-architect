@@ -89,7 +89,7 @@ function installed() {
 }
 function scenarios() {
   let out = [];
-  try { const {createStore} = require('./napf-api'); out = createStore().list().map(s => ({id: s.id, title: s.title, world: s.world, mode: 'napf'})); } catch {}
+  try { const {createStore} = require('./napf-api'); out = createStore().list().map(s => ({id: s.id, title: (s.mode === 'antistasi' ? 'Антистасис: ' : '') + s.title, world: s.world, mode: 'napf'})); } catch {}
   try { out = out.concat(require('./awx-store').list().map(s => ({id: AWX + s.id, title: 'Antistasi: ' + s.title, world: s.worldId, mode: 'awx'}))); } catch {}
   return out;
 }

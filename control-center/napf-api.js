@@ -2,7 +2,7 @@
 /* HTTP-часть конструктора «Фронт (движок Напфа)». Сценарии — data/napf-scenarios/<id>.json, по файлу на сценарий.
  *   GET  /api/napf/scenarios            → {scenarios: [кратко]}
  *   GET  /api/napf/scenario?id=…        → сценарий
- *   GET  /api/napf/blank?world=…&sides=2|3 → черновик для карты (города карты поделены по базам)
+ *   GET  /api/napf/blank?world=…&sides=2|3&mode=front|antistasi → черновик для карты (города карты поделены по базам)
  *   GET  /api/napf/meta                 → пулы ресурсов, роли, стороны Arma, армии из вкладки «Армии»
  *   POST /api/napf/auto-towns           {scenario} → территории заново по базам сторон
  *   POST /api/napf/scenario             {scenario} → сохранить (новый — без id; правка — с id и revision)
@@ -28,7 +28,7 @@ function createStore(dir = path.join(__dirname, '..', 'data', 'napf-scenarios'))
     const out = [];
     for (const name of fs.readdirSync(dir)) {
       if (!/^[0-9a-f-]{36}\.json$/.test(name)) continue;
-      try { const s = get(name.slice(0, -5)); out.push({id: s.id, title: s.title, world: s.world, sideCount: s.sideCount, towns: s.towns.length, revision: s.revision, updatedAt: s.updatedAt}); } catch {}
+      try { const s = get(name.slice(0, -5)); out.push({id: s.id, title: s.title, world: s.world, mode: s.mode || 'front', sideCount: s.sideCount, towns: s.towns.length, revision: s.revision, updatedAt: s.updatedAt}); } catch {}
     }
     return out.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   }
@@ -72,19 +72,20 @@ async function handle(method, url, data, {store = defaultStore || (defaultStore 
   if (method === 'GET' && route === 'blank') {
     const w = ctx.worlds.find(x => x.id === url.searchParams.get('world'));
     if (!w) throw Error('Карта не найдена среди установленных.');
-    return napf.blank(w, url.searchParams.get('sides') === '3' ? 3 : 2);
+    return napf.blank(w, url.searchParams.get('sides') === '3' ? 3 : 2, url.searchParams.get('mode') === 'antistasi' ? 'antistasi' : 'front');
   }
   if (method === 'GET' && route === 'meta') {
     let armies = [];
     try { armies = ctx.armies ? ctx.armies.list() : []; } catch {}
-    return {params: napf.engineParams(), pools: napf.POOLS.map(([key, name, start]) => ({key, name, start})), roles: napf.ROLES.map(r => ({role: r, label: napf.ROLE_LABEL[r]})),
+    return {params: napf.engineParams(), antistasiParams: napf.antistasiParams(), modeRoles: napf.MODE_ROLE_LABEL, pools: napf.POOLS.map(([key, name, start]) => ({key, name, start})), roles: napf.ROLES.map(r => ({role: r, label: napf.ROLE_LABEL[r]})),
       armaSides: Object.keys(napf.ARMA_SIDES), armies,
       worlds: ctx.worlds.map(w => ({id: w.id, label: w.label || w.id, size: w.size, mod: w.mod || '', towns: (w.locations || []).length, background: background(w)}))};
   }
   if (method === 'POST' && route === 'auto-towns') {
     const s = data?.scenario, w = ctx.worlds.find(x => x.id === s?.world);
     if (!w || !Array.isArray(s.sides)) throw Error('Сначала выберите карту и стороны.');
-    return {towns: napf.autoTowns(w, s.sides.filter(x => Array.isArray(x.base)))};
+    // Антистасис: повстанцы (WEST) городов при делёжке не получают
+    return {towns: napf.autoTowns(w, s.sides.filter(x => Array.isArray(x.base) && !(s.mode === 'antistasi' && x.role === 'WEST')))};
   }
   if (method === 'POST' && route === 'scenario') return store.save(data?.scenario, ctx);
   if (method === 'POST' && route === 'scenario-delete') return store.remove(data?.id, data?.revision);

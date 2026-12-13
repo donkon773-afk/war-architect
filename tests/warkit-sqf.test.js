@@ -9,7 +9,7 @@ const path = require('path');
 
 const MISSION = path.join(__dirname, '..', 'templates', 'southern-cross-front', 'SouthernCross_Front.australia');
 const read = f => fs.readFileSync(path.join(MISSION, f), 'utf8');
-const NEW = ['wk_civradio', 'wk_services', 'wk_ew', 'wk_events'];
+const NEW = ['wk_civradio', 'wk_services', 'wk_ew', 'wk_events', 'wk_antistasi'];
 const ALL = ['wk_radio', 'wk_comms', ...NEW];
 
 /* Парность ([{ и строк "…" / '…' (удвоенная кавычка внутри строки — экранирование), без комментариев. */
@@ -95,4 +95,18 @@ test('A7: вкладка «Задания» скрыта в режиме «то�
   assert.match(read('nf/menu.sqf'), /NF_menuTabs select \{ \(_x select 0\) != "job" \}/);
   assert.match(read('nf/missions.sqf'), /publicVariable "AW_warOnlyNow";/);
   assert.match(read('nf/client.sqf'), /private _gen = !isNil "AW_scenarioTitle" \|\| \{toLower worldName != "australia"\};/);
+});
+
+test('Антистасис: модуль работает только в режиме antistasi, читает параметры AS_*, повстанцы — роль WEST', () => {
+  const src = read('nf/wk_antistasi.sqf');
+  assert.match(src, /if \(\(missionNamespace getVariable \["AW_mode", "front"\]\) != "antistasi"\) exitWith \{\};/);
+  const ext = read('description.ext');
+  for (const p of ['AS_aggro', 'AS_warLevel', 'AS_hr', 'AS_undercover', 'AS_recruit', 'AS_qrf']) {
+    assert.match(ext, new RegExp(`class ${p}\\s*\\{`), `нет параметра ${p}`);
+    assert.ok(src.includes(`["${p}",`), `wk_antistasi.sqf не читает ${p}`);
+  }
+  const init = read('init.sqf');
+  assert.ok(init.indexOf('"nf\\wk_events.sqf"') < init.indexOf('"nf\\wk_antistasi.sqf"'), 'wk_antistasi — после wk_events.sqf');
+  assert.match(read('nf/wk_services.sqf'), /\["rebelSides", \[\["GUER"\], \["WEST"\]\] select \(\(missionNamespace getVariable \["AW_mode", "front"\]\) == "antistasi"\)\]/);
+  assert.match(src, /SX_menuDo set \["as_recruit"/);
 });

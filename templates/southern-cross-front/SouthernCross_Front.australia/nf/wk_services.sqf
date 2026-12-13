@@ -29,7 +29,7 @@ WK_svc_cfg = createHashMapFromArray [
     ["callTown",   450],     // м: чужак «в городе»
     ["callCiv",    150],     // м: …рядом с мирными
     ["callP",      0.5],     // шанс, что жители позвонят
-    ["rebelSides", ["GUER"]],
+    ["rebelSides", [["GUER"], ["WEST"]] select ((missionNamespace getVariable ["AW_mode", "front"]) == "antistasi")],   // в Антистасисе повстанцы — лагерь игроков (роль WEST)
     ["rebelShare", 0.15],
     ["rebelTowns", 3],
     ["rebelMax",   3],       // патрулей милиции одновременно
