@@ -61,7 +61,10 @@ const SESSION="__SESSION_TOKEN__";
 // Прежние режимы (BECTI, Линия фронта, Warlords, Штурм и оборона, Воздушное сражение) убраны из меню; их файлы и сохранения не удалены.
 const MODES=[
   {id:'napf',title:'Фронт · WarKit',src:'/napf?embedded=1',server:'napf'},
-  {id:'antistasi',title:'Antistasi',src:'/antistasi-awx?embedded=1'}
+  // 2026-12-13: Антистасис переделан на архитектуру WarKit — тот же конструктор Фронта в режиме antistasi, та же сборка и автоустановка.
+  // Прежний конструктор на основе A3U (/antistasi-awx) оставлен отдельным пунктом, его файлы и сценарии не тронуты.
+  {id:'antistasi',title:'Антистасис · WarKit',src:'/napf?embedded=1&mode=antistasi',server:'napf'},
+  {id:'antistasi-a3u',title:'Antistasi Ultimate (A3U, прежний)',src:'/antistasi-awx?embedded=1',server:'antistasi'}
 ];
 // 2026-12-12: остались три вкладки — «Режимы», «Армии», «Сервер». «Карта», «Миссии», MACS и «Эксперименты» убраны из меню
 // (страницы и данные не удалены: карты готовит конструктор режима, миссию — кнопка запуска на вкладке «Сервер»).

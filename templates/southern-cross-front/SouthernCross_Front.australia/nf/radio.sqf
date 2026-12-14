@@ -859,7 +859,7 @@ if (isServer) then {
             case 1: { format ["Справка по региону: район %1 контролируется силами %2.", _name, _who] };
             default { format ["Обзор обстановки: коалиция удерживает %1 %2 территории материка.", round (100 * (_share getOrDefault ["WEST", 0.5])), "%"] };
         };
-        ["", "bcast", "Радио Южного креста", _text, ""] call NF_fnc_radioEmit;
+        ["", "bcast", missionNamespace getVariable ["WK_civBcastName", "Радио Южного креста"], _text, ""] call NF_fnc_radioEmit;
     };
 
     // запасные служебные сводки (погода на аэродромах из SX_airports; без выдуманных происшествий — закон шины SX)

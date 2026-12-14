@@ -65,8 +65,29 @@ const SUPPLY_MODES = ['auto', 'air', 'ground'];
 /* Параметры WarKit (лобби миссии, class Params в description.ext движка): их значения по умолчанию задаёт сценарий.
  * Те, что уже настраиваются отдельными полями конструктора, сюда не входят. */
 const OWN_PARAMS = new Set(['SX_setup', 'SX_naval', 'SX_jobs', 'SX_supply']);
-let paramsCache = null;
+/* Режимы конструктора на одном движке: «Фронт» и «Антистасис». В Антистасисе роль WEST (лагерь игроков) — повстанцы,
+ * EAST — оккупанты, GUER — захватчики; настройки Антистасиса — параметры лобби AS_* того же description.ext. */
+const MODES = ['front', 'antistasi'];
+const AS_PREFIX = 'AS_';
+const AS_FIELDS = {aggro: 'AS_aggro', warLevel: 'AS_warLevel', hr: 'AS_hr', undercover: 'AS_undercover', recruit: 'AS_recruit', qrf: 'AS_qrf'};
+const AS_FLAGS = new Set(['undercover', 'recruit', 'qrf']);
+const MODE_ROLE_LABEL = {front: ROLE_LABEL, antistasi: {WEST: 'Повстанцы', EAST: 'Оккупанты', GUER: 'Захватчики'}};
+let paramsCache = null, asCache = null;
 function engineParams(engineDir = ENGINE_DIR) {
+  return allParams(engineDir).filter(p => !OWN_PARAMS.has(p.name) && !p.name.startsWith(AS_PREFIX));
+}
+/* Параметры лобби режима «Антистасис» (AS_*): ключ поля сценария → параметр. */
+function antistasiParams(engineDir = ENGINE_DIR) {
+  if (asCache && engineDir === ENGINE_DIR) return asCache;
+  const all = allParams(engineDir);
+  const out = Object.entries(AS_FIELDS).map(([key, name]) => { const p = all.find(x => x.name === name); return p && {...p, key, flag: AS_FLAGS.has(key)}; }).filter(Boolean);
+  if (engineDir === ENGINE_DIR) asCache = out;
+  return out;
+}
+function antistasiDefaults(engineDir = ENGINE_DIR) {
+  return Object.fromEntries(antistasiParams(engineDir).map(p => [p.key, p.flag ? p.default === 1 : p.default]));
+}
+function allParams(engineDir = ENGINE_DIR) {
   if (paramsCache && engineDir === ENGINE_DIR) return paramsCache;
   const ext = fs.readFileSync(path.join(engineDir, 'description.ext'), 'utf8').replace(/\r/g, '');
   const start = ext.search(/class Params\s*\{/);
@@ -82,7 +103,6 @@ function engineParams(engineDir = ENGINE_DIR) {
       const texts = (body.match(/texts\[\]\s*=\s*\{([^}]*)\}/) || [])[1];
       const def = (body.match(/default\s*=\s*(-?\d+)/) || [])[1];
       if (!title || values === undefined || def === undefined) break;   // вышли за class Params
-      if (OWN_PARAMS.has(m[1])) continue;
       out.push({name: m[1], title: title.replace(/""/g, '"'), values: values.split(',').map(x => Number(x.trim())),
         texts: texts ? [...texts.matchAll(/"((?:[^"]|"")*)"/g)].map(x => x[1].replace(/""/g, '"')) : [], default: Number(def)});
     }
@@ -98,19 +118,26 @@ function frontGrid(size) {
 }
 
 /* Черновик для карты: две стороны, базы у краёв, города карты поделены по ближайшей базе. */
-function blank(world, sideCount = 2) {
-  const size = world.size, mid = size / 2;
+function blank(world, sideCount = 2, mode = 'front') {
+  const size = world.size, mid = size / 2, as = mode === 'antistasi';
   const bases = {WEST: [round(size * 0.2), round(mid)], EAST: [round(size * 0.8), round(mid)], GUER: [round(mid), round(size * 0.8)]};
   const roles = sideCount === 3 ? ROLES : ROLES.slice(0, 2);
+  // Антистасис: повстанцы — независимые с малым запасом (укрытие вместо базы), оккупанты — запад, захватчики — восток
+  const arma = as ? {WEST: 'resistance', EAST: 'west', GUER: 'east'} : {WEST: 'west', EAST: 'east', GUER: 'resistance'};
+  const names = as ? {WEST: 'Повстанцы', EAST: 'Оккупанты', GUER: 'Захватчики'} : {WEST: 'Синие', EAST: 'Красные', GUER: 'Зелёные'};
   const sides = roles.map(role => ({
-    role, armaSide: {WEST: 'west', EAST: 'east', GUER: 'resistance'}[role],
-    name: {WEST: 'Синие', EAST: 'Красные', GUER: 'Зелёные'}[role], faction: '', armyId: null,
-    base: bases[role], income: 1, start: Object.fromEntries(POOLS.map(([k, , v]) => [k, v]))
+    role, armaSide: arma[role], name: names[role], faction: '', armyId: null,
+    base: bases[role], income: as && role === 'WEST' ? 0.5 : 1,
+    start: Object.fromEntries(POOLS.map(([k, , v]) => [k, as && role === 'WEST' ? round(v * 0.25) : v]))
   }));
-  const towns = autoTowns(world, sides);
-  return {version: 1, title: 'Фронт · ' + (world.label || world.id), folder: 'AW_Front_' + String(world.id).replace(/[^A-Za-z0-9_]/g, ''),
-    world: world.id, sideCount, startDialog: false, naval: String(world.id).toLowerCase() === ENGINE_WORLD,
+  // у повстанцев на старте нет городов: карта поделена между оккупантами (и захватчиками)
+  const towns = autoTowns(world, as ? sides.filter(s => s.role !== 'WEST') : sides);
+  const out = {version: 1, mode, title: (as ? 'Антистасис · ' : 'Фронт · ') + (world.label || world.id),
+    folder: (as ? 'AW_Antistasi_' : 'AW_Front_') + String(world.id).replace(/[^A-Za-z0-9_]/g, ''),
+    world: world.id, sideCount, startDialog: false, naval: !as && String(world.id).toLowerCase() === ENGINE_WORLD,
     supplyMode: 'auto', warOnly: false, frontN: frontGrid(world.size).n, frontCells: [], sides, towns};
+  if (as) out.antistasi = antistasiDefaults();
+  return out;
 }
 
 /* Города карты (dist/worlds.json → locations) → территории: владелец — сторона ближайшей базы, секторы — крупнейшие. */
@@ -156,6 +183,20 @@ function validate(input, {worlds = [], armies = null} = {}) {
   v.naval = input.naval === true;
   v.supplyMode = SUPPLY_MODES.includes(input.supplyMode) ? input.supplyMode : 'auto';
   v.warOnly = input.warOnly === true;
+  v.mode = input.mode === undefined ? 'front' : MODES.includes(input.mode) ? input.mode : (() => { throw Error('Режим: front или antistasi.'); })();
+  const asMode = v.mode === 'antistasi';
+  if (asMode) {
+    v.antistasi = {};
+    const a = input.antistasi && typeof input.antistasi === 'object' && !Array.isArray(input.antistasi) ? input.antistasi : {};
+    for (const p of antistasiParams()) {
+      const raw = a[p.key];
+      if (p.flag) { v.antistasi[p.key] = raw === undefined ? p.default === 1 : raw === true || raw === 1; continue; }
+      const n = raw === undefined || raw === null || raw === '' ? p.default : Number(raw);
+      if (!p.values.includes(n)) throw Error(`Антистасис, «${p.title}»: недопустимое значение ${raw}.`);
+      v.antistasi[p.key] = n;
+    }
+  }
+  const LABEL = MODE_ROLE_LABEL[v.mode];
   // параметры WarKit: только известные имена и допустимые значения
   v.params = {};
   if (input.params && typeof input.params === 'object' && !Array.isArray(input.params)) {
@@ -170,9 +211,9 @@ function validate(input, {worlds = [], armies = null} = {}) {
   const roles = ROLES.slice(0, v.sideCount);
   v.sides = roles.map(role => {
     const s = input.sides.find(x => x && x.role === role);
-    if (!s) throw Error(`Не задана сторона «${ROLE_LABEL[role]}».`);
-    if (!(s.armaSide in ARMA_SIDES)) throw Error(`${ROLE_LABEL[role]}: неизвестная сторона Arma.`);
-    const out = {role, armaSide: s.armaSide, name: text(s.name, ROLE_LABEL[role] + ': название', 40)};
+    if (!s) throw Error(`Не задана сторона «${LABEL[role]}».`);
+    if (!(s.armaSide in ARMA_SIDES)) throw Error(`${LABEL[role]}: неизвестная сторона Arma.`);
+    const out = {role, armaSide: s.armaSide, name: text(s.name, LABEL[role] + ': название', 40)};
     out.faction = s.faction ? String(s.faction).trim() : '';
     if (out.faction && !isClass(out.faction)) throw Error(`${ROLE_LABEL[role]}: некорректный класс фракции.`);
     out.armyId = s.armyId || null;
@@ -206,6 +247,7 @@ function validate(input, {worlds = [], armies = null} = {}) {
     return {name, position: point(t.position, size, name), owner: t.owner, sector};
   });
   for (const role of roles) {
+    if (asMode && role === 'WEST') continue;   // повстанцы начинают без городов — только укрытие (база)
     if (!v.towns.some(t => t.owner === role)) throw Error(`У стороны «${v.sides.find(s => s.role === role).name}» нет ни одной территории.`);
     if (!v.towns.some(t => t.owner === role && t.sector)) throw Error(`У стороны «${v.sides.find(s => s.role === role).name}» нет сектора фронта.`);
   }
@@ -249,6 +291,7 @@ function scenarioSqf(v, world, {armies = null} = {}) {
     `// Сценарий конструктора Architect War: «${v.title.replace(/[\r\n]/g, ' ')}». Создано автоматически — правьте сценарий в панели, а не этот файл.`,
     `// Карта ${armaWorld(world)} (${size} м), сторон ${v.sideCount}. Грузится init.sqf сразу после nf\\config.sqf и nf\\world.sqf.`,
     `AW_scenarioTitle = ${sqfString(v.title)};`,
+    `AW_mode = ${sqfString(v.mode || 'front')};          // front — фронт сторон; antistasi — повстанцы (роль WEST) против оккупантов (nf\\wk_antistasi.sqf)`,
     `if (toLower worldName != ${sqfString(String(armaWorld(world)).toLowerCase())}) then { diag_log text format ["AW|SCENARIO|миссия собрана для карты %1, а запущена на %2", ${sqfString(armaWorld(world))}, worldName] };`,
     '',
     '// ---- карта и базы ----',
@@ -286,6 +329,11 @@ function scenarioSqf(v, world, {armies = null} = {}) {
   const fac = {WEST: 'facP', EAST: 'facE', GUER: 'facG'};
   for (const s of v.sides) { const f = armyFaction(s, armies); if (f) def.push([fac[s.role], f]); }
   lines.push(`AW_setupDefault = ${sqf(def)};`);
+  if (v.mode === 'antistasi') {
+    const a = v.antistasi || {};
+    lines.push('', '// ---- Антистасис: значения по умолчанию (в лобби — параметры AS_*) ----',
+      `AW_antistasi = ${hashmap(Object.fromEntries(Object.entries(a).map(([k, x]) => [k, typeof x === 'boolean' ? String(x) : sqf(x)])))};`);
+  }
   const arm = Object.fromEntries(v.sides.map(s => [s.role, armyClasses(s, armies)]).filter(([, c]) => c.length));
   lines.push(`AW_armies = ${hashmap(Object.fromEntries(Object.entries(arm).map(([k, c]) => [k, sqf(c)])))};`);
   lines.push('', '// ---- ресурсы сторон: стартовые очки пулов и множитель рейсов снабжения ----',
@@ -301,7 +349,8 @@ function layout(v, world) {
     format: 'war-architect-napf-layout/1', title: v.title, world: armaWorld(world), worldSize: world.size, sideCount: v.sideCount,
     sides: v.sides.map(s => ({role: s.role, armaSide: s.armaSide, name: s.name, base: s.base, income: s.income})),
     sectors: v.towns.filter(t => t.sector).map(t => ({name: t.name, position: t.position, owner: t.owner})),
-    frontSides: v.sides.map(s => s.role), playerRole: 'WEST', warOnly: v.warOnly === true, supplyMode: v.supplyMode || 'auto',
+    frontSides: v.sides.map(s => s.role), playerRole: 'WEST', mode: v.mode || 'front', ...(v.mode === 'antistasi' ? {antistasi: v.antistasi} : {}),
+    warOnly: v.warOnly === true, supplyMode: v.supplyMode || 'auto',
     front: {n: v.frontN || frontGrid(world.size).n, cell: frontGrid(world.size).cell, cells: v.frontCells || []},
     bases: Object.fromEntries(v.sides.map(s => [s.role, s.base]))
   };
@@ -346,14 +395,18 @@ function build(input, {worlds, armies = null, missionsDir = path.join(ROOT, 'mis
   let ext = fs.readFileSync(descFile, 'utf8')
     .replace(/^(\s*onLoadName\s*=\s*)"(?:[^"]|"")*"/m, `$1${name}`)
     .replace(/^(\s*briefingName\s*=\s*)"(?:[^"]|"")*"/m, `$1${name}`)
-    .replace(/^(\s*onLoadMission\s*=\s*)"(?:[^"]|"")*"/m, `$1${sqfString(v.sides.map(s => s.name).join(' · ') + '. Фронт на движке Напфа, сценарий Architect War.')}`);
+    .replace(/^(\s*onLoadMission\s*=\s*)"(?:[^"]|"")*"/m, `$1${sqfString(v.sides.map(s => s.name).join(' · ') + (v.mode === 'antistasi' ? '. Антистасис на движке WarKit, сценарий Architect War.' : '. Фронт на движке Напфа, сценарий Architect War.'))}`);
   ext = setParamDefault(ext, 'SX_setup', v.startDialog ? 1 : 0);
   ext = setParamDefault(ext, 'SX_naval', v.naval ? 1 : 0);
   ext = setParamDefault(ext, 'SX_jobs', v.warOnly ? 0 : 1);
   ext = setParamDefault(ext, 'SX_supply', SUPPLY_MODES.indexOf(v.supplyMode || 'auto'));
   for (const [name, value] of Object.entries(v.params || {})) ext = setParamDefault(ext, name, value);
+  if (v.mode === 'antistasi') for (const p of antistasiParams(engineDir)) {
+    const x = v.antistasi[p.key];
+    ext = setParamDefault(ext, p.name, p.flag ? (x ? 1 : 0) : x);
+  }
   fs.writeFileSync(descFile, ext);
-  return {path: target, folder: path.basename(target), world: armaWorld(world), towns: v.towns.length, sectors: v.towns.filter(t => t.sector).length, sideCount: v.sideCount};
+  return {path: target, folder: path.basename(target), world: armaWorld(world), mode: v.mode || 'front', towns: v.towns.length, sectors: v.towns.filter(t => t.sector).length, sideCount: v.sideCount};
 }
 
-module.exports = {ROLES, ROLE_LABEL, ARMA_SIDES, POOLS, ENGINE_DIR, SUPPLY_MODES, frontGrid, engineParams, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};
+module.exports = {ROLES, ROLE_LABEL, MODE_ROLE_LABEL, MODES, ARMA_SIDES, POOLS, ENGINE_DIR, SUPPLY_MODES, frontGrid, engineParams, antistasiParams, antistasiDefaults, blank, autoTowns, validate, scenarioSqf, layout, moveSqm, build};

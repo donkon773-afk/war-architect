@@ -162,6 +162,9 @@ if (isServer) then {
     if (!isNil "SX_fnc_param") then {
         AW_warOnly = (["SX_jobs", [1, 0] select (missionNamespace getVariable ["AW_warOnly", false])] call SX_fnc_param) == 0;
     };
+    // клиентам: отдельная переменная — aw_scenario.sqf на клиенте снова ставит AW_warOnly из сценария и затёр бы JIP-значение
+    AW_warOnlyNow = missionNamespace getVariable ["AW_warOnly", false];
+    publicVariable "AW_warOnlyNow";
     NF_jobBoard = [];
     NF_jobOpen = createHashMap;
     NF_jobSerial = 0;

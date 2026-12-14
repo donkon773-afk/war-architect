@@ -289,11 +289,14 @@ NF_fnc_menuOpen = {
     _note ctrlSetFontHeight (0.028 * safezoneH);
     _note ctrlSetTextColor [0.6, 0.6, 0.6, 1];
     { _d setVariable _x } forEach [["nf_pools", _pools], ["nf_list", _list], ["nf_info", _info], ["nf_note", _note]];
+    // «только война» (AW_warOnly, параметр лобби SX_jobs = 0): вкладки «Задания» нет. AW_warOnlyNow публикует сервер
+    private _tabList = if (missionNamespace getVariable ["AW_warOnlyNow", missionNamespace getVariable ["AW_warOnly", false]]) then { NF_menuTabs select { (_x select 0) != "job" } } else { NF_menuTabs };
+    if ((_tabList findIf { (_x select 0) == NF_menuTab }) < 0) then { NF_menuTab = (_tabList select 0) select 0 };
     {
         private _i = _tabs lbAdd (_x select 1);
         _tabs lbSetData [_i, _x select 0];
         if ((_x select 0) == NF_menuTab) then { _tabs lbSetCurSel _i };
-    } forEach NF_menuTabs;
+    } forEach _tabList;
     {
         private _i = _dest lbAdd (_x select 1);
         _dest lbSetData [_i, _x select 0];

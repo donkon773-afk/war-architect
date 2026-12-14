@@ -178,7 +178,7 @@ async function start(mode, settings, choice) {
           timers.delete(timer);
           try {
             if (!await alive(pid)) return note(`${client.name} не запущен: сервер уже не работает.`);
-            const hcPid = await startProcess(client, plan.env, client.name === 'game' ? path.dirname(client.exe) : cwd);
+            const hcPid = await startProcess(client, client.env || plan.env, client.name === 'game' ? path.dirname(client.exe) : cwd);
             const current = readState() || state;
             current.processes.push({name: client.name, pid: hcPid});
             writeState(current);

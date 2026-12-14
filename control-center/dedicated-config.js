@@ -188,7 +188,8 @@ function buildLaunchPlan(input, options) {
     if (s.enableHT) args.push('-enableHT');
     if (s.allowedFilePatching === '2') args.push('-filePatching');
     const after = clients.length ? clients[0].delaySeconds : 0;
-    game = {name: 'game', exe: path.join(o.gameDir, 'arma3_x64.exe'), args, priority: 'Normal', affinity: affinity.game, delaySeconds: Math.max(s.clientDelay, after + (clients.length ? s.hcDelay : 0))};
+    // the game itself runs as Arma 3 (107410): with the server tool id (233780) Steam gives it no Arma 3 ticket and the server kicks the player
+    game = {name: 'game', exe: path.join(o.gameDir, 'arma3_x64.exe'), args, env: {SteamAppId: '107410', SteamGameId: '107410'}, priority: 'Normal', affinity: affinity.game, delaySeconds: Math.max(s.clientDelay, after + (clients.length ? s.hcDelay : 0))};
   }
 
   return {
