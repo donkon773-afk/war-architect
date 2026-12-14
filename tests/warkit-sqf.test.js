@@ -110,3 +110,28 @@ test('Антистасис: модуль работает только в реж
   assert.match(read('nf/wk_services.sqf'), /\["rebelSides", \[\["GUER"\], \["WEST"\]\] select \(\(missionNamespace getVariable \["AW_mode", "front"\]\) == "antistasi"\)\]/);
   assert.match(src, /SX_menuDo set \["as_recruit"/);
 });
+
+test('SQF WarKit: скобки (), [], {} сбалансированы во всех файлах миссии вне строк и комментариев', () => {
+  const dir = path.join(__dirname, '..', 'templates', 'southern-cross-front', 'SouthernCross_Front.australia');
+  const files = [path.join(dir, 'init.sqf')].concat(fs.readdirSync(path.join(dir, 'nf')).filter(f => f.endsWith('.sqf')).map(f => path.join(dir, 'nf', f)));
+  const check = src => {
+    const s = src.replace(/\r/g, '');
+    let out = '';
+    for (let i = 0; i < s.length;) {
+      const c = s[i];
+      if (c === '/' && s[i + 1] === '/') { while (i < s.length && s[i] !== '\n') i++; continue; }
+      if (c === '/' && s[i + 1] === '*') { const e = s.indexOf('*/', i + 2); i = e < 0 ? s.length : e + 2; continue; }
+      if (c === '"' || c === "'") { i++; while (i < s.length) { if (s[i] === c) { if (s[i + 1] === c) { i += 2; continue; } break; } i++; } i++; continue; }
+      if (c === '#' && (i === 0 || s[i - 1] === '\n')) { while (i < s.length && s[i] !== '\n') i++; continue; }
+      out += c; i++;
+    }
+    const pairs = {')': '(', ']': '[', '}': '{'};
+    const stack = [];
+    for (const c of out) {
+      if ('([{'.includes(c)) stack.push(c);
+      else if (pairs[c] && stack.pop() !== pairs[c]) return 'лишняя или не та ' + c;
+    }
+    return stack.length ? 'не закрыта ' + stack[stack.length - 1] : null;
+  };
+  for (const f of files) assert.strictEqual(check(fs.readFileSync(f, 'utf8')), null, path.basename(f));
+});

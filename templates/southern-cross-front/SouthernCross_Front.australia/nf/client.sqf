@@ -220,7 +220,7 @@ if (hasInterface) then {
         private _sn = missionNamespace getVariable ["AW_sideNames", createHashMapFromArray [["WEST", "Коалиция"], ["EAST", "Восточный блок"], ["GUER", "Третья сила"]]];
         private _title = missionNamespace getVariable ["AW_scenarioTitle", _region];
         private _townsOf = { private _s = _this; ((NF_towns select { (_x select 2) == _s }) select [0, 6]) apply { _x select 0 } };
-        player createDiarySubject ["nf", if (_gen) then { format ["%1 · Фронт", _title] } else { "Южный крест · Фронт" }]];
+        player createDiarySubject ["nf", if (_gen) then { format ["%1 · Фронт", _title] } else { "Южный крест · Фронт" }];
 
         player createDiaryRecord ["nf", ["Управление", format [
 "<font color='#9fd0ff'>Колёсико мыши → «Рация»</font> — окно рации. То же с клавиатуры: Ctrl+R (меняется в «Настройки → Управление → Настроить аддоны»).<br/>

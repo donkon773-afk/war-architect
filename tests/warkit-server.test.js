@@ -70,6 +70,8 @@ test('сервер с вашей игрой: те же моды, автопод�
   assert.ok(plan.game.args.includes('-connect=127.0.0.1') && plan.game.args.includes('-port=2402') && plan.game.args.includes('-password=pw'));
   assert.ok(plan.game.args.includes('-mod=D:\\Mods\\@CBA_A3;D:\\Mods\\@RHS'));
   assert.strictEqual(plan.game.delaySeconds, 50, 'после первого HC');
+  assert.deepStrictEqual(plan.game.env, {SteamAppId: '107410', SteamGameId: '107410'}, 'игра идёт как Arma 3, иначе Steam не даёт билет и сервер выкидывает игрока');
+  assert.deepStrictEqual(plan.env, {SteamAppId: '233780', SteamGameId: '233780'}, 'сервер и HC — как Arma 3 Server');
   const cfg = plan.files[0].text;
   assert.match(cfg, /admins\[\] = \{"76561198000000001", "76561198000000002"\};/);
   assert.ok(config.describePlan(plan).some(c => c.name === 'game' && c.command.includes('-password=***')));
