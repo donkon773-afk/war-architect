@@ -8,6 +8,28 @@ BECTI — before first use / перед першим запуском / пере
 
 [Mod compatibility / Сумісність модів / Совместимость модов](docs/TESTED_MODS.md)
 
+## Screenshots · Знімки екрана · Скриншоты
+
+Interface in Russian · Інтерфейс російською · Интерфейс на русском
+
+<table>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/control-center.png"><img src="docs/screenshots/control-center.png" width="420" alt="Mission library · Бібліотека місій · Библиотека миссий"></a><br><sub>Mission library · Бібліотека місій · Библиотека миссий</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/map-editor.png"><img src="docs/screenshots/map-editor.png" width="420" alt="Map and sectors · Карта й сектори · Карта и секторы"></a><br><sub>Map and sectors · Карта й сектори · Карта и секторы</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/campaign-front.png"><img src="docs/screenshots/campaign-front.png" width="420" alt="Front line and supply · Лінія фронту й постачання · Линия фронта и снабжение"></a><br><sub>Front line and supply · Лінія фронту й постачання · Линия фронта и снабжение</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/campaign-armies.png"><img src="docs/screenshots/campaign-armies.png" width="420" alt="Armies · Армії · Армии"></a><br><sub>Armies · Армії · Армии</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/operations-map.png"><img src="docs/screenshots/operations-map.png" width="420" alt="Air battle · Повітряний бій · Воздушное сражение"></a><br><sub>Air battle · Повітряний бій · Воздушное сражение</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/ground-map.png"><img src="docs/screenshots/ground-map.png" width="420" alt="Assault and defense · Штурм і оборона · Штурм и оборона"></a><br><sub>Assault and defense · Штурм і оборона · Штурм и оборона</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/setups.png"><img src="docs/screenshots/setups.png" width="420" alt="Army setups · Сетапи військ · Сетапы войск"></a><br><sub>Army setups · Сетапи військ · Сетапы войск</sub></td>
+  </tr>
+</table>
+
 <a id="english"></a>
 
 ## English
